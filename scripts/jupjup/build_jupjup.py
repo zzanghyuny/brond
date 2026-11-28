@@ -686,3 +686,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    # 파비콘·공유 이미지 태그(2026.11.29) — 다시 만든 페이지에도 넣는다
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'apply_brand_icons.py')], check=False)
