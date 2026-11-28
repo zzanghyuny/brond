@@ -23,10 +23,11 @@
 | 온비드 물건 입찰결과목록 | `B010003/OnbidCltrBidRsltListSrvc2/getCltrBidRsltList2` | pbctStatCd(0010 낙찰·0011 유찰·0012 취소), scfbAmt, apslPrcCtrsScfbPrcRto, vldBddrNope |
 | 국토부 아파트 매매 실거래가 | `1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade` | sggCd, umdNm, jibun, aptNm, excluUseAr, dealAmount(만원), deal*, cdealType |
 | 국토부 오피스텔 매매 실거래가 | `1613000/RTMSDataSvcOffiTrade/getRTMSDataSvcOffiTrade` | 같음(offiNm) |
+| 행정안전부 법정동코드 | `1741000/StanReginCd/getStanReginCdList` | region_cd(앞 5자리 = 시군구), PNU가 없는 물건용. 결과는 `cache/lawd.json` |
 
 ## 계산 규칙
 - 대상: 발행 주 월~일에 입찰이 끝나는 물건. 제외: 지분(alcYn=Y), 일괄입찰, 감정가·최저가 없음/비공개. 제외 건수는 JSON `counts.excluded`.
-- 시세 매칭: 물건 PNU(19자리) → 시군구코드 + 지번이 같고, 법정동 이름이 같고, 전용면적 ±3㎡인 최근 12개월 실거래(해제 거래 제외)의 **중앙값**. 단지명으로 추측해서 맞추지 않는다. 못 맞추면 시세 비교 없음.
+- 시세 매칭: 물건 PNU(19자리) → 시군구코드 + 지번. **PNU가 비어 있는 물건이 많아(2026.11.29 확인)** 그때는 물건명 주소에서 읍면동 바로 뒤 지번을 읽고 시군구 코드는 법정동코드 API로 찾는다(`market.matched_by`). 지번이 같고, 법정동 이름이 같고, 전용면적 ±3㎡인 최근 12개월 실거래(해제 거래 제외)의 **중앙값**. 단지명으로 추측해서 맞추지 않는다. 못 맞추면 시세 비교 없음.
 - 최저가율 = 최저입찰가 ÷ 감정가, 시세 대비 = 최저입찰가 ÷ 실거래 중앙값(소수 첫째 자리 %). 금액 표기는 만 원 반올림(`4억 2,345만`).
 - TOP10 = 시세 대비 낮은 순(같으면 유찰 많은 순). 거래 3건 미만은 `few_deals: true` → 글에 '거래 적음'. 시세 없는 유찰 2회 이상 물건은 `no_market_failed2plus`(최대 5).
 - 지난주 결과: 낙찰·유찰·취소 건수, 낙찰가율(감정가 대비) 중앙값.

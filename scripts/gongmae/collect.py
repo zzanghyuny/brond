@@ -18,6 +18,7 @@ GitHub Actions(.github/workflows/gongmae.yml)가 매주 일요일 22:00(KST)에 
   온비드 물건 입찰결과목록  B010003/OnbidCltrBidRsltListSrvc2/getCltrBidRsltList2
   국토부 아파트 매매 실거래가  1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade
   국토부 오피스텔 매매 실거래가  1613000/RTMSDataSvcOffiTrade/getRTMSDataSvcOffiTrade
+  행정안전부 법정동코드  1741000/StanReginCd/getStanReginCdList (PNU가 없는 물건의 시군구 코드)
 """
 from __future__ import annotations
 
@@ -44,6 +45,8 @@ RTMS = {
     "apt": "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade",
     "offi": "https://apis.data.go.kr/1613000/RTMSDataSvcOffiTrade/getRTMSDataSvcOffiTrade",
 }
+
+STAN_REGION = "https://apis.data.go.kr/1741000/StanReginCd/getStanReginCdList"
 
 SIDO = ["서울특별시", "경기도", "인천광역시"]
 # 재산유형 전체 (압류·국유·기타일반·불용품·공유·금융권담보·유입·수탁·공공개발·파산)
@@ -190,6 +193,72 @@ def norm_emd(s: str | None) -> str:
     return re.sub(r"\s", "", str(s or ""))
 
 
+JIBUN_RE = re.compile(r"^(산)?\d+(-\d+)?$")
+
+
+def jibun_from_name(name: str | None, emd: str | None) -> str | None:
+    """'서울시 용산구 한강로2가 420 용산푸르지오써밋 102동 1101호' + emd '한강로2가' → '420'.
+    읍면동(또는 리) 바로 뒤 토큰이 지번 형식일 때만 쓴다. 못 찾으면 None(추측하지 않는다)."""
+    toks = str(name or "").replace(",", " ").split()
+    e = norm_emd(emd)
+    for i, t in enumerate(toks[:-1]):
+        if e and norm_emd(t) == e or (not e and re.search(r"(동|가|리)$", t)):
+            nxt = toks[i + 1]
+            if re.search(r"리$", nxt) and i + 2 < len(toks):  # '○○읍 ○○리 123'
+                nxt = toks[i + 2]
+            if JIBUN_RE.match(nxt):
+                return norm_jibun(nxt)
+    return None
+
+
+def lawd_code(sido: str, sgg: str, key: str, cache: Path) -> str | None:
+    """'서울특별시' '용산구' → '11170' (행정안전부 법정동코드 API, 결과는 cache/lawd.json에 보관)."""
+    q = f"{sido} {sgg}".strip()
+    f = cache / "lawd.json"
+    table = json.loads(f.read_text("utf-8")) if f.exists() else {}
+    if q in table:
+        return table[q]
+    raw = _get(STAN_REGION, {"pageNo": 1, "numOfRows": 50, "type": "json", "locatadd_nm": q}, key)
+    txt = raw.decode("utf-8", "replace")
+    if txt.lstrip().startswith("<"):
+        raise ApiError(f"법정동코드 {q}: {re.sub(r'\\s+', ' ', txt)[:200]}")
+    rows: list[dict] = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            if "region_cd" in o:
+                rows.append(o)
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(json.loads(txt))
+    code = None
+    for r in rows:  # 시군구 단위 행: 읍면동·리 코드가 0
+        if norm_emd(r.get("locatadd_nm")) == norm_emd(q) and str(r.get("region_cd", ""))[5:] == "00000":
+            code = str(r["region_cd"])[:5]
+            break
+    table[q] = code
+    cache.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(table, ensure_ascii=False, indent=0), "utf-8")
+    return code
+
+
+def locate(it: dict, key: str, cache: Path) -> dict | None:
+    """물건 위치 → {sgg(5자리), jibun, emd, via}. PNU가 있으면 PNU, 없으면 물건명 주소 + 법정동코드 API."""
+    p = pnu_parts(it.get("ltnoPnu"))
+    if p:
+        return {"sgg": p["sgg"], "jibun": p["jibun"], "emd": it.get("lctnEmdNm"), "via": "PNU"}
+    j = jibun_from_name(it.get("onbidCltrNm"), it.get("lctnEmdNm"))
+    if not j or not it.get("lctnSdnm") or not it.get("lctnSggnm"):
+        return None
+    code = lawd_code(it["lctnSdnm"], it["lctnSggnm"], key, cache)
+    if not code:
+        return None
+    return {"sgg": code, "jibun": j, "emd": it.get("lctnEmdNm"), "via": "물건명 주소"}
+
+
 # ---------------------------------------------------------------- 실거래가
 
 def rtms_month(kind: str, sgg: str, yyyymm: str, key: str, cache: Path, refresh: bool) -> list[dict]:
@@ -200,9 +269,13 @@ def rtms_month(kind: str, sgg: str, yyyymm: str, key: str, cache: Path, refresh:
     for page in range(1, 20):
         raw = _get(RTMS[kind], {"LAWD_CD": sgg, "DEAL_YMD": yyyymm, "pageNo": page, "numOfRows": 1000}, key)
         root = ET.fromstring(raw)
+        # 게이트웨이 오류는 <OpenAPI_ServiceResponse><cmmMsgHeader>…로 온다 — 0건으로 넘기지 않는다
+        if root.find(".//cmmMsgHeader") is not None or root.findtext(".//returnReasonCode"):
+            raise ApiError(f"실거래({kind}) {sgg} {yyyymm}: {root.findtext('.//errMsg')} "
+                           f"code={root.findtext('.//returnReasonCode')} {root.findtext('.//returnAuthMsg')}")
         code = (root.findtext(".//resultCode") or "").strip()
-        if code and code not in ("00", "000"):
-            raise ApiError(f"실거래({kind}) {sgg} {yyyymm}: resultCode={code} {root.findtext('.//resultMsg')}")
+        if not code or code not in ("00", "000"):
+            raise ApiError(f"실거래({kind}) {sgg} {yyyymm}: resultCode={code or '없음'} {root.findtext('.//resultMsg')}")
         items = root.findall(".//item")
         for it in items:
             rows.append({c.tag: (c.text or "").strip() for c in it})
@@ -282,7 +355,14 @@ def build(key: str, anchor: dt.date, out: Path) -> dict:
     # 실거래 수집(물건이 있는 시군구만)
     cache = out / "cache"
     months = months_back(now.date(), RTMS_MONTHS)  # 이번 달 포함 최근 12개월(신고 기한 30일이라 이번 달은 일부만)
-    need = {(k, (pnu_parts(it.get("ltnoPnu")) or {}).get("sgg")) for k, it, *_ in cands}
+    locs = {}
+    for k, it, *_ in cands:
+        try:
+            locs[id(it)] = locate(it, key, cache)
+        except ApiError as e:  # 법정동코드 조회 실패는 그 물건만 시세 비교 없음으로 둔다
+            locs[id(it)] = None
+            log["calls"].append({"api": "법정동코드", "error": str(e)[:200]})
+    need = {(k, (locs[id(it)] or {}).get("sgg")) for k, it, *_ in cands}
     deals: dict[tuple[str, str], list[dict]] = {}
     for kind, sgg in sorted(x for x in need if x[1]):
         rows = []
@@ -294,7 +374,7 @@ def build(key: str, anchor: dt.date, out: Path) -> dict:
     items_out = []
     matched = 0
     for kind, it, apsl, low in cands:
-        p = pnu_parts(it.get("ltnoPnu"))
+        p = locs[id(it)]
         area = num(it.get("bldSqms"))
         rec = {
             "id": f"{it.get('cltrMngNo')}|{it.get('pbctCdtnNo')}",
@@ -314,10 +394,10 @@ def build(key: str, anchor: dt.date, out: Path) -> dict:
         }
         if p and area:
             pool = deals.get((kind, p["sgg"]), [])
-            emd = norm_emd(it.get("lctnEmdNm"))
+            emd = norm_emd(p.get("emd"))
             same = [d for d in pool
                     if norm_jibun(d.get("jibun")) == p["jibun"]
-                    and (not emd or not d.get("umdNm") or norm_emd(d.get("umdNm")) == emd)
+                    and (not emd or not d.get("umdNm") or emd in norm_emd(d.get("umdNm")) or norm_emd(d.get("umdNm")) in emd)
                     and str(d.get("cdealType") or "").strip().upper() not in ("O",)
                     and (num(d.get("excluUseAr")) is not None and abs(num(d["excluUseAr"]) - area) <= AREA_TOL)]
             if same:
@@ -327,7 +407,7 @@ def build(key: str, anchor: dt.date, out: Path) -> dict:
                     names = sorted({d.get("aptNm") or d.get("offiNm") or "" for d in same} - {""})
                     last = max(same, key=lambda d: (int(d.get("dealYear") or 0), int(d.get("dealMonth") or 0), int(d.get("dealDay") or 0)))
                     rec["market"] = {
-                        "complex": names[0] if names else None,
+                        "complex": names[0] if names else None, "matched_by": p["via"],
                         "deals": len(amts), "median_won": int(med), "median_txt": won_txt(med),
                         "months": f"{months[-1]}~{months[0]}",
                         "last_deal": f"{last.get('dealYear')}-{int(last.get('dealMonth') or 0):02d}-{int(last.get('dealDay') or 0):02d}",
@@ -412,6 +492,7 @@ def probe(key: str, out: Path):
                                         "opbdDtStart": (mon - dt.timedelta(days=14)).strftime("%Y%m%d"),
                                         "opbdDtEnd": (mon - dt.timedelta(days=8)).strftime("%Y%m%d"),
                                         "pageNo": 1, "numOfRows": 5, "resultType": "json"}),
+        "stan-region": (STAN_REGION, {"pageNo": 1, "numOfRows": 5, "type": "json", "locatadd_nm": "서울특별시 용산구"}),
         "rtms-apt": (RTMS["apt"], {"LAWD_CD": "11680", "DEAL_YMD": months_back(today, 2)[1], "pageNo": 1, "numOfRows": 5}),
         "rtms-offi": (RTMS["offi"], {"LAWD_CD": "11680", "DEAL_YMD": months_back(today, 2)[1], "pageNo": 1, "numOfRows": 5}),
     }
