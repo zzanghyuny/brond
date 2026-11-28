@@ -298,6 +298,139 @@ def months_back(ref: dt.date, n: int) -> list[str]:
     return out
 
 
+# ---------------------------------------------------------------- 시세 (KB 우선, 국토부 실거래 보조)
+
+class MarketState:
+    """시세 소스 접속 상태와 로그. 한 소스가 막혀 있으면(해외 IP 차단 등) 그 실행에서는 더 부르지 않는다."""
+
+    def __init__(self, key: str, cache: Path, today: dt.date):
+        self.key, self.cache, self.today = key, cache, today
+        self.months = months_back(today, RTMS_MONTHS)
+        self.kb_ok: bool | None = None
+        self.rtms_ok: bool | None = None
+        self.rtms_rows: dict[tuple[str, str], list[dict]] = {}
+        self.log: list[dict] = []
+        self.counts = {"KB": 0, "실거래": 0}
+
+    def summary(self) -> dict:
+        return {"kb_reachable": self.kb_ok, "rtms_reachable": self.rtms_ok, "matched": self.counts}
+
+
+def _kb():
+    """scripts/beodongsan/kb.py 재사용. 캐시는 실행마다 새로(KB_CACHE) — 시세가 매주 바뀌므로 지난 캐시를 쓰지 않는다."""
+    os.environ.setdefault("KB_CACHE", str(Path(os.environ.get("RUNNER_TEMP", "/tmp")) / f"kbcache-{os.getpid()}.json"))
+    sys.path.insert(0, str(HERE.parent / "beodongsan"))
+    import kb  # noqa: E402
+    import kb_detail  # noqa: E402
+    return kb, kb_detail
+
+
+def addr_key(*parts) -> str:
+    """주소 비교용: 시도 표기 차이를 없애고 '시군구 읍면동 지번'만 남긴다."""
+    s = " ".join(str(p or "") for p in parts)
+    toks = s.split()
+    if toks and re.search(r"(특별시|광역시|특별자치시|특별자치도|도|서울시|인천시)$", toks[0]):
+        toks = toks[1:]
+    return norm_emd(" ".join(toks))
+
+
+def kb_market(rec: dict, state: MarketState) -> dict | None:
+    loc, area = rec.get("loc"), rec.get("area_m2")
+    if not loc or not area or state.kb_ok is False:
+        return None
+    try:
+        kb, kd = _kb()
+    except Exception as e:  # noqa: BLE001
+        state.kb_ok = False
+        state.log.append({"api": "KB", "error": f"모듈 오류 {e}"[:200]})
+        return None
+    want = addr_key(rec.get("sgg"), loc.get("emd"), loc.get("jibun"))
+    title = str(rec.get("name") or "")
+    after = title.split(loc["jibun"], 1)[1].split() if loc["jibun"] in title else []
+    words = [f"{loc.get('emd')} {loc['jibun']}"] + ([after[0]] if after else [])
+    found = None
+    for w in words:
+        try:
+            res = kb.search(w)
+            state.kb_ok = True
+        except Exception as e:  # noqa: BLE001
+            state.kb_ok = False
+            state.log.append({"api": "KB", "error": str(e)[:200]})
+            return None
+        for no, nm, juso in res:
+            if juso and addr_key(juso) == want:  # 지번주소가 정확히 같은 단지만
+                found = (no, nm, juso)
+                break
+        if found:
+            break
+    if not found:
+        return None
+    no, nm, juso = found
+    try:
+        types = kd.types(no)
+    except Exception as e:  # noqa: BLE001
+        state.log.append({"api": "KB 면적", "no": no, "error": str(e)[:120]})
+        return None
+    best = min(types, key=lambda t: abs(float(t[1]) - area), default=None)
+    if not best or abs(float(best[1]) - area) > 1.5:
+        return None
+    try:
+        sise = kd.sise(no, best[0])
+    except Exception as e:  # noqa: BLE001
+        state.log.append({"api": "KB 시세", "no": no, "error": str(e)[:120]})
+        return None
+    if not sise or not sise[0][1]:
+        return None
+    won = float(sise[0][1]) * 10000
+    state.counts["KB"] += 1
+    return {"source": "KB 일반거래가", "complex": nm, "kb_no": no, "address": juso,
+            "area_m2": float(best[1]), "as_of": sise[0][3], "matched_by": loc["via"],
+            "median_won": int(won), "median_txt": won_txt(won), "deals": None, "few_deals": False,
+            "lowest_to_market_pct": round(rec["lowest_won"] / won * 100, 1)}
+
+
+def rtms_market(rec: dict, state: MarketState) -> dict | None:
+    loc, area = rec.get("loc"), rec.get("area_m2")
+    if not loc or not area or state.rtms_ok is False:
+        return None
+    kind = "apt" if rec["kind"] == "아파트" else "offi"
+    k = (kind, loc["sgg"])
+    if k not in state.rtms_rows:
+        rows = []
+        try:
+            for i, ym in enumerate(state.months):
+                rows += rtms_month(kind, loc["sgg"], ym, state.key, state.cache, refresh=i < REFRESH_MONTHS)
+            state.rtms_ok = True
+        except ApiError as e:
+            state.rtms_ok = False
+            state.log.append({"api": "실거래", "error": str(e)[:200]})
+            return None
+        state.rtms_rows[k] = rows
+        state.log.append({"api": f"실거래 {kind}", "sgg": loc["sgg"], "rows": len(rows)})
+    emd = norm_emd(loc.get("emd"))
+    same = [d for d in state.rtms_rows[k]
+            if norm_jibun(d.get("jibun")) == loc["jibun"]
+            and (not emd or not d.get("umdNm") or emd in norm_emd(d.get("umdNm")) or norm_emd(d.get("umdNm")) in emd)
+            and str(d.get("cdealType") or "").strip().upper() != "O"
+            and num(d.get("excluUseAr")) is not None and abs(num(d["excluUseAr"]) - area) <= AREA_TOL]
+    amts = [num(d["dealAmount"]) * 10000 for d in same if num(d.get("dealAmount"))]
+    if not amts:
+        return None
+    med = statistics.median(amts)
+    names = sorted({d.get("aptNm") or d.get("offiNm") or "" for d in same} - {""})
+    last = max(same, key=lambda d: (int(d.get("dealYear") or 0), int(d.get("dealMonth") or 0), int(d.get("dealDay") or 0)))
+    state.counts["실거래"] += 1
+    return {"source": "국토부 실거래 중앙값", "complex": names[0] if names else None, "matched_by": loc["via"],
+            "deals": len(amts), "median_won": int(med), "median_txt": won_txt(med),
+            "months": f"{state.months[-1]}~{state.months[0]}",
+            "as_of": f"{last.get('dealYear')}-{int(last.get('dealMonth') or 0):02d}-{int(last.get('dealDay') or 0):02d}",
+            "lowest_to_market_pct": round(rec["lowest_won"] / med * 100, 1), "few_deals": len(amts) < FEW_DEALS}
+
+
+def attach_market(rec: dict, state: MarketState) -> None:
+    rec["market"] = kb_market(rec, state) or rtms_market(rec, state)
+
+
 # ---------------------------------------------------------------- 주간 계산
 
 def week_bounds(anchor: dt.date) -> tuple[dt.date, dt.date]:
@@ -352,37 +485,22 @@ def build(key: str, anchor: dt.date, out: Path) -> dict:
             continue
         cands.append((kind, it, apsl, low))
 
-    # 실거래 수집(물건이 있는 시군구만)
     cache = out / "cache"
-    months = months_back(now.date(), RTMS_MONTHS)  # 이번 달 포함 최근 12개월(신고 기한 30일이라 이번 달은 일부만)
-    locs = {}
-    for k, it, *_ in cands:
-        try:
-            locs[id(it)] = locate(it, key, cache)
-        except ApiError as e:  # 법정동코드 조회 실패는 그 물건만 시세 비교 없음으로 둔다
-            locs[id(it)] = None
-            log["calls"].append({"api": "법정동코드", "error": str(e)[:200]})
-    need = {(k, (locs[id(it)] or {}).get("sgg")) for k, it, *_ in cands}
-    deals: dict[tuple[str, str], list[dict]] = {}
-    for kind, sgg in sorted(x for x in need if x[1]):
-        rows = []
-        for i, ym in enumerate(months):
-            rows += rtms_month(kind, sgg, ym, key, cache, refresh=i < REFRESH_MONTHS)
-        deals[(kind, sgg)] = rows
-        log["calls"].append({"api": f"실거래 {kind}", "sgg": sgg, "months": len(months), "rows": len(rows)})
-
     items_out = []
-    matched = 0
     for kind, it, apsl, low in cands:
-        p = locs[id(it)]
-        area = num(it.get("bldSqms"))
-        rec = {
+        try:
+            loc = locate(it, key, cache)
+        except ApiError as e:  # 법정동코드 조회 실패는 그 물건만 시세 비교 없음으로 둔다
+            loc = None
+            log["calls"].append({"api": "법정동코드", "error": str(e)[:200]})
+        items_out.append({
             "id": f"{it.get('cltrMngNo')}|{it.get('pbctCdtnNo')}",
             "cltrMngNo": it.get("cltrMngNo"), "pbctCdtnNo": it.get("pbctCdtnNo"),
             "onbidCltrno": it.get("onbidCltrno"),
             "name": it.get("onbidCltrNm"), "kind": "아파트" if kind == "apt" else "오피스텔",
             "sido": it.get("lctnSdnm"), "sgg": it.get("lctnSggnm"), "emd": it.get("lctnEmdNm"),
-            "area_m2": area, "prpt": it.get("prptDivNm"), "org": it.get("orgNm"),
+            "loc": loc,
+            "area_m2": num(it.get("bldSqms")), "prpt": it.get("prptDivNm"), "org": it.get("orgNm"),
             "apsl_won": int(apsl), "lowest_won": int(low),
             "apsl_txt": won_txt(apsl), "lowest_txt": won_txt(low),
             "lowest_to_apsl_pct": round(low / apsl * 100, 1),
@@ -391,50 +509,22 @@ def build(key: str, anchor: dt.date, out: Path) -> dict:
             "pvct": it.get("pvctTrgtYn"), "handover": it.get("evcRsbyTrgtCont"),
             "thumb": it.get("thnlImgUrlAdr"),
             "market": None,
-        }
-        if p and area:
-            pool = deals.get((kind, p["sgg"]), [])
-            emd = norm_emd(p.get("emd"))
-            same = [d for d in pool
-                    if norm_jibun(d.get("jibun")) == p["jibun"]
-                    and (not emd or not d.get("umdNm") or emd in norm_emd(d.get("umdNm")) or norm_emd(d.get("umdNm")) in emd)
-                    and str(d.get("cdealType") or "").strip().upper() not in ("O",)
-                    and (num(d.get("excluUseAr")) is not None and abs(num(d["excluUseAr"]) - area) <= AREA_TOL)]
-            if same:
-                amts = [num(d.get("dealAmount")) * 10000 for d in same if num(d.get("dealAmount"))]
-                if amts:
-                    med = statistics.median(amts)
-                    names = sorted({d.get("aptNm") or d.get("offiNm") or "" for d in same} - {""})
-                    last = max(same, key=lambda d: (int(d.get("dealYear") or 0), int(d.get("dealMonth") or 0), int(d.get("dealDay") or 0)))
-                    rec["market"] = {
-                        "complex": names[0] if names else None, "matched_by": p["via"],
-                        "deals": len(amts), "median_won": int(med), "median_txt": won_txt(med),
-                        "months": f"{months[-1]}~{months[0]}",
-                        "last_deal": f"{last.get('dealYear')}-{int(last.get('dealMonth') or 0):02d}-{int(last.get('dealDay') or 0):02d}",
-                        "lowest_to_market_pct": round(low / med * 100, 1),
-                        "few_deals": len(amts) < FEW_DEALS,
-                    }
-                    matched += 1
-        items_out.append(rec)
-
-    with_mkt = [r for r in items_out if r["market"]]
-    with_mkt.sort(key=lambda r: (r["market"]["lowest_to_market_pct"], -r["fail_count"]))
-    top = with_mkt[:TOP_N]
-    extra = sorted([r for r in items_out if not r["market"] and r["fail_count"] >= 2],
-                   key=lambda r: r["lowest_to_apsl_pct"])[:EXTRA_N]
+        })
+    state = MarketState(key, cache, now.date())
+    for rec in items_out:
+        attach_market(rec, state)
+    log["calls"] += state.log
 
     result = {
         "week": {"label": f"{mon.isocalendar().year}-w{mon.isocalendar().week:02d}",
                  "start": mon.isoformat(), "end": sun.isoformat()},
         "collected_at": now.isoformat(timespec="minutes"),
         "scope": {"sido": SIDO, "kinds": ["아파트", "오피스텔"], "dspsMthod": "매각"},
+        "market_sources": state.summary(),
         "counts": {
-            "listed_raw": len(raw), "candidates": len(cands), "market_matched": matched,
-            "match_rate_pct": round(matched / len(cands) * 100, 1) if cands else None,
+            "listed_raw": len(raw), "candidates": len(cands),
             "excluded": {k: len(v) for k, v in log["excluded"].items()},
         },
-        "top": top,
-        "no_market_failed2plus": extra,
         "all": items_out,
         "last_week": last_week(key, mon, log),
         "log": log["calls"],
@@ -444,7 +534,35 @@ def build(key: str, anchor: dt.date, out: Path) -> dict:
             "국토교통부 아파트·오피스텔 매매 실거래가 자료(공공데이터포털)",
         ],
     }
+    rerank(result, state)
     return result
+
+
+def rerank(d: dict, state: "MarketState") -> None:
+    """시세가 붙은 결과로 TOP·별도 목록·매칭 건수를 다시 계산한다(build와 --enrich가 같이 쓴다)."""
+    items = d["all"]
+    with_mkt = sorted([r for r in items if r["market"]],
+                      key=lambda r: (r["market"]["lowest_to_market_pct"], -r["fail_count"]))
+    d["top"] = with_mkt[:TOP_N]
+    d["no_market_failed2plus"] = sorted([r for r in items if not r["market"] and r["fail_count"] >= 2],
+                                        key=lambda r: r["lowest_to_apsl_pct"])[:EXTRA_N]
+    n = len(with_mkt)
+    d["counts"]["market_matched"] = n
+    d["counts"]["match_rate_pct"] = round(n / len(items) * 100, 1) if items else None
+    d["market_sources"] = state.summary()
+
+
+def enrich(path: Path, key: str) -> dict:
+    """저장된 주간 JSON에 시세만 다시 붙인다. GitHub에서 KB·실거래에 접속하지 못한 주에 월요일 작업 환경에서 실행."""
+    d = json.loads(path.read_text("utf-8"))
+    state = MarketState(key, path.parent / "cache", dt.datetime.now(KST).date())
+    for r in d["all"]:
+        attach_market(r, state)
+    rerank(d, state)
+    d["enriched_at"] = dt.datetime.now(KST).isoformat(timespec="minutes")
+    d.setdefault("log", []).extend(state.log)
+    path.write_text(json.dumps(d, ensure_ascii=False, indent=1), "utf-8")
+    return d
 
 
 def last_week(key: str, mon: dt.date, log: dict) -> dict:
@@ -499,6 +617,14 @@ def probe(key: str, out: Path):
         "rtms-apt-min": (RTMS["apt"], {"LAWD_CD": "11680", "DEAL_YMD": months_back(today, 2)[1]}),
         "rtms-offi": (RTMS["offi"], {"LAWD_CD": "11680", "DEAL_YMD": months_back(today, 2)[1], "pageNo": 1, "numOfRows": 5}),
     }
+    try:
+        kb, _ = _kb()
+        r = kb.search("한강로2가 420")
+        (out / "probe-kb.txt").write_text(json.dumps(r, ensure_ascii=False), "utf-8")
+        print("kb:", r[:2])
+    except Exception as e:  # noqa: BLE001
+        (out / "probe-kb.txt").write_text(f"실패 {e}", "utf-8")
+        print("kb: 실패", e)
     for name, (url, params) in tests.items():
         try:
             raw = _get(url, params, key)
@@ -513,8 +639,14 @@ def main():
     ap.add_argument("--week", help="이 날짜(YYYY-MM-DD)가 속한 주. 없으면 다음 주")
     ap.add_argument("--out", default=str(HERE / "data"))
     ap.add_argument("--probe", action="store_true")
+    ap.add_argument("--enrich", help="저장된 주간 JSON 경로. 시세만 다시 붙인다(KB는 키 없이 동작)")
     a = ap.parse_args()
     key = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    if a.enrich:
+        d = enrich(Path(a.enrich), key)
+        c = d["counts"]
+        print(f"{a.enrich}: 시세 매칭 {c['market_matched']}건({c['match_rate_pct']}%), TOP {len(d['top'])}건, 소스 {d['market_sources']}")
+        return
     if not key:
         sys.exit("DATA_GO_KR_KEY 환경변수가 없습니다.")
     out = Path(a.out)
@@ -528,7 +660,7 @@ def main():
     f.write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf-8")
     (out / "latest.json").write_text(json.dumps({"file": f.name, "week": res["week"]}, ensure_ascii=False), "utf-8")
     c = res["counts"]
-    print(f"{f.name}: 후보 {c['candidates']}건, 시세 매칭 {c['market_matched']}건({c['match_rate_pct']}%), TOP {len(res['top'])}건")
+    print(f"{f.name}: 후보 {c['candidates']}건, 시세 매칭 {c['market_matched']}건({c['match_rate_pct']}%), TOP {len(res['top'])}건, 소스 {res['market_sources']}")
 
 
 if __name__ == "__main__":

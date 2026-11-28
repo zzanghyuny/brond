@@ -78,8 +78,30 @@ def fake_get(url, params, key, tries=3):
     return rtms_xml("apt", [])
 
 
+class FakeKB:
+    """KB: '한강로2가 420' 검색 → 주소가 같은 단지 1곳 + 이름만 비슷한 다른 주소 단지 1곳."""
+    @staticmethod
+    def search(w):
+        return [("999", "용산푸르지오써밋(다른필지)", "서울특별시 용산구 한강로2가 421"),
+                ("29655", "용산푸르지오써밋", "서울특별시 용산구 한강로2가 420")]
+
+
+class FakeKD:
+    @staticmethod
+    def types(no):
+        assert no == "29655", no
+        return [(1, "59.97", "80.1", 10), (2, "84.9", "112.0", 20)]
+
+    @staticmethod
+    def sise(no, seq):
+        assert seq == 1
+        return [(59.97, 125000, 124000.0, "20261127")]
+
+
 def main():
     C._get = fake_get
+    # 1) KB에 접속하지 못하는 경우 → 국토부 실거래로 보완
+    C._kb = lambda: (_ for _ in ()).throw(RuntimeError("kb 접속 불가"))
     with tempfile.TemporaryDirectory() as d:
         res = C.build("TEST", MON, Path(d))
     c = res["counts"]
@@ -90,6 +112,20 @@ def main():
     assert [r["cltrMngNo"] for r in top] == ["A1", "C1"], top
     c1 = top[1]["market"]
     assert c1["matched_by"] == "물건명 주소" and c1["deals"] == 2 and c1["median_won"] == 1_190_000_000, c1
+    assert res["market_sources"]["kb_reachable"] is False and res["market_sources"]["matched"]["실거래"] == 2
+    # 2) KB 접속 가능 → 주소가 정확히 같은 단지의 같은 면적 일반거래가 사용, 다른 필지는 무시
+    C._kb = lambda: (FakeKB, FakeKD)
+    st = C.MarketState("K", Path(tempfile.mkdtemp()), MON)
+    kbm = C.kb_market(dict(res["top"][1]), st)
+    assert kbm and kbm["kb_no"] == "29655" and kbm["median_won"] == 1_250_000_000 and kbm["median_txt"] == "12억 5,000만", kbm
+    assert kbm["lowest_to_market_pct"] == 72.0 and kbm["as_of"] == "20261127", kbm
+    # 3) --enrich: 저장된 JSON에 KB 시세를 다시 붙이면 C1은 KB, A1은 실거래 유지
+    with tempfile.TemporaryDirectory() as d3:
+        f = Path(d3) / "w.json"
+        f.write_text(json.dumps(res, ensure_ascii=False), "utf-8")
+        e = C.enrich(f, "K")
+        src = {r["cltrMngNo"]: r["market"]["source"] for r in e["top"]}
+        assert src == {"A1": "국토부 실거래 중앙값", "C1": "KB 일반거래가"}, src
     assert top[0]["market"]["matched_by"] == "PNU"
     m = top[0]["market"]
     assert m["deals"] == 3 and m["median_won"] == 600_000_000, m
