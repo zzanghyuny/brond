@@ -76,5 +76,10 @@
       "destination": "https://www.brandongsan.com/$1",
       "permanent": true
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "gongmae-data": false
+    }
+  }
 }

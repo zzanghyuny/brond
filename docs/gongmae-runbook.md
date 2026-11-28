@@ -1,0 +1,44 @@
+# 공매 브리핑 — '이번 주 수도권 공매' 운영 절차 (2026.11.29)
+
+작업지시서 원본: https://claude.ai/artifact/SLRJVHxjJD3L3b6Mzc9qdm (범위·글 구성·하지 않는 것·4주 판단 기준)
+
+## 한 줄 요약
+매주 일요일 22:00(KST) GitHub Actions가 온비드 공매(서울·경기·인천 아파트·오피스텔, 매각)와 국토부 실거래가를 받아 계산하고, 결과 JSON을 `gongmae-data` 브랜치에 쌓는다. 월요일에 Claude가 그 JSON으로 사이트 글·네이버 원고를 쓰고, `check.py`로 숫자를 대조한 뒤 발행한다. AI는 숫자를 계산하지 않는다.
+
+## 파일
+| 경로 | 내용 |
+|---|---|
+| `scripts/gongmae/collect.py` | 수집·매칭·계산. `--probe`는 API별 원본 1페이지만 저장 |
+| `scripts/gongmae/check.py` | 글의 금액·비율이 JSON 표기(`*_txt`, `%`)와 같은지 대조 |
+| `scripts/gongmae/test_collect.py` | 가짜 응답 오프라인 테스트(코드 고친 뒤 실행) |
+| `.github/workflows/gongmae.yml` | 일요일 자동 실행 + 수동 실행(week·probe 입력) |
+| 브랜치 `gongmae-data` | `YYYY-wNN.json`, `latest.json`, `cache/`(실거래 월별 캐시). Vercel 배포 꺼 둠(`vercel.json` git.deploymentEnabled) |
+
+인증키: 저장소 Secrets `DATA_GO_KR_KEY`(공공데이터포털 일반 인증키 Decoding, 2026.11.29 등록). 키는 저장소·대화에 쓰지 않는다.
+
+## 사용하는 API (공공데이터포털, 2026.11.29 명세 확인)
+| API | 엔드포인트 | 쓰는 필드 |
+|---|---|---|
+| 온비드 부동산 물건목록 | `B010003/OnbidRlstListSrvc2/getRlstCltrList2` | cltrMngNo, pbctCdtnNo, onbidCltrNm, cltrUsg*Nm, lctnSdnm/Sggnm/EmdNm, ltnoPnu, bldSqms, apslEvlAmt, lowstBidPrcIndctCont, usbdNft, cltrBidBgngDt/EndDt, alcYn, batcBidYn |
+| 온비드 물건 입찰결과목록 | `B010003/OnbidCltrBidRsltListSrvc2/getCltrBidRsltList2` | pbctStatCd(0010 낙찰·0011 유찰·0012 취소), scfbAmt, apslPrcCtrsScfbPrcRto, vldBddrNope |
+| 국토부 아파트 매매 실거래가 | `1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade` | sggCd, umdNm, jibun, aptNm, excluUseAr, dealAmount(만원), deal*, cdealType |
+| 국토부 오피스텔 매매 실거래가 | `1613000/RTMSDataSvcOffiTrade/getRTMSDataSvcOffiTrade` | 같음(offiNm) |
+| 행정안전부 법정동코드 | `1741000/StanReginCd/getStanReginCdList` | region_cd(앞 5자리 = 시군구), PNU가 없는 물건용. 결과는 `cache/lawd.json` |
+
+## 계산 규칙
+- 대상: 발행 주 월~일에 입찰이 끝나는 물건. 제외: 지분(alcYn=Y), 일괄입찰, 감정가·최저가 없음/비공개. 제외 건수는 JSON `counts.excluded`.
+- **시세 기준(2026.11.29 변경)**: ① KB 일반거래가 — 물건 지번주소와 KB 단지 지번주소가 정확히 같고 전용면적 ±1.5㎡인 타입(`scripts/beodongsan/kb.py` 재사용, 브동산 적정가 모형의 기준가와 같은 소스) ② 없으면 국토부 실거래 중앙값. 국토부 실거래 API는 GitHub(해외 서버)에서 'HTTP_ERROR 04'로 막혀 있다(2026.11.29 확인, 1주 전 승인된 API도 동일). JSON `market.source`·`market_sources`에 어느 소스를 썼는지 남는다.
+- 위치 찾기: 물건 PNU(19자리) → 시군구코드 + 지번. **PNU가 비어 있는 물건이 많아(2026.11.29 확인)** 그때는 물건명 주소에서 읍면동 바로 뒤 지번을 읽고 시군구 코드는 법정동코드 API로 찾는다(`market.matched_by`). 지번이 같고, 법정동 이름이 같고, 전용면적 ±3㎡인 최근 12개월 실거래(해제 거래 제외)의 **중앙값**. 단지명으로 추측해서 맞추지 않는다. 못 맞추면 시세 비교 없음.
+- 최저가율 = 최저입찰가 ÷ 감정가, 시세 대비 = 최저입찰가 ÷ 실거래 중앙값(소수 첫째 자리 %). 금액 표기는 만 원 반올림(`4억 2,345만`).
+- TOP10 = 시세 대비 낮은 순(같으면 유찰 많은 순). 거래 3건 미만은 `few_deals: true` → 글에 '거래 적음'. 시세 없는 유찰 2회 이상 물건은 `no_market_failed2plus`(최대 5).
+- 지난주 결과: 낙찰·유찰·취소 건수, 낙찰가율(감정가 대비) 중앙값.
+
+## 주간 절차(월요일)
+1. `git fetch origin gongmae-data` → `latest.json`이 가리키는 파일을 읽는다. 없거나 `counts.candidates`가 0이면 발행하지 않고 보고.
+   - `market_sources.kb_reachable`이 false면(GitHub에서 KB 접속 실패) 이 작업 환경에서 `python3 scripts/gongmae/collect.py --enrich <파일>`로 시세만 다시 붙인 뒤 쓴다(KB는 키 없이 동작). 결과 JSON은 gongmae-data 브랜치에 커밋한다.
+2. 작업지시서 '브동산 연재 글 구성'대로 사이트 글·네이버 원고 작성. 숫자는 JSON의 `*_txt`·`%` 값을 그대로 쓴다.
+3. `python3 scripts/gongmae/check.py posts/<slug>.html <json>` 통과 후 등록·배포(통합 지침서 10장).
+4. 첫 4주는 TOP10 매칭 단지명(`market.complex`)을 눈으로 확인한다.
+
+## 금지
+권리분석 판정('안전'·'추천'), 투자 권유·수익 약속, 물건별 개별 페이지, 원문 대량 복제. 고지 문구는 작업지시서 그대로.
