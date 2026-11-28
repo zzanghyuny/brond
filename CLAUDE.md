@@ -142,6 +142,11 @@ master 문서는 claude.ai 클라우드 채팅 세션 기준으로 작성돼 일
 ## 카드뉴스 (2026.11.28 Paul 확정)
 - 청약 언박싱·미분양 선착순 랭킹·랭킹 쇼츠·도시이야기는 카드뉴스까지 만든다. 기획 전문 `docs/cardnews-plan.md`. 청약은 쇼츠 '1분 총정리'와 같은 구성(표지에 단지명 + "이 단지, 적정가는 얼마?" + 1분 총정리 예고), 미분양 랭킹은 TOP5 10장, 랭킹 쇼츠는 '1위 맞혀 보세요' 7장(하루 1편), 도시이야기는 '왜 이런 모양일까' **10장**(2026.11.28 Paul: 실제 사는 모습·희한한 주거형태 사진 포함, 4개 도시 완료, 생성기 `scripts/cardnews/city.py`). 1080×1350, 흑백+황동, 네이버 클립 게시물·유튜브 이미지 게시물(·인스타)에 올린다. 청약·미분양·랭킹 쇼츠 틀은 샘플 확인 후 만든다.
 
+## 공매 브리핑 '이번 주 수도권 공매' (2026.11.29 Paul 지시, 준비 중 — 첫 글 12.7)
+- 매주 일요일 22:00(KST) GitHub Actions `gongmae-weekly`가 온비드 공매·국토부 실거래가를 수집·계산해 **`gongmae-data` 브랜치**에 JSON으로 쌓는다(이 브랜치는 Vercel 배포 꺼 둠). 월요일 글은 그 JSON 값만 인용하고 `scripts/gongmae/check.py`로 숫자를 대조한다. AI는 숫자를 계산하지 않는다.
+- 권리분석 판정·투자 권유·물건별 개별 페이지 금지. 절차·API·계산 규칙은 `docs/gongmae-runbook.md`, 범위·글 구성은 작업지시서(https://claude.ai/artifact/SLRJVHxjJD3L3b6Mzc9qdm).
+- 인증키는 저장소 Secrets `DATA_GO_KR_KEY`에만 둔다.
+
 ## 파비콘·공유 이미지·프로필 심볼 (2026.11.29 Paul B안 확정)
 - 심볼 = **검정(#111111) 둥근 사각 바탕에 황동(#C8A45C) 나눔고딕 ExtraBold '브'**. 워드마크(굵은 '브'+가는 '동산', 장식 없음)는 그대로 두고, 탭·홈 화면·공유·채널 프로필처럼 작은 자리에만 이 심볼을 쓴다.
 - 파일(저장소 루트): `favicon.ico`(16/32/48), `favicon-32.png`, `favicon-16.png`, `apple-touch-icon.png`(180), `icon-192.png`, `icon-512.png`, `site.webmanifest`, `og-image.png`(1200×630, 검정 바탕 워드마크 + 황동 "청약 적정가, 숫자로."). 다시 만들 땐 `python3 scripts/brand/make_icons.py <출력폴더>`(프로필용 `profile-800.png`도 나온다).

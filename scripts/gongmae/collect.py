@@ -1,0 +1,451 @@
+#!/usr/bin/env python3
+"""브동산 '이번 주 수도권 공매' 주간 수집·계산기.
+
+GitHub Actions(.github/workflows/gongmae.yml)가 매주 일요일 22:00(KST)에 돌린다.
+숫자는 모두 이 스크립트가 계산하고, 글을 쓰는 Claude는 결과 JSON 값만 인용한다.
+
+입력: 환경변수 DATA_GO_KR_KEY (공공데이터포털 일반 인증키, Decoding)
+출력: <out>/YYYY-wNN.json  (기본 out = scripts/gongmae/data)
+      <out>/cache/rtms-<apt|offi>-<sgg>-<yyyymm>.json  실거래 캐시
+
+사용:
+  python3 scripts/gongmae/collect.py                 # 다음 주(월~일) 대상
+  python3 scripts/gongmae/collect.py --week 2026-12-07   # 그 날짜가 속한 주
+  python3 scripts/gongmae/collect.py --probe         # API별 1건씩 원본 응답만 저장(명세 확인용)
+
+데이터 출처(공공데이터포털, 2026-11-29 명세 확인):
+  온비드 부동산 물건목록  B010003/OnbidRlstListSrvc2/getRlstCltrList2
+  온비드 물건 입찰결과목록  B010003/OnbidCltrBidRsltListSrvc2/getCltrBidRsltList2
+  국토부 아파트 매매 실거래가  1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade
+  국토부 오피스텔 매매 실거래가  1613000/RTMSDataSvcOffiTrade/getRTMSDataSvcOffiTrade
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import statistics
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+KST = dt.timezone(dt.timedelta(hours=9))
+HERE = Path(__file__).resolve().parent
+
+ONBID_LIST = "https://apis.data.go.kr/B010003/OnbidRlstListSrvc2/getRlstCltrList2"
+ONBID_RESULT = "https://apis.data.go.kr/B010003/OnbidCltrBidRsltListSrvc2/getCltrBidRsltList2"
+RTMS = {
+    "apt": "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade",
+    "offi": "https://apis.data.go.kr/1613000/RTMSDataSvcOffiTrade/getRTMSDataSvcOffiTrade",
+}
+
+SIDO = ["서울특별시", "경기도", "인천광역시"]
+# 재산유형 전체 (압류·국유·기타일반·불용품·공유·금융권담보·유입·수탁·공공개발·파산)
+PRPT_ALL = "0007,0010,0005,0004,0002,0003,0006,0008,0011,0013"
+STAT_NAMES = {"0010": "낙찰", "0011": "유찰", "0012": "취소"}
+
+AREA_TOL = 3.0          # 전용면적 허용 오차(㎡)
+RTMS_MONTHS = 12        # 시세에 쓰는 최근 개월 수
+FEW_DEALS = 3           # 이보다 적으면 '거래 적음'
+TOP_N = 10
+EXTRA_N = 5
+REFRESH_MONTHS = 2      # 캐시가 있어도 다시 받는 최근 개월 수
+
+
+# ---------------------------------------------------------------- HTTP
+
+class ApiError(RuntimeError):
+    pass
+
+
+def _get(url: str, params: dict, key: str, tries: int = 3) -> bytes:
+    q = urllib.parse.urlencode({"serviceKey": key, **params})
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": "brandongsan-gongmae/1.0"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read()
+        except (urllib.error.URLError, TimeoutError) as e:  # 네트워크 일시 오류만 재시도
+            last = e
+            time.sleep(2 * (i + 1))
+    raise ApiError(f"요청 실패 {url.split('/')[-1]}: {last}")
+
+
+def _json_items(raw: bytes, where: str) -> tuple[list[dict], int]:
+    """data.go.kr JSON 응답에서 item 목록과 totalCount를 꺼낸다(감싼 구조 차이를 흡수)."""
+    txt = raw.decode("utf-8", "replace").strip()
+    if txt.startswith("<"):
+        # 키 오류 등은 JSON 요청에도 XML로 올 때가 있다
+        raise ApiError(f"{where}: JSON이 아닌 응답 — {re.sub(r'\s+', ' ', txt)[:300]}")
+    d = json.loads(txt)
+    if "response" in d:
+        d = d["response"]
+    head = d.get("header") or {}
+    code = str(head.get("resultCode", "00"))
+    if code not in ("00", "0", "000", "INFO-000"):
+        raise ApiError(f"{where}: resultCode={code} {head.get('resultMsg')}")
+    body = d.get("body") or {}
+    items = body.get("items") or []
+    if isinstance(items, dict):
+        items = items.get("item") or []
+    if isinstance(items, dict):
+        items = [items]
+    return list(items), int(body.get("totalCount") or 0)
+
+
+def _paged_json(url: str, params: dict, key: str, where: str, rows: int = 100, max_pages: int = 30) -> list[dict]:
+    out: list[dict] = []
+    for page in range(1, max_pages + 1):
+        raw = _get(url, {**params, "pageNo": page, "numOfRows": rows, "resultType": "json"}, key)
+        items, total = _json_items(raw, where)
+        out.extend(items)
+        if not items or page * rows >= total:
+            break
+    return out
+
+
+# ---------------------------------------------------------------- 파싱 도우미
+
+def num(v) -> float | None:
+    """'1,234,000', '1234000원', 1234000 → 1234000.0. 숫자가 아니면(비공개 등) None."""
+    if v is None:
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = re.sub(r"[,\s원]", "", str(v))
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def ymd(s: str | None) -> dt.date | None:
+    if not s:
+        return None
+    s = re.sub(r"\D", "", str(s))
+    try:
+        return dt.date(int(s[0:4]), int(s[4:6]), int(s[6:8]))
+    except (ValueError, IndexError):
+        return None
+
+
+def kind_of(item: dict) -> str | None:
+    """용도 분류명·물건명으로 아파트/오피스텔만 고른다."""
+    names = " ".join(str(item.get(k) or "") for k in (
+        "cltrUsgSclsCtgrNm", "cltrUsgMclsCtgrNm", "cltrUsgLclsCtgrNm"))
+    if "오피스텔" in names:
+        return "offi"
+    if "아파트" in names:
+        return "apt"
+    title = str(item.get("onbidCltrNm") or "")
+    if "오피스텔" in title:
+        return "offi"
+    if "아파트" in title:
+        return "apt"
+    return None
+
+
+def pnu_parts(pnu: str | None) -> dict | None:
+    """PNU 19자리 → 시군구코드·지번. 산(2)이면 지번 앞에 '산'."""
+    p = re.sub(r"\D", "", str(pnu or ""))
+    if len(p) != 19:
+        return None
+    bon, bu = int(p[11:15]), int(p[15:19])
+    jibun = f"{bon}-{bu}" if bu else f"{bon}"
+    if p[10] == "2":
+        jibun = "산" + jibun
+    return {"sgg": p[:5], "bjd": p[:10], "jibun": jibun}
+
+
+def norm_jibun(s: str | None) -> str:
+    s = re.sub(r"\s", "", str(s or ""))
+    m = re.match(r"^(산)?0*(\d+)(?:-0*(\d+))?", s)
+    if not m:
+        return s
+    j = m.group(2) + (f"-{m.group(3)}" if m.group(3) and m.group(3) != "0" else "")
+    return (m.group(1) or "") + j
+
+
+def won_txt(won: float | int | None) -> str | None:
+    """원 → 글 표기. 만 원 단위 반올림: 423,450,000 → '4억 2,345만', 98,000,000 → '9,800만', 400,000,000 → '4억'."""
+    if won is None:
+        return None
+    man = int(round(won / 10000))
+    eok, rest = divmod(man, 10000)
+    if eok and rest:
+        return f"{eok}억 {rest:,}만"
+    if eok:
+        return f"{eok}억"
+    return f"{rest:,}만"
+
+
+def norm_emd(s: str | None) -> str:
+    return re.sub(r"\s", "", str(s or ""))
+
+
+# ---------------------------------------------------------------- 실거래가
+
+def rtms_month(kind: str, sgg: str, yyyymm: str, key: str, cache: Path, refresh: bool) -> list[dict]:
+    f = cache / f"rtms-{kind}-{sgg}-{yyyymm}.json"
+    if f.exists() and not refresh:
+        return json.loads(f.read_text("utf-8"))
+    rows: list[dict] = []
+    for page in range(1, 20):
+        raw = _get(RTMS[kind], {"LAWD_CD": sgg, "DEAL_YMD": yyyymm, "pageNo": page, "numOfRows": 1000}, key)
+        root = ET.fromstring(raw)
+        code = (root.findtext(".//resultCode") or "").strip()
+        if code and code not in ("00", "000"):
+            raise ApiError(f"실거래({kind}) {sgg} {yyyymm}: resultCode={code} {root.findtext('.//resultMsg')}")
+        items = root.findall(".//item")
+        for it in items:
+            rows.append({c.tag: (c.text or "").strip() for c in it})
+        total = int(root.findtext(".//totalCount") or 0)
+        if not items or page * 1000 >= total:
+            break
+    cache.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(rows, ensure_ascii=False), "utf-8")
+    return rows
+
+
+def months_back(ref: dt.date, n: int) -> list[str]:
+    y, m = ref.year, ref.month
+    out = []
+    for _ in range(n):
+        out.append(f"{y}{m:02d}")
+        m -= 1
+        if m == 0:
+            y, m = y - 1, 12
+    return out
+
+
+# ---------------------------------------------------------------- 주간 계산
+
+def week_bounds(anchor: dt.date) -> tuple[dt.date, dt.date]:
+    mon = anchor - dt.timedelta(days=anchor.weekday())
+    return mon, mon + dt.timedelta(days=6)
+
+
+def collect_listings(key: str, mon: dt.date, sun: dt.date, log: dict) -> list[dict]:
+    seen: dict[str, dict] = {}
+    for sido in SIDO:
+        for pvct in ("N", "Y"):
+            params = {
+                "prptDivCd": PRPT_ALL, "pvctTrgtYn": pvct, "dspsMthodCd": "0001",
+                "lctnSdnm": sido,
+                "bidPrdYmdStart": mon.strftime("%Y%m%d"), "bidPrdYmdEnd": sun.strftime("%Y%m%d"),
+            }
+            items = _paged_json(ONBID_LIST, params, key, f"물건목록 {sido} {pvct}")
+            log["calls"].append({"api": "물건목록", "sido": sido, "pvct": pvct, "rows": len(items)})
+            for it in items:
+                k = f"{it.get('cltrMngNo')}|{it.get('pbctCdtnNo')}"
+                seen.setdefault(k, it)
+    return list(seen.values())
+
+
+def build(key: str, anchor: dt.date, out: Path) -> dict:
+    mon, sun = week_bounds(anchor)
+    now = dt.datetime.now(KST)
+    log = {"calls": [], "excluded": {}}
+
+    def excl(reason: str, it: dict):
+        log["excluded"].setdefault(reason, []).append(it.get("onbidCltrNm"))
+
+    raw = collect_listings(key, mon, sun, log)
+    cands = []
+    for it in raw:
+        kind = kind_of(it)
+        if not kind:
+            continue
+        end = ymd(it.get("cltrBidEndDt"))
+        if not end or not (mon <= end <= sun):
+            excl("입찰 마감이 대상 주 밖", it)
+            continue
+        if str(it.get("alcYn") or "").upper() == "Y":
+            excl("지분 물건", it)
+            continue
+        if str(it.get("batcBidYn") or "").upper() == "Y":
+            excl("일괄입찰", it)
+            continue
+        apsl, low = num(it.get("apslEvlAmt")), num(it.get("lowstBidPrcIndctCont"))
+        if not apsl or not low:
+            excl("감정가·최저가 없음(비공개 포함)", it)
+            continue
+        cands.append((kind, it, apsl, low))
+
+    # 실거래 수집(물건이 있는 시군구만)
+    cache = out / "cache"
+    months = months_back(now.date(), RTMS_MONTHS)  # 이번 달 포함 최근 12개월(신고 기한 30일이라 이번 달은 일부만)
+    need = {(k, (pnu_parts(it.get("ltnoPnu")) or {}).get("sgg")) for k, it, *_ in cands}
+    deals: dict[tuple[str, str], list[dict]] = {}
+    for kind, sgg in sorted(x for x in need if x[1]):
+        rows = []
+        for i, ym in enumerate(months):
+            rows += rtms_month(kind, sgg, ym, key, cache, refresh=i < REFRESH_MONTHS)
+        deals[(kind, sgg)] = rows
+        log["calls"].append({"api": f"실거래 {kind}", "sgg": sgg, "months": len(months), "rows": len(rows)})
+
+    items_out = []
+    matched = 0
+    for kind, it, apsl, low in cands:
+        p = pnu_parts(it.get("ltnoPnu"))
+        area = num(it.get("bldSqms"))
+        rec = {
+            "id": f"{it.get('cltrMngNo')}|{it.get('pbctCdtnNo')}",
+            "cltrMngNo": it.get("cltrMngNo"), "pbctCdtnNo": it.get("pbctCdtnNo"),
+            "onbidCltrno": it.get("onbidCltrno"),
+            "name": it.get("onbidCltrNm"), "kind": "아파트" if kind == "apt" else "오피스텔",
+            "sido": it.get("lctnSdnm"), "sgg": it.get("lctnSggnm"), "emd": it.get("lctnEmdNm"),
+            "area_m2": area, "prpt": it.get("prptDivNm"), "org": it.get("orgNm"),
+            "apsl_won": int(apsl), "lowest_won": int(low),
+            "apsl_txt": won_txt(apsl), "lowest_txt": won_txt(low),
+            "lowest_to_apsl_pct": round(low / apsl * 100, 1),
+            "fail_count": int(num(it.get("usbdNft")) or 0),
+            "bid_start": it.get("cltrBidBgngDt"), "bid_end": it.get("cltrBidEndDt"),
+            "pvct": it.get("pvctTrgtYn"), "handover": it.get("evcRsbyTrgtCont"),
+            "thumb": it.get("thnlImgUrlAdr"),
+            "market": None,
+        }
+        if p and area:
+            pool = deals.get((kind, p["sgg"]), [])
+            emd = norm_emd(it.get("lctnEmdNm"))
+            same = [d for d in pool
+                    if norm_jibun(d.get("jibun")) == p["jibun"]
+                    and (not emd or not d.get("umdNm") or norm_emd(d.get("umdNm")) == emd)
+                    and str(d.get("cdealType") or "").strip().upper() not in ("O",)
+                    and (num(d.get("excluUseAr")) is not None and abs(num(d["excluUseAr"]) - area) <= AREA_TOL)]
+            if same:
+                amts = [num(d.get("dealAmount")) * 10000 for d in same if num(d.get("dealAmount"))]
+                if amts:
+                    med = statistics.median(amts)
+                    names = sorted({d.get("aptNm") or d.get("offiNm") or "" for d in same} - {""})
+                    last = max(same, key=lambda d: (int(d.get("dealYear") or 0), int(d.get("dealMonth") or 0), int(d.get("dealDay") or 0)))
+                    rec["market"] = {
+                        "complex": names[0] if names else None,
+                        "deals": len(amts), "median_won": int(med), "median_txt": won_txt(med),
+                        "months": f"{months[-1]}~{months[0]}",
+                        "last_deal": f"{last.get('dealYear')}-{int(last.get('dealMonth') or 0):02d}-{int(last.get('dealDay') or 0):02d}",
+                        "lowest_to_market_pct": round(low / med * 100, 1),
+                        "few_deals": len(amts) < FEW_DEALS,
+                    }
+                    matched += 1
+        items_out.append(rec)
+
+    with_mkt = [r for r in items_out if r["market"]]
+    with_mkt.sort(key=lambda r: (r["market"]["lowest_to_market_pct"], -r["fail_count"]))
+    top = with_mkt[:TOP_N]
+    extra = sorted([r for r in items_out if not r["market"] and r["fail_count"] >= 2],
+                   key=lambda r: r["lowest_to_apsl_pct"])[:EXTRA_N]
+
+    result = {
+        "week": {"label": f"{mon.isocalendar().year}-w{mon.isocalendar().week:02d}",
+                 "start": mon.isoformat(), "end": sun.isoformat()},
+        "collected_at": now.isoformat(timespec="minutes"),
+        "scope": {"sido": SIDO, "kinds": ["아파트", "오피스텔"], "dspsMthod": "매각"},
+        "counts": {
+            "listed_raw": len(raw), "candidates": len(cands), "market_matched": matched,
+            "match_rate_pct": round(matched / len(cands) * 100, 1) if cands else None,
+            "excluded": {k: len(v) for k, v in log["excluded"].items()},
+        },
+        "top": top,
+        "no_market_failed2plus": extra,
+        "all": items_out,
+        "last_week": last_week(key, mon, log),
+        "log": log["calls"],
+        "sources": [
+            "한국자산관리공사 온비드 부동산 물건목록 조회서비스(공공데이터포털)",
+            "한국자산관리공사 온비드 물건 입찰결과목록 조회서비스(공공데이터포털)",
+            "국토교통부 아파트·오피스텔 매매 실거래가 자료(공공데이터포털)",
+        ],
+    }
+    return result
+
+
+def last_week(key: str, mon: dt.date, log: dict) -> dict:
+    """지난주(월~일) 개찰 결과. 물건 입찰결과목록 API 권한이 없으면 사유만 남긴다."""
+    pm, ps = mon - dt.timedelta(days=7), mon - dt.timedelta(days=1)
+    rows = []
+    try:
+        for sido in SIDO:
+            params = {"cltrTypeCd": "0001", "prptDivCd": PRPT_ALL, "dspsMthodCd": "0001", "lctnSdnm": sido,
+                      "opbdDtStart": pm.strftime("%Y%m%d"), "opbdDtEnd": ps.strftime("%Y%m%d")}
+            got = _paged_json(ONBID_RESULT, params, key, f"입찰결과 {sido}")
+            log["calls"].append({"api": "입찰결과", "sido": sido, "rows": len(got)})
+            rows += [r for r in got if kind_of(r)]
+    except ApiError as e:
+        return {"available": False, "reason": str(e)[:300], "start": pm.isoformat(), "end": ps.isoformat()}
+    cnt = {v: 0 for v in STAT_NAMES.values()}
+    rates = []
+    sold = []
+    for r in rows:
+        name = STAT_NAMES.get(str(r.get("pbctStatCd")))
+        if name:
+            cnt[name] += 1
+        if name == "낙찰":
+            rate = num(r.get("apslPrcCtrsScfbPrcRto"))
+            if rate is not None:
+                rates.append(rate)
+            sold.append({"id": f"{r.get('cltrMngNo')}|{r.get('pbctCdtnNo')}", "name": r.get("onbidCltrNm"),
+                         "won": int(num(r.get("scfbAmt")) or 0), "to_apsl_pct": rate,
+                         "valid_bidders": r.get("vldBddrNope")})
+    return {"available": True, "start": pm.isoformat(), "end": ps.isoformat(), "counts": cnt,
+            "median_win_to_apsl_pct": round(statistics.median(rates), 1) if rates else None,
+            "sold": sold}
+
+
+def probe(key: str, out: Path):
+    """API마다 1페이지 원본을 저장한다(필드 이름이 명세와 같은지 확인용)."""
+    out.mkdir(parents=True, exist_ok=True)
+    today = dt.datetime.now(KST).date()
+    mon, sun = week_bounds(today + dt.timedelta(days=7))
+    tests = {
+        "onbid-list": (ONBID_LIST, {"prptDivCd": PRPT_ALL, "pvctTrgtYn": "N", "lctnSdnm": "서울특별시",
+                                    "bidPrdYmdStart": mon.strftime("%Y%m%d"), "bidPrdYmdEnd": sun.strftime("%Y%m%d"),
+                                    "pageNo": 1, "numOfRows": 5, "resultType": "json"}),
+        "onbid-result": (ONBID_RESULT, {"cltrTypeCd": "0001", "prptDivCd": PRPT_ALL,
+                                        "opbdDtStart": (mon - dt.timedelta(days=14)).strftime("%Y%m%d"),
+                                        "opbdDtEnd": (mon - dt.timedelta(days=8)).strftime("%Y%m%d"),
+                                        "pageNo": 1, "numOfRows": 5, "resultType": "json"}),
+        "rtms-apt": (RTMS["apt"], {"LAWD_CD": "11680", "DEAL_YMD": months_back(today, 2)[1], "pageNo": 1, "numOfRows": 5}),
+        "rtms-offi": (RTMS["offi"], {"LAWD_CD": "11680", "DEAL_YMD": months_back(today, 2)[1], "pageNo": 1, "numOfRows": 5}),
+    }
+    for name, (url, params) in tests.items():
+        try:
+            raw = _get(url, params, key)
+            (out / f"probe-{name}.txt").write_bytes(raw[:20000])
+            print(f"{name}: {len(raw)} bytes · {raw[:160]!r}")
+        except ApiError as e:
+            print(f"{name}: 실패 {e}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--week", help="이 날짜(YYYY-MM-DD)가 속한 주. 없으면 다음 주")
+    ap.add_argument("--out", default=str(HERE / "data"))
+    ap.add_argument("--probe", action="store_true")
+    a = ap.parse_args()
+    key = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    if not key:
+        sys.exit("DATA_GO_KR_KEY 환경변수가 없습니다.")
+    out = Path(a.out)
+    if a.probe:
+        probe(key, out)
+        return
+    anchor = dt.date.fromisoformat(a.week) if a.week else dt.datetime.now(KST).date() + dt.timedelta(days=7)
+    res = build(key, anchor, out)
+    out.mkdir(parents=True, exist_ok=True)
+    f = out / f"{res['week']['label']}.json"
+    f.write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf-8")
+    (out / "latest.json").write_text(json.dumps({"file": f.name, "week": res["week"]}, ensure_ascii=False), "utf-8")
+    c = res["counts"]
+    print(f"{f.name}: 후보 {c['candidates']}건, 시세 매칭 {c['market_matched']}건({c['match_rate_pct']}%), TOP {len(res['top'])}건")
+
+
+if __name__ == "__main__":
+    main()

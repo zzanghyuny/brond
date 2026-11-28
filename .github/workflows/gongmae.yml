@@ -1,0 +1,64 @@
+# 브동산 '이번 주 수도권 공매' 주간 수집
+# 매주 일요일 22:00(KST) = 13:00(UTC). 결과 JSON은 gongmae-data 브랜치에 쌓는다
+# (vercel.json에서 이 브랜치는 배포하지 않는다 → 사이트·Vercel 배포 횟수에 영향 없음).
+# 수동 실행: GitHub → Actions → gongmae-weekly → Run workflow (probe=true면 API 명세 확인용 원본만 저장)
+name: gongmae-weekly
+
+on:
+  schedule:
+    - cron: "0 13 * * 0"
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "대상 주에 속한 날짜(YYYY-MM-DD). 비우면 다음 주"
+        required: false
+        default: ""
+      probe:
+        description: "API 응답 원본만 저장(true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gongmae-weekly
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 데이터 브랜치 준비
+        run: |
+          git config user.name "brond-gongmae-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git fetch --depth 1 origin gongmae-data; then
+            git worktree add -B gongmae-data ../gdata origin/gongmae-data
+          else
+            git worktree add --orphan -b gongmae-data ../gdata
+          fi
+
+      - name: 수집·계산
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: |
+          ARGS="--out ../gdata"
+          if [ "${{ github.event.inputs.probe }}" = "true" ]; then ARGS="$ARGS --probe"; fi
+          if [ -n "${{ github.event.inputs.week }}" ]; then ARGS="$ARGS --week ${{ github.event.inputs.week }}"; fi
+          python3 scripts/gongmae/collect.py $ARGS
+
+      - name: 데이터 브랜치에 저장
+        run: |
+          cd ../gdata
+          git add -A
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "gongmae: $(date -u +%Y-%m-%dT%H:%MZ) 수집"
+          git push origin gongmae-data
