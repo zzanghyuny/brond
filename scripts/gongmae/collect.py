@@ -218,7 +218,7 @@ def lawd_code(sido: str, sgg: str, key: str, cache: Path) -> str | None:
     table = json.loads(f.read_text("utf-8")) if f.exists() else {}
     if q in table:
         return table[q]
-    raw = _get(STAN_REGION, {"pageNo": 1, "numOfRows": 50, "type": "json", "locatadd_nm": q}, key)
+    raw = _get(STAN_REGION, {"pageNo": 1, "numOfRows": 1000, "type": "json", "locatadd_nm": q}, key)
     txt = raw.decode("utf-8", "replace")
     if txt.lstrip().startswith("<"):
         raise ApiError(f"법정동코드 {q}: {re.sub(r'\\s+', ' ', txt)[:200]}")
@@ -494,6 +494,9 @@ def probe(key: str, out: Path):
                                         "pageNo": 1, "numOfRows": 5, "resultType": "json"}),
         "stan-region": (STAN_REGION, {"pageNo": 1, "numOfRows": 5, "type": "json", "locatadd_nm": "서울특별시 용산구"}),
         "rtms-apt": (RTMS["apt"], {"LAWD_CD": "11680", "DEAL_YMD": months_back(today, 2)[1], "pageNo": 1, "numOfRows": 5}),
+        "rtms-apt-dev": ("https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev",
+                         {"LAWD_CD": "11680", "DEAL_YMD": months_back(today, 2)[1], "pageNo": 1, "numOfRows": 5}),
+        "rtms-apt-min": (RTMS["apt"], {"LAWD_CD": "11680", "DEAL_YMD": months_back(today, 2)[1]}),
         "rtms-offi": (RTMS["offi"], {"LAWD_CD": "11680", "DEAL_YMD": months_back(today, 2)[1], "pageNo": 1, "numOfRows": 5}),
     }
     for name, (url, params) in tests.items():
