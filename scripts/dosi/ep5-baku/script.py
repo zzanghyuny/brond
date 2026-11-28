@@ -37,8 +37,8 @@ EP = dict(
     shorts_desc={'S1': '바쿠는 해발 −28m, 세계에서 가장 낮은 수도예요. 바쿠가 기대 선 카스피해는 바다와 이어지지 않은 거대한 호수라 수면부터 해수면보다 약 28m 낮아요. 그 호숫가 압셰론 반도 땅 밑에서 석유가 나왔고, 1901년엔 세계 석유의 절반이 바쿠에서 나왔어요.\n출처: 위키백과(Baku·Caspian Sea), CIA World Factbook, 아제르바이잔 에너지부',
                  'S2': '네프트 다슐라르(오일 록스)는 1949년 카스피해 바다 밑 유전을 찾은 뒤 배 일곱 척을 가라앉혀 기초로 삼고 세운 석유 마을이에요. 가라앉힌 배 가운데엔 세계 첫 유조선 조로아스터호도 있어요. 다리와 길이 300km까지 이어졌고 한때 5,000명이 일했어요.\n출처: CNN(2024.11), 위키백과(Neft Daşları), Gizmodo/Spiegel'},
     thumbs=dict(LONG=dict(clip='31446564', t=20, cx=0.55, lines=['바다보다', '낮은', '수도'], sub='해발 ', accent='−28m'),
-                S1=dict(kind='photo', clip='33400551', t=10, cx=0.5, cy=0.5, big='−28m', small='세계에서 가장 낮은 수도'),
-                S2=dict(kind='photo', clip='19402356', t=4, cx=0.5, cy=0.5, big='배 7척', small='가라앉힌 배 위에 세운 마을')),
+                S1=dict(kind='photo', clip='33902494', t=4, cx=0.5, cy=0.5, big='−28m', small='세계에서 가장 낮은 수도'),
+                S2=dict(kind='photo', img='/home/claude/media/photos_bk/c13.jpg', credit='사진 Bruno Girin · CC BY-SA 2.0 · Wikimedia Commons', cx=0.6, cy=0.5, big='배 7척', small='가라앉힌 배 위에 세운 마을')),
 )
 OSM = '© OpenStreetMap contributors · Natural Earth'
 SELF = '브동산 자체 제작 개략도 · 실제 경계·축척과 다를 수 있음'
@@ -205,12 +205,16 @@ SOURCES = [
     ('Azernews — 2차 대전 중 소련 석유의 70~75%를 바쿠가 공급, 에델바이스 작전 목표', 'https://www.azernews.az/nation/131659.html'),
     ('Wikipedia, Baku during World War II — 에델바이스 작전(1942) 목표 바쿠', 'https://en.wikipedia.org/wiki/Baku_during_World_War_II'),
     ('WUF13 Baku, Our Urban Trace — 첫 미크로라이온 1957~58년, 아홉 단지, 단지당 5,000~12,000명, 학교·병원·가게', 'https://wuf13.az/en/our-urban-trace/0250/Industrial-Urban-Expansion-Period-Housing-Transport-and-Infrastructure'),
-    ('Presidential Library of Azerbaijan, Baku — 인구 1959년 987,200명, 1979년 1,549,800명', 'https://bakucity.preslib.az/en/page/qPf6G5CZ1H'),
+    ('Presidential Library of Azerbaijan, Baku — 인구 1863년 14,500명, 1913년 214,672명, 1959년 987,200명, 1979년 1,549,800명', 'https://bakucity.preslib.az/en/page/qPf6G5CZ1H'),
     ('president.az — 화이트 시티 착공식, 221ha, 옛 블랙 시티 자리', 'https://president.az/en/articles/view/3937'),
     ('Wikipedia, Baku White City — 221ha, 블랙 시티 재개발', 'https://en.wikipedia.org/wiki/Baku_White_City'),
     ('Wikipedia, Flame Towers — 2012년 완공, 최고 182m, 주거·호텔·사무실', 'https://en.wikipedia.org/wiki/Flame_Towers'),
     ('CNN(2024.11.6) — 네프트 다슐라르, 배 일곱 척을 가라앉혀 기초', 'https://lite.cnn.com/2024/11/06/climate/oil-rocks-neft-daslari-caspian-sea-city/index.html'),
     ('Wikipedia, Neft Daşları — 1949년 석유 발견, 인구 약 2,000명', 'https://en.wikipedia.org/wiki/Neft_Da%C5%9Flar%C4%B1'),
     ('Gizmodo(Spiegel 인용) — 전성기 5,000명, 다리·길 300km', 'https://gizmodo.com/5960793/remembering-neft-dashlari-stalins-utopian-ocean-city-made-from-oil-and-steel'),
+    ('Baku Seaside Boulevard Office(bulvar.gov.az) — 1909년 바닷가 공원 대로 조성, 2015년 화이트 시티 구간', 'https://bulvar.gov.az/en/about/history'),
+    ('Wikipedia, Heydar Aliyev Center — 자하 하디드 설계, 2012년 개관', 'https://en.wikipedia.org/wiki/Heydar_Aliyev_Center'),
+    ('아제르바이잔 외교부, Visa free countries — 한국 2026.7.1~2027.7.1 무비자(1년 3회, 회당 30일)', 'https://mfa.gov.az/en/category/visa/visa-free-countries'),
+    ('Wikipedia, Old City (Baku) — 성 안 21.5ha', 'https://en.wikipedia.org/wiki/Old_City_(Baku)'),
     ('호텔스컴바인 항공권 조회(2026) — 인천→바쿠 직항 없음, 1회 경유 약 15~16시간', 'https://www.hotelscombined.co.kr/flight-routes/Incheon-Intl-ICN/Azerbaijan-AZ0.ksp'),
 ]

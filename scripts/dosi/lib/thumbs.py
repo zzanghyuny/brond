@@ -63,8 +63,9 @@ for which in ('S1', 'S2'):
         x, y = pj(*at); G.label(cr, '서울', x + 22, y - 30, 40, G.INK, 1.0, 'lm'); G.label(cr, c.get('city_label', EP['city']), *pj(*(c.get('city_label_at') or (city.bounds[2] - 1.0, city.bounds[3] - 0.3))), 44, G.BRASS, 1.0, 'rm')
         cv.paste(Image.frombytes('RGB', (Wm, Hm), G.to_bytes(surf, Wm, Hm)), (0, 500))
     else:
-        cv.paste(ImageEnhance.Color(crop(frame(c['clip'], c['t']), 1080, 1000, c.get('cx', 0.5), c.get('cy', 0.5))).enhance(1.1), (0, 500))
-        d.text((1050, 1480), '영상 Pexels', font=F(M, 22), fill=(230, 230, 230), anchor='rm')
+        src = Image.open(c['img']).convert('RGB') if c.get('img') else frame(c['clip'], c['t'])   # img: 정지 사진(출처는 credit)
+        cv.paste(ImageEnhance.Color(crop(src, 1080, 1000, c.get('cx', 0.5), c.get('cy', 0.5))).enhance(1.1), (0, 500))
+        d.text((1050, 1480), c.get('credit', '영상 Pexels'), font=F(M, 22), fill=(230, 230, 230), anchor='rm')
     d.text((540, 1640), c['big'], font=fit_font(d, c['big'], XB, 170, 1000), fill=BRASS, anchor='mm')
     d.text((540, 1775), c['small'], font=F(M, 38), fill=FAINT, anchor='mm')
     cv.save(O + f"{N[which]}-thumbnail.jpg", quality=92); cv.save(O + f"{N[which]}-thumbnail.png")

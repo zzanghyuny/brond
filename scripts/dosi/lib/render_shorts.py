@@ -62,7 +62,9 @@ def minimap(loc):
         _mm['base'] = ImageOps.expand(im, border=5, fill='white').convert('RGBA'); _mm['pj'] = pj
     if not loc: return _mm['base'], None
     lon, lat = (P[loc]['lon'], P[loc]['lat']) if isinstance(loc, str) else loc
-    x, y = _mm['pj'](lon, lat); return _mm['base'], (x + 5, y + 5)
+    x, y = _mm['pj'](lon, lat)
+    if not (0 <= x <= 300 and 0 <= y <= 220): return None, None   # 미니맵 범위 밖(먼 곳)이면 미니맵을 띄우지 않는다
+    return _mm['base'], (x + 5, y + 5)
 def bubble_img(t1, t2):
     f1, f2 = F(PXB, 50), F(PB, 32); d0 = ImageDraw.Draw(Image.new('L', (1, 1))); w = max(d0.textlength(t1, font=f1), d0.textlength(t2, font=f2)) + 70
     im = Image.new('RGBA', (int(w), 200), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
