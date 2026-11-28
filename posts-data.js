@@ -23,6 +23,16 @@
 
 const POSTS = [
   {
+    id: "baku-city-structure",
+    category: "city",
+    tag: "도시이야기 No.005",
+    title: "바쿠는 왜 바다보다 낮은 곳에 세워졌을까 — 석유가 만든 도시 150년",
+    date: "2026-11-29",
+    dateLabel: "2026. 11. 29",
+    url: "posts/baku-city-structure.html", thumb: "posts/images/baku-city-structure/thumb.jpg",
+    preview: `<p>아제르바이잔의 수도 바쿠는 바다보다 28m 낮은, 세계에서 가장 낮은 수도다. 성벽 도시에서 석유 붐 시가지, 블랙 시티, 소련 아파트 단지, 화이트 시티, 플레임 타워, 바다 위 석유 마을까지 석유를 따라 커 온 순서대로 정리했다.</p>`
+  },
+  {
     id: "brasilia-city-structure",
     category: "city",
     tag: "도시이야기 No.004",

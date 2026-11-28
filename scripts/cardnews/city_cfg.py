@@ -235,3 +235,68 @@ CITIES.update({
                    '05 아래·08: Google Earth / 03: 브동산 자체 제작 개략도 · © OpenStreetMap contributors'],
  ),
 })
+
+# ───────── 바쿠 (2026.11.29, 같은 10장 구성 · 아제르바이잔 표기)
+PB = '/home/claude/media/photos_bk/'
+CITIES.update({
+ 'baku': dict(
+    label='도시이야기 No.005 · 아제르바이잔 바쿠', px='/home/claude/media/pexels_bk/', ge='/home/claude/media/gearth_bk/',
+    site=IMG + 'baku-city-structure/',
+    cover=dict(photo=('px', '31446564', 20), cx=0.55, kicker='도시이야기 No.005 · 아제르바이잔', title='바쿠는 왜\n바다보다 낮을까',
+               sub='성벽 도시부터 바다 위 석유 마을까지, 10장으로 봐요', credit='사진: Pexels'),
+    numbers=dict(title='숫자로 보는 바쿠', photo=('px', '33400551', 10), rows=[
+        ('−28m', '해발 고도 · 세계에서 가장 낮은 수도', False),
+        ('2,140㎢', '면적 · 서울(605㎢)의 약 3.5배 · 234만 명(2024)', False),
+        ('50%', '1901년 세계 석유 생산 중 바쿠 몫', True)],
+        src='출처: 위키백과(Baku) · CIA World Factbook · 아제르바이잔 에너지부', credit='사진: Pexels'),
+    reasons=[
+        dict(no=1, title='바다보다 낮은 호숫가', img=('ge', 'g1_caspian.jpg'), h=600,
+             body='바쿠가 기대 선 카스피해는 바다와 이어지지 않은 세계에서 가장 큰 호수예요.\n수면부터 해수면보다 28m쯤 낮아서, 호숫가 바쿠도 낮은 땅이 됐어요.',
+             credit='위성 화면: Google Earth · 2025 이미지'),
+        dict(no=2, title='땅 밑에서 쏟아진 석유', img=('img', PB + 'c15.jpg'), h=600,
+             body='19세기 말 바쿠 땅에서 석유가 쏟아졌어요. 1901년엔 세계 석유의 절반이 여기서 나왔죠.\n노벨상을 만든 알프레드 노벨의 형들도 이곳에서 석유 회사를 차렸어요.',
+             credit='사진: D. Ermakov(1900년 무렵) · Public domain · Wikimedia Commons'),
+        dict(no=3, title='석유 따라 세 겹으로',
+             pair=[(('ge', 'g4_icheri3d.jpg'), '성벽 안 옛 도시', '12세기 성벽이 남은 21.5ha', 0.5),
+                   (('ge', 'g6_mikro3d.jpg'), '소련 아파트 단지', '1957년부터 아홉 단지', 0.5)],
+             body='성벽 안 옛 도시, 석유 붐 시가지, 소련이 지은 아파트 단지. 바쿠는 이렇게 세 겹으로 커졌어요.',
+             credit='위성·3D 화면: Google Earth · 2025 이미지'),
+    ],
+    features=[
+        dict(kicker='희한한 마을', title='가라앉힌 배 위에 세운 마을', photo=('img', PB + 'c13.jpg'), cy=0.5, h=640,
+             tag='네프트 다슐라르(오일 록스)',
+             body='1949년 카스피해 바다 밑에서 석유를 찾자 배 일곱 척을 가라앉혀 기초로 삼았어요.\n바다 위 다리와 길이 300km까지 이어졌고, 한때 5,000명이 일했어요.',
+             src='출처: CNN(2024.11) · 위키백과(Neft Daşları)', credit='사진: Bruno Girin(CC BY-SA 2.0) · Wikimedia Commons'),
+        dict(kicker='희한한 집', title='나무 상자가 매달린 옛 집',
+             grid=[(('img', PB + 'px/p_32929283.jpg'), '옛 도시 골목의 나무 발코니', 0.5), (('img', PB + 'px/p_33656684.jpg'), '발코니 아래 가게', 0.5),
+                   (('img', PB + 'px/p_28772703.jpg'), '돌담 위로 튀어나온 발코니', 0.5)],
+             body='성벽 안 옛 도시(이체리셰헤르) 골목 집들엔 나무로 짠 돌출 발코니가 달려 있어요. 2000년 유네스코 세계유산이 된 지금도 사람이 사는 동네예요.',
+             src='출처: UNESCO(2000)', credit='사진: Pexels'),
+    ],
+    three=dict(kicker='사람들이 사는 곳의 이동', title='성벽 안에서 하얀 도시까지', rows=[
+        (('img', PB + 'px/p_32929307.jpg'), 0.5, '12세기~  성벽 안 옛 도시', '돌집과 좁은 골목 · 21.5ha'),
+        (('ge', 'g6_mikro3d.jpg'), 0.5, '1957년~  소련 아파트 단지', '한 단지에 5천~1만 2천 명'),
+        (('img', PB + 'c18.jpg'), 0.5, '2011년~  화이트 시티', '옛 블랙 시티 공장 자리 221ha')],
+        foot='인구 1863년 1만 4천 명 → 2024년 234만 명',
+        src='출처: UNESCO · WUF13 Baku · president.az · 아제르바이잔 대통령 도서관',
+        credit='사진: Pexels · Google Earth · Gouvernement Azerbaïdjan(CC BY-SA 3.0)'),
+    scenes=dict(title='꼭 보는 장면 4곳', items=[(('px', '33497150', 4), '처녀의 탑 · 12세기', 0.5), (('px', '33902496', 6), '밤의 플레임 타워', 0.5),
+                                              (('px', '31695535', 4), '헤이다르 알리예프 센터', 0.5), (('px', '32160535', 5), '바닷가 공원 대로', 0.5)],
+                credit='사진: Pexels'),
+    end=dict(photo=('px', '33899038', 20), yt='「바쿠는 왜 바다보다 낮은 곳에 세워졌을까 — 석유가 만든 도시 150년」',
+             where='유튜브·네이버 클립 브동산 채널, 약 5분 본편', cta='본편 영상으로 보기',
+             src='출처: 위키백과 · UNESCO · 아제르바이잔 에너지부 · WUF13 Baku · president.az · CNN 외 (본편 설명란에 전체 목록)'),
+    caption=['아제르바이잔의 수도 바쿠는 왜 바다보다 낮을까요?',
+             '세계에서 가장 낮은 수도, 석유가 만든 일곱 동네, 가라앉힌 배 위에 세운 바다 위 마을까지 10장으로 정리했어요.',
+             '자세한 이야기는 약 5분 본편 영상에서 이어져요.'],
+    tags=['바쿠', '아제르바이잔', '도시이야기', '카스피해', '석유', '오일록스', '플레임타워', '아제르바이잔여행', '브동산'],
+    photo_credits=[
+        '01·02·09·10: Pexels 무료 영상 정지 화면 (pexels.com/video/31446564, 33400551, 33497150, 33902496, 31695535, 32160535, 33899038) · Pexels License',
+        '07·08: Pexels 사진 32929283, 33656684, 28772703, 32929307 · Pexels License',
+        '04: D. Ermakov, 「Erdölgewinnung in Baku am Kaspischen Meer」(1900년 무렵) · Public domain · Wikimedia Commons',
+        '06: Bruno Girin, 「Oil Rocks near Baku」 · CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/ · Wikimedia Commons',
+        '08: Gouvernement Azerbaïdjan, 「Neo-haussmannien-Bakou ville blanche」 · CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/ · Wikimedia Commons',
+        '03·05·08: Google Earth · 2025 이미지',
+    ],
+ ),
+})

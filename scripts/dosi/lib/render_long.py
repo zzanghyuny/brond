@@ -16,6 +16,7 @@ EP = S.EP; SC = S.LONG; GEO = json.load(open(EP['geo'])); P = GEO['places']
 W, H, FPS = 1920, 1080, 30; TOP, PIC_B = 50, 854; PW, PH = 1920, PIC_B - TOP; SUB_C = 900; XF = 0.8
 OUT = EP['work'] + 'out_LONG/'; os.makedirs(OUT, exist_ok=True)
 FP = '/tmp/fonts/'; MONO = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf'; NX = '/tmp/nanum/NanumGothic-ExtraBold.ttf'; NR = '/tmp/nanum/NanumGothic-Regular.ttf'
+MM_X, MM_Y = 1920 - 40 - 400, 50 + 22   # 미니맵 자리(그림 영역 오른쪽 위)
 TXT = (240, 234, 220); DIMT = (160, 154, 142); GOLD = (214, 188, 128); CHAP = (196, 184, 156)
 _f = {}
 def SERIF(s, w=500):
@@ -74,6 +75,10 @@ def frame_overlay(s, path):
     if not all(sh[0] == 'anim' for sh in s['shots']) or s.get('loc'):
         d.text((W - 60, TOP / 2), coord_txt(s.get('loc')), font=F(MONO, 18), fill=(130, 126, 118), anchor='rm')
     wordmark(d, W - 60, H - 40, 22)
+    if s.get('here') is not None and EP.get('stops'):   # '지금 여기' 미니맵(2026.11.29 바쿠 편부터)
+        hi = s['here']; mp = f'{OUT}mm_{hi}.png'
+        if not os.path.exists(mp): gfx.minimap_png(mp, GEO, EP.get('minimap_far', {}).get(hi, EP['minimap_bounds']), EP['stops'], hi)
+        mi = Image.open(mp).convert('RGBA'); mi.putalpha(235); im.alpha_composite(mi, (MM_X, MM_Y))
     note = '  ·  '.join(x for x in (s.get('attrib'), s.get('note')) if x)
     if note:
         f = F(FP + 'Pretendard-Regular.otf', 19); w = d.textlength(note, font=f)
@@ -86,8 +91,8 @@ def sub_img(text, path):
     for k, ln in enumerate(lines): d.text((W / 2, SUB_C - lh * (len(lines) - 1) / 2 + k * lh), ln, font=f, fill=TXT, anchor='mm')
     im.save(path)
 
-def caption_img(t1, t2, path):
-    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x, y = 1240, 120
+def caption_img(t1, t2, path, y=120):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 1240
     f1, f2 = SERIF(76, 600), SERIF(30, 500); w = max(d.textlength(t1, font=f1), d.textlength(t2, font=f2))
     pl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(pl).rectangle((x - 30, y - 10, x + w + 50, y + 170), fill=(0, 0, 0, 110)); im.alpha_composite(pl.filter(ImageFilter.GaussianBlur(14)))
     d.line((x, y + 10, x, y + 150), fill=GOLD + (255,), width=3)
@@ -97,7 +102,7 @@ def caption_img(t1, t2, path):
 def title_img(path):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); band = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(band).rectangle((0, 300, W, 620), fill=(6, 6, 7, 150)); im.alpha_composite(band); d = ImageDraw.Draw(im)
-    d.text((W / 2, 352), f"도시이야기 {EP['no']}  ·  {EP['city']}", font=SERIF(30, 500), fill=(196, 184, 156), anchor='mm')
+    d.text((W / 2, 352), f"도시이야기 {EP['no']}  ·  {EP.get('country', '')} {EP['city']}".replace('  ', ' ').replace('·  ', '·  '), font=SERIF(30, 500), fill=(196, 184, 156), anchor='mm')
     d.text((W / 2, 450), EP['title'], font=SERIF(86, 700), fill=TXT, anchor='mm')
     d.text((W / 2, 556), EP['subtitle'], font=SERIF(42, 500), fill=GOLD, anchor='mm')
     im.save(path)
@@ -159,9 +164,9 @@ def render_scene(k):
         filt.append(f"[{idx}:v]format=rgba{extra}[i{idx}];[{cur}][i{idx}]overlay=0:0:shortest=1[o{idx}]"); cur = f'o{idx}'; idx += 1
     p0 = f'{OUT}frame_{k}.png'; frame_overlay(s, p0); add_img(p0)
     if s.get('title'): p = f'{OUT}title.png'; title_img(p); add_img(p, f",fade=t=in:st=0.3:d=0.9:alpha=1,fade=t=out:st={tl['dur'] - 1.6:.2f}:d=0.9:alpha=1")
-    if s.get('chapter') and shots[0][0] == 'clip': p = f'{OUT}chap_{k}.png'; chapter_img(s['chapter'], p); add_img(p, ',fade=t=in:st=0.2:d=0.6:alpha=1,fade=t=out:st=2.6:d=0.6:alpha=1')
+    if s.get('chapter') and shots[0][0] in ('clip', 'ge'): p = f'{OUT}chap_{k}.png'; chapter_img(s['chapter'], p); add_img(p, ',fade=t=in:st=0.2:d=0.6:alpha=1,fade=t=out:st=2.6:d=0.6:alpha=1')
     if s.get('caption'):
-        cp = s['caption']; p = f'{OUT}cap_{k}.png'; caption_img(cp['t1'], cp['t2'], p); t0 = tl['subs'][cp['line']]['t0'] + 0.5
+        cp = s['caption']; p = f'{OUT}cap_{k}.png'; caption_img(cp['t1'], cp['t2'], p, 380 if s.get('here') is not None else 120); t0 = tl['subs'][cp['line']]['t0'] + 0.5
         add_img(p, f',fade=t=in:st={t0:.2f}:d=0.8:alpha=1')
     for q, sb in enumerate(tl['subs']):
         p = f'{OUT}sub_{k}_{q}.png'; sub_img(sb['text'], p)

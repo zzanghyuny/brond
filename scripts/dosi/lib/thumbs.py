@@ -39,6 +39,8 @@ im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.08)).enhance(1.05)
 X = 610; band = Image.new('RGBA', (1280, 720), (0, 0, 0, 0)); ImageDraw.Draw(band).rectangle((X, 0, 1280, 720), fill=BG + (238,))
 im = Image.alpha_composite(im.convert('RGBA'), band); d = ImageDraw.Draw(im); L = X + 50
 wordmark(d, L, 70, 34); d.text((L, 150), f"도시이야기 {EP['no']}", font=F(M, 30), fill=FAINT, anchor='lm')
+if EP.get('country'):   # 나라 이름(2026.11.29 Paul: 도시 이름만으론 어느 나라인지 모른다)
+    tw = d.textlength(f"도시이야기 {EP['no']}", font=F(M, 30)); d.text((L + tw + 24, 150), f"{EP['country']} · {EP['city']}", font=F(B, 30), fill=BRASS, anchor='lm')
 for k, ln in enumerate(c['lines']): d.text((L - 4, 250 + k * 100), ln, font=fit_font(d, ln, XB, 84, 1280 - L - 30), fill=CREAM, anchor='lm')
 f = F(B, 40); a = c['sub']; wa = d.textlength(a, font=f)
 d.text((L, 560), a, font=f, fill=SOFT, anchor='lm'); d.text((L + wa, 560), c['accent'], font=F(XB, 40), fill=BRASS, anchor='lm')
@@ -49,8 +51,9 @@ im.convert('RGB').save(O + f"{N['LONG']}-thumbnail.jpg", quality=92); im.convert
 for which in ('S1', 'S2'):
     c = T[which]; t1, t2 = EP['shorts'][which]
     cv = Image.new('RGB', (1080, 1920), BG); d = ImageDraw.Draw(cv); wordmark(d, 540, 130, 48, 'm')
-    d.text((540, 290), t1, font=fit_font(d, t1, XB, 92, 1000), fill=CREAM, anchor='mm')
-    d.text((540, 405), t2, font=fit_font(d, t2, XB, 92, 1000), fill=CREAM, anchor='mm')
+    if EP.get('country'): d.text((540, 205), f"{EP['country']} · {EP['city']}", font=F(B, 40), fill=SOFT, anchor='mm')
+    d.text((540, 300), t1, font=fit_font(d, t1, XB, 92, 1000), fill=CREAM, anchor='mm')
+    d.text((540, 410), t2, font=fit_font(d, t2, XB, 92, 1000), fill=CREAM, anchor='mm')
     if c['kind'] == 'overlay':
         Wm = Hm = 1080; surf, cr = G.new_frame(Wm, Hm); city = shape(GEO[c['city']]); pj = G.Proj.fit(city.bounds, (0, 0, Wm, Hm), pad=0.06)
         cr.set_source_rgba(*G.rgb(G.LAND)); G.path_geom(cr, G.land_frame(pj, Wm, Hm), pj); cr.fill()

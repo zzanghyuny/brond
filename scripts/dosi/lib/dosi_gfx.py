@@ -286,6 +286,13 @@ def anim_map(W, H, D, cues, o, geo, short=False):
             else: label(cr, f'{n}  {name}', 70 * s, 70 * s, 34 * s, INK, a, 'lm', font='b'); put_text(cr, when, 80 * s, 118 * s, 'm', 24 * s, FAINT, a, 'lm')
         if short: side_text(cr, o.get('side'), t, cues, W / 2, H * 0.74, s, True)
         else: side_text(cr, o.get('side'), t, cues, W * 0.68, H * 0.24, s)
+        if o.get('shrink'):   # 끝 1.1초: 도시 범위 사각형이 오른쪽 위 '지금 여기' 미니맵 자리로 줄어든다
+            sb, (rx, ry, rw, rh) = o['shrink']['bounds'], o['shrink']['rect']; k = ease((t - (D - 1.25)) / 1.0)
+            if k > 0:
+                x0, y1 = pj(sb[0], sb[1]); x1, y0 = pj(sb[2], sb[3])
+                cr.set_source_rgba(*rgb(BG, 0.75 * k)); cr.rectangle(0, 0, W, H); cr.fill()
+                bx, by = x0 + (rx - x0) * k, y0 + (ry - y0) * k; bw, bh = (x1 - x0) + (rw - (x1 - x0)) * k, (y1 - y0) + (rh - (y1 - y0)) * k
+                cr.set_source_rgba(*rgb(BRASS, 0.95)); cr.set_line_width(3 * s); cr.rectangle(bx, by, bw, bh); cr.stroke()
         yield to_bytes(surf, W, H)
 
 # 4) 경로(연도와 함께 점을 차례로 잇기)
@@ -316,20 +323,31 @@ def anim_route(W, H, D, cues, o, geo, short=False):
         else: side_text(cr, o.get('side'), t, cues, W * 0.70, H * 0.24, s)
         yield to_bytes(surf, W, H)
 
-# 5) 항로(인천 → 도시)
+# 5) 항로(인천 → (경유) → 도시). o['via']=['dxb', ...] 경유지(점선 원), o['via_label']='두바이 등 경유'
 def anim_flight(W, H, D, cues, o, geo, short=False):
     s = (W / 1080) if short else H / 803; P = geo['places']
     rect = (0, H * 0.10, W, H * 0.70) if short else (40, 20, W * 0.64, H - 20)
     pj = Proj.fit(o['bounds'], rect, pad=0.08); land = land_frame(pj, W, H)
-    a0 = pj(P['icn']['lon'], P['icn']['lat']); a1 = pj(P[o['dest']]['lon'], P[o['dest']]['lat'])
+    keys = ['icn'] + list(o.get('via', [])) + [o['dest']]
+    pts = [pj(P[k]['lon'], P[k]['lat']) for k in keys]; n = len(pts) - 1
+    T0, SPAN = 0.3, o.get('span', 2.6)
     for fi in range(int(round(D * FPS))):
         t = fi / FPS; surf, cr = new_frame(W, H)
         cr.set_source_rgba(*rgb(LAND)); path_geom(cr, land, pj); cr.fill()
-        pr = eout((t - 0.3) / 1.8)
-        polyline(cr, bezier_pts(a0, a1, 0.18, 80, 1.0), HAIR, 1.0, 2 * s, [6 * s, 6 * s])
-        pts = bezier_pts(a0, a1, 0.18, 80, max(0.001, pr)); polyline(cr, pts, BRASS, 0.95, 3.4 * s)
-        dot(cr, *a0, 7 * s, INK, fade(t, 0.05)); label(cr, '인천', a0[0] + 14 * s, a0[1] + 24 * s, 28 * s, INK, fade(t, 0.05), 'lm')
-        dot(cr, *a1, 9 * s, BRASS, fade(t, 1.8)); label(cr, o['dest_label'], a1[0] + 16 * s, a1[1] + 30 * s, 30 * s, BRASS, fade(t, 1.8), 'lm')
+        for i in range(n): polyline(cr, bezier_pts(pts[i], pts[i + 1], 0.18, 80, 1.0), HAIR, 1.0, 2 * s, [6 * s, 6 * s])
+        p = eout((t - T0) / SPAN) * n
+        for i in range(n):
+            seg = c01(p - i)
+            if seg <= 0: break
+            polyline(cr, bezier_pts(pts[i], pts[i + 1], 0.18, 80, max(0.001, seg)), BRASS, 0.95, 3.4 * s)
+        dot(cr, *pts[0], 7 * s, INK, fade(t, 0.05)); label(cr, '인천', pts[0][0] + 14 * s, pts[0][1] + 24 * s, 28 * s, INK, fade(t, 0.05), 'lm')
+        for i in range(1, n):
+            a = fade(t, T0 + SPAN * i / n * 0.8, 0.3); x, y = pts[i]
+            cr.arc(x, y, 11 * s, 0, 2 * math.pi); cr.set_source_rgba(*rgb(BG, a)); cr.fill()
+            cr.arc(x, y, 11 * s, 0, 2 * math.pi); cr.set_source_rgba(*rgb(SOFT, a)); cr.set_line_width(2.4 * s); cr.stroke()
+            if i == 1 and o.get('via_label'): label(cr, o['via_label'], x + 18 * s, y + 26 * s, 26 * s, SOFT, a, 'lm')
+        a1 = fade(t, T0 + SPAN, 0.4)
+        dot(cr, *pts[-1], 9 * s, BRASS, a1); label(cr, o['dest_label'], pts[-1][0] + 16 * s, pts[-1][1] - 30 * s, 30 * s, BRASS, a1, 'lm')
         if short: side_text(cr, o.get('side'), t, cues, W / 2, H * 0.74, s, True)
         else: side_text(cr, o.get('side'), t, cues, W * 0.68, H * 0.26, s)
         yield to_bytes(surf, W, H)
@@ -375,6 +393,40 @@ def anim_stack(W, H, D, cues, o, geo, short=False):
             cr.set_source_rgba(*rgb(SOFT, 0.7)); cr.set_line_width(3 * s); cr.move_to(bx - 260 * s, y); cr.line_to(bx + bw + 40 * s, y); cr.stroke()
             x = bx - 260 * s + (bw + 300 * s) * p - 120 * s; cr.rectangle(x, y - 16 * s, 160 * s, 32 * s); cr.set_source_rgba(*rgb(INK, 0.95 * (p > 0))); cr.fill()
         yield to_bytes(surf, W, H)
+
+# ---------- '지금 여기' 미니맵(본편 오른쪽 위에 계속 떠 있는 지도). 지나온 곳 = 회색 점, 지금 = 황동 점
+def minimap_png(path, geo, bounds, stops, cur, w=400, h=262, layers=()):
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h); cr = cairo.Context(surf)
+    cr.set_source_rgb(*rgb((0x0E, 0x0E, 0x10))[:3]); cr.paint(); HB = 46
+    pj = Proj.fit(bounds, (0, HB, w, h), pad=0.04)
+    cr.save(); cr.rectangle(0, HB, w, h - HB); cr.clip()
+    cr.set_source_rgba(*rgb((0x17, 0x1D, 0x25))); cr.rectangle(0, HB, w, h - HB); cr.fill()            # 바다
+    lc = geo.get('land_city')   # 시내 해안선(OSM coastline으로 만든 육지) — 범위 안이면 Natural Earth 대신 쓴다
+    cr.set_source_rgba(*rgb((0x34, 0x33, 0x31))); path_geom(cr, land_frame(pj, w, h), pj); cr.fill()  # 육지
+    if lc:
+        bx = shape(lc).bounds; x0, y1 = pj(bx[0], bx[1]); x1, y0 = pj(bx[2], bx[3])
+        cr.set_source_rgba(*rgb((0x17, 0x1D, 0x25))); cr.rectangle(x0, y0, x1 - x0, y1 - y0); cr.fill()
+        cr.set_source_rgba(*rgb((0x34, 0x33, 0x31))); path_geom(cr, shape(lc), pj); cr.fill()
+    for k in layers:
+        if k in geo: stroke_geom(cr, shape(geo[k]), pj, SOFT, 0.55, 1.2)
+    P = geo['places']
+    def xy(k):
+        x, y = pj(P[k]['lon'], P[k]['lat']); return min(max(x, 12), w - 12), min(max(y, HB + 12), h - 12)
+    pts = [xy(k) for k, _ in stops[:cur + 1]]
+    if len(pts) > 1: polyline(cr, pts, (0x8A, 0x87, 0x80), 0.8, 1.6, [4, 4])   # 지나온 길
+    for i, (x, y) in enumerate(pts[:-1]): dot(cr, x, y, 5.5, (0x9A, 0x97, 0x90), 1.0)
+    if 0 <= cur < len(stops):
+        x, y = pts[-1]; cr.arc(x, y, 16, 0, 2 * math.pi); cr.set_source_rgba(*rgb(BRASS, 0.30)); cr.fill(); dot(cr, x, y, 8, BRASS, 1.0)
+    if geo.get('mm_texts'):
+        for tx, lon, lat in geo['mm_texts']:
+            x, y = pj(lon, lat)
+            if 0 < x < w and HB < y < h: put_text(cr, tx, x, y, 'm', 15, (0x7E, 0x8A, 0x98), 1.0, 'mm')
+    cr.restore()
+    put_text(cr, '지금 여기', 16, HB / 2, 'm', 19, FAINT, 1.0, 'lm')
+    if 0 <= cur < len(stops): put_text(cr, f'{cur + 1}  {stops[cur][1]}', 104, HB / 2, 'b', 21, INK, 1.0, 'lm')
+    cr.set_source_rgba(*rgb(HAIR)); cr.rectangle(0, HB - 1, w, 1); cr.fill()
+    cr.set_source_rgba(*rgb((0x5A, 0x58, 0x54))); cr.set_line_width(2); cr.rectangle(1, 1, w - 2, h - 2); cr.stroke()
+    a = np.ndarray((h, w, 4), np.uint8, surf.get_data()); Image.fromarray(np.ascontiguousarray(a[..., [2, 1, 0]])).save(path)
 
 ANIMS = dict(overlay=anim_overlay, numbers=anim_numbers, map=anim_map, route=anim_route, flight=anim_flight, card=anim_card, stack=anim_stack)
 def frames(name, W, H, D, cues, opts, geo, short=False):

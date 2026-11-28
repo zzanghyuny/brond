@@ -34,7 +34,7 @@ desc = f"""{EP['yt_title']}
 
 [화면 출처]
 · 영상: Pexels (Pexels License, 상업 이용 가능)
-""" + (f"· 위성·3D 화면: {EP['ge_attrib']} (화면에 상시 표기)\n" if EP.get('ge_attrib') else '') + f"""· 지도: © OpenStreetMap contributors (ODbL), Natural Earth — 브동산 자체 제작 개략도, 실제 경계·축척과 다를 수 있음
+""" + (f"· 위성·3D 화면: {EP['ge_attrib']} (화면에 상시 표기)\n" if EP.get('ge_attrib') else '') + ''.join(f"· 사진: {c}\n" for c in EP.get('photo_credits', [])) + f"""· 지도: © OpenStreetMap contributors (ODbL), Natural Earth — 브동산 자체 제작 개략도, 실제 경계·축척과 다를 수 있음
 · 음악: 브동산 자체 제작 · 내레이션: AI 음성(인준)
 
 ※ 공개 자료를 정리한 교육용 콘텐츠이며 특정 부동산의 분양·투자를 권유하지 않아요.
@@ -56,6 +56,8 @@ for w in ('LONG', 'S1', 'S2'):
         for sh in s['shots']:
             if sh[0] not in ('clip', 'ge'): continue
             n += 1; tc = f"{mmss(tlw[i]['start'])}" if tlw else ''
+            if sh[0] == 'ge' and 'gearth' not in sh[1]:   # 구글 어스가 아닌 정지 사진(Pexels 사진·Wikimedia Commons)
+                rows.append([f'A{n:03d}', os.path.basename(sh[1]), '사진', s.get('attrib', ''), '', '', s.get('attrib', ''), TODAY, 'Y(출처 표기)', 'Y', w, tc, s.get('tag', s.get('chap', ''))]); continue
             if sh[0] == 'ge':
                 rows.append([f'A{n:03d}', os.path.basename(sh[1]), '위성·3D 캡처', 'Google Earth', 'https://earth.google.com/', '', s.get('attrib', 'Google Earth'), TODAY, 'Y(출처 표기)', 'Y', w, tc, s.get('tag', s.get('chap', ''))]); continue
             rows.append([f'A{n:03d}', f'px_{sh[1]}.mp4', '영상', 'Pexels', f'https://www.pexels.com/video/{sh[1]}/', '', 'Pexels License', TODAY, 'Y', 'N', w, tc, s.get('tag', s.get('chap', ''))])
