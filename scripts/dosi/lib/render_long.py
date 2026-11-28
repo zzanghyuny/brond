@@ -75,10 +75,6 @@ def frame_overlay(s, path):
     if not all(sh[0] == 'anim' for sh in s['shots']) or s.get('loc'):
         d.text((W - 60, TOP / 2), coord_txt(s.get('loc')), font=F(MONO, 18), fill=(130, 126, 118), anchor='rm')
     wordmark(d, W - 60, H - 40, 22)
-    if s.get('here') is not None and EP.get('stops'):   # '지금 여기' 미니맵(2026.11.29 바쿠 편부터)
-        hi = s['here']; mp = f'{OUT}mm_{hi}.png'
-        if not os.path.exists(mp): gfx.minimap_png(mp, GEO, EP.get('minimap_far', {}).get(hi, EP['minimap_bounds']), EP['stops'], hi)
-        mi = Image.open(mp).convert('RGBA'); mi.putalpha(235); im.alpha_composite(mi, (MM_X, MM_Y))
     note = '  ·  '.join(x for x in (s.get('attrib'), s.get('note')) if x)
     if note:
         f = F(FP + 'Pretendard-Regular.otf', 19); w = d.textlength(note, font=f)
@@ -165,8 +161,13 @@ def render_scene(k):
     p0 = f'{OUT}frame_{k}.png'; frame_overlay(s, p0); add_img(p0)
     if s.get('title'): p = f'{OUT}title.png'; title_img(p); add_img(p, f",fade=t=in:st=0.3:d=0.9:alpha=1,fade=t=out:st={tl['dur'] - 1.6:.2f}:d=0.9:alpha=1")
     if s.get('chapter') and shots[0][0] in ('clip', 'ge'): p = f'{OUT}chap_{k}.png'; chapter_img(s['chapter'], p); add_img(p, ',fade=t=in:st=0.2:d=0.6:alpha=1,fade=t=out:st=2.6:d=0.6:alpha=1')
+    if s.get('here') is not None and s.get('chapter') and EP.get('stops'):   # '지금 여기' 미니맵: 장소 첫 장면에서 0.3초 뒤 떴다가 3.6초에 사라짐(2026.11.29 Paul)
+        hi = s['here']; mp = f'{OUT}mm_{hi}.png'
+        if not os.path.exists(mp): gfx.minimap_png(mp, GEO, EP.get('minimap_far', {}).get(hi, EP['minimap_bounds']), EP['stops'], hi)
+        full = f'{OUT}mmf_{hi}.png'; fi = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fi.alpha_composite(Image.open(mp).convert('RGBA'), (MM_X, MM_Y)); fi.save(full)
+        add_img(full, ',fade=t=in:st=0.3:d=0.4:alpha=1,fade=t=out:st=3.6:d=0.5:alpha=1')
     if s.get('caption'):
-        cp = s['caption']; p = f'{OUT}cap_{k}.png'; caption_img(cp['t1'], cp['t2'], p, 380 if s.get('here') is not None else 120); t0 = tl['subs'][cp['line']]['t0'] + 0.5
+        cp = s['caption']; p = f'{OUT}cap_{k}.png'; caption_img(cp['t1'], cp['t2'], p, 380 if (s.get('here') is not None and s.get('chapter') and tl['subs'][cp['line']]['t0'] < 4.2) else 120); t0 = tl['subs'][cp['line']]['t0'] + 0.5
         add_img(p, f',fade=t=in:st={t0:.2f}:d=0.8:alpha=1')
     for q, sb in enumerate(tl['subs']):
         p = f'{OUT}sub_{k}_{q}.png'; sub_img(sb['text'], p)
