@@ -210,7 +210,7 @@ LONG = [
 S1 = [
   dict(tag='네팔 카트만두', attrib='Google Earth', loc='kathmandu', shots=[('ge', GE + 'g3_valley3d.jpg', 1.0, 1.35, 0.0, 0.0)], lines=[('네팔의 수도 카트만두는 산에 둘러싸인 분지예요.', None, '분지')]),
   dict(tag='카트만두 분지', attrib='Google Earth · 2024 이미지', loc='kathmandu', shots=[('ge', GE + 'g2_valley.jpg', 1.0, 1.4, 0.0, 0.0)], lines=[('그런데 이 분지, 수만 년 전엔 호수였어요.', None, '호수')]),
-  dict(tag='스와얌부나트', loc='swayambhu', shots=[('clip', '29388188', 3)], lines=[('전설에선 호수에 핀 연꽃 자리가 이 언덕이래요.', None, '연꽃')]),
+  dict(tag='스와얌부나트', loc='swayambhu', shots=[('clip', '37270664', 3)], lines=[('전설에선 호수에 핀 연꽃 자리가 이 언덕이래요.', None, '연꽃')]),
   dict(tag='초바르 협곡', attrib=GEA, loc='chobhar', shots=[('ge', GE + 'g12_chobhar3d.jpg', 1.0, 1.35, 0.0, 0.0)], lines=[('문수보살이 칼로 산을 갈라 물을 뺐다는 곳이 바로 여기예요.', None, '물을 뺐다')]),
   dict(tag='카트만두 시내', loc='kathmandu', shots=[('clip', '35836209', 4)], bubble=dict(line=0, t1='500m', t2='도시 아래 옛 호수 흙'), lines=[
       ('지금도 도시 아래엔 호수 흙이 500m까지 쌓여 있어요.', '지금도 도시 아래엔 호수 흙이 오백 미터까지 쌓여 있어요.', '500m')]),
