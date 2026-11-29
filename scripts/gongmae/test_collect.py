@@ -33,6 +33,11 @@ LIST = {"response": {"header": {"resultCode": "00", "resultMsg": "OK"}, "body": 
      "cltrUsgSclsCtgrNm": "아파트", "lctnSdnm": "서울특별시", "lctnSggnm": "용산구", "lctnEmdNm": "한강로2가",
      "ltnoPnu": None, "bldSqms": 59.9, "apslEvlAmt": 1000000000, "lowstBidPrcIndctCont": "900000000", "usbdNft": 0,
      "cltrBidEndDt": "202612111700", "alcYn": "N", "batcBidYn": "N"},
+    # 6) 유찰 11회, 감정가의 3% → 순위 제외, '많이 유찰된 물건'으로
+    {"cltrMngNo": "D1", "pbctCdtnNo": 4, "onbidCltrNm": "서울특별시 노원구 상계동 123 ○○아파트 102동 101호",
+     "cltrUsgSclsCtgrNm": "아파트", "lctnSdnm": "서울특별시", "lctnEmdNm": "상계동", "ltnoPnu": "1135010500101230000",
+     "bldSqms": "84.9", "apslEvlAmt": "700000000", "lowstBidPrcIndctCont": "21000000", "usbdNft": "11",
+     "cltrBidEndDt": "202612091700", "alcYn": "N"},
     # 4) 최저가 비공개 → 제외
     {"cltrMngNo": "B2", "pbctCdtnNo": 1, "onbidCltrNm": "비공개 아파트", "cltrUsgSclsCtgrNm": "아파트",
      "ltnoPnu": "1135010500101230000", "bldSqms": "59", "apslEvlAmt": "500000000", "lowstBidPrcIndctCont": "비공개",
@@ -106,13 +111,14 @@ def main():
         res = C.build("TEST", MON, Path(d))
     c = res["counts"]
     assert res["week"]["start"] == "2026-12-07" and res["week"]["end"] == "2026-12-13", res["week"]
-    assert c["candidates"] == 3, c
+    assert c["candidates"] == 4, c
+    assert [r["cltrMngNo"] for r in res["deep_discount"]] == ["D1"] and c["deep_discount_total"] == 1, res["deep_discount"]
     assert c["excluded"] == {"지분 물건": 1, "감정가·최저가 없음(비공개 포함)": 1}, c["excluded"]
     top = res["top"]
     assert [r["cltrMngNo"] for r in top] == ["A1", "C1"], top
     c1 = top[1]["market"]
     assert c1["matched_by"] == "물건명 주소" and c1["deals"] == 2 and c1["median_won"] == 1_190_000_000, c1
-    assert res["market_sources"]["kb_reachable"] is False and res["market_sources"]["matched"]["실거래"] == 2
+    assert res["market_sources"]["kb_reachable"] is False and res["market_sources"]["matched"]["실거래"] == 3
     # 2) KB 접속 가능 → 주소가 정확히 같은 단지의 같은 면적 일반거래가 사용, 다른 필지는 무시
     C._kb = lambda: (FakeKB, FakeKD)
     st = C.MarketState("K", Path(tempfile.mkdtemp()), MON)
@@ -146,7 +152,7 @@ def main():
         raise AssertionError("오류를 잡지 못함")
     except C.ApiError:
         pass
-    print("OK: 후보 3 · 제외 2 · TOP 2(PNU 매칭 1, 주소 매칭 1) · 별도 목록 1 · 지난주 낙찰 1/유찰 1 · 게이트웨이 오류 감지")
+    print("OK: 후보 4 · 제외 2 · TOP 2(PNU 매칭 1, 주소 매칭 1) · 감정가 50% 미만 1건 순위 제외 · 별도 목록 1 · 지난주 낙찰 1/유찰 1 · 게이트웨이 오류 감지")
 
 
 if __name__ == "__main__":
