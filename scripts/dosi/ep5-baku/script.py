@@ -1,3 +1,4 @@
+import os
 # -*- coding: utf-8 -*-
 """도시이야기 5편 — 바쿠는 왜 바다보다 낮은 곳에 세워졌을까. 가로 본편(LONG) + 쇼츠 2편.
 2026.11.29 Paul 새 구성(바쿠부터): 나라 이름을 썸네일·첫 화면에 → 오프닝 훅 → 서울과 면적 비교(8초) → 서울→바쿠 항로(10초)
@@ -54,6 +55,16 @@ TERRAIN = ('anim', 'map', dict(bounds=(49.15, 39.95, 51.05, 40.62),
            dict(s='바쿠 만', p=(49.86, 40.31), at=1, d=0.3, size=24, color='soft')],
     side=dict(title=('바다보다 낮은 땅', 0), big=('−28m', 0), sub=('바쿠의 해발 고도', 0), sub2=('카스피해 수면부터 해수면보다 낮다', 0)),
     shrink=dict(bounds=MM, rect=(1480, 22, 400, 262))))
+
+# 시리즈 여정(마무리 장면): 지금까지 나온 편과 다음 편
+_SER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'series', '')   # 편마다 썸네일 ep<N>.jpg(가로 640px)
+SERIES = dict(bounds=(-128, -40, 140, 58), title='브동산 도시이야기', sub='지금까지 다섯 도시 · 다음은 여섯 번째',
+    eps=[dict(no=1, name='호치민', lon=106.70, lat=10.78, thumb=_SER + 'ep1.jpg', off=(0.4, 1)),
+         dict(no=2, name='충칭', lon=106.55, lat=29.56, thumb=_SER + 'ep2.jpg', off=(0.4, -1)),
+         dict(no=3, name='멕시코시티', lon=-99.13, lat=19.43, wrap=True, thumb=_SER + 'ep3.jpg', off=(0.3, -1)),
+         dict(no=4, name='브라질리아', lon=-47.88, lat=-15.79, thumb=_SER + 'ep4.jpg', off=(1, 0.3)),
+         dict(no=5, name='바쿠', lon=49.87, lat=40.38, thumb=_SER + 'ep5.jpg', off=(-0.6, -1))],
+    next=dict(no=6, name='카트만두', country='네팔', lon=85.32, lat=27.71, off=(-0.6, 1)))
 
 LONG = [
   # ── 오프닝 훅: 우주 → 카스피해 → 바쿠
@@ -167,9 +178,11 @@ LONG = [
       offsets={1: (-1, 0.3), 2: (1, -0.4), 3: (1, -0.8), 5: (1, 0.8), 4: (1, -0.2), 6: (-1, 0.6), 7: (-1, -0.9)}, sea_label=('바쿠 만', 49.855, 40.343),
       side=dict(title=('바쿠가 커 온 길', 0), big=('일곱 곳', 0), sub=('성벽 도시 → 바다 위 마을', 0))))], lines=[
     ('호숫가 낮은 땅에서 시작해, 석유를 따라 바다 위까지 뻗은 도시.', None)]),
-  dict(chap='마무리', loc='baku', end=True, shots=[('clip', '33899038', 6), ('clip', '19168222', 0)], lines=[
-    ('그런데 석유가 끝나면, 바쿠는 어떻게 될까요?', None),
-    ('다음 도시는 히말라야 아래 분지의 도시, 카트만두예요.', None)]),
+  dict(chap='마무리', loc='baku', shots=[('clip', '33899038', 6), ('clip', '19168222', 0)], lines=[
+    ('그런데 석유가 끝나면, 바쿠는 어떻게 될까요?', None)]),
+  dict(chap='마무리', end=True, attrib='Natural Earth', note=SELF, shots=[('anim', 'series', SERIES)], lines=[
+    ('브동산 도시이야기는 호치민에서 시작해 충칭, 멕시코시티, 브라질리아를 지나 바쿠까지 왔어요.', None),
+    ('다음 도시는 히말라야 아래 분지의 도시, 네팔 카트만두예요.', None)]),
 ]
 
 # ───────── 쇼츠 (1080×1920). hl = 자막에서 황동색으로 칠할 말

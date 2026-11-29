@@ -433,6 +433,76 @@ def anim_recap(W, H, D, cues, o, geo, short=False):
         side_text(cr, o.get('side'), t, cues, W * 0.70, H * 0.26, s)
         yield to_bytes(surf, W, H)
 
+# 9) 시리즈 여정(마무리): 세계지도 위에 1편부터 이번 편까지 순서대로 경로가 이어지고 편마다 썸네일이 뜬다 → 다음 편 도시 예고
+@functools.lru_cache(maxsize=64)
+def _img_surface(path, w, h):
+    im = Image.open(path).convert('RGB'); r = max(w / im.width, h / im.height)
+    im = im.resize((max(w, int(im.width * r + 0.5)), max(h, int(im.height * r + 0.5))), Image.LANCZOS)
+    x0 = (im.width - w) // 2; y0 = (im.height - h) // 2; im = im.crop((x0, y0, x0 + w, y0 + h)).convert('RGBA')
+    a = np.asarray(im)
+    pre = np.ascontiguousarray(np.concatenate([a[..., 2:3], a[..., 1:2], a[..., 0:1], a[..., 3:4]], axis=2).astype(np.uint8))
+    return cairo.ImageSurface.create_for_data(memoryview(bytearray(pre.tobytes())), cairo.FORMAT_ARGB32, w, h, w * 4)
+
+def _wrap_seg(cr, pj, b, e0, e1, p0, p1, seg, s, dash=None):
+    """태평양을 건너는 구간: 동쪽으로 가면(경도가 줄면) 오른쪽 끝으로 나가 왼쪽에서, 서쪽이면 반대로."""
+    lm = (e0['lat'] + e1['lat']) / 2 + 8
+    r = pj(b[2] + 25, lm); l = pj(b[0] - 25, lm)
+    out, inn = (r, l) if e0['lon'] > e1['lon'] else (l, r)
+    polyline(cr, bezier_pts(p0, out, 0.08, 60, max(0.001, c01(seg * 2))), BRASS, 0.9, 3 * s, dash)
+    if seg > 0.5: polyline(cr, bezier_pts(inn, p1, 0.08, 60, max(0.001, c01(seg * 2 - 1))), BRASS, 0.9, 3 * s, dash)
+
+def anim_series(W, H, D, cues, o, geo, short=False):
+    s = H / 803
+    pj = Proj.fit(o['bounds'], (0, 0, W, H), pad=0.02); land = land_frame(pj, W, H)
+    eps = o['eps']; nxt = o['next']; n = len(eps)
+    pts = [pj(e['lon'], e['lat']) for e in eps]; npt = pj(nxt['lon'], nxt['lat']) if 'lon' in nxt else None
+    T0, SPAN = 0.6, o.get('span', 5.0); TN = T0 + SPAN + 0.4
+    tw, th = int(o.get('tw', 210) * s), int(o.get('tw', 210) * 9 / 16 * s)
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H)
+        cr.set_source_rgba(*rgb((0x2A, 0x29, 0x27))); path_geom(cr, land, pj); cr.fill()
+        put_text(cr, o.get('title', '브동산 도시이야기'), 44 * s, 40 * s, 'xb', 34 * s, INK, fade(t, 0.1), 'lt')
+        put_text(cr, o.get('sub', ''), 44 * s, 88 * s, 'sb', 24 * s, FAINT, fade(t, 0.2), 'lt')
+        p = c01((t - T0) / SPAN) * (n - 1)
+        for i in range(n - 1):
+            seg = c01(p - i)
+            if seg <= 0: break
+            if eps[i + 1].get('wrap'):   # 태평양 건너기: 지도 끝으로 나가 반대쪽 끝에서 들어온다
+                _wrap_seg(cr, pj, o['bounds'], eps[i], eps[i + 1], pts[i], pts[i + 1], seg, s)
+            else:
+                polyline(cr, bezier_pts(pts[i], pts[i + 1], 0.16, 90, max(0.001, seg)), BRASS, 0.9, 3 * s)
+        if t > TN and npt:   # 다음 편: 점선
+            pr = ease((t - TN) / 0.9)
+            if nxt.get('wrap'): _wrap_seg(cr, pj, o['bounds'], eps[-1], nxt, pts[-1], npt, pr, s, [9 * s, 7 * s])
+            else: polyline(cr, bezier_pts(pts[-1], npt, 0.25, 60, max(0.001, pr)), BRASS, 0.9, 3 * s, [9 * s, 7 * s])
+        for i, (e, (x, y)) in enumerate(zip(eps, pts)):
+            ti = T0 + SPAN * i / max(1, n - 1); a = fade(t, ti - 0.1, 0.35)
+            if a <= 0: continue
+            dot(cr, x, y, 9 * s, BRASS, a)
+            dx, dy = e.get('off', (0, -1))
+            bx = x + dx * (tw * 0.5 + 14 * s) - tw / 2; by = y + dy * (th * 0.5 + 26 * s) - th / 2
+            pop = 0.88 + 0.12 * eout((t - ti) / 0.4)
+            cr.save(); cr.translate(bx + tw / 2, by + th / 2); cr.scale(pop, pop); cr.translate(-tw / 2, -th / 2)
+            cr.set_source_rgba(*rgb((0x5A, 0x58, 0x54), a)); cr.rectangle(-2 * s, -2 * s, tw + 4 * s, th + 4 * s); cr.fill()
+            cr.set_source_surface(_img_surface(e['thumb'], tw, th), 0, 0); cr.paint_with_alpha(a)
+            cr.restore()
+            ly = by - 20 * s if dy < 0 else by + th + 22 * s   # 썸네일이 점 위에 있으면 이름도 위에(점을 가리지 않게)
+            label(cr, f"No.{e['no']}  {e['name']}", bx + tw / 2, ly, 22 * s, INK, a, 'mm')
+        if t > TN + 0.6:   # 다음 편 도시: 맥박 링 + 예고 카드
+            a = fade(t, TN + 0.6, 0.4); x, y = npt or (W / 2, H * 0.80)
+            r = 12 * s + 22 * s * ((t - TN) % 1.2) / 1.2
+            if npt:
+                cr.arc(x, y, r, 0, 2 * math.pi); cr.set_source_rgba(*rgb(BRASS, a * (1 - ((t - TN) % 1.2) / 1.2))); cr.set_line_width(3 * s); cr.stroke()
+                dot(cr, x, y, 10 * s, BRASS, a)
+            dx, dy = nxt.get('off', (0, 1)) if npt else (0, 0); cw, ch = int(300 * s), int(130 * s)
+            bx = x + dx * (cw * 0.5 + 16 * s) - cw / 2; by = y + dy * (ch * 0.5 + 24 * s) - ch / 2
+            cr.set_source_rgba(*rgb((0x14, 0x14, 0x16), a * 0.95)); cr.rectangle(bx, by, cw, ch); cr.fill()
+            cr.set_source_rgba(*rgb(BRASS, a)); cr.set_line_width(3 * s); cr.rectangle(bx, by, cw, ch); cr.stroke()
+            put_text(cr, f"No.{nxt['no']} · 다음 편", bx + cw / 2, by + 34 * s, 'sb', 22 * s, BRASS, a, 'mm')
+            put_text(cr, nxt['name'], bx + cw / 2, by + 74 * s, 'xb', 40 * s, INK, a, 'mm')
+            put_text(cr, nxt.get('country', ''), bx + cw / 2, by + 108 * s, 'sb', 20 * s, FAINT, a, 'mm')
+        yield to_bytes(surf, W, H)
+
 # ---------- '지금 여기' 미니맵(본편 오른쪽 위에 계속 떠 있는 지도). 지나온 곳 = 회색 점, 지금 = 황동 점
 def minimap_png(path, geo, bounds, stops, cur, w=400, h=262, layers=()):
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h); cr = cairo.Context(surf)
@@ -467,6 +537,6 @@ def minimap_png(path, geo, bounds, stops, cur, w=400, h=262, layers=()):
     cr.set_source_rgba(*rgb((0x5A, 0x58, 0x54))); cr.set_line_width(2); cr.rectangle(1, 1, w - 2, h - 2); cr.stroke()
     a = np.ndarray((h, w, 4), np.uint8, surf.get_data()); Image.fromarray(np.ascontiguousarray(a[..., [2, 1, 0]])).save(path)
 
-ANIMS = dict(recap=anim_recap, overlay=anim_overlay, numbers=anim_numbers, map=anim_map, route=anim_route, flight=anim_flight, card=anim_card, stack=anim_stack)
+ANIMS = dict(series=anim_series, recap=anim_recap, overlay=anim_overlay, numbers=anim_numbers, map=anim_map, route=anim_route, flight=anim_flight, card=anim_card, stack=anim_stack)
 def frames(name, W, H, D, cues, opts, geo, short=False):
     return ANIMS[name](W, H, D, cues, opts, geo, short)
