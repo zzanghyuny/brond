@@ -58,6 +58,8 @@ RTMS_MONTHS = 12        # 시세에 쓰는 최근 개월 수
 FEW_DEALS = 3           # 이보다 적으면 '거래 적음'
 TOP_N = 10
 EXTRA_N = 5
+DEEP_N = 5
+TOP_MIN_APSL_PCT = 50.0  # 최저가가 감정가의 50% 미만이면 순위에서 빼고 '많이 유찰된 물건'으로(Paul 2026.11.29)
 REFRESH_MONTHS = 2      # 캐시가 있어도 다시 받는 최근 개월 수
 
 
@@ -504,7 +506,7 @@ def build(key: str, anchor: dt.date, out: Path) -> dict:
             "apsl_won": int(apsl), "lowest_won": int(low),
             "apsl_txt": won_txt(apsl), "lowest_txt": won_txt(low),
             "lowest_to_apsl_pct": round(low / apsl * 100, 1),
-            "fail_count": int(num(it.get("usbdNft")) or 0),
+            "fail_count": int(num(it.get("usbdNft")) or 0),  # 이번 공고 안의 유찰 횟수(이전 공고 회차는 포함 안 됨)
             "bid_start": it.get("cltrBidBgngDt"), "bid_end": it.get("cltrBidEndDt"),
             "pvct": it.get("pvctTrgtYn"), "handover": it.get("evcRsbyTrgtCont"),
             "thumb": it.get("thnlImgUrlAdr"),
@@ -541,11 +543,18 @@ def build(key: str, anchor: dt.date, out: Path) -> dict:
 def rerank(d: dict, state: "MarketState") -> None:
     """시세가 붙은 결과로 TOP·별도 목록·매칭 건수를 다시 계산한다(build와 --enrich가 같이 쓴다)."""
     items = d["all"]
-    with_mkt = sorted([r for r in items if r["market"]],
+    ok = [r for r in items if r["lowest_to_apsl_pct"] >= TOP_MIN_APSL_PCT]
+    with_mkt = sorted([r for r in ok if r["market"]],
                       key=lambda r: (r["market"]["lowest_to_market_pct"], -r["fail_count"]))
     d["top"] = with_mkt[:TOP_N]
-    d["no_market_failed2plus"] = sorted([r for r in items if not r["market"] and r["fail_count"] >= 2],
+    d["no_market_failed2plus"] = sorted([r for r in ok if not r["market"] and r["fail_count"] >= 2],
                                         key=lambda r: r["lowest_to_apsl_pct"])[:EXTRA_N]
+    # 감정가의 50% 미만: 낙찰자가 떠안는 부담(임차인 보증금 등)이 있을 가능성이 커 순위에 넣지 않는다. 글에는 가격만.
+    deep = sorted([r for r in items if r["lowest_to_apsl_pct"] < TOP_MIN_APSL_PCT],
+                  key=lambda r: (r["lowest_to_apsl_pct"], -r["fail_count"]))
+    d["deep_discount"] = deep[:DEEP_N]
+    d["counts"]["deep_discount_total"] = len(deep)
+    d["rules"] = {"top_min_lowest_to_apsl_pct": TOP_MIN_APSL_PCT, "top_n": TOP_N}
     n = len(with_mkt)
     d["counts"]["market_matched"] = n
     d["counts"]["match_rate_pct"] = round(n / len(items) * 100, 1) if items else None
