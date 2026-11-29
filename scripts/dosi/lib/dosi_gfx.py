@@ -213,7 +213,8 @@ def anim_overlay(W, H, D, cues, o, geo, short=False):
         cr.set_source_rgba(*rgb(INK, 0.9 * a_s)); path_km(cr, seoul, sc, pj, at); cr.fill()
         x, y = pj(*at); label(cr, o.get('seoul_label', '서울 605㎢'), x + 18 * s, y - 24 * s, 28 * s, INK, a_s, 'lm')
         if comp:
-            kx, ky = pj(comp_at[0] - 1.8, comp_at[1] + 1.6); label(cr, o.get('compare_label', ''), kx, ky, 28 * s, INK, a_k, 'mm')
+            kx, ky = pj(*o['compare_label_at']) if o.get('compare_label_at') else pj(comp_at[0] - 1.8, comp_at[1] + 1.6)   # 작은 비교 영역은 이름표 자리를 직접 준다
+            label(cr, o.get('compare_label', ''), kx, ky, 28 * s, INK, a_k, 'mm')
         label(cr, o.get('city_label', ''), *pj(*(o.get('city_label_at') or (b[2] - 0.8, b[3] - 0.2))), 30 * s, BRASS, a_c, 'rm')
         if short: side_text(cr, o.get('side'), t, cues, W / 2, H * 0.66, s, True)
         else: side_text(cr, o.get('side'), t, cues, W * 0.66, H * 0.22, s)
@@ -255,9 +256,16 @@ def anim_map(W, H, D, cues, o, geo, short=False):
     pj = Proj.fit(o['bounds'], rect, pad=0.04); P = geo['places']
     def ll(k): return (P[k]['lon'], P[k]['lat']) if isinstance(k, str) else k
     land = land_frame(pj, W, H)
+    ras = None
+    if o.get('raster'):   # 지형 음영 등 배경 그림: (png 경로, (서, 남, 동, 북), 불투명도) — 경위도 직사각형 그대로 펴서 깐다
+        rp, (rx0, ry0, rx1, ry1), ra = o['raster']; img = cairo.ImageSurface.create_from_png(rp)
+        ax0, ay0 = pj(rx0, ry1); ax1, ay1 = pj(rx1, ry0); ras = (img, ax0, ay0, (ax1 - ax0) / img.get_width(), (ay1 - ay0) / img.get_height(), ra)
     for fi in range(int(round(D * FPS))):
         t = fi / FPS; surf, cr = new_frame(W, H)
         cr.set_source_rgba(*rgb(LAND)); path_geom(cr, land, pj); cr.fill()
+        if ras:
+            img, ax0, ay0, sx, sy, ra = ras; cr.save(); cr.translate(ax0, ay0); cr.scale(sx, sy); cr.set_source_surface(img, 0, 0)
+            cr.get_source().set_filter(cairo.FILTER_GOOD); cr.paint_with_alpha(ra * fade(t, 0.0, 0.5)); cr.restore()
         for L in o.get('layers', []):
             g = shape(geo[L['g']]); a = fade(t, cue(cues, L.get('at', 0)) + L.get('d', 0.0), 0.45) * L.get('alpha', 1.0)
             if L.get('until') is not None: a *= 1 - 0.65 * fade(t, cue(cues, L['until']), 0.4)

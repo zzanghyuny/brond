@@ -300,3 +300,68 @@ CITIES.update({
     ],
  ),
 })
+
+# ───────── 카트만두 (2026.11.30, 같은 10장 구성 · 네팔 표기)
+PK = '/home/claude/media/photos_ktm/'
+CITIES.update({
+ 'kathmandu': dict(
+    label='도시이야기 No.006 · 네팔 카트만두', px='/home/claude/media/pexels_ktm/', ge='/home/claude/media/gearth_ktm/',
+    site=IMG + 'kathmandu-city-structure/',
+    cover=dict(photo=('px', '34099272', 40), cx=0.5, kicker='도시이야기 No.006 · 네팔', title='카트만두는 왜\n호수 바닥에 섰을까',
+               sub='연꽃 언덕부터 다시 선 탑까지, 10장으로 봐요', credit='사진: Pexels'),
+    numbers=dict(title='숫자로 보는 카트만두', photo=('px', '34509771', 8), rows=[
+        ('1,400m', '평균 해발 고도 · 둘레 산은 2,000m 넘게', False),
+        ('934㎢', '분지 3개 군 넓이 · 서울의 약 1.5배 · 약 300만 명(2021)', False),
+        ('8만 1천 명', '한국에 사는 네팔 사람(2025년 3월)', True)],
+        src='출처: 위키백과(Kathmandu·Kathmandu Valley) · 법무부 체류외국인 통계(2025.3) · Copernicus DEM', credit='사진: Pexels'),
+    reasons=[
+        dict(no=1, title='산이 두른 옛 호수 바닥', img=('ge', 'g3_valley3d.jpg'), h=600,
+             body='이 분지는 수만 년 전까지 호수였어요. 물이 빠진 바닥은 평평하고 흙이 기름졌죠.\n해발 1,400m 바닥을 2,000m 넘는 산들이 빙 둘러싸고 있어요.',
+             credit='위성·3D 화면: Google Earth'),
+        dict(no=2, title='인도와 티베트 사이 길목', img=('px', '34093834', 8), h=600,
+             body='인도와 티베트를 오가던 교역로가 이 분지를 지났어요.\n더르바르 광장 옆 아산 시장이 바로 그 옛 교역로 위에 있어요.',
+             credit='사진: Pexels'),
+        dict(no=3, title='무너지고 다시 선 탑',
+             pair=[(('img', PK + 'cm/c00.jpg'), '2015년 4월 25일', '규모 7.8 지진에 무너진 다라하라', 0.5),
+                   (('img', PK + 'cm/c04.jpg'), '2021년 4월 24일', '6년 만에 다시 문을 연 탑', 0.5)],
+             body='1934년과 2015년 큰 지진에 무너져도, 카트만두는 같은 자리에 탑을 다시 세웠어요.',
+             credit='사진: Ameet Ranjit Photography · Ganesh Paudel(CC BY-SA 4.0) · Wikimedia Commons'),
+    ],
+    features=[
+        dict(kicker='희한한 집', title='안마당을 둘러싼 벽돌집',
+             grid=[(('img', PK + 'px/p_11531694.jpg'), '나무 창틀을 단 벽돌집', 0.5), (('img', PK + 'px/p_5954902.jpg'), '집 앞에 모인 이웃들', 0.5),
+                   (('img', PK + 'px/p_11472687.jpg'), '광장에서 곡식 말리기', 0.5)],
+             body='이 분지에 오래 살아온 네와르 사람들의 마을은 벽돌집이 안마당을 둘러싸고 다닥다닥 붙어 있어요. 박타푸르에선 지금도 광장에 곡식을 널어 말려요.',
+             src='출처: 위키백과(Bhaktapur·Kathmandu)', credit='사진: Pexels'),
+        dict(kicker='희한한 동네', title='큰 탑 둘레에 선 마을', photo=('img', PK + 'px/p_11785267.jpg'), cy=0.5, h=640,
+             tag='보우더나트',
+             body='1959년 티베트에서 넘어온 난민들이 이 큰 탑 둘레에 자리 잡았어요.\n지금은 탑 주변에 티베트 불교 사원이 50곳 넘게 모여 있어요.',
+             src='출처: 위키백과(Boudhanath)', credit='사진: Pexels'),
+    ],
+    three=dict(kicker='사람들이 사는 곳의 이동', title='벽돌집 마을에서 산자락까지', rows=[
+        (('img', PK + 'px/p_11531694.jpg'), 0.5, '15세기 무렵  세 왕도의 벽돌집', '박타푸르·카트만두·파탄'),
+        (('img', PK + 'cm/c07.jpg'), 0.5, '1846~1951  라나 가문의 궁전', '싱하 더르바르 · 방 1,700개'),
+        (('ge', 'g11_edge3d.jpg'), 0.5, '1977년~  링로드 밖으로', '논밭이 콘크리트 동네로, 이제 산자락까지')],
+        foot='카트만두군 인구 1981년 42만 명 → 2021년 204만 명',
+        src='출처: 위키백과(Kathmandu Valley·Singha Durbar·Ring Road) · citypopulation.de',
+        credit='사진: Pexels · Dirgha Man Chitrakar(1915, Public domain) · Google Earth'),
+    scenes=dict(title='꼭 보는 장면 4곳', items=[(('px', '39199841', 4), '스와얌부나트 · 몽키 템플', 0.5), (('px', '39203965', 6), '카트만두 더르바르 광장', 0.5),
+                                              (('px', '36307419', 20), '박타푸르 냐타폴라 사원', 0.5), (('px', '36508931', 4), '보우더나트', 0.5)],
+                credit='사진: Pexels'),
+    end=dict(photo=('px', '38004811', 8), yt='「카트만두는 왜 호수 바닥에 세워졌을까 — 산에 둘러싸인 분지 도시 이야기」',
+             where='유튜브·네이버 클립 브동산 채널, 약 5분 본편', cta='본편 영상으로 보기',
+             src='출처: 위키백과 · USGS · Copernicus DEM · citypopulation.de · 법무부 통계 외 (본편 설명란에 전체 목록)'),
+    caption=['네팔의 수도 카트만두는 왜 옛 호수 바닥에 섰을까요?',
+             '산이 두른 분지, 안마당을 둘러싼 벽돌집, 탑 둘레에 선 난민 마을, 두 번 무너지고 다시 선 탑까지 10장으로 정리했어요.',
+             '자세한 이야기는 약 5분 본편 영상에서 이어져요.'],
+    tags=['카트만두', '네팔', '도시이야기', '히말라야', '카트만두분지', '박타푸르', '보우더나트', '네팔여행', '브동산'],
+    photo_credits=[
+        '01·02·04·09·10: Pexels 무료 영상 정지 화면 (pexels.com/video/34099272, 34509771, 34093834, 39199841, 39203965, 36307419, 36508931, 38004811) · Pexels License',
+        '06·07·08: Pexels 사진 11531694, 5954902, 11472687, 11785267 · Pexels License',
+        '05: Ameet Ranjit Photography, 「The historic Dharahara tower」(2015.4.25) · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Wikimedia Commons',
+        '05: Ganesh Paudel, 「Dharahara new tower」(2025) · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Wikimedia Commons',
+        '08: Dirgha Man Chitrakar, 「Singha Durbar in 1915」 · Public domain · Wikimedia Commons',
+        '03·08: Google Earth',
+    ],
+ ),
+})

@@ -163,7 +163,7 @@ def render_scene(k):
     if s.get('chapter') and shots[0][0] in ('clip', 'ge'): p = f'{OUT}chap_{k}.png'; chapter_img(s['chapter'], p); add_img(p, ',fade=t=in:st=0.2:d=0.6:alpha=1,fade=t=out:st=2.6:d=0.6:alpha=1')
     if s.get('here') is not None and s.get('chapter') and EP.get('stops'):   # '지금 여기' 미니맵: 장소 첫 장면에서 0.3초 뒤 떴다가 3.6초에 사라짐(2026.11.29 Paul)
         hi = s['here']; mp = f'{OUT}mm_{hi}.png'
-        if not os.path.exists(mp): gfx.minimap_png(mp, GEO, EP.get('minimap_far', {}).get(hi, EP['minimap_bounds']), EP['stops'], hi)
+        if not os.path.exists(mp): gfx.minimap_png(mp, GEO, EP.get('minimap_far', {}).get(hi, EP['minimap_bounds']), EP['stops'], hi, layers=EP.get('minimap_outline', ()))
         full = f'{OUT}mmf_{hi}.png'; fi = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fi.alpha_composite(Image.open(mp).convert('RGBA'), (MM_X, MM_Y)); fi.save(full)
         add_img(full, ',fade=t=in:st=0.3:d=0.4:alpha=1,fade=t=out:st=3.6:d=0.5:alpha=1')
     if s.get('caption'):

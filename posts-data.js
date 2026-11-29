@@ -23,6 +23,16 @@
 
 const POSTS = [
   {
+    id: "kathmandu-city-structure",
+    category: "city",
+    tag: "도시이야기 No.006",
+    title: "카트만두는 왜 호수 바닥에 세워졌을까 — 산에 둘러싸인 분지 도시 이야기",
+    date: "2026-11-30",
+    dateLabel: "2026. 11. 30",
+    url: "posts/kathmandu-city-structure.html", thumb: "posts/images/kathmandu-city-structure/thumb.jpg",
+    preview: `<p>네팔의 수도 카트만두는 해발 1,400m, 산에 둘러싸인 옛 호수 바닥에 선 도시다. 스와얌부나트에서 더르바르 광장, 박타푸르, 라나 궁전, 타멜, 링로드 밖 새 동네, 두 번 무너지고 다시 선 다라하라까지 커 온 순서대로 정리했다.</p>`
+  },
+  {
     id: "baku-city-structure",
     category: "city",
     tag: "도시이야기 No.005",
