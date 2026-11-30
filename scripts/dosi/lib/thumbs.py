@@ -47,27 +47,32 @@ d.text((L, 560), a, font=f, fill=SOFT, anchor='lm'); d.text((L + wa, 560), c['ac
 d.rectangle((14, 684, 130, 708), fill=(0, 0, 0)); d.text((22, 696), '영상 Pexels', font=F(M, 18), fill=(230, 230, 230), anchor='lm')
 im.convert('RGB').save(O + f"{N['LONG']}-thumbnail.jpg", quality=92); im.convert('RGB').save(O + f"{N['LONG']}-thumbnail.png")
 
-# 2·3) 쇼츠 1080×1920
+# 2·3) 쇼츠 1080×1920 — 2026.11.30 Paul 확정 배치(v2): 폰 앱 쇼츠 목록은 아래 1/4을 제목·조회수가 덮고 PC 목록은 위아래를 잘라 내므로
+#   제목(크게)·사진·황동 숫자를 위 200~1600 안에 모으고 맨 아래 1/4은 비워 둔다.
+PH_Y, PH_H = 660, 640
 for which in ('S1', 'S2'):
     c = T[which]; t1, t2 = EP['shorts'][which]
-    cv = Image.new('RGB', (1080, 1920), BG); d = ImageDraw.Draw(cv); wordmark(d, 540, 130, 48, 'm')
-    if EP.get('country'): d.text((540, 205), f"{EP['country']} · {EP['city']}", font=F(B, 40), fill=SOFT, anchor='mm')
-    d.text((540, 300), t1, font=fit_font(d, t1, XB, 92, 1000), fill=CREAM, anchor='mm')
-    d.text((540, 410), t2, font=fit_font(d, t2, XB, 92, 1000), fill=CREAM, anchor='mm')
+    cv = Image.new('RGB', (1080, 1920), BG); d = ImageDraw.Draw(cv); wordmark(d, 540, 200, 44, 'm')
+    if EP.get('country'): d.text((540, 300), f"{EP['country']} · {EP['city']}", font=F(B, 46), fill=BRASS, anchor='mm')
+    ft = min(fit_font(d, t1, XB, 124, 1010).size, fit_font(d, t2, XB, 124, 1010).size)
+    d.text((540, 425), t1, font=F(XB, ft), fill=CREAM, anchor='mm')
+    d.text((540, 565), t2, font=F(XB, ft), fill=CREAM, anchor='mm')
     if c['kind'] == 'overlay':
-        Wm = Hm = 1080; surf, cr = G.new_frame(Wm, Hm); city = shape(GEO[c['city']]); pj = G.Proj.fit(city.bounds, (0, 0, Wm, Hm), pad=0.06)
+        Wm, Hm = 1080, PH_H; surf, cr = G.new_frame(Wm, Hm); city = shape(GEO[c['city']]); pj = G.Proj.fit(city.bounds, (0, 0, Wm, Hm), pad=0.06)
         cr.set_source_rgba(*G.rgb(G.LAND)); G.path_geom(cr, G.land_frame(pj, Wm, Hm), pj); cr.fill()
         G.stroke_geom(cr, city, pj, G.BRASS, 1.0, 4.0, fill_alpha=0.18)
         se = shape(GEO['seoul']); at = c['seoul_at']
         cr.set_source_rgba(*G.rgb(G.INK, 0.95)); G.path_km(cr, se, (se.centroid.x, se.centroid.y), pj, at); cr.fill()
         x, y = pj(*at); G.label(cr, '서울', x + 22, y - 30, 40, G.INK, 1.0, 'lm'); G.label(cr, c.get('city_label', EP['city']), *pj(*(c.get('city_label_at') or (city.bounds[2] - 1.0, city.bounds[3] - 0.3))), 44, G.BRASS, 1.0, 'rm')
-        cv.paste(Image.frombytes('RGB', (Wm, Hm), G.to_bytes(surf, Wm, Hm)), (0, 500))
+        cv.paste(Image.frombytes('RGB', (Wm, Hm), G.to_bytes(surf, Wm, Hm)), (0, PH_Y)); d = ImageDraw.Draw(cv)
     else:
         src = Image.open(c['img']).convert('RGB') if c.get('img') else frame(c['clip'], c['t'])   # img: 정지 사진(출처는 credit)
-        cv.paste(ImageEnhance.Color(crop(src, 1080, 1000, c.get('cx', 0.5), c.get('cy', 0.5))).enhance(1.1), (0, 500))
-        d.text((1050, 1480), c.get('credit', '영상 Pexels'), font=F(M, 22), fill=(230, 230, 230), anchor='rm')
-    d.text((540, 1640), c['big'], font=fit_font(d, c['big'], XB, 170, 1000), fill=BRASS, anchor='mm')
-    d.text((540, 1775), c['small'], font=F(M, 38), fill=FAINT, anchor='mm')
+        ph = crop(src, 1080, PH_H, c.get('cx', 0.5), c.get('cy', 0.5))
+        ph = ImageEnhance.Brightness(ImageEnhance.Contrast(ImageEnhance.Color(ph).enhance(1.15)).enhance(1.08)).enhance(1.06)
+        cv.paste(ph, (0, PH_Y)); d = ImageDraw.Draw(cv)
+        d.text((1050, PH_Y + PH_H - 22), c.get('credit', '영상 Pexels'), font=F(M, 22), fill=(230, 230, 230), anchor='rd', stroke_width=2, stroke_fill=(0, 0, 0))
+    d.text((540, 1430), c['big'], font=fit_font(d, c['big'], XB, 210, 1000), fill=BRASS, anchor='mm')
+    d.text((540, 1590), c['small'], font=F(B, 44), fill=SOFT, anchor='mm')
     cv.save(O + f"{N[which]}-thumbnail.jpg", quality=92); cv.save(O + f"{N[which]}-thumbnail.png")
 
 a = Image.open(O + f"{N['LONG']}-thumbnail.jpg").resize((960, 540))

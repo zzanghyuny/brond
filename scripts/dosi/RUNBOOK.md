@@ -63,7 +63,7 @@ python3 preview_gfx.py ../epN-<city> LONG          # 그래픽 마지막 프레�
 python3 render_long.py ../epN-<city> check 0:4 5:8 # 장면 몇 개 미리 렌더해 프레임 확인
 python3 render_long.py ../epN-<city> render        # 본편(A안)
 python3 render_shorts.py ../epN-<city> S1; python3 render_shorts.py ../epN-<city> S2   # 쇼츠(B안)
-python3 thumbs.py ../epN-<city>                    # 썸네일 3장
+python3 thumbs.py ../epN-<city>                    # 썸네일 3장 (쇼츠 썸네일은 2026.11.30 Paul 확정 배치: 제목·사진·황동 숫자를 위 200~1600px 안에, 맨 아래 1/4은 비움 — 폰 앱은 아래를 제목·조회수가 덮고 PC는 위아래를 잘라 낸다)
 python3 make_meta.py ../epN-<city>                 # 제목·설명(챕터·출처)·태그, credits_log.csv
 python3 ../epN-<city>/make_posts.py                # 사이트 글 + 네이버용 HTML + 이미지
 ```
