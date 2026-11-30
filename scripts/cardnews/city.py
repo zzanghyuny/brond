@@ -179,13 +179,17 @@ def card_end(cfg, P, page, n):
     c = cfg['end']
     im, d = new()
     chrome(im, d, page, n, cfg['label'], credit=c.get('credit', '사진: Pexels'))
-    y = head(d, '다음 행동 하나', '이 도시 이야기,\n본편에서 이어져요')
-    im.paste(fit(src_image(cfg, P, c['photo'], 'end'), W - 2 * M, 420), (M, y + 24))
+    kick, ttl = c.get('head', ('다음 행동 하나', '이 도시 이야기,\n본편에서 이어져요'))
+    y = head(d, kick, ttl)
+    if c.get('q'):   # 세계 도시 이야기(2026.12~): 마지막 장에 '우리 동네' 질문 한 줄
+        y = text(d, (M, y + 16), c['q'], font('m', 32), C['ink_soft'], maxw=W - 2 * M, lh=1.45)
+    ph = c.get('ph', 420)
+    im.paste(fit(src_image(cfg, P, c['photo'], 'end'), W - 2 * M, ph), (M, y + 24))
     d = ImageDraw.Draw(im)
-    cx, cy = W // 2, y + 24 + 210
+    cx, cy = W // 2, y + 24 + ph // 2
     d.ellipse((cx - 56, cy - 56, cx + 56, cy + 56), fill=C['paper'], outline=C['ink'], width=3)
     d.polygon([(cx - 18, cy - 28), (cx - 18, cy + 28), (cx + 30, cy)], fill=C['ink'])
-    y += 24 + 420 + 34
+    y += 24 + ph + 34
     y = text(d, (M, y), c['yt'], font('b', 34), C['ink'], maxw=W - 2 * M, lh=1.4)
     y = text(d, (M, y + 6), c['where'], font('m', 30), C['ink_soft'], maxw=W - 2 * M)
     y += 22
@@ -204,20 +208,22 @@ def build(key):
     for f in os.listdir(P):
         if f.endswith('.png'):
             os.remove(os.path.join(P, f))
-    n = 2 + len(cfg['reasons']) + len(cfg['features']) + 3
+    skip = set(cfg.get('skip', []))   # 세계 도시 이야기(2026.12~ 8장): three·scenes를 빼고 이유 3 + 도시의 비밀 2
+    n = 2 + len(cfg['reasons']) + len(cfg['features']) + 1 + (0 if 'three' in skip else 1) + (0 if 'scenes' in skip else 1)
     cards = [card_cover(cfg, P, n), card_numbers(cfg, P, 2, n)]
     pg = 3
     for r in cfg['reasons']:
         cards.append(card_reason(cfg, P, r, pg, n)); pg += 1
     for i, f in enumerate(cfg['features']):
         cards.append(card_feature(cfg, P, f, pg, n, f'f{i}')); pg += 1
-    cards += [card_three(cfg, P, pg, n), card_scenes(cfg, P, pg + 1, n), card_end(cfg, P, pg + 2, n)]
+    if 'three' not in skip: cards.append(card_three(cfg, P, pg, n)); pg += 1
+    if 'scenes' not in skip: cards.append(card_scenes(cfg, P, pg, n)); pg += 1
+    cards.append(card_end(cfg, P, pg, n))
     for i, im in enumerate(cards, 1):
         im.save(f'{P}/{i:02d}.png', optimize=True)
     cap = '\n'.join(cfg['caption']) + '\n\n' + ' '.join('#' + t for t in cfg['tags']) + (
         f'\n\n[올릴 때 메모]\n- 네이버 클립: 이미지 게시물로 01~{n:02d} 순서대로, \'정보 스티커 → 블로그\'로 이 도시 네이버 글을 붙여 주세요.\n'
         '- 유튜브: 이미지 게시물(여러 장)로 같은 순서, 본문 첫 줄에 본편 영상 링크.\n'
-        '- 첫 묶음이라 올린 뒤 잘림이 있는지 알려 주세요(문제 있으면 9:16판을 함께 만들어요).\n'
         '- 게시물 본문 끝에 아래 [사진 출처]를 그대로 붙여 주세요(CC 라이선스 표기).\n\n[사진 출처]\n' + '\n'.join(cfg['photo_credits']) + '\n')
     open(f'{P}/카드뉴스-캡션.txt', 'w', encoding='utf-8').write(cap)
     return P

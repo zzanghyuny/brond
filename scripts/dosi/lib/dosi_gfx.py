@@ -423,6 +423,8 @@ def anim_recap(W, H, D, cues, o, geo, short=False):
             bx = lc.bounds; x0, y1 = pj(bx[0], bx[1]); x1, y0 = pj(bx[2], bx[3])
             cr.set_source_rgba(*rgb((0x17, 0x1D, 0x25))); cr.rectangle(x0, y0, x1 - x0, y1 - y0); cr.fill()
             cr.set_source_rgba(*rgb(LC)); path_geom(cr, lc, pj); cr.fill()
+        for L in o.get('layers', []):   # 내륙 도시: 시가지·호수 윤곽(라스베이거스 편, 2026.12)
+            stroke_geom(cr, shape(geo[L['g']]), pj, L.get('color', 'soft'), L.get('alpha', 0.6) * fade(t, 0.0, 0.4), L.get('width', 1.2) * s, L.get('fill', 0.0))
         p = c01((t - T0) / SPAN) * (n - 1)
         seen = {}
         for i in range(n - 1):

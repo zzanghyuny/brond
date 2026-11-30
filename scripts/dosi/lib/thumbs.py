@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """도시이야기 썸네일 3장: 본편 1280×720 + 쇼츠 1080×1920 ×2. 사용: python3 thumbs.py <에피소드 폴더>
 규칙: 구글 어스 화면 금지, 건물 하나를 크게 잡은 사진 금지, 그라데이션 금지(단색 띠), 황동 숫자는 하나.
-설정: script.EP['thumbs'] = {LONG: {clip, t, lines[3], sub, accent}, S1/S2: {kind: 'photo'|'overlay', clip, t, big, small, cx, cy}}
+설정: script.EP['thumbs'] = {LONG(+LONG_B·LONG_C): {clip, t | img, credit, lines[3], sub, accent}, S1/S2(/S3): {kind: 'photo'|'overlay', clip, t | img, big, small, cx, cy}}
 """
 import os, sys, json, subprocess, importlib.util
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
@@ -33,24 +33,31 @@ def fit_font(d, text, path, size, maxw):
     return F(path, size)
 N = EP['names']
 
-# 1) 본편 1280×720: 사진 왼쪽 + 오른쪽 단색 띠
-c = T['LONG']; im = crop(frame(c['clip'], c['t']), 1280, 720, c.get('cx', 0.3), c.get('cy', 0.5))
-im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.08)).enhance(1.05)
-X = 610; band = Image.new('RGBA', (1280, 720), (0, 0, 0, 0)); ImageDraw.Draw(band).rectangle((X, 0, 1280, 720), fill=BG + (238,))
-im = Image.alpha_composite(im.convert('RGBA'), band); d = ImageDraw.Draw(im); L = X + 50
-wordmark(d, L, 70, 34); d.text((L, 150), f"도시이야기 {EP['no']}", font=F(M, 30), fill=FAINT, anchor='lm')
-if EP.get('country'):   # 나라 이름(2026.11.29 Paul: 도시 이름만으론 어느 나라인지 모른다)
-    tw = d.textlength(f"도시이야기 {EP['no']}", font=F(M, 30)); d.text((L + tw + 24, 150), f"{EP['country']} · {EP['city']}", font=F(B, 30), fill=BRASS, anchor='lm')
-for k, ln in enumerate(c['lines']): d.text((L - 4, 250 + k * 100), ln, font=fit_font(d, ln, XB, 84, 1280 - L - 30), fill=CREAM, anchor='lm')
-f = F(B, 40); a = c['sub']; wa = d.textlength(a, font=f)
-d.text((L, 560), a, font=f, fill=SOFT, anchor='lm'); d.text((L + wa, 560), c['accent'], font=F(XB, 40), fill=BRASS, anchor='lm')
-d.rectangle((14, 684, 130, 708), fill=(0, 0, 0)); d.text((22, 696), '영상 Pexels', font=F(M, 18), fill=(230, 230, 230), anchor='lm')
-im.convert('RGB').save(O + f"{N['LONG']}-thumbnail.jpg", quality=92); im.convert('RGB').save(O + f"{N['LONG']}-thumbnail.png")
+# 1) 본편 1280×720: 사진 왼쪽 + 오른쪽 단색 띠. 세계 도시 이야기(2026.12~)는 3안(LONG·LONG_B·LONG_C → -thumbnail.jpg / -thumbnail-B / -thumbnail-C)
+LABEL = f"세계 도시 이야기 No.{EP['no']:03d}" if EP.get('series_id') else f"도시이야기 {EP['no']}"
+LONGS = [k for k in ('LONG', 'LONG_B', 'LONG_C') if k in T]
+for key in LONGS:
+    c = T[key]; suf = '' if key == 'LONG' else '-' + key[-1]
+    src = Image.open(c['img']).convert('RGB') if c.get('img') else frame(c['clip'], c['t'])
+    im = crop(src, 1280, 720, c.get('cx', 0.3), c.get('cy', 0.5))
+    im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.08)).enhance(1.05)
+    X = 610; band = Image.new('RGBA', (1280, 720), (0, 0, 0, 0)); ImageDraw.Draw(band).rectangle((X, 0, 1280, 720), fill=BG + (238,))
+    im = Image.alpha_composite(im.convert('RGBA'), band); d = ImageDraw.Draw(im); L = X + 50
+    wordmark(d, L, 70, 34); d.text((L, 150), LABEL, font=F(M, 30), fill=FAINT, anchor='lm')
+    if EP.get('country'):   # 나라 이름(2026.11.29 Paul: 도시 이름만으론 어느 나라인지 모른다)
+        tw = d.textlength(LABEL, font=F(M, 30)); d.text((L + tw + 24, 150), f"{EP['country']} · {EP['city']}", font=fit_font(d, f"{EP['country']} · {EP['city']}", B, 30, 1280 - L - tw - 40), fill=BRASS, anchor='lm')
+    for k, ln in enumerate(c['lines']): d.text((L - 4, 250 + k * 100), ln, font=fit_font(d, ln, XB, 84, 1280 - L - 30), fill=CREAM, anchor='lm')
+    f = F(B, 40); a = c['sub']; wa = d.textlength(a, font=f)
+    d.text((L, 560), a, font=f, fill=SOFT, anchor='lm'); d.text((L + wa, 560), c['accent'], font=F(XB, 40), fill=BRASS, anchor='lm')
+    cred = c.get('credit', '영상 Pexels'); fw = d.textlength(cred, font=F(M, 18))
+    d.rectangle((14, 684, 30 + fw, 708), fill=(0, 0, 0)); d.text((22, 696), cred, font=F(M, 18), fill=(230, 230, 230), anchor='lm')
+    im.convert('RGB').save(O + f"{N['LONG']}-thumbnail{suf}.jpg", quality=92); im.convert('RGB').save(O + f"{N['LONG']}-thumbnail{suf}.png")
 
 # 2·3) 쇼츠 1080×1920 — 2026.11.30 Paul 확정 배치(v2): 폰 앱 쇼츠 목록은 아래 1/4을 제목·조회수가 덮고 PC 목록은 위아래를 잘라 내므로
 #   제목(크게)·사진·황동 숫자를 위 200~1600 안에 모으고 맨 아래 1/4은 비워 둔다.
 PH_Y, PH_H = 660, 640
-for which in ('S1', 'S2'):
+SHORTS = [k for k in ('S1', 'S2', 'S3') if k in EP['shorts']]
+for which in SHORTS:
     c = T[which]; t1, t2 = EP['shorts'][which]
     cv = Image.new('RGB', (1080, 1920), BG); d = ImageDraw.Draw(cv); wordmark(d, 540, 200, 44, 'm')
     if EP.get('country'): d.text((540, 300), f"{EP['country']} · {EP['city']}", font=F(B, 46), fill=BRASS, anchor='mm')
@@ -75,7 +82,10 @@ for which in ('S1', 'S2'):
     d.text((540, 1590), c['small'], font=F(B, 44), fill=SOFT, anchor='mm')
     cv.save(O + f"{N[which]}-thumbnail.jpg", quality=92); cv.save(O + f"{N[which]}-thumbnail.png")
 
-a = Image.open(O + f"{N['LONG']}-thumbnail.jpg").resize((960, 540))
-b = Image.open(O + f"{N['S1']}-thumbnail.jpg").resize((304, 540)); c2 = Image.open(O + f"{N['S2']}-thumbnail.jpg").resize((304, 540))
-s = Image.new('RGB', (960 + 304 * 2 + 20, 540), 'white'); s.paste(a, (0, 0)); s.paste(b, (970, 0)); s.paste(c2, (970 + 314, 0)); s.save(O + 'thumbs_prev.jpg', quality=85)
+ims = [Image.open(O + f"{N['LONG']}-thumbnail{'' if k == 'LONG' else '-' + k[-1]}.jpg").resize((640, 360)) for k in LONGS]
+sh = [Image.open(O + f"{N[w]}-thumbnail.jpg").resize((304, 540)) for w in SHORTS]
+s = Image.new('RGB', (max(640 * len(ims), 314 * len(sh)), 360 + 10 + 540), 'white')
+for i, im in enumerate(ims): s.paste(im, (i * 640, 0))
+for i, im in enumerate(sh): s.paste(im, (i * 314, 370))
+s.save(O + 'thumbs_prev.jpg', quality=85)
 print('ok')

@@ -103,7 +103,7 @@ def sub_img(text, hl, size=66):
 def hook_img():
     t1, t2 = EP['shorts'][WHICH]; im = Image.new('RGBA', (W, 420), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rectangle((0, 40, W, 400), fill=(8, 8, 9, 190))
-    d.text((W / 2, 120), f"도시이야기 · {(EP.get('country', '') + ' ') if EP.get('country') else ''}{EP['city']} 편", font=F(PM, 34), fill=(200, 196, 186), anchor='mm')
+    d.text((W / 2, 120), f"{'세계 도시 이야기' if EP.get('series_id') else '도시이야기'} · {(EP.get('country', '') + ' ') if EP.get('country') else ''}{EP['city']} 편", font=F(PM, 34), fill=(200, 196, 186), anchor='mm')
     d.text((W / 2, 215), t1, font=F(PXB, 80), fill=CREAM, anchor='mm'); d.text((W / 2, 320), t2, font=F(PXB, 80), fill=BRASS, anchor='mm')
     return im
 def wordmark(d, x, y, size):
@@ -111,7 +111,7 @@ def wordmark(d, x, y, size):
     d.text((x0, y), '브', font=fb, fill=CREAM, anchor='lm'); d.text((x0 + wb + 1, y), '동산', font=fr, fill=(185, 181, 172), anchor='lm')
 def end_img():
     im = Image.new('RGBA', (W, H), (8, 8, 9, 228)); d = ImageDraw.Draw(im); wordmark(d, W / 2, 700, 96)
-    d.text((W / 2, 820), f"도시이야기 · {(EP.get('country', '') + ' ') if EP.get('country') else ''}{EP['city']} 편", font=F(PB, 44), fill=CREAM, anchor='mm')
+    d.text((W / 2, 820), f"{'세계 도시 이야기' if EP.get('series_id') else '도시이야기'} · {(EP.get('country', '') + ' ') if EP.get('country') else ''}{EP['city']} 편", font=F(PB, 44), fill=CREAM, anchor='mm')
     d.text((W / 2, 890), '본편은 브동산 채널에서 이어져요', font=F(PM, 36), fill=(185, 181, 172), anchor='mm')
     d.text((W / 2, 960), 'brandongsan.com', font=F(PB, 36), fill=BRASS, anchor='mm')
     d.text((W / 2, 1060), '영상 Pexels · 지도 © OpenStreetMap contributors · Natural Earth', font=F(PR, 24), fill=(150, 148, 142), anchor='mm')

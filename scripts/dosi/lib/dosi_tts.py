@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""도시이야기 나레이션(인준). 사용: python3 dosi_tts.py <에피소드 폴더> LONG S1 S2
+"""도시이야기 나레이션(인준). 사용: python3 dosi_tts.py <에피소드 폴더> LONG S1 S2 [S3]
 본편 ko-KR-InJoonNeural +15% -2Hz / 쇼츠 +20% (2026.11.28 Paul: 예전보다 약 1.2배 빠르게).
 에피소드 script.py의 EP에 tts={'LONG': (rate, pitch), ...}를 넣으면 그 값을 쓴다(호치민·충칭·멕시코시티는 예전 속도 -4%·+0%로 만들었다)."""
 import sys, os, json, subprocess, asyncio, ssl, importlib.util
@@ -9,7 +9,7 @@ if os.path.exists(CA):
 import edge_tts, edge_tts.communicate as c
 if os.path.exists(CA): c._SSL_CTX = ssl.create_default_context(cafile=CA)
 VOICE = 'ko-KR-InJoonNeural'
-PARAMS = {'LONG': ('+15%', '-2Hz'), 'S1': ('+20%', '+0Hz'), 'S2': ('+20%', '+0Hz')}
+PARAMS = {'LONG': ('+15%', '-2Hz'), 'S1': ('+20%', '+0Hz'), 'S2': ('+20%', '+0Hz'), 'S3': ('+20%', '+0Hz')}   # S3: 세계 도시 이야기(2026.12~) 쇼츠 3편
 
 def load(ep_dir):
     spec = importlib.util.spec_from_file_location('script', os.path.join(ep_dir, 'script.py')); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m

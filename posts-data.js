@@ -23,6 +23,16 @@
 
 const POSTS = [
   {
+    id: "las-vegas-city-structure",
+    category: "city",
+    tag: "도시이야기 No.007",
+    title: "라스베이거스 스트립은 왜 라스베이거스에 없을까 — 사막 위에 규칙으로 세운 도시",
+    date: "2026-12-01",
+    dateLabel: "2026. 12. 1",
+    url: "posts/las-vegas-city-structure.html", thumb: "posts/images/las-vegas-city-structure/thumb.jpg",
+    preview: `<p>라스베이거스 스트립은 라스베이거스시 밖에 있다. 1905년 철도가 고른 샘, 1931년 댐과 도박, 1950년 시 경계 밖에 따로 만든 타운, 콜로라도강 물의 1.8%, 쓴 물을 돌려보내는 물길, 골짜기 땅의 85%를 가진 연방 정부까지 사막 도시를 만든 규칙을 정리했다.</p>`
+  },
+  {
     id: "kathmandu-city-structure",
     category: "city",
     tag: "도시이야기 No.006",
