@@ -32,7 +32,7 @@ EP = dict(
                   'S3': '땅의 85%가 정부 땅인 도시, 집은 어디에 짓나 | 라스베이거스(미국) · 세계 도시 이야기'},
     px='/home/claude/media/pexels_lv/', geo='/home/claude/brond/scripts/dosi/ep7-las-vegas/geo.json',
     work='/home/claude/work/ep7/', center=(-115.15, 36.17),
-    stops=STOPS, minimap_bounds=MM, minimap_far={1: MMFAR, 3: MMFAR}, minimap_outline=['valley', 'mead', 'lvwash'],
+    stops=STOPS, minimap_bounds=MM, minimap_far={1: MMFAR, 3: MMFAR}, minimap_outline=['valley', 'mead', 'lvwash'], minimap_layers=['lv'], minimap_rivers=['lvwash'],
     names={'LONG': 'las-vegas-dosi-7-youtube', 'S1': 'las-vegas-dosi-7-shorts-strip', 'S2': 'las-vegas-dosi-7-shorts-water', 'S3': 'las-vegas-dosi-7-shorts-land'},
     credits_map='지도  © OpenStreetMap contributors · Natural Earth · Copernicus DEM',
     credits_ge='위성·3D 화면  Google Earth · 영상  Pexels · NASA SVS · 사진  Pexels · Wikimedia Commons · NARA', ge_attrib='Google Earth',
