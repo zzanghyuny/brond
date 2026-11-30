@@ -34,6 +34,16 @@ const POSTS = [
     preview: `<p>라스베이거스 스트립은 라스베이거스시 밖에 있다. 1905년 철도가 고른 샘, 1931년 댐과 도박, 1950년 시 경계 밖에 따로 만든 타운, 콜로라도강 물의 1.8%, 쓴 물을 돌려보내는 물길, 골짜기 땅의 85%를 가진 연방 정부까지 사막 도시를 만든 규칙을 정리했다.</p>`
   },
   {
+    id: "brand-insight-01-why-expensive-sells",
+    category: "brand",
+    tag: "BRAND INSIGHT EP.01",
+    title: "왜 비싸야 더 잘 팔릴까? 명품 브랜드의 프리미엄 가격 전략 분석",
+    date: "2026-12-01",
+    dateLabel: "2026. 12. 1",
+    url: "posts/brand-insight-01-why-expensive-sells.html", thumb: "posts/images/brand-insight-01-why-expensive-sells/thumb.jpg",
+    preview: `<p>샤넬 클래식 맥시 2,033만원, 에르메스 영업이익률 41%. 값이 오르면 덜 팔린다는 법칙을 거스르는 브랜드들의 공통점과, 값부터 올렸다가 넘어진 버버리까지 실적과 연구로 따져 봤다.</p>`
+  },
+  {
     id: "kathmandu-city-structure",
     category: "city",
     tag: "도시이야기 No.006",
