@@ -151,3 +151,9 @@ master 문서는 claude.ai 클라우드 채팅 세션 기준으로 작성돼 일
 - 심볼 = **검정(#111111) 둥근 사각 바탕에 황동(#C8A45C) 나눔고딕 ExtraBold '브'**. 워드마크(굵은 '브'+가는 '동산', 장식 없음)는 그대로 두고, 탭·홈 화면·공유·채널 프로필처럼 작은 자리에만 이 심볼을 쓴다.
 - 파일(저장소 루트): `favicon.ico`(16/32/48), `favicon-32.png`, `favicon-16.png`, `apple-touch-icon.png`(180), `icon-192.png`, `icon-512.png`, `site.webmanifest`, `og-image.png`(1200×630, 검정 바탕 워드마크 + 황동 "청약 적정가, 숫자로."). 다시 만들 땐 `python3 scripts/brand/make_icons.py <출력폴더>`(프로필용 `profile-800.png`도 나온다).
 - 모든 페이지 `<title>` 뒤에 `<!-- brand-icons -->` 묶음이 들어간다. **새 글·새 페이지를 만든 뒤 `python3 scripts/apply_brand_icons.py`를 실행한다**(여러 번 실행해도 같음). og:image가 없는 글은 그 글의 `thumb.jpg`, 그 밖의 페이지는 `og-image.png`를 공유 이미지로 넣는다. `build_jupjup.py`·`build_calc.py`는 끝에 자동으로 실행한다.
+
+## 미분양 통계(월간) — 국토부 공표 당일 바로 배포 (2026.11.30 Paul 지시)
+- 국토부 '주택통계'(미분양주택현황보고)가 나오면 그날 **사이트 글(`posts/unsold-stats-YYYY-MM.html`, 미분양 많은 시·군·구 TOP10 + 한 달 새 증가 TOP5 + 감소 TOP5 + 시·도별) · 네이버 원고 · 쇼츠 3편(TOP10·증가·감소)**을 만들어 바로 배포한다. 묻지 않고 push·드라이브 업로드까지(속도 우선).
+- 도시마다 대표 사진을 붙인다: 위키미디어 공용 자유 이용 사진(작가·라이선스 표기), 없으면 쇼츠는 Mapbox 기울인 항공사진, 글은 글자 타일. 나무위키 사진은 라이선스 문제로 쓰지 않는다. 사진 목록은 `scripts/unsold_stats/cities.json`에 쌓아 다음 달에 다시 쓴다.
+- 절차·생성기: `docs/unsold-stats-runbook.md`, `scripts/unsold_stats/`(build_post·build_naver·build_shorts·compose). 드라이브는 `Aside 작업용 폴더\브동산 미분양 통계\`.
+- 매달 27~31일·1일 15:47(베트남 시간) 정기 작업이 공표 여부를 확인하고, 나왔으면 위 절차를 돌린다.
