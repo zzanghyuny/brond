@@ -45,7 +45,7 @@ def hbar(rows, path, title, sub, mode):
 rows10 = [(disp(sd, sg), c, won(c) + '호') for sd, sg, p, c in D['top']]
 hbar(rows10, f'{IMG}/chart-top10.png', f'미분양 많은 시·군·구 TOP 10', f'{y}년 {m}월말 · 단위 호 · 전국 {won(nat)}호', 'top')
 hbar([(disp(sd, sg), c - p, sgn(c - p) + '호') for sd, sg, p, c in D['up']], f'{IMG}/chart-up.png', f'{m}월 미분양 늘어난 곳 TOP 5', f'{pm}월말 → {m}월말 증감 · 단위 호', 'up')
-hbar([(disp(sd, sg), c - p, sgn(c - p) + '호') for sd, sg, p, c in D['down']], f'{IMG}/chart-down.png', f'{m}월 미분양 줄어든 곳 TOP 5', f'{pm}월말 → {m}월말 증감 · 단위 호', 'down')
+hbar([(disp(sd, sg), c - p, sgn(c - p).replace('−', '-') + '호') for sd, sg, p, c in D['down']], f'{IMG}/chart-down.png', f'{m}월 미분양 줄어든 곳 TOP 5', f'{pm}월말 → {m}월말 증감 · 단위 호', 'down')
 
 def city_img(name):
     c = CITY.get(name)

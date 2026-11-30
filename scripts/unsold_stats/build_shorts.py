@@ -34,7 +34,7 @@ def mk_item(r, sd, sg, prev, cur, mode):
         it.update(sub=f'{sd} · 전국 미분양의 {cur / nat * 100:.1f}%', val=f'미분양 {cur:,}호', short=f'{cur:,}호',
                   narr=f'{r}위, {area(sd, sg)}. {cur:,}호.' + (f' 한 달 새 {cur - prev:,}호 늘었습니다.' if cur - prev >= 1000 else ''))
     else:
-        d = cur - prev; sign = '+' if d > 0 else '−'
+        d = cur - prev; sign = '+' if d > 0 else '-'   # 나눔고딕에 U+2212(−)가 없어 ASCII 하이픈
         it.update(sub=f'{sd} · {pm}월 {prev:,}호 → {m}월 {cur:,}호', val=f'{sign}{abs(d):,}호', short=f'{sign}{abs(d):,}호',
                   narr=f"{r}위, {area(sd, sg)}. {prev:,}호에서 {cur:,}호로, {abs(d):,}호 {'늘었' if d > 0 else '줄었'}습니다.")
     return it
@@ -58,7 +58,7 @@ dump('unsold-sigungu', dict(out='unsold-most-sigungu-top10', ring=False, min_ite
 for key, rows, mode, q2, word, hv, iv in (('unsold-up', D['up'], 'up', '가장 많이 늘어난 곳은?', '늘어난', 'towers-aerial', 'complex-aerial'),
                                            ('unsold-down', D['down'], 'down', '가장 많이 줄어든 곳은?', '줄어든', 'residential-aerial', 'river-skyline')):
     items = [mk_item(i + 1, *row, mode) for i, row in enumerate(rows)]
-    sd, sg, pv, cv = rows[0]; d1 = cv - pv; sign = '+' if d1 > 0 else '−'
+    sd, sg, pv, cv = rows[0]; d1 = cv - pv; sign = '+' if d1 > 0 else '-'
     first = f"1위는 {area(sd, sg)}. 한 달 새 {pv:,}호에서 {cv:,}호로, {abs(d1):,}호 {'늘었' if d1 > 0 else '줄었'}습니다."
     if mode == 'up' and d1 > dn: first += f' 전국 증가분 {dn:,}호보다 많습니다.'
     if mode == 'down' and pv and abs(d1) / pv >= 0.5: first += f' 절반 넘게 줄었습니다.'
