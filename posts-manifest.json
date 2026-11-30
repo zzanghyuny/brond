@@ -10,6 +10,34 @@
   },
   "posts": [
     {
+      "slug": "sudogwon-firstcome-20261201",
+      "number": 1,
+      "title": "수도권 - 미분양 선착순 단지 TOP41 | 지금 해볼 만한 단지가 있을까?, 1위 엘리프 검단 포레듀 예상 프리미엄은 +6,090만",
+      "category": "부동산",
+      "naver_category": "부동산이야기",
+      "date": "2026-12-01",
+      "site_url": "https://www.brandongsan.com/posts/sudogwon-firstcome-20261201.html",
+      "naver_html": "naver-html/sudogwon-firstcome-20261201.html",
+      "naver_title": "수도권 미분양 선착순 단지 TOP41 | 지금 해볼 만한 단지 있을까?",
+      "naver_tags": [
+        "미분양아파트",
+        "선착순분양",
+        "잔여세대",
+        "동호수지정",
+        "수도권미분양",
+        "예상프리미엄",
+        "엘리프검단포레듀",
+        "오산헤리티지자이",
+        "브동산"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/sudogwon-firstcome-20261201/chart-summary.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "gyeongbuk-docheong-prugio-firstion",
       "number": 125,
       "title": "경북 - 경북도청 푸르지오 퍼스티온 | 도청신도시 2단계 1,165세대, 84㎡ 평균 분양가 4.39억, 예상 프리미엄 -2,440만",

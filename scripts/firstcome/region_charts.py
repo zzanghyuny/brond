@@ -30,7 +30,7 @@ def site_chart():
     vals = [o['pct'] for o in D]; y = list(range(n))[::-1]
     ax.barh(y, vals, color=[ACCENT if v > 0 else '#C4C4C4' for v in vals], height=0.62, zorder=3)
     ax.axvline(0, color=MID, lw=1)
-    lo, hi = min(min(vals) - 12, -12), max(max(vals) + 10, 8); ax.set_xlim(lo, hi); ax.set_ylim(-0.7, n - 0.3)
+    lo, hi = min(min(vals) - 21, -12), max(max(vals) + 14, 8); ax.set_xlim(lo, hi); ax.set_ylim(-0.7, n - 0.3)
     for yy, v, o in zip(y, vals, D):
         f = FP.copy(); f.set_size(8.6)
         ax.text(v + (0.5 if v >= 0 else -0.5), yy, f"{v:+.1f}%  ({fmt(o['final'])})", fontproperties=f, va='center', ha='left' if v >= 0 else 'right', color=INK)

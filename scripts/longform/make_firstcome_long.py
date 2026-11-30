@@ -205,7 +205,7 @@ def s_method(t, L):
         for j, l in enumerate(ls): text(img, (x + 34, y + 240 + j * 56), l, 30, WHITE if last else (200, 197, 190), anchor='l', bold=0, a=p)
         if i < 3: hline(img, int(y + 210), x + bw + 6, x + bw + gap - 6, p, GRAY, 2)
     text(img, (CX, 800), '가격대가 다른 단지를 같은 금액으로 비교할 수 없어, 순위는 분양가 대비 증감률로 매겼습니다.', 32, WHITE, bold=0, a=ease((t - 3.8) / 0.9))
-    text(img, (CX, 860), '-1억 ~ 0 구간은 선분양 수요를 감안해 절반으로, -1.5억 ~ -1억은 +3천만원 조정(브동산 6-1 규칙)', 26, GRAY, bold=0, a=ease((t - 4.4) / 0.9))
+    text(img, (CX, 860), '-1억 ~ 0 구간은 선분양 수요를 감안해 절반으로, -1.5억 ~ -1억은 +3천만원 조정', 26, GRAY, bold=0, a=ease((t - 4.4) / 0.9))
     return img
 
 def s_divider(lab, sub):
@@ -291,19 +291,19 @@ def s_board(t, L):
     text(img, (CX, 60), '전체 순위 · 분양가 대비 예상 프리미엄', 40, BRASS, sp=6, a=ease(t / 0.7))
     lo_, hi_ = min(o['pct'] for o in D), max(o['pct'] for o in D)
     for col in range(2):
-        PER = (NN + 1) // 2
+        PER = (NN + 1) // 2; RH = min(56, 820 / PER); FS = 26 if RH >= 50 else 22; FS2 = 24 if RH >= 50 else 20
         for i in range(PER):
             if col * PER + i >= NN: break
             o = D[col * PER + i]; p = ease_out((t - 0.4 - (col * PER + i) * 0.07) / 0.8)
             if p <= 0: continue
-            y = 150 + i * 56; x0 = 80 + col * 920
-            text(img, (x0, y), f"{o['rank']:2d}  {o['name'][:16]}{'…' if len(o['name']) > 16 else ''}", 26, WHITE if o['rank'] > 3 else BRASS, anchor='l', bold=1 if o['rank'] <= 3 else 0, a=p)
+            y = 150 + i * RH; x0 = 80 + col * 920
+            text(img, (x0, y), f"{o['rank']:2d}  {o['name'][:16]}{'…' if len(o['name']) > 16 else ''}", FS, WHITE if o['rank'] > 3 else BRASS, anchor='l', bold=1 if o['rank'] <= 3 else 0, a=p)
             zero = x0 + 640; sc = 230 / (hi_ - lo_ + 2)
             v = o['pct'] * p; bx = zero if v >= 0 else zero + v * sc
-            d.rectangle((bx, y + 8, bx + max(2, abs(v) * sc), y + 32), fill=BRASS if o['pct'] > 0 else ((200, 197, 190) if o['pct'] > -5 else (120, 118, 112) if o['pct'] > -10 else (75, 73, 70)))
-            text(img, (zero + 32 if o['pct'] >= 0 else zero + 14, y), pct(o), 24, WHITE, anchor='l', bold=1, a=p) if o['pct'] < 0 and abs(o['pct']) * sc < 60 else \
-                text(img, (bx + abs(v) * sc + 10 if o['pct'] >= 0 else zero + 12, y), pct(o), 24, BRASS if o['pct'] > 0 else WHITE, anchor='l', bold=1, a=p)
-        d.line((80 + col * 920 + 640, 150, 80 + col * 920 + 640, 150 + PER * 56), fill=(70, 68, 64), width=1)
+            d.rectangle((bx, y + RH * 0.14, bx + max(2, abs(v) * sc), y + RH * 0.57), fill=BRASS if o['pct'] > 0 else ((200, 197, 190) if o['pct'] > -5 else (120, 118, 112) if o['pct'] > -10 else (75, 73, 70)))
+            text(img, (zero + 32 if o['pct'] >= 0 else zero + 14, y), pct(o), FS2, WHITE, anchor='l', bold=1, a=p) if o['pct'] < 0 and abs(o['pct']) * sc < 60 else \
+                text(img, (bx + abs(v) * sc + 10 if o['pct'] >= 0 else zero + 12, y), pct(o), FS2, BRASS if o['pct'] > 0 else WHITE, anchor='l', bold=1, a=p)
+        d.line((80 + col * 920 + 640, 150, 80 + col * 920 + 640, 150 + PER * RH), fill=(70, 68, 64), width=1)
     disc(img, ease((t - 1.0) / 1.0))
     return img
 

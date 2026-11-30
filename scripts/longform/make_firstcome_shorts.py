@@ -74,7 +74,7 @@ def s_board(a, b, title):
         for i, o in enumerate(rows):
             p = ease_out((t - 0.4 - i * 0.12) / 0.7)
             if p <= 0: continue
-            y = 440 + i * 94
+            y = 440 + i * (94 if len(rows) <= 10 else 82)
             nm = o['name'] if tw(o['name'], 34) < 520 else o['name'][:14] + '…'
             text(img, (SL + 10, y), f"{o['rank']}", 34, BRASS, anchor='l', bold=2, a=p)
             text(img, (SL + 80, y), nm, 34, WHITE, anchor='l', bold=1, a=p)
@@ -177,8 +177,9 @@ def s_end(t, L_):
 def build():
     sc = [(s_open, 4.6, 'open'), (s_hook, 4.4, 'hook'), (s_glance, 6.8, 'glance')]
     starts = list(range(10, NN, 10))[::-1]   # 순위판: 11위 이후를 10위씩(큰 순위부터)
-    for a in starts:
-        b = min(NN, a + 10); sc.append((s_board(a, b, f'{b}위 ~ {a + 1}위'), 6.0, 'board'))
+    if len(starts) > 1 and NN - starts[0] <= 2: starts = starts[1:]   # 남는 1~2곳은 앞 판에 붙인다
+    for i_, a in enumerate(starts):
+        b = NN if i_ == 0 else min(NN, a + 10); sc.append((s_board(a, b, f'{b}위 ~ {a + 1}위'), 6.0, 'board'))
     tk = min(10, NN)
     sc.append((s_divider(f'TOP {tk}', f'분양가가 시세에 가장 가까운 {tk}곳'), 2.4, 'div'))
     for o in reversed(D[:tk]):

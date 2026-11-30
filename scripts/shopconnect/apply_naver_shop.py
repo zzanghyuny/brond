@@ -60,6 +60,7 @@ PICKS_BY_SLUG = {
     'sejong-smartcity-el-sujain': ['location-book', 'planner', 'inspect-kit'],  # 기반시설 예정 5-1생활권 입지, 중도금 이자 후불(입주 시 납부) 자금 일정, 20개 평면 사전점검
     'trivn-gaheung': ['school-prep', 'planner', 'laser'],  # 가흥초·학원가 생활권 실거주, 계약금 5%·중도금 6회 무이자 일정, 84㎡ 4개 타입 평면 실측
     'songdo-logebien-moaelgaa': ['cheongyak-book', 'laser', 'location-book'],     # 인천 50% 우선·특공 398세대, 견본주택 실측, 트램·GTX 예정 입지
+    'sudogwon-firstcome-20261201': ['auction-book', 'planner', 'battery'],  # 수도권 미분양 선착순 41곳: 시세보다 싸게 사는 다른 길, 계약금·중도금 일정, 여러 단지 임장
 }
 
 

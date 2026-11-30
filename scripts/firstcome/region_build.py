@@ -16,6 +16,7 @@ from fcdata import D, T, META, N, NP, B1, B2, B3, SLUG, LABEL, AREAS, D_DOT, D_S
 ROOT = F.ROOT
 SRC = json.load(open(os.path.join(HERE, 'regions', f'{F.RID}.json'), encoding='utf-8'))
 BASE = f'https://www.brandongsan.com/posts/images/{SLUG}/'
+BASIS_KO = {'6-1 근거2(선분양 수요)': '선분양 수요 보정(마이너스 절반)', '6-1 근거1(계약금 하한)': '계약금 하한 보정(3천만원 축소)'}
 def eok(v): return f"{v:.2f}억"
 def size(o): return o.get('size', '84')
 def status_word(o): return '준공' if o.get('done') else '입주예정'
@@ -117,7 +118,7 @@ def site_html():
     for o in D:
         ct = ''.join(f"{H.escape(c['comp'])} {eok(c['price'])}<span class='note'>({H.escape(c['deal'])}) → 보정 {eok(c['adj'])}</span><br>" for c in o['comps'])
         nt = ''.join(f"<li class='note'>{H.escape(x)}</li>" for k, x in o['notes'])
-        extra = f"<li class='note'>원 계산값 {fmt(o['raw'], True)}에 {o['basis']}을 적용</li>" if o['basis'] else ''
+        extra = f"<li class='note'>원 계산값 {fmt(o['raw'], True)}에 {BASIS_KO.get(o['basis'], '선분양 보정')}을 적용</li>" if o['basis'] else ''
         cards += f"""<h3>{o['rank']}위. {H.escape(o['name'])} <span class='note'>{pct(o)}</span></h3>
 <p><b>{H.escape(one(o))}</b></p>
 <p class='note'>{H.escape(o['region'])} · {H.escape(o['builder'])} · {o['n']:,}세대 · {o['yr']}.{o['mo']:02d} {status_word(o)} · 평점 {o['score']}점{conf(o)}</p>
@@ -148,7 +149,7 @@ def site_html():
 {('<h2>지난 회차 대비</h2>' + compare_html()) if compare() else ''}
 <h2>2. 어떻게 골랐고, 어떻게 계산했나</h2>
 <p>청약홈 무순위·임의공급과 청약 접수 중이거나 예정인 단지는 뺐다. 기사·분양 사이트·블로그에서 후보를 모은 뒤, 공식 분양 사이트에 선착순 동·호 지정이 떠 있거나 최근 한 달 안에 분양 상담사의 블로그·카페 영업 글이 있는 단지만 남겼다.{exc_txt} 이렇게 {N}곳이다.</p>
-<p>계산은 수도권판과 같은 브동산 약식 모형이다. 단지마다 평점(입지 40·브랜드 20·상품성 40)을 매기고, 같은 생활권 신축 1곳과 가까운 중심권 신축 대단지 1곳의 시세(KB 일반거래가가 있으면 그 값, 없으면 리치고 시세·최근 실거래)를 평점 보정과 연령 보정으로 고쳐 평균을 냈다. {metro_local} 마이너스 1억원 안쪽은 선분양 수요를 감안해 절반으로, 1억~1.5억원은 계약금 하한을 감안해 3천만원 줄였다(6-1 조정). 이미 준공된 단지는 자기 단지 시세를 적정가로 썼고, 옆에 먼저 나온 미분양 단지가 있으면 그 가격을 상한으로 뒀다. 순위는 금액이 아니라 분양가 대비 증감률로 매겼다.</p>
+<p>계산은 수도권판과 같은 브동산 약식 모형이다. 단지마다 평점(입지 40·브랜드 20·상품성 40)을 매기고, 같은 생활권 신축 1곳과 가까운 중심권 신축 대단지 1곳의 시세(KB 일반거래가가 있으면 그 값, 없으면 리치고 시세·최근 실거래)를 평점 보정과 연령 보정으로 고쳐 평균을 냈다. {metro_local} 마이너스 1억원 안쪽은 선분양 수요를 감안해 절반으로, 1억~1.5억원은 계약금 하한을 감안해 3천만원 줄였다. 이미 준공된 단지는 자기 단지 시세를 적정가로 썼고, 옆에 먼저 나온 미분양 단지가 있으면 그 가격을 상한으로 뒀다. 순위는 금액이 아니라 분양가 대비 증감률로 매겼다.</p>
 <p>지방은 최근 신축 거래가 적은 곳이 많아 단지마다 데이터 신뢰도(상·중·하)를 함께 적었다. '하'는 같은 생활권 신축 비교가 없거나 거래가 적어 적정가가 흔들릴 수 있다는 뜻이다.</p>
 <h2>3. 순위별 단지 정보</h2>
 {cards}
