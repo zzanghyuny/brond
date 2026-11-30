@@ -17,7 +17,7 @@ while i < len(chap) - 1:
     elif chap[i + 1][0] - chap[i][0] < 10.0:
         chap[i + 1] = (chap[i + 1][0], chap[i + 1][1]); i += 1
     else: i += 1
-tags = ' '.join('#' + t for t in S.TAGS[:8])
+tags = ' '.join('#' + t.replace(' ', '') for t in S.TAGS[:8])   # 해시태그에는 띄어쓰기가 없어야 한다
 src = '\n'.join(f'· {t} — {u}' for t, u in S.SOURCES)
 site = EP.get('site_url', 'https://www.brandongsan.com/city-story.html')
 desc = f"""{EP['yt_title']}
