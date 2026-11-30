@@ -134,7 +134,7 @@ def base(name, k, ring=False, t=0.0, it=None, prog=1.0):
             ph = (t * 0.7 + i * 0.5) % 1.0; r = 120 + 90 * ph
             d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=BRASS + (int(200 * (1 - ph)),), width=5)
         img.alpha_composite(lay)
-    img.alpha_composite(_im[name + ':logo'].convert('RGBA'), (8, 1078))   # 정보 띠 위로 옮긴 Mapbox 로고
+    if not (it and it.get('photo')): img.alpha_composite(_im[name + ':logo'].convert('RGBA'), (8, 1078))   # 정보 띠 위로 옮긴 Mapbox 로고(도시 사진은 제외)
     return img
 def chrome(img):
     w = tw('브', 40, 'X') + tw('동산', 40, 'R'); x = CX - w / 2

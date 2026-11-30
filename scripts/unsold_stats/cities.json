@@ -1,0 +1,173 @@
+{
+ "평택시": {
+  "key": "pyeongtaek",
+  "type": "commons",
+  "file": "Panoramic view of Pyeongtaek.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Pyeongtaek.jpg",
+  "license": "KOGL Type 1",
+  "author": "Academy of Korean Studies",
+  "credit": "사진: Academy of Korean Studies · KOGL Type 1 · 위키미디어 공용"
+ },
+ "제주시": {
+  "key": "jeju",
+  "type": "commons",
+  "file": "Yeon-dong Jeju City Korea.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Yeon-dong_Jeju_City_Korea.jpg",
+  "license": "KOGL Type 1",
+  "author": "제주특별자치도청 대중교통과",
+  "credit": "사진: 제주특별자치도청 대중교통과 · KOGL Type 1 · 위키미디어 공용"
+ },
+ "아산시": {
+  "key": "asan",
+  "type": "commons",
+  "file": "Blue Crystal Village, Asan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Blue_Crystal_Village,_Asan.jpg",
+  "license": "KOGL Type 1",
+  "author": "Korea Tourism Organization, Kim Jiho",
+  "credit": "사진: Korea Tourism Organization, Kim Jiho · KOGL Type 1 · 위키미디어 공용"
+ },
+ "김해시": {
+  "key": "gimhae",
+  "type": "commons",
+  "file": "Gimhae west.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gimhae_west.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Rémi Cormier",
+  "credit": "사진: Rémi Cormier · CC BY-SA 3.0 · 위키미디어 공용"
+ },
+ "거제시": {
+  "key": "geoje",
+  "type": "commons",
+  "file": "Geoje Samsung shipbuiding.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Geoje_Samsung_shipbuiding.jpg",
+  "license": "CC BY 3.0",
+  "author": "Kang Byeong Kee",
+  "credit": "사진: Kang Byeong Kee · CC BY 3.0 · 위키미디어 공용"
+ },
+ "포항시": {
+  "key": "pohang",
+  "type": "commons",
+  "file": "Pohang skyline.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pohang_skyline.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Jordi Sanchez Teruel",
+  "credit": "사진: Jordi Sanchez Teruel · CC BY-SA 2.0 · 위키미디어 공용"
+ },
+ "여주시": {
+  "key": "yeoju",
+  "type": "commons",
+  "file": "Panoramic view of Yeoju-eup.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Yeoju-eup.jpg",
+  "license": "KOGL Type 1",
+  "author": "Academy of Korean Studies",
+  "credit": "사진: Academy of Korean Studies · KOGL Type 1 · 위키미디어 공용"
+ },
+ "춘천시": {
+  "key": "chuncheon",
+  "type": "commons",
+  "file": "2016년 7월 22일 춘천시 전경 DSC03810.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2016%EB%85%84_7%EC%9B%94_22%EC%9D%BC_%EC%B6%98%EC%B2%9C%EC%8B%9C_%EC%A0%84%EA%B2%BD_DSC03810.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "최광모 (Choe Kwangmo)",
+  "credit": "사진: 최광모 (Choe Kwangmo) · CC BY-SA 4.0 · 위키미디어 공용"
+ },
+ "대구 달서구": {
+  "key": "dalseo",
+  "type": "commons",
+  "file": "Dalseo-gu, Daegu.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dalseo-gu,_Daegu.jpg",
+  "license": "KOGL Type 1",
+  "author": "Song Heejae",
+  "credit": "사진: Song Heejae · KOGL Type 1 · 위키미디어 공용"
+ },
+ "용인시": {
+  "key": "yongin",
+  "type": "commons",
+  "file": "Gugaldong yongin.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Gugaldong_yongin.JPG",
+  "license": "Public domain",
+  "author": "Swindonx",
+  "credit": "사진: Swindonx · Public domain · 위키미디어 공용"
+ },
+ "양산시": {
+  "key": "yangsan",
+  "type": "commons",
+  "file": "Panoramic view of Yangsan City.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Yangsan_City.jpg",
+  "license": "KOGL Type 1",
+  "author": "Academy of Korean Studies",
+  "credit": "사진: Academy of Korean Studies · KOGL Type 1 · 위키미디어 공용"
+ },
+ "천안시": {
+  "key": "cheonan",
+  "type": "mapbox",
+  "ll": [
+   127.1475,
+   36.81
+  ],
+  "zoom": 13.6,
+  "bearing": 20,
+  "pitch": 55,
+  "credit": "항공사진 © Mapbox © Maxar"
+ },
+ "양주시": {
+  "key": "yangju",
+  "type": "mapbox",
+  "ll": [
+   127.09,
+   37.824
+  ],
+  "zoom": 13.6,
+  "bearing": 20,
+  "pitch": 55,
+  "credit": "항공사진 © Mapbox © Maxar"
+ },
+ "경산시": {
+  "key": "gyeongsan",
+  "type": "mapbox",
+  "ll": [
+   128.741,
+   35.825
+  ],
+  "zoom": 13.6,
+  "bearing": 20,
+  "pitch": 55,
+  "credit": "항공사진 © Mapbox © Maxar"
+ },
+ "인천 영종구": {
+  "key": "yeongjong",
+  "type": "mapbox",
+  "ll": [
+   126.53,
+   37.493
+  ],
+  "zoom": 13.6,
+  "bearing": 20,
+  "pitch": 55,
+  "credit": "항공사진 © Mapbox © Maxar"
+ },
+ "인천 남동구": {
+  "key": "namdong",
+  "type": "mapbox",
+  "ll": [
+   126.731,
+   37.448
+  ],
+  "zoom": 13.6,
+  "bearing": 20,
+  "pitch": 55,
+  "credit": "항공사진 © Mapbox © Maxar"
+ },
+ "오산시": {
+  "key": "osan",
+  "type": "mapbox",
+  "ll": [
+   127.0772,
+   37.1498
+  ],
+  "zoom": 13.6,
+  "bearing": 20,
+  "pitch": 55,
+  "credit": "항공사진 © Mapbox © Maxar"
+ }
+}
