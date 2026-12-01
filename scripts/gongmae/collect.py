@@ -548,6 +548,18 @@ def rerank(d: dict, state: "MarketState") -> None:
     ok = [r for r in items if r["lowest_to_apsl_pct"] >= TOP_MIN_APSL_PCT]
     with_mkt = sorted([r for r in ok if r["market"]],
                       key=lambda r: (r["market"]["lowest_to_market_pct"], -r["fail_count"]))
+    # 같은 물건(물건관리번호)이 한 주에 여러 회차(예: 오전 회차 유찰 → 오후 회차)로 나오면 순위에는 한 번만:
+    # 가장 낮은 회차를 남기고 나머지는 other_rounds에 적는다(글에 '같은 주 다른 회차'로 표시).
+    seen = {}
+    for r in with_mkt:
+        k = r.get("cltrMngNo") or r["id"]
+        if k in seen:
+            seen[k].setdefault("other_rounds", []).append(
+                {"lowest_txt": r["lowest_txt"], "bid_start": r.get("bid_start"), "bid_end": r.get("bid_end")})
+        else:
+            r.pop("other_rounds", None)
+            seen[k] = r
+    with_mkt = list(seen.values())
     d["top"] = with_mkt[:TOP_N]
     d["top_by_kind"] = {k: [r for r in with_mkt if r["kind"] == k][:TOP_PER_KIND] for k in KINDS}
     d["no_market_failed2plus"] = sorted([r for r in ok if not r["market"] and r["fail_count"] >= 2],
@@ -655,12 +667,24 @@ def main():
     ap.add_argument("--out", default=str(HERE / "data"))
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--enrich", help="저장된 주간 JSON 경로. 시세만 다시 붙인다(KB는 키 없이 동작)")
+    ap.add_argument("--rerank", help="저장된 주간 JSON 경로. 순위 규칙만 다시 적용한다(네트워크 없음, 규칙을 바꾼 뒤 옛 JSON에 쓴다)")
     a = ap.parse_args()
     key = os.environ.get("DATA_GO_KR_KEY", "").strip()
     if a.enrich:
         d = enrich(Path(a.enrich), key)
         c = d["counts"]
         print(f"{a.enrich}: 시세 매칭 {c['market_matched']}건({c['match_rate_pct']}%), TOP {len(d['top'])}건, 소스 {d['market_sources']}")
+        return
+    if a.rerank:
+        f = Path(a.rerank)
+        d = json.loads(f.read_text("utf-8"))
+
+        class _Keep:
+            def summary(self):
+                return d.get("market_sources")
+        rerank(d, _Keep())
+        f.write_text(json.dumps(d, ensure_ascii=False, indent=1), "utf-8")
+        print(f"{f}: 순위 다시 계산 — " + ", ".join(f"{k} {len(v)}건" for k, v in d["top_by_kind"].items()))
         return
     if not key:
         sys.exit("DATA_GO_KR_KEY 환경변수가 없습니다.")

@@ -74,6 +74,14 @@ def label(r):
     return place, nm, area
 
 
+def rounds_txt(r):
+    """같은 물건의 같은 주 다른 회차 요약: '같은 주 다른 회차 3번(가장 이른 회차 12/10(목) 11:00 마감 4억 96만)'."""
+    o = sorted(r.get("other_rounds") or [], key=lambda x: str(x.get("bid_end")))
+    if not o:
+        return ""
+    return f'같은 주 다른 회차 {len(o)}번(가장 이른 회차 {html.escape(when(o[0].get("bid_end")))} 마감 {html.escape(o[0]["lowest_txt"])})'
+
+
 def week_of_month(mon: dt.date):
     """주 번호는 그 주 목요일이 속한 달 기준: 2026-12-07(월) 주 → 목요일 12/10 → '12월 2주'."""
     thu = mon + dt.timedelta(days=3)
@@ -271,8 +279,14 @@ def main():
                 f'<dl class="gm-kv"><dt>최저입찰가</dt><dd><b>{esc(r["lowest_txt"])}</b></dd>'
                 f'<dt>KB 시세</dt><dd>{esc(m["median_txt"])}</dd>'
                 f'<dt>감정가</dt><dd>{esc(r["apsl_txt"])} <span class="sm nw">(최저가 {r["lowest_to_apsl_pct"]}%)</span></dd>'
-                f'<dt>입찰 마감</dt><dd>{esc(when(r["bid_end"]))}</dd></dl>'
+                f'<dt>입찰 마감</dt><dd>{esc(when(r["bid_end"]))}</dd>{other(r)}</dl>'
                 f'</div></li>')
+
+    def other(r):
+        o = r.get("other_rounds") or []
+        if not o:
+            return ""
+        return f'<dt>다른 회차</dt><dd class="sm">{rounds_txt(r)}</dd>'
 
     def kind_sec(no, k, v):
         b = bk.get(k) or {}
@@ -293,7 +307,7 @@ def main():
 <div class="row"><dt>소재지</dt><dd>{esc(r.get("sido"))} {esc(p)} · {esc(ar)}</dd></div>
 <div class="row"><dt>감정가 → 최저가</dt><dd>{esc(r["apsl_txt"])} → <b>{esc(r["lowest_txt"])}</b> (감정가의 {r["lowest_to_apsl_pct"]}%)</dd></div>
 <div class="row"><dt>KB 시세</dt><dd>{esc(m.get("complex"))} 전용 {m.get("area_m2")}㎡ 일반거래가 {esc(m["median_txt"])} ({esc(ymd_dot(m.get("as_of")))} 기준) → 최저입찰가는 <b>시세의 {m["lowest_to_market_pct"]}%</b></dd></div>
-<div class="row"><dt>입찰 기간</dt><dd>{esc(when(r.get("bid_start")))} ~ {esc(when(r["bid_end"]))}</dd></div>
+<div class="row"><dt>입찰 기간</dt><dd>{esc(when(r.get("bid_start")))} ~ {esc(when(r["bid_end"]))}{"" if not r.get("other_rounds") else " · " + rounds_txt(r)}</dd></div>
 <div class="row"><dt>재산 종류</dt><dd>{esc(r.get("prpt"))} · 이번 공고 유찰 {r["fail_count"]}회 · 명도 책임 {esc(hand)}</dd></div>
 <div class="row"><dt>온비드 번호</dt><dd>물건관리번호 {esc(r.get("cltrMngNo"))} · 물건번호 {esc(r.get("onbidCltrno"))}</dd></div>
 </dl>

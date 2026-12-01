@@ -39,16 +39,24 @@
 - 압류재산 공매(물량의 대부분)는 **월 14:00 입찰 시작 → 수 17:00 마감 → 목 개찰**로 돈다(2026-w50: 수 17시 마감 105건 중 97건이 압류재산). 다음 주 물건은 한 주 전부터 온비드에 올라와 있다.
 - 목요일 밤에 모으면 ① 다음 주 입찰 물건과 ② 이번 주 개찰 결과(월~목)를 한 번에 잡는다. 금요일 아침 글 → 독자는 주말에 공고문·감정평가서·현장을 보고 월요일 14시 시작에 맞춰 보증금을 준비한다.
 
-## 글 구성 (2026.12.1 개정)
-아파트·오피스텔을 나눠 **각 TOP10**(`top_by_kind`, `collect.py`의 `TOP_PER_KIND`, 그래프는 각 상위 5곳). 4장 'TOP3 자세히'에서 종류별 1~3위를 큰 사진·온비드 번호·입찰 전 확인할 것과 함께 다룬다(Paul 2026.12.1). 물건마다 온비드 사진(`thnlImgUrlAdr`에서 `downloadImageKind`를 뺀 원본, 긴 변 720px로 줄여 `posts/images/<slug>/p-apt-N.jpg`·`p-offi-N.jpg`)을 붙이고 '사진: 온비드(한국자산관리공사)'를 밝힌다. 사진을 못 받으면 칸만 비운다(`--no-photo`로 끌 수 있음). 표 대신 폰 폭에 맞춘 카드 목록(사진 + 시세 대비 막대 + 최저입찰가·KB 시세·감정가·마감). 제목: `수도권 - 12월 2주 공매 아파트·오피스텔 TOP10 | <아파트 1위> 아파트, 최저입찰가 X(KB 시세의 N%)`.
+## 글 구성 (2026.12.1 개정, 시험 글 미리보기 https://claude.ai/artifact/TpAw88m1si3aiFUZhBKXnS)
+아파트·오피스텔을 나눠 **각 TOP10**(`top_by_kind`, `collect.py`의 `TOP_PER_KIND`, 그래프는 각 상위 5곳). 4장 'TOP3 자세히'에서 종류별 1~3위를 큰 사진·온비드 번호·입찰 전 확인할 것과 함께 다룬다(Paul 2026.12.1). 물건마다 온비드 사진(`thnlImgUrlAdr`에서 `downloadImageKind`를 뺀 원본, 긴 변 720px로 줄여 `posts/images/<slug>/p-apt-N.jpg`·`p-offi-N.jpg`)을 붙이고 '사진: 온비드(한국자산관리공사)'를 밝힌다. 사진을 못 받으면 칸만 비운다(`--no-photo`로 끌 수 있음). 표 대신 폰 폭에 맞춘 카드 목록(사진 + 시세 대비 막대 + 최저입찰가·KB 시세·감정가·마감). 같은 물건이 한 주에 여러 회차로 나오면(오전 유찰 → 오후 재입찰 등) 순위에는 가장 낮은 회차 하나만 두고 '같은 주 다른 회차 n번'으로 적는다. 네이버 원고는 종류별 TOP3를 사진 + 짧은 글로, 4~10위는 4열 표(→ 그림)로. 제목: `수도권 - 12월 2주 공매 아파트·오피스텔 TOP10 | <아파트 1위> 아파트, 최저입찰가 X(KB 시세의 N%)`.
 
-## 주간 절차(금요일 아침)
-1. `git fetch origin gongmae-data` → `latest.json`이 가리키는 파일을 읽는다. 없거나 `counts.candidates`가 0이면 발행하지 않고 보고.
-   - `market_sources.kb_reachable`이 false면(GitHub에서 KB 접속 실패) 이 작업 환경에서 `python3 scripts/gongmae/collect.py --enrich <파일>`로 시세만 다시 붙인 뒤 쓴다(KB는 키 없이 동작). 결과 JSON은 gongmae-data 브랜치에 커밋한다.
-2. 사이트 글: `python3 scripts/gongmae/build_post.py <주간 JSON> <No>`(발행일 기본 = 대상 주 앞 금요일) → `posts/gongmae-YYYY-wNN.html` + `posts/images/<slug>/`(chart-top.png·thumb.jpg·p-*.jpg·`_entry.json` = posts-data.js 등록용). 숫자·해설 문장 모두 JSON 값과 개수로만 만든다. 폰트는 `/tmp/nanum/`(scripts/shorts/README.md의 curl 한 줄). 네이버 원고는 같은 JSON으로 따로(작업지시서 '브동산 연재 글 구성').
-   - 시험 글(2026.12.1, w50 데이터)은 사이트에 올리지 않고 미리보기로만 확인: https://claude.ai/artifact/TpAw88m1si3aiFUZhBKXnS
-3. `python3 scripts/gongmae/check.py posts/<slug>.html <json>` 통과 후 등록·배포(통합 지침서 10장).
-4. 첫 4주는 TOP10(아파트·오피스텔) 매칭 단지명(`market.complex`)을 눈으로 확인한다.
+## 주간 절차(금요일 아침 — 정기 작업 '브동산 공매 브리핑 주간 발행', 매주 금 7:37 베트남 = 9:37 KST)
+목요일 23:00(KST) 수집이 끝난 JSON으로 사이트 글·네이버 원고를 만들어 **묻지 않고** 배포한다(Paul 2026.12.1 "자동수집하고 매주 배포").
+
+1. **데이터**: `git fetch origin gongmae-data` → `git show origin/gongmae-data:latest.json`. `week.start`가 **다음 주 월요일**(오늘+3일)이어야 한다. 아니면(목요일 수집 실패·지연) 1시간 뒤 한 번 더 보고, 그래도 아니면 발행하지 않고 "공매 데이터 수집 안 됨(GitHub Actions gongmae-weekly 확인 필요)"을 보고한다. `counts.candidates`가 0이거나 `top_by_kind`가 비면 발행하지 않고 보고.
+   - JSON을 `tmp/gongmae.json`으로 꺼낸다(`git show origin/gongmae-data:<파일> > tmp/gongmae.json`).
+   - `top_by_kind`가 없는 옛 JSON이면 `python3 scripts/gongmae/collect.py --rerank tmp/gongmae.json`.
+   - `market_sources.kb_reachable`이 false면 `python3 scripts/gongmae/collect.py --enrich tmp/gongmae.json`(KB는 키 없이 동작).
+2. **회차 번호** No = `posts-data.js`의 `공매 브리핑 No.` 최댓값 + 1(처음이면 1). 같은 slug 글이 이미 있으면 이미 발행한 것이니 끝낸다(보고 없음).
+3. **사이트 글**: 폰트 `/tmp/nanum/`(scripts/shorts/README.md의 curl 한 줄) → `python3 scripts/gongmae/build_post.py tmp/gongmae.json <No>` → `python3 scripts/gongmae/check.py posts/<slug>.html tmp/gongmae.json`(실패하면 배포하지 않고 보고). 사진 수(`사진 n/m`)가 절반 아래면 보고에 적는다(온비드 사진 서버 문제일 수 있음).
+4. **네이버 원고**: `build_naver.py tmp/gongmae.json` → `check.py naver-html/<slug>.html tmp/gongmae.json`(**표를 그림으로 바꾸기 전에**) → `python3 scripts/naver_tables_to_png.py naver-html/<slug>.html posts/images/<slug> <slug>` → `python3 scripts/shopconnect/apply_naver_shop.py <slug>`.
+5. **등록**: `python3 scripts/gongmae/register.py <slug>`(posts-data.js·sitemap.xml·feed.xml·posts-manifest.json, `_entry.json` 삭제, apply_brand_icons 자동). 390px 폭으로 글을 열어 가로 넘침·사진 깨짐을 본다.
+6. **배포**: `naver-html/<slug>.html`은 커밋하지 않는다(나머지 글·이미지·등록 파일만). 커밋 → push 직전 `git fetch origin main`, 바뀌었으면 merge 후 등록 파일 대조 → push 한 번 → 1~3분 뒤 글·그래프·사진 URL 200 확인.
+7. **드라이브**: `python3 scripts/gongmae/register.py <slug> --pack` → `tmp/drive/<YYYY-MM-DD M월 N주 수도권 공매 (slug)>/`를 드라이브 `Aside 작업용 폴더/브동산 공매 브리핑`(id `18bLRX4ujd1Pdxo1V49QBxpqSknDuyXTu`)에 같은 이름 폴더로 올린다(Google Drive 커넥터 `create_file`, 파일은 `disableConversionToGoogleType: true` + `base64Content: sha256:<hex>:<절대경로>`; 파일이 모두 1MB 안팎이라 커넥터로 충분). Paul 컴퓨터가 연결돼 있으면 `G:\내 드라이브\Aside 작업용 폴더\브동산 공매 브리핑\`에 직접 써도 된다.
+8. **보고**(한국어 존댓말, 결론부터): 아파트·오피스텔 1위(최저입찰가·KB 시세 %), 후보·순위 건수, 가장 빠른 마감, 사이트 주소(200 확인), 드라이브 폴더, 사진 수, 확인 못 한 것.
+9. 첫 4주는 TOP10 매칭 단지명(`market.complex`)이 물건명과 맞는지 눈으로 보고 이상하면 보고에 적는다.
 
 ## 금지
 권리분석 판정('안전'·'추천'), 투자 권유·수익 약속, 물건별 개별 페이지, 원문 대량 복제. 고지 문구는 작업지시서 그대로.
