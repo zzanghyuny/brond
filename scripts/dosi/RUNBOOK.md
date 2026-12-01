@@ -12,6 +12,12 @@
 > 8. **목소리: 여성 선희(`ko-KR-SunHiNeural`) — 본편 +10%, 쇼츠 +15%**(인준 +15%와 거의 같은 빠르기). `lib/dosi_tts.py`가 No.007부터 기본으로 쓰고 `EP['voice']`로 바꿀 수 있다(No.006까지는 인준). 화면 끝 출처·설명란의 '내레이션 AI 음성(선희)'은 자동.
 > 9. 쇼츠 3편도 같은 원칙(한 질문 → 이유 → 답 → '본편에서 이어져요').
 > 기준 예: `ep7-las-vegas/script.py`(다시 만든 판, 2026.12.1). 처음 판은 `/home/claude/work/ep7/script_v1.py`에 남겨 둠(저장소 밖).
+> 첫 적용 회차: `ep8-kowloon/`(No.008 구룡성채, 2026.12.2 예약 회차) — 질문 사슬 7줄, 라디오 대본 점검 통과, 본편 5:29.
+> - **구글 어스 캡처가 안 되는 날**(Chrome 화면 캡처 시간 초과)은 Mapbox Static 위성(satellite-v9, `© Mapbox © Maxar` 상시 표기)으로 대신한다. 토큰·받은 위성 그림은 저장소에 넣지 않는다. 표지·썸네일에는 쓰지 않는다.
+> - **항구 도시 확대 지도**: `('anim', 'map', dict(..., city_land=True))`이면 `geo['land_city']`(시내 해안선)로 바다·육지를 칠하고 오른쪽 설명 자리를 어둡게 누른다. 쇼츠 미니맵도 `land_city`가 있으면 그것을 쓴다(구룡성채 편 `geo_prep.py`: Mapbox Streets v8 물 레이어 → 육지).
+> - **세로 사진·작은 옛 사진**은 `ep8-kowloon/fit_prep.py`로 흐린 배경 위에 화면 비율로 놓은 판(`fit/` 본편, `fits/` 쇼츠)을 만들어 쓴다(작업 폴더에만).
+> - **한자 이름 저작자**(예: 姒姓賢寧)는 영상·카드뉴스 글꼴에 없어 네모로 깨진다 — 화면 출처 줄에는 'CC0 · 2025년'처럼 쓰고, 이름은 설명란·credits_log·카드뉴스 캡션 텍스트에 적는다.
+> - **Wikimedia 원본 주소(upload.wikimedia.org/…/파일)는 429로 막힌다** — `thumb.wikimedia.org/wikipedia/commons/thumb/<h0>/<h0h1>/<파일>/<폭>px-<파일>`(폭은 500·960·1280·1920 같은 표준값)로 받는다.
 
 > **2026.12.1 Paul 승인: No.007 라스베이거스부터 「세계 도시 이야기 — 도시의 비밀」 작업지시서 기준(기준 예 `ep7-las-vegas/`, 통합 기획안 https://claude.ai/artifact/68Yv75kePfjUSUisRJyAgb).**
 > - **정체성**: 편 번호 `CITY-NNN-<도시>`(예 CITY-007-LASVEGAS), 글 태그는 그대로 `도시이야기 No.00N`. `EP['series_id']`를 넣으면 제목 카드·썸네일·쇼츠 표기가 '세계 도시 이야기 No.00N'이 된다.

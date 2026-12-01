@@ -22,6 +22,16 @@
 */
 
 const POSTS = [
+  {
+    id: "kowloon-walled-city-structure",
+    category: "city",
+    tag: "도시이야기 No.008",
+    title: "구룡성채, 축구장 4개도 안 되는 땅에 어떻게 3만 3천 명이 살았을까 — 규칙이 사라진 땅의 도시",
+    date: "2026-12-02",
+    dateLabel: "2026. 12. 2",
+    url: "posts/kowloon-walled-city-structure.html", thumb: "posts/images/kowloon-walled-city-structure/thumb.jpg",
+    preview: `<p>1987년 조사로 2.6ha 땅에 3만 3천 명이 살던 홍콩 구룡성채. 1898년 조약이 이 성만 빼놓은 일, 아무도 다스리지 않은 땅, 1948년 광저우에서 불탄 영국 영사관, 남쪽 800m 카이탁 착륙 길이 정한 13~14층 높이, 1987년 두 정부의 철거 발표까지 질문을 따라 정리했다.</p>`
+  },
   { id: "sudogwon-firstcome-20261201", category: "realestate", region: "수도권", tag: "미분양 랭킹 No.001", title: "수도권 - 미분양 선착순 단지 TOP41 | 지금 해볼 만한 단지가 있을까?, 1위 엘리프 검단 포레듀 예상 프리미엄은 +6,090만", date: "2026-12-01", dateLabel: "2026. 12. 1", url: "posts/sudogwon-firstcome-20261201.html", thumb: "posts/images/sudogwon-firstcome-20261201/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 서울·경기·인천 미분양 선착순 단지 41곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 엘리프 검단 포레듀(+10.0%, +6,090만)다.</p>` },
   {
     id: "las-vegas-city-structure",

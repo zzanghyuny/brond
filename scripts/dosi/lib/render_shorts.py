@@ -53,6 +53,10 @@ def minimap(loc):
         surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h); cr = cairo.Context(surf); cr.set_source_rgb(20 / 255, 22 / 255, 26 / 255); cr.paint()
         pj = gfx.Proj.fit(b, (0, 0, w, h), pad=0.04)
         cr.set_source_rgb(44 / 255, 46 / 255, 50 / 255); gfx.path_geom(cr, gfx.land_frame(pj, w, h), pj); cr.fill()
+        if GEO.get('land_city'):   # 시내 해안선(OSM)이 있으면 그것으로 다시 칠한다(항구 도시, 2026.12)
+            lc = shape(GEO['land_city']); bx = lc.bounds; x0, y1 = pj(bx[0], bx[1]); x1, y0 = pj(bx[2], bx[3])
+            cr.set_source_rgb(20 / 255, 22 / 255, 26 / 255); cr.rectangle(x0, y0, x1 - x0, y1 - y0); cr.fill()
+            cr.set_source_rgb(44 / 255, 46 / 255, 50 / 255); gfx.path_geom(cr, lc, pj); cr.fill()
         for k in EP.get('minimap_layers', []):
             g = shape(GEO[k]); cr.set_source_rgba(200 / 255, 164 / 255, 92 / 255, 0.3); gfx.path_geom(cr, g, pj); cr.fill()
             cr.set_source_rgb(200 / 255, 164 / 255, 92 / 255); cr.set_line_width(1.6); gfx.path_geom(cr, g, pj); cr.stroke()

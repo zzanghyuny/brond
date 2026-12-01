@@ -256,13 +256,26 @@ def anim_map(W, H, D, cues, o, geo, short=False):
     pj = Proj.fit(o['bounds'], rect, pad=0.04); P = geo['places']
     def ll(k): return (P[k]['lon'], P[k]['lat']) if isinstance(k, str) else k
     land = land_frame(pj, W, H)
+    lcg = shape(geo['land_city']) if (o.get('city_land') and geo.get('land_city')) else None
     ras = None
     if o.get('raster'):   # 지형 음영 등 배경 그림: (png 경로, (서, 남, 동, 북), 불투명도) — 경위도 직사각형 그대로 펴서 깐다
         rp, (rx0, ry0, rx1, ry1), ra = o['raster']; img = cairo.ImageSurface.create_from_png(rp)
         ax0, ay0 = pj(rx0, ry1); ax1, ay1 = pj(rx1, ry0); ras = (img, ax0, ay0, (ax1 - ax0) / img.get_width(), (ay1 - ay0) / img.get_height(), ra)
     for fi in range(int(round(D * FPS))):
         t = fi / FPS; surf, cr = new_frame(W, H)
-        cr.set_source_rgba(*rgb(LAND)); path_geom(cr, land, pj); cr.fill()
+        if lcg is not None:   # 시내 해안선(OSM)으로 바다·육지를 칠한다 — 항구 도시 확대 지도(구룡성채 편, 2026.12), 색은 '다녀온 곳' 지도와 같게
+            SEA, LC = (0x17, 0x1D, 0x25), (0x2A, 0x29, 0x27)
+            cr.set_source_rgba(*rgb(SEA)); cr.rectangle(0, 0, W, H); cr.fill()
+            bx = lcg.bounds; x0, y1 = pj(bx[0], bx[1]); x1, y0 = pj(bx[2], bx[3])
+            if not (x0 <= 0 and y0 <= 0 and x1 >= W and y1 >= H):   # 시내 해안선이 화면을 다 덮지 못하면 바깥은 Natural Earth로
+                cr.set_source_rgba(*rgb(LC)); path_geom(cr, land, pj); cr.fill()
+                cr.set_source_rgba(*rgb(SEA)); cr.rectangle(x0, y0, x1 - x0, y1 - y0); cr.fill()
+            cr.set_source_rgba(*rgb(LC)); path_geom(cr, lcg, pj); cr.fill()
+            if o.get('side') and not short:   # 오른쪽 설명 자리는 어둡게 눌러 지도 가장자리가 어수선하지 않게
+                g = cairo.LinearGradient(W * 0.60, 0, W * 0.70, 0); g.add_color_stop_rgba(0, *rgb(BG)[:3], 0.0); g.add_color_stop_rgba(1, *rgb(BG)[:3], 0.82)
+                cr.set_source(g); cr.rectangle(W * 0.60, 0, W * 0.40, H); cr.fill()
+        else:
+            cr.set_source_rgba(*rgb(LAND)); path_geom(cr, land, pj); cr.fill()
         if ras:
             img, ax0, ay0, sx, sy, ra = ras; cr.save(); cr.translate(ax0, ay0); cr.scale(sx, sy); cr.set_source_surface(img, 0, 0)
             cr.get_source().set_filter(cairo.FILTER_GOOD); cr.paint_with_alpha(ra * fade(t, 0.0, 0.5)); cr.restore()
