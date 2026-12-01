@@ -284,11 +284,11 @@ def main():
                 f'<ol class="gm-list">{"".join(item(i, r) for i, r in enumerate(v, 1))}</ol>'
                 f'<p class="photo-cap">사진: 온비드(한국자산관리공사) 공매 물건 사진. 빨간 표시는 온비드 원본에 있던 것이다.</p></section>')
 
-    def card(r):
+    def card(i, r):
         p, n, ar = label(r)
         m = r["market"]
         hand = r.get("handover") or "공고문 확인"
-        return f'''<div class="gm-card">{ph(r, "gm-big")}<div class="gm-in"><div class="gm-h"><span class="gm-rank">1위</span><b>{esc(n)}</b><span class="gm-kind">{esc(r["kind"])}</span></div>
+        return f'''<div class="gm-card">{ph(r, "gm-big")}<div class="gm-in"><div class="gm-h"><span class="gm-rank">{i}위</span><b>{esc(n)}</b><span class="gm-kind">{esc(r["kind"])}</span></div>
 <dl class="spec">
 <div class="row"><dt>소재지</dt><dd>{esc(r.get("sido"))} {esc(p)} · {esc(ar)}</dd></div>
 <div class="row"><dt>감정가 → 최저가</dt><dd>{esc(r["apsl_txt"])} → <b>{esc(r["lowest_txt"])}</b> (감정가의 {r["lowest_to_apsl_pct"]}%)</dd></div>
@@ -299,7 +299,7 @@ def main():
 </dl>
 <p class="gm-check"><b>입찰 전 확인할 것</b> — 공고문의 임차인·점유 관계와 배분요구 내용, 낙찰 후 인도(명도) 책임, 등기부의 권리 관계, 밀린 관리비. 온비드에서 위 물건관리번호로 찾으면 공고문과 감정평가서를 볼 수 있다.</p></div></div>'''
 
-    cards = "".join(card(v[0]) for _, v in groups if v)
+    cards = "".join(f'<h3>{k} TOP{min(3, len(v))}</h3>' + "".join(card(i, r) for i, r in enumerate(v[:3], 1)) for k, v in groups if v)
 
     deep_items = "".join(
         f'<li><b>{esc(label(r)[1])}</b> <span class="sm">{esc(r["kind"])}</span><br><span class="sm">{esc(label(r)[0])} · {esc(label(r)[2])}</span><br>'
@@ -353,7 +353,7 @@ def main():
 </section>
 {kind_sec(2, "아파트", tbk.get("아파트") or [])}
 {kind_sec(3, "오피스텔", tbk.get("오피스텔") or [])}
-<section id="s4"><h2>4. 1위 자세히</h2><p>TOP{NT}에 많이 오른 곳은 {esc(sgg_txt)}이다. 감정가 대비 비율은 이미 몇 차례 값이 내려간 결과이고, 시세 대비 비율은 지금 KB 일반거래가와 견준 값이다.</p>{cards}
+<section id="s4"><h2>4. TOP3 자세히</h2><p>TOP{NT}에 많이 오른 곳은 {esc(sgg_txt)}이다. 감정가 대비 비율은 이미 몇 차례 값이 내려간 결과이고, 시세 대비 비율은 지금 KB 일반거래가와 견준 값이다.</p>{cards}
 {extra_txt}<p class="note">시세는 공매 물건과 지번주소가 같은 단지의 같은 전용면적 KB 일반거래가다. 층·향·상태는 반영하지 않았다.</p></section>
 {deep_sec}
 {lw_sec}
