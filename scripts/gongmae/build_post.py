@@ -4,7 +4,7 @@
   python3 scripts/gongmae/build_post.py <주간 JSON> <No> [--date YYYY-MM-DD]
 → posts/gongmae-YYYY-wNN.html, posts/images/gongmae-YYYY-wNN/(chart-top.png, thumb.jpg, p-*.jpg, _entry.json)
 
-목요일 밤 수집 → 금요일 아침 발행(다음 주 월~일 입찰 마감 물건 + 이번 주 개찰 결과). 아파트·오피스텔을 나눠 각 TOP5.
+목요일 밤 수집 → 금요일 아침 발행(다음 주 월~일 입찰 마감 물건 + 이번 주 개찰 결과). 아파트·오피스텔을 나눠 각 TOP10(그래프는 각 상위 5곳).
 숫자는 collect.py가 만든 주간 JSON의 값(*_txt, *_pct)을 그대로 쓴다. 이 스크립트는 계산하지 않고
 '몇 곳인지' 같은 개수만 센다. 만든 뒤 check.py로 대조한다. 권리분석 판정·투자 권유 문구는 넣지 않는다.
 물건 사진은 온비드 공개 사진(thnlImgUrlAdr의 원본)을 받아 줄여 쓰고 '사진: 온비드'를 밝힌다. 못 받으면 사진 칸만 비운다.
@@ -206,7 +206,8 @@ def main():
     slug = f"gongmae-{wk['label']}"
     img = ROOT / "posts" / "images" / slug
     img.mkdir(parents=True, exist_ok=True)
-    tbk = D.get("top_by_kind") or {k: [r for r in D["top"] if r["kind"] == k][:5] for k in KINDS}
+    tbk = D.get("top_by_kind") or {k: [r for r in D["top"] if r["kind"] == k][:10] for k in KINDS}
+    NT = max(len(v) for v in tbk.values()) if tbk else 0
     groups = [(k, tbk.get(k) or []) for k in KINDS]
     deep, extra = D.get("deep_discount") or [], D.get("no_market_failed2plus") or []
     c = D["counts"]
@@ -226,7 +227,7 @@ def main():
     # ---- 그래프·썸네일
     src = f"자료: 온비드 공매 물건({collected} 수집) · KB부동산 일반거래가({kb_asof}) · 브동산 그래프"
     shown = [(k, v) for k, v in groups if v]
-    im = chart(shown, img / "chart-top.png", f"수도권 공매 {wlabel} TOP5",
+    im = chart([(k, v[:5]) for k, v in shown], img / "chart-top.png", f"수도권 공매 {wlabel} · 종류별 상위 5곳",
                f"최저입찰가 ÷ KB 시세 · {span} 입찰 마감", src)
     th = im.crop((0, 0, im.width, min(im.height, 640))).convert("RGB")
     th.thumbnail((720, 720))
@@ -254,10 +255,10 @@ def main():
     first_end = min(r["bid_end"] for r in allt)
 
     place1, nm1, area1 = label(t1)
-    TITLE = (f"수도권 - {wlabel} 공매 아파트·오피스텔 TOP5 | {nm1} {t1['kind']}, "
+    TITLE = (f"수도권 - {wlabel} 공매 아파트·오피스텔 TOP{NT} | {nm1} {t1['kind']}, "
              f"최저입찰가 {t1['lowest_txt']}(KB 시세의 {m1['lowest_to_market_pct']}%)")
     DESC = (f"브동산 공매 브리핑 — {span} 입찰이 끝나는 서울·경기·인천 공매 아파트 {bk.get('아파트', {}).get('candidates', '')}건·"
-            f"오피스텔 {bk.get('오피스텔', {}).get('candidates', '')}건 중 KB 시세와 맞춘 물건을 최저입찰가 ÷ 시세 순으로 각 TOP5. 물건 사진 포함.")
+            f"오피스텔 {bk.get('오피스텔', {}).get('candidates', '')}건 중 KB 시세와 맞춘 물건을 최저입찰가 ÷ 시세 순으로 각 TOP{NT}. 물건 사진 포함.")
 
     def item(i, r):
         p, n, ar = label(r)
@@ -276,7 +277,7 @@ def main():
     def kind_sec(no, k, v):
         b = bk.get(k) or {}
         if not v:
-            return (f'<section id="s{no}"><h2>{no}. {k} TOP5</h2><p>이번 주 입찰이 끝나는 {k} 공매 중 KB 시세와 맞춘 물건이 없다'
+            return (f'<section id="s{no}"><h2>{no}. {k} TOP{NT}</h2><p>이번 주 입찰이 끝나는 {k} 공매 중 KB 시세와 맞춘 물건이 없다'
                     f'(후보 {b.get("candidates", 0)}건).</p></section>')
         return (f'<section id="s{no}"><h2>{no}. {k} TOP{len(v)}</h2>'
                 f'<p>{span}에 입찰이 끝나는 {k} 공매 {b.get("candidates", "")}건 가운데 KB 시세와 맞춘 {b.get("ranked", "")}건을 최저입찰가 ÷ KB 시세가 낮은 순으로 줄 세웠다.</p>'
@@ -339,8 +340,8 @@ def main():
 </div>
 <div class="hairline"></div>
 <div class="wrap content">
-<div class="cover"><img src="images/{slug}/chart-top.png" alt="{wlabel} 수도권 공매 아파트·오피스텔 TOP5 최저입찰가와 KB 시세 비교 그래프" style="width:100%;display:block;"></div>
-<div class="cover-cap">그래프: 최저입찰가가 KB 시세의 몇 %인지 — 온비드·KB부동산 공개 자료를 브동산이 다시 그림</div>
+<div class="cover"><img src="images/{slug}/chart-top.png" alt="{wlabel} 수도권 공매 아파트·오피스텔 상위 5곳 최저입찰가와 KB 시세 비교 그래프" style="width:100%;display:block;"></div>
+<div class="cover-cap">그래프: 종류별 상위 5곳의 최저입찰가가 KB 시세의 몇 %인지 — 온비드·KB부동산 공개 자료를 브동산이 다시 그림. 10위까지는 아래 목록</div>
 <section id="s1"><h2>1. 결론부터 — {wlabel} 수도권 공매</h2>{{S1STYLE}}
 <p class="lede">{mon.month}월 {mon.day}일(월)부터 {sun.month}월 {sun.day}일까지 입찰이 끝나는 서울·경기·인천 공매는 아파트 {bk.get("아파트", {}).get("candidates", "")}건, 오피스텔 {bk.get("오피스텔", {}).get("candidates", "")}건이다. 각각 KB 시세와 정확히 맞춘 물건을 최저입찰가가 시세의 몇 %인지로 줄 세웠다.</p>
 <dl class="summary-brief" aria-label="핵심 정보">
@@ -352,7 +353,7 @@ def main():
 </section>
 {kind_sec(2, "아파트", tbk.get("아파트") or [])}
 {kind_sec(3, "오피스텔", tbk.get("오피스텔") or [])}
-<section id="s4"><h2>4. 1위 자세히</h2><p>TOP5에 많이 오른 곳은 {esc(sgg_txt)}이다. 감정가 대비 비율은 이미 몇 차례 값이 내려간 결과이고, 시세 대비 비율은 지금 KB 일반거래가와 견준 값이다.</p>{cards}
+<section id="s4"><h2>4. 1위 자세히</h2><p>TOP{NT}에 많이 오른 곳은 {esc(sgg_txt)}이다. 감정가 대비 비율은 이미 몇 차례 값이 내려간 결과이고, 시세 대비 비율은 지금 KB 일반거래가와 견준 값이다.</p>{cards}
 {extra_txt}<p class="note">시세는 공매 물건과 지번주소가 같은 단지의 같은 전용면적 KB 일반거래가다. 층·향·상태는 반영하지 않았다.</p></section>
 {deep_sec}
 {lw_sec}
@@ -387,7 +388,7 @@ def main():
     entry = dict(id=slug, category="realestate", region="수도권", tag=f"공매 브리핑 No.{a.no:03d}", title=TITLE,
                  date=pub.isoformat(), dateLabel=f"{pub.year}. {pub.month}. {pub.day}", url=f"posts/{slug}.html",
                  thumb=f"posts/images/{slug}/thumb.jpg",
-                 preview=f"<p>{span} 입찰이 끝나는 수도권 공매 아파트·오피스텔 각 TOP5.</p>" + pv)
+                 preview=f"<p>{span} 입찰이 끝나는 수도권 공매 아파트·오피스텔 각 TOP{NT}.</p>" + pv)
     (img / "_entry.json").write_text(json.dumps(entry, ensure_ascii=False, indent=1), "utf-8")
     print(slug, TITLE, f"· 사진 {sum(1 for v in pics.values() if v)}/{len(pics)}")
 

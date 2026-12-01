@@ -23,7 +23,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("post")
     ap.add_argument("data")
-    ap.add_argument("--top", type=int, default=5, help="종류별로 실은 순위 수(아파트·오피스텔 각각)")
+    ap.add_argument("--top", type=int, default=10, help="종류별로 실은 순위 수(아파트·오피스텔 각각)")
     a = ap.parse_args()
     body = text_of(Path(a.post))
     d = json.loads(Path(a.data).read_text("utf-8"))
