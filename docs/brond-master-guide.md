@@ -168,4 +168,4 @@ GitHub에는 사이트 글·이미지만 올린다. 네이버 원고·영상·�
 - 숫자를 말할 때도 표기 규칙(금액 먼저·판정 괄호)을 지킨다.
 
 ## 기준 문서 목록 (저장소)
-`CLAUDE.md` · `docs/content-map.md` · `docs/cardnews-plan.md` · `docs/cross-linking.md` · `docs/cheongyak-scheduled-run.md` · `docs/handoff-cheongyak-pipeline.md` · `docs/firstcome-runbook.md` · `docs/handoff-firstcome-ranking.md` · `docs/ad-radar.md` · `docs/unsold-stats-runbook.md` · `scripts/dosi/RUNBOOK.md` · `scripts/brand-insight/RUNBOOK.md` · `scripts/shorts/README.md` · 스킬 `.claude/skills/beodongsan-*`
+`CLAUDE.md` · `docs/content-map.md` · `docs/cardnews-plan.md` · `docs/cross-linking.md` · `docs/cheongyak-scheduled-run.md` · `docs/handoff-cheongyak-pipeline.md` · `docs/firstcome-runbook.md` · `docs/handoff-firstcome-ranking.md` · `docs/ad-radar.md` · `docs/unsold-stats-runbook.md` · `docs/gongmae-runbook.md` · `scripts/dosi/RUNBOOK.md` · `scripts/brand-insight/RUNBOOK.md` · `scripts/shorts/README.md` · 스킬 `.claude/skills/beodongsan-*`
