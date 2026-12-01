@@ -3,7 +3,7 @@
 작업지시서 원본: https://claude.ai/artifact/SLRJVHxjJD3L3b6Mzc9qdm (범위·글 구성·하지 않는 것·4주 판단 기준)
 
 ## 한 줄 요약
-매주 일요일 22:00(KST) GitHub Actions가 온비드 공매(서울·경기·인천 아파트·오피스텔, 매각)와 국토부 실거래가를 받아 계산하고, 결과 JSON을 `gongmae-data` 브랜치에 쌓는다. 월요일에 Claude가 그 JSON으로 사이트 글·네이버 원고를 쓰고, `check.py`로 숫자를 대조한 뒤 발행한다. AI는 숫자를 계산하지 않는다.
+매주 **목요일 23:00(KST)** GitHub Actions가 다음 주(월~일)에 입찰이 끝나는 온비드 공매(서울·경기·인천 아파트·오피스텔, 매각)와 KB 시세를 받아 계산하고, 결과 JSON을 `gongmae-data` 브랜치에 쌓는다. **금요일 아침**에 Claude가 그 JSON으로 사이트 글·네이버 원고를 쓰고, `check.py`로 숫자를 대조한 뒤 발행한다. AI는 숫자를 계산하지 않는다.
 
 ## 파일
 | 경로 | 내용 |
@@ -12,7 +12,7 @@
 | `scripts/gongmae/check.py` | 글의 금액·비율이 JSON 표기(`*_txt`, `%`)와 같은지 대조 |
 | `scripts/gongmae/test_collect.py` | 가짜 응답 오프라인 테스트(코드 고친 뒤 실행) |
 | `scripts/gongmae/build_post.py` | 주간 JSON → 사이트 글·그래프·썸네일·등록 항목 |
-| `.github/workflows/gongmae.yml` | 일요일 자동 실행 + 수동 실행(week·probe 입력). 대상 주 = 실행 시각 +2일이 속한 주(예약이 늦어 월요일에 돌아도 같은 주) |
+| `.github/workflows/gongmae.yml` | 목요일 23:00(KST) 자동 실행 + 수동 실행(week·probe 입력). 대상 주 = 실행 시각 +4일이 속한 주(목→다음 주, 예약이 하루 늦어도 같은 주) |
 | 브랜치 `gongmae-data` | `YYYY-wNN.json`, `latest.json`, `cache/`(실거래 월별 캐시). Vercel 배포 꺼 둠(`vercel.json` git.deploymentEnabled) |
 
 인증키: 저장소 Secrets `DATA_GO_KR_KEY`(공공데이터포털 일반 인증키 Decoding, 2026.11.29 등록). 키는 저장소·대화에 쓰지 않는다.
@@ -31,17 +31,24 @@
 - **시세 기준(2026.11.29 변경)**: ① KB 일반거래가 — 물건 지번주소와 KB 단지 지번주소가 정확히 같고 전용면적 ±1.5㎡인 타입(`scripts/beodongsan/kb.py` 재사용, 브동산 적정가 모형의 기준가와 같은 소스) ② 없으면 국토부 실거래 중앙값. 국토부 실거래 API는 GitHub(해외 서버)에서 'HTTP_ERROR 04'로 막혀 있다(2026.11.29 확인, 1주 전 승인된 API도 동일). JSON `market.source`·`market_sources`에 어느 소스를 썼는지 남는다.
 - 위치 찾기: 물건 PNU(19자리) → 시군구코드 + 지번. **PNU가 비어 있는 물건이 많아(2026.11.29 확인)** 그때는 물건명 주소에서 읍면동 바로 뒤 지번을 읽고 시군구 코드는 법정동코드 API로 찾는다(`market.matched_by`). 지번이 같고, 법정동 이름이 같고, 전용면적 ±3㎡인 최근 12개월 실거래(해제 거래 제외)의 **중앙값**. 단지명으로 추측해서 맞추지 않는다. 못 맞추면 시세 비교 없음.
 - 최저가율 = 최저입찰가 ÷ 감정가, 시세 대비 = 최저입찰가 ÷ 실거래 중앙값(소수 첫째 자리 %). 금액 표기는 만 원 반올림(`4억 2,345만`).
-- **TOP10 = 최저가가 감정가의 50% 이상인 물건 중** 시세 대비 낮은 순(Paul 2026.11.29). 50% 미만은 낙찰자가 떠안는 부담(임차인 보증금 등)이 있을 가능성이 커 순위에 넣지 않고 `deep_discount`(최저가율 낮은 순 5개, 전체 건수 `counts.deep_discount_total`)로 따로 둔다. 글에는 '많이 유찰된 물건' 표로 **가격만** 싣고 "가격이 크게 내려간 데는 이유가 있는 경우가 많으니 공고문의 임차인·권리 내용을 꼭 확인하세요"를 붙인다.
+- **순위(아파트·오피스텔 각 TOP5) = 최저가가 감정가의 50% 이상인 물건 중** 시세 대비 낮은 순(Paul 2026.11.29). 50% 미만은 낙찰자가 떠안는 부담(임차인 보증금 등)이 있을 가능성이 커 순위에 넣지 않고 `deep_discount`(최저가율 낮은 순 5개, 전체 건수 `counts.deep_discount_total`)로 따로 둔다. 글에는 '많이 유찰된 물건' 표로 **가격만** 싣고 "가격이 크게 내려간 데는 이유가 있는 경우가 많으니 공고문의 임차인·권리 내용을 꼭 확인하세요"를 붙인다.
 - `fail_count`(온비드 usbdNft)는 **이번 공고 안의 유찰 횟수**다. 압류재산은 0회로 나와도 이미 감정가의 50%까지 내려온 경우가 많다(2026.11.29 첫 수집에서 확인). 글에는 최저가율을 중심으로 쓰고, 유찰 횟수를 쓸 땐 '이번 공고 기준'이라고 밝힌다. 거래 3건 미만은 `few_deals: true` → 글에 '거래 적음'. 시세 없는 유찰 2회 이상 물건(50% 이상만)은 `no_market_failed2plus`(최대 5).
 - 지난주 결과: 낙찰·유찰·취소 건수, 낙찰가율(감정가 대비) 중앙값.
 
-## 주간 절차(월요일)
+## 왜 목요일 수집·금요일 발행인가 (Paul 2026.12.1)
+- 압류재산 공매(물량의 대부분)는 **월 14:00 입찰 시작 → 수 17:00 마감 → 목 개찰**로 돈다(2026-w50: 수 17시 마감 105건 중 97건이 압류재산). 다음 주 물건은 한 주 전부터 온비드에 올라와 있다.
+- 목요일 밤에 모으면 ① 다음 주 입찰 물건과 ② 이번 주 개찰 결과(월~목)를 한 번에 잡는다. 금요일 아침 글 → 독자는 주말에 공고문·감정평가서·현장을 보고 월요일 14시 시작에 맞춰 보증금을 준비한다.
+
+## 글 구성 (2026.12.1 개정)
+아파트·오피스텔을 나눠 **각 TOP5**(`top_by_kind`, `collect.py`의 `TOP_PER_KIND`). 물건마다 온비드 사진(`thnlImgUrlAdr`에서 `downloadImageKind`를 뺀 원본, 긴 변 720px로 줄여 `posts/images/<slug>/p-apt-N.jpg`·`p-offi-N.jpg`)을 붙이고 '사진: 온비드(한국자산관리공사)'를 밝힌다. 사진을 못 받으면 칸만 비운다(`--no-photo`로 끌 수 있음). 표 대신 폰 폭에 맞춘 카드 목록(사진 + 시세 대비 막대 + 최저입찰가·KB 시세·감정가·마감). 제목: `수도권 - 12월 2주 공매 아파트·오피스텔 TOP5 | <아파트 1위> 아파트, 최저입찰가 X(KB 시세의 N%)`.
+
+## 주간 절차(금요일 아침)
 1. `git fetch origin gongmae-data` → `latest.json`이 가리키는 파일을 읽는다. 없거나 `counts.candidates`가 0이면 발행하지 않고 보고.
    - `market_sources.kb_reachable`이 false면(GitHub에서 KB 접속 실패) 이 작업 환경에서 `python3 scripts/gongmae/collect.py --enrich <파일>`로 시세만 다시 붙인 뒤 쓴다(KB는 키 없이 동작). 결과 JSON은 gongmae-data 브랜치에 커밋한다.
-2. 사이트 글: `python3 scripts/gongmae/build_post.py <주간 JSON> <No> --date <발행일>` → `posts/gongmae-YYYY-wNN.html` + `posts/images/<slug>/`(chart-top.png·thumb.jpg·`_entry.json` = posts-data.js 등록용). 숫자·해설 문장 모두 JSON 값과 개수로만 만든다. 폰트는 `/tmp/nanum/`(scripts/shorts/README.md의 curl 한 줄). 네이버 원고는 같은 JSON으로 따로(작업지시서 '브동산 연재 글 구성').
+2. 사이트 글: `python3 scripts/gongmae/build_post.py <주간 JSON> <No>`(발행일 기본 = 대상 주 앞 금요일) → `posts/gongmae-YYYY-wNN.html` + `posts/images/<slug>/`(chart-top.png·thumb.jpg·p-*.jpg·`_entry.json` = posts-data.js 등록용). 숫자·해설 문장 모두 JSON 값과 개수로만 만든다. 폰트는 `/tmp/nanum/`(scripts/shorts/README.md의 curl 한 줄). 네이버 원고는 같은 JSON으로 따로(작업지시서 '브동산 연재 글 구성').
    - 시험 글(2026.12.1, w50 데이터)은 사이트에 올리지 않고 미리보기로만 확인: https://claude.ai/artifact/TpAw88m1si3aiFUZhBKXnS
 3. `python3 scripts/gongmae/check.py posts/<slug>.html <json>` 통과 후 등록·배포(통합 지침서 10장).
-4. 첫 4주는 TOP10 매칭 단지명(`market.complex`)을 눈으로 확인한다.
+4. 첫 4주는 TOP5(아파트·오피스텔) 매칭 단지명(`market.complex`)을 눈으로 확인한다.
 
 ## 금지
 권리분석 판정('안전'·'추천'), 투자 권유·수익 약속, 물건별 개별 페이지, 원문 대량 복제. 고지 문구는 작업지시서 그대로.

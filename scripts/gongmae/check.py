@@ -23,18 +23,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("post")
     ap.add_argument("data")
-    ap.add_argument("--top", type=int, default=10, help="표에 실은 순위 수")
+    ap.add_argument("--top", type=int, default=5, help="종류별로 실은 순위 수(아파트·오피스텔 각각)")
     a = ap.parse_args()
     body = text_of(Path(a.post))
     d = json.loads(Path(a.data).read_text("utf-8"))
     missing = []
-    for i, r in enumerate(d["top"][: a.top], 1):
+    tbk = d.get("top_by_kind")
+    ranked = [(f"{k} {i}위", r) for k, v in tbk.items() for i, r in enumerate(v[: a.top], 1)] if tbk else \
+             [(f"{i}위", r) for i, r in enumerate(d["top"][: a.top], 1)]
+    for i, r in ranked:
         need = [r["lowest_txt"], r["apsl_txt"], f"{r['lowest_to_apsl_pct']}%"]
         if r.get("market"):
             need += [r["market"]["median_txt"], f"{r['market']['lowest_to_market_pct']}%"]
         for s in need:
             if s and s not in body:
-                missing.append(f"{i}위 {r['name'][:30]}: '{s}' 없음")
+                missing.append(f"{i} {r['name'][:30]}: '{s}' 없음")
     lw = d.get("last_week") or {}
     if lw.get("available") and lw.get("median_win_to_apsl_pct") is not None:
         s = f"{lw['median_win_to_apsl_pct']}%"
@@ -43,7 +46,7 @@ def main():
     if missing:
         print("숫자 대조 실패:\n- " + "\n- ".join(missing))
         sys.exit(1)
-    print(f"숫자 대조 통과: TOP {min(a.top, len(d['top']))}건")
+    print(f"숫자 대조 통과: 순위 {len(ranked)}건")
 
 
 if __name__ == "__main__":
