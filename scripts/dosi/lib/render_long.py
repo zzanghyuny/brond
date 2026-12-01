@@ -13,6 +13,8 @@ import dosi_gfx as gfx, sfx
 EPD = sys.argv[1]; MODE = sys.argv[2] if len(sys.argv) > 2 else 'render'
 spec = importlib.util.spec_from_file_location('script', os.path.join(EPD, 'script.py')); S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 EP = S.EP; SC = S.LONG; GEO = json.load(open(EP['geo'])); P = GEO['places']
+from dosi_tts import voice_of, VOICE_NAME
+VN = VOICE_NAME.get(voice_of(EP), "")
 W, H, FPS = 1920, 1080, 30; TOP, PIC_B = 50, 854; PW, PH = 1920, PIC_B - TOP; SUB_C = 900; XF = 0.8
 OUT = EP['work'] + 'out_LONG/'; os.makedirs(OUT, exist_ok=True)
 FP = '/tmp/fonts/'; MONO = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf'; NX = '/tmp/nanum/NanumGothic-ExtraBold.ttf'; NR = '/tmp/nanum/NanumGothic-Regular.ttf'
@@ -111,7 +113,7 @@ def chapter_img(text, path):
     d.text((W / 2, 405), num, font=SERIF(34, 600), fill=GOLD, anchor='mm'); d.text((W / 2, 478), name, font=SERIF(58, 600), fill=TXT, anchor='mm')
     im.save(path)
 
-CREDITS = ['영상  Pexels'] + ([EP['credits_ge']] if EP.get('credits_ge') else []) + [EP.get('credits_map', '지도  © OpenStreetMap contributors · Natural Earth'), '음악  브동산 자체 제작 · 내레이션 AI 음성(인준)', '숫자 출처는 설명란에 있어요']
+CREDITS = ['영상  Pexels'] + ([EP['credits_ge']] if EP.get('credits_ge') else []) + [EP.get('credits_map', '지도  © OpenStreetMap contributors · Natural Earth'), '음악  브동산 자체 제작 · 내레이션 AI 음성(' + VN + ')', '숫자 출처는 설명란에 있어요']
 def end_img(path):
     im = Image.new('RGBA', (W, H), (8, 8, 9, 225)); d = ImageDraw.Draw(im); cx = W // 2; y = 330
     wordmark(d, cx, y, 92, anchor='m')

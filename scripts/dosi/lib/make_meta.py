@@ -5,6 +5,8 @@ import os, sys, json, csv, importlib.util, datetime
 EPD = sys.argv[1]
 spec = importlib.util.spec_from_file_location('script', os.path.join(EPD, 'script.py')); S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 EP = S.EP; W = EP['work']; O = W + 'deliver/'; os.makedirs(O, exist_ok=True); N = EP['names']
+from dosi_tts import voice_of, VOICE_NAME
+VN = VOICE_NAME.get(voice_of(EP), "")
 TODAY = datetime.date.today().isoformat()
 def mmss(t): t = int(round(t)); return f'{t // 60}:{t % 60:02d}'
 tl = json.load(open(W + 'out_LONG/timeline.json'))
@@ -35,7 +37,7 @@ desc = f"""{EP['yt_title']}
 [화면 출처]
 · 영상: Pexels (Pexels License, 상업 이용 가능)
 """ + (f"· 위성·3D 화면: {EP['ge_attrib']} (화면에 상시 표기)\n" if EP.get('ge_attrib') else '') + ''.join(f"· 사진: {c}\n" for c in EP.get('photo_credits', [])) + f"""· 지도: © OpenStreetMap contributors (ODbL), Natural Earth — 브동산 자체 제작 개략도, 실제 경계·축척과 다를 수 있음
-· 음악: 브동산 자체 제작 · 내레이션: AI 음성(인준)
+· 음악: 브동산 자체 제작 · 내레이션: AI 음성({VN})
 
 ※ 공개 자료를 정리한 교육용 콘텐츠이며 특정 부동산의 분양·투자를 권유하지 않아요.
 브동산 brandongsan.com
