@@ -1,0 +1,96 @@
+# BRAND INSIGHT 한 편 만들기 — 런북 (2026.12.1, EP.01 기준)
+
+> **Paul 2026.12.1 지시: "앞으로 일정에 맞게 자동 게시하고 구글 드라이브에 저장까지."**
+> 작업지시서(「브동산 BRAND INSIGHT 브랜드 마케팅 콘텐츠 제작 및 운영 작업지시서 Ver.1.0」)의 STEP 06 '운영자 승인'은 생략한다.
+> 검수(아래 7단계)를 통과하면 **사이트 글을 바로 push**하고, 나머지는 **구글 드라이브**에 원본 화질로 저장한 뒤 Paul께 짧게 보고한다.
+> 작업지시서 원문은 Paul이 갖고 있고, 제작에 필요한 기준은 이 런북에 옮겨 적었다. 이 런북과 작업지시서가 다르면 **통합 지침서 → CLAUDE.md → 이 런북 → 작업지시서** 순서로 앞의 것이 이긴다.
+
+한 편 = **심층 리서치 1 + 사이트 글 1(배포) + 네이버 공부형 원고 1 + 메인 영상 1(16:9, 2분 30초 안팎) + 숏폼 2(9:16, 30~45초) + 카드뉴스 1세트(6~8장)** = 7건.
+기준 예시는 `ep01/`(메인 `main.py`, 숏폼 `shorts.py`, 카드 `cards.py`, 썸네일 `thumbs.py`, 글 조립 `assemble.py`, 리서치 `research.md`)이고, 공용 코드는 `lib/`(`vid.py` 영상 엔진, `ov.py` 화면 요소, `gfx.py` 글꼴·그래프, `paths.py` 경로, `commons_dl.py` 위키미디어 받기)다.
+
+## 일정과 순서 (작업지시서 16장: 주 3편)
+- **화·목·토 베트남 18:43**에 정기 작업이 한 편씩 만든다(EP.01은 2026.12.1 화). 다음 편 번호 = `posts-data.js`에 있는 `brand-insight-NN-` 중 가장 큰 NN + 1.
+- 라인업(작업지시서 4장, 순서는 검색 트렌드·소스 확보 결과에 따라 바꿀 수 있다 — 바꾸면 보고에 이유를 적는다):
+
+| EP | 주제(제목) | 핵심 학습 | slug(제안) |
+|---|---|---|---|
+| 01 | 왜 비싸야 더 잘 팔릴까? | 베블런 효과, 프리미엄 가격 | brand-insight-01-why-expensive-sells (게시) |
+| 02 | 브랜드는 왜 매장을 미술관처럼 만들까? | 공간 브랜딩, 경험 마케팅 | brand-insight-02-store-as-museum |
+| 03 | 로고가 없는 제품이 왜 더 고급스러워 보일까? | 브랜드 정체성, 지위 신호 | brand-insight-03-quiet-logo |
+| 04 | 같은 제품인데 왜 가격이 10배 차이 날까? | 브랜드 자산, 가격 프리미엄 | brand-insight-04-ten-times-price |
+| 05 | 우리는 왜 명품 상자조차 버리지 못할까? | 감각 브랜딩, 패키지 전략 | brand-insight-05-luxury-box |
+| 06 | 코스트코는 왜 입장료를 받으면서 물건을 팔까? | 멤버십, 고객 충성도 | brand-insight-06-costco-membership |
+| 07 | 세계적인 브랜드의 로고는 왜 단순해질까? | 브랜드 식별 자산 | brand-insight-07-simple-logos |
+| 08 | 기업들은 왜 멀쩡한 로고를 바꾸고 욕을 먹을까? | 리브랜딩, 브랜드 일관성 | brand-insight-08-rebranding-backlash |
+| 09 | 명품 브랜드는 왜 호텔과 아파트를 만들까? | 브랜드 확장, 브랜드 희석 | brand-insight-09-branded-residences |
+| 10 | 레드불은 음료 회사인가, 미디어 회사인가? | 콘텐츠 마케팅 | brand-insight-10-red-bull-media |
+| 11 | 무인양품은 어떻게 로고 없이 브랜드가 되었을까? | 브랜드 철학, 차별화 | brand-insight-11-muji |
+| 12 | 현대차는 왜 제네시스를 별도로 만들었을까? | 브랜드 아키텍처 | brand-insight-12-genesis |
+| 13 | 에르메스는 왜 가방을 마음대로 살 수 없을까? | 희소성, 유통 전략 | brand-insight-13-hermes-scarcity |
+| 14 | 스타벅스가 판매하는 것은 정말 커피일까? | 브랜드 포지셔닝 | brand-insight-14-starbucks |
+| 15 | 같은 아파트인데 왜 브랜드에 따라 집값이 다를까? | 부동산 브랜드 프리미엄 | brand-insight-15-apartment-brand |
+
+- 겹침 주의: EP.03은 EP.01의 '로고 크기' 연구(Han·Nunes·Drèze 2010)를 다시 설명하지 말고 링크로 넘긴다. EP.13은 EP.01과 같은 버킨 사진을 쓰지 않고 유통·구매 이력·공급 통제 쪽으로 각도를 잡는다. EP.15는 브동산 청약 데이터(사이트 글)와 이어 준다.
+- EP.15 다음은 만들지 않는다: "라인업 15편 완료 — 다음 라인업 필요(초기 10편 성과 분석 포함, 작업지시서 17장)"를 보고하고 끝낸다.
+
+## 0. 준비 (새 세션마다)
+- 저장소: `git fetch origin main && git merge origin/main`. `CLAUDE.md`(최우선)와 통합 지침서 `docs/brond-master-guide.md`, 이 런북을 먼저 읽는다.
+- 작업 폴더: `export BI_WORK=/home/claude/bi/epNN` 아래 `src/commons`, `src/pexels`, `tts`, `out`, `work`, `cards`, `site/images/<slug>`. 스크립트는 `scripts/brand-insight/epNN/`(ep01을 복사해 고친다)에 두고 커밋한다(소스 사진·영상·tts·out은 커밋하지 않는다).
+- 글꼴: `/tmp/fonts/Pretendard-{ExtraBold,Bold,SemiBold,Medium,Regular,Light}.otf`(raw.githubusercontent.com `orioncactus/pretendard` 또는 `https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/public/static/`), `/tmp/nanum/NanumGothic-{Regular,Bold,ExtraBold}.ttf`(`google/fonts` ofl/nanumgothic, 막히면 `cdn.jsdelivr.net/gh/google/fonts@main/ofl/nanumgothic/`). 나눔고딕에는 è 같은 글자가 없다 — Hermès·Drèze는 Pretendard로 쓰거나 한글로 적는다.
+- `pip install --break-system-packages edge-tts pillow numpy playwright && python3 -m playwright install chromium`, ffmpeg.
+- 나레이션: edge-tts `ko-KR-InJoonNeural`. 이 환경에서는 **`SSL_CERT_FILE=/root/.ccr/ca-bundle.crt`와 `proxy=os.environ['HTTPS_PROXY']`가 있어야** 붙는다(`lib/vid.py`의 `tts()`가 처리). 메인 `+8% -3Hz`, 숏폼 `+16%`. 숫자는 한글로 풀어 쓴 문장을 tts용으로 따로 넣는다(`lines=[(자막, 읽을 문장)]`).
+- 효과음: `scripts/shorts/sfx.py`(`vid.py`가 불러 쓴다). 카드: `scripts/cardnews/cardkit.py`.
+
+## 1. 심층 리서치 (`epNN/research.md`, 작업지시서 6장)
+핵심 질문·배경 / 시장 현황 / 대표 브랜드 사례 2~4개 / 마케팅 이론 3~5개(한글·영문, 최초 연구자·논문 서지까지) / 실제 전략·실행 / 매출·가격·수익성 데이터 / 성공 요인·실패 사례 / 한계·리스크 / 다른 산업 시사점 / 브랜드·부동산 실무 적용 / 참고문헌 / **사진·영상 소스 목록(라이선스 표)**.
+- 숫자마다 출처와 기준일. 연차보고서·IR·논문·공신력 있는 언론 우선. 회사 공식 발표와 외부 추정(예: 모건스탠리 추정치)을 구분해 적는다. 확인 못 한 숫자는 쓰지 않는다(EP.01에서 '7.8%'처럼 출처를 못 찾은 숫자는 뺐다).
+- 기업이 스스로 하는 설명은 "○○ 설명에 따르면"으로 단다. 언론 해석은 매체명을 단다.
+
+## 2. 사진·영상 소스 (작업지시서 10장 + 통합 지침 1장 5번)
+- **위키미디어 공용**: 셸에서 API를 부르면 429가 난다 → **Claude in Chrome**으로 `commons.wikimedia.org` 탭을 열고 `javascript_tool`에서 같은 도메인 `fetch('/w/api.php?action=query&...&format=json')`로 검색·`imageinfo`(extmetadata: Artist, LicenseShortName, 크기)를 본다. 파일은 셸에서 `lib/commons_dl.py <목록.json> <폴더>`(upload.wikimedia.org, User-Agent, 20초 간격, 폭이 크면 표준 폭 1920 썸네일)로 받는다. 특별 표기 문구를 요구하는 파일은 뺀다.
+- **Pexels**: 셸에서 403 → Chrome에서 `pexels.com` 탭, `fetch('/search/videos/<q>/?orientation=landscape')`(세로는 `portrait`) → `__NEXT_DATA__`에서 id·파일이름만 짧게 꺼낸다. 파일은 셸에서 `https://videos.pexels.com/video-files/<id>/<파일이름>`. 다른 도메인 fetch는 막히니 페이지를 옮겨 가며 한다. 받은 목록은 `epNN/pexels_list.txt`.
+- 금지: 브랜드 로고·광고 영상·공식 홈페이지 사진의 임의 사용, 연예인·공인 사진, 생성형 AI 이미지(통합 지침 — 출처를 밝힌 실사만; 개념 설명은 직접 그린 그래픽으로), 구글 어스를 썸네일·표지에.
+- 스톡 영상이 특정 브랜드처럼 보이면 화면에 `자료 화면 · ○○ 공방 아님`처럼 밝힌다(EP.01). 사진은 장면·카드마다 저작자·라이선스 표기.
+- 그래프는 단일 축(이중 축 금지), 흑백 + 황동 `#C8A45C`, 출처·기준일을 그림 안에.
+
+## 3. 사이트 글 (`posts/<slug>.html`, 작업지시서 7장)
+- 구성: 호기심 제목 → 핵심 질문 → 실제 사례 → 이론·학술 배경 → 데이터·그래프 → 성공 요인 → 실패·한계 → 실무 시사점 → 브동산 종합 인사이트 → 참고문헌. 한글 3,500~5,000자(공백 제외), 평서형(~다), 전문용어 한·영 병기, 데이터 기준 시점 표기.
+- 틀: 기존 브랜드 글 `<head>`를 가져와 조립(`ep01/assemble.py`, 본문은 `$BI_WORK/site/body.html`). 이미지는 `posts/images/<slug>/`, 대표 `thumb.jpg`(`python3 scripts/build_thumbs.py`로 확인), 새 페이지 후 `python3 scripts/apply_brand_icons.py`.
+- 등록: `posts-data.js` 맨 위(category `brand`, tag `BRAND INSIGHT EP.NN`, title, date, url, thumb, preview), `feed.xml` item(category 브랜드이야기, pubDate 게시 시각) + lastBuildDate, `sitemap.xml`. 다른 BRAND INSIGHT·브랜드이야기 글의 '관련 포스팅' 목록에 새 글을 최신순으로 넣는다.
+- 광고 문의 카드·쿠팡 카드는 넣지 않는다(브랜드 글). 본문에 네이버 링크 금지.
+- Playwright로 390px·1280px 화면을 찍어 가로 넘침·이미지 잘림을 본다.
+
+## 4. 네이버 공부형 원고 (`01_네이버원고.html`, 작업지시서 8장)
+- 사이트 글과 **구성이 절반 이상 다른** 에세이: ① 개인적인 궁금증 → ② 이번에 공부한 내용 → ③ 생각과 해석 → ④ 실무 고민(브랜드 관리·상품 기획·공간·부동산) → ⑤ 독자에게 질문 → ⑥ 원문 링크(그 글의 개별 주소). 1,000~1,800자. 제목은 `브랜드 마케팅 공부 NN. …`.
+- 나눔고딕, 모바일 기준, 소제목 앞뒤 여백, 대표사진은 `01_네이버원고-이미지/01_대표사진.jpg`(직접 업로드). 이미지 주소는 사이트 이미지 URL.
+- 지어낸 경험·일화 금지, 회사 내부 정보 금지, 쿠팡 링크 금지, 링크는 원문 1개.
+- 하단 문구: "이번에 공부한 브랜드 마케팅 사례와 관련 이론, 기업 데이터는 브동산 웹사이트에 좀 더 자세히 정리해 두었다. / 브동산 BRAND INSIGHT — 심층 분석 원문 보기 / <URL>".
+
+## 5. 메인 영상 (16:9, 1920×1080, 작업지시서 9장) — `epNN/main.py`
+- 2분 30초 안팎(90초~3분). Hook(0~10초 질문) → Background → Case Study → Theory(+데이터) → Insight → Ending(결론·질문) → 엔드카드(브동산 워드마크).
+- 장면 = `dict(bg=('video'|'image'|'color', …), lines=[(자막, tts)], ov=[…], credit=…, grade=…)`. 실사 영상·사진·모션그래픽을 섞고 사진 슬라이드쇼처럼 만들지 않는다. 숫자 장면에는 출처.
+- `python3 epNN/main.py tts`(길이 확인) → `preview <장면>:<초> …`(정지 화면 확인) → `render`. 끝나면 장 시작 시각으로 유튜브 챕터를 만든다.
+- 썸네일 `epNN/thumbs.py`(실사 + 짧은 질문, 구글 어스·로고 금지).
+
+## 6. 숏폼 2편 (9:16, 1080×1920, 각 30~45초, 작업지시서 11장) — `epNN/shorts.py`
+- A: 대중적 호기심(의외의 전략·반전), B: 이론 하나를 사례로(저장 가치). 첫 1~3초에 질문, 인트로 없음. 메인 영상을 자르지 말고 따로 짠다. 끝 장면에 '본편에서 더 보기'.
+- `python3 epNN/shorts.py A|B tts|preview|render`.
+
+## 7. 카드뉴스 (1080×1350, 6~8장, 작업지시서 12장) — `epNN/cards.py`
+1 대표 이미지+제목 / 2 핵심 질문 / 3 사례 A / 4 사례 B / 5 이론 / 6 데이터 / 7 실무 인사이트 / 8 결론 + 브동산. 한 장에 메시지 하나, 사진·도식 위주, 쪽 번호·워드마크·사진 출처, 마지막 장 투자 권유 아님.
+
+## 8. 검수 (STEP 06 대신 Claude가 직접)
+- 사실: research.md의 숫자·인용과 글·영상·카드의 숫자가 같은지 하나씩 대조. 단정이 지나친 문장(예: "진짜 부자는 로고를 숨긴다")은 연구가 말한 범위로 고친다.
+- 화면: 메인·숏폼 장면마다 정지 화면 시트, 카드 8장, 썸네일 3장을 직접 열어 잘림·겹침·자막 가림을 본다. 영상은 ffprobe(길이·해상도)와 음량(평균 약 −16dB).
+- 저작권: 모든 사진·영상의 원본 URL·저작자·라이선스가 research.md 표와 글 하단 '사진 출처'에 있는지.
+- 하나라도 못 고치면 그 편은 push하지 않고(미완성 세트 금지) 보고한다.
+
+## 9. 게시와 전달
+- **사이트**: 커밋(메시지 끝 Co-Authored-By) → push 직전 `git fetch origin main`, 바뀌었으면 병합 후 등록 파일 대조 → push 한 번 → 1~3분 뒤 글·이미지 URL 200 확인(처음 404면 재시도, Vercel 'rate limited'면 다시 push하지 않는다).
+- **드라이브**(Paul 컴퓨터 `jhi`, `device_commit_files`, 원본 화질): `G:\내 드라이브\Aside 작업용 폴더\브동산 BRAND INSIGHT\YYYY-MM-DD BRAND INSIGHT EPNN <제목, ?·: 등 뺀 것> (<slug>)\`
+  `00_읽어주세요.txt` · `01_네이버원고.html` + `01_네이버원고-이미지/` · `02_메인영상.mp4`+`-썸네일.jpg` · `03_숏폼A.mp4`+썸네일 · `04_숏폼B.mp4`+썸네일 · `05_업로드정보.txt`(유튜브·클립 제목·설명(원문 URL)·챕터·해시태그·고정 댓글, 카드 캡션) · `06_업로드주소.txt`(빈 칸) · `07_카드뉴스/01~08.png` · `08_심층리서치.md`(내부용).
+  25MB 넘는 파일은 `SendUserFile`로 file_uuid를 받아 `fileUuid`로 쓴다. 쓴 뒤 `device_list_dir`로 크기를 확인한다.
+- 사이트 글이 아직 안 올라간 상태로 드라이브에 먼저 넣었다면 `00_읽어주세요.txt` 맨 위에 `[사이트 게시 대기]` 줄을 넣고, 게시를 확인한 뒤 그 줄을 지운다.
+
+## 10. 보고 (한국어 존댓말, 결론부터, 짧게)
+편 번호·제목, 사이트 주소(200 확인), 메인 영상 길이, 숏폼 2편 제목, 드라이브 폴더 이름, 확인하지 못한 것. 다음 편 예정(요일·주제) 한 줄.
