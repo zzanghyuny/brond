@@ -116,6 +116,8 @@ def main():
     assert c["excluded"] == {"지분 물건": 1, "감정가·최저가 없음(비공개 포함)": 1}, c["excluded"]
     top = res["top"]
     assert [r["cltrMngNo"] for r in top] == ["A1", "C1"], top
+    tbk = res["top_by_kind"]
+    assert sum(len(v) for v in tbk.values()) == len(top) and all(r["kind"] == k for k, v in tbk.items() for r in v), tbk
     c1 = top[1]["market"]
     assert c1["matched_by"] == "물건명 주소" and c1["deals"] == 2 and c1["median_won"] == 1_190_000_000, c1
     assert res["market_sources"]["kb_reachable"] is False and res["market_sources"]["matched"]["실거래"] == 3

@@ -57,6 +57,8 @@ AREA_TOL = 3.0          # 전용면적 허용 오차(㎡)
 RTMS_MONTHS = 12        # 시세에 쓰는 최근 개월 수
 FEW_DEALS = 3           # 이보다 적으면 '거래 적음'
 TOP_N = 10
+TOP_PER_KIND = 10       # 글은 아파트·오피스텔을 나눠 각각 TOP10(Paul 2026.12.1)
+KINDS = ("아파트", "오피스텔")
 EXTRA_N = 5
 DEEP_N = 5
 TOP_MIN_APSL_PCT = 50.0  # 최저가가 감정가의 50% 미만이면 순위에서 빼고 '많이 유찰된 물건'으로(Paul 2026.11.29)
@@ -547,6 +549,7 @@ def rerank(d: dict, state: "MarketState") -> None:
     with_mkt = sorted([r for r in ok if r["market"]],
                       key=lambda r: (r["market"]["lowest_to_market_pct"], -r["fail_count"]))
     d["top"] = with_mkt[:TOP_N]
+    d["top_by_kind"] = {k: [r for r in with_mkt if r["kind"] == k][:TOP_PER_KIND] for k in KINDS}
     d["no_market_failed2plus"] = sorted([r for r in ok if not r["market"] and r["fail_count"] >= 2],
                                         key=lambda r: r["lowest_to_apsl_pct"])[:EXTRA_N]
     # 감정가의 50% 미만: 낙찰자가 떠안는 부담(임차인 보증금 등)이 있을 가능성이 커 순위에 넣지 않는다. 글에는 가격만.
@@ -554,7 +557,9 @@ def rerank(d: dict, state: "MarketState") -> None:
                   key=lambda r: (r["lowest_to_apsl_pct"], -r["fail_count"]))
     d["deep_discount"] = deep[:DEEP_N]
     d["counts"]["deep_discount_total"] = len(deep)
-    d["rules"] = {"top_min_lowest_to_apsl_pct": TOP_MIN_APSL_PCT, "top_n": TOP_N}
+    d["rules"] = {"top_min_lowest_to_apsl_pct": TOP_MIN_APSL_PCT, "top_n": TOP_N, "top_per_kind": TOP_PER_KIND}
+    d["counts"]["by_kind"] = {k: {"candidates": sum(1 for r in items if r["kind"] == k),
+                                  "ranked": sum(1 for r in with_mkt if r["kind"] == k)} for k in KINDS}
     n = len(with_mkt)
     d["counts"]["market_matched"] = n
     d["counts"]["match_rate_pct"] = round(n / len(items) * 100, 1) if items else None
@@ -575,7 +580,8 @@ def enrich(path: Path, key: str) -> dict:
 
 
 def last_week(key: str, mon: dt.date, log: dict) -> dict:
-    """지난주(월~일) 개찰 결과. 물건 입찰결과목록 API 권한이 없으면 사유만 남긴다."""
+    """대상 주 바로 앞 주(월~일)의 개찰 결과. 목요일 밤에 돌리면 그 주 월~목 개찰분까지 들어온다.
+    물건 입찰결과목록 API 권한이 없으면 사유만 남긴다."""
     pm, ps = mon - dt.timedelta(days=7), mon - dt.timedelta(days=1)
     rows = []
     try:
@@ -645,7 +651,7 @@ def probe(key: str, out: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--week", help="이 날짜(YYYY-MM-DD)가 속한 주. 없으면 지금+2일이 속한 주(일요일 밤 실행 → 다음 주)")
+    ap.add_argument("--week", help="이 날짜(YYYY-MM-DD)가 속한 주. 없으면 지금+4일이 속한 주(목요일 밤 실행 → 다음 주)")
     ap.add_argument("--out", default=str(HERE / "data"))
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--enrich", help="저장된 주간 JSON 경로. 시세만 다시 붙인다(KB는 키 없이 동작)")
@@ -662,8 +668,10 @@ def main():
     if a.probe:
         probe(key, out)
         return
-    # 일요일 22시 실행 → 다음 날 시작하는 주. GitHub 예약이 몇 시간 늦어 월요일에 돌아도 같은 주를 잡도록 +2일 기준.
-    anchor = dt.date.fromisoformat(a.week) if a.week else (dt.datetime.now(KST) + dt.timedelta(days=2)).date()
+    # 목요일 23시 실행 → 다음 주(월~일). 수요일 17시 마감·목요일 개찰이 끝난 뒤라 이번 주 결과도 함께 잡힌다.
+    # 금요일 아침 글 → 독자가 주말에 공고문·감정평가서를 보고 월요일 14시 입찰 시작에 맞춘다(Paul 2026.12.1).
+    # +4일 기준이라 예약이 하루쯤 늦어도(금·토 실행) 같은 다음 주를 잡는다.
+    anchor = dt.date.fromisoformat(a.week) if a.week else (dt.datetime.now(KST) + dt.timedelta(days=4)).date()
     res = build(key, anchor, out)
     out.mkdir(parents=True, exist_ok=True)
     f = out / f"{res['week']['label']}.json"
