@@ -645,7 +645,7 @@ def probe(key: str, out: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--week", help="이 날짜(YYYY-MM-DD)가 속한 주. 없으면 다음 주")
+    ap.add_argument("--week", help="이 날짜(YYYY-MM-DD)가 속한 주. 없으면 지금+2일이 속한 주(일요일 밤 실행 → 다음 주)")
     ap.add_argument("--out", default=str(HERE / "data"))
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--enrich", help="저장된 주간 JSON 경로. 시세만 다시 붙인다(KB는 키 없이 동작)")
@@ -662,7 +662,8 @@ def main():
     if a.probe:
         probe(key, out)
         return
-    anchor = dt.date.fromisoformat(a.week) if a.week else dt.datetime.now(KST).date() + dt.timedelta(days=7)
+    # 일요일 22시 실행 → 다음 날 시작하는 주. GitHub 예약이 몇 시간 늦어 월요일에 돌아도 같은 주를 잡도록 +2일 기준.
+    anchor = dt.date.fromisoformat(a.week) if a.week else (dt.datetime.now(KST) + dt.timedelta(days=2)).date()
     res = build(key, anchor, out)
     out.mkdir(parents=True, exist_ok=True)
     f = out / f"{res['week']['label']}.json"

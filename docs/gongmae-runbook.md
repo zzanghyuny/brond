@@ -11,7 +11,8 @@
 | `scripts/gongmae/collect.py` | 수집·매칭·계산. `--probe`는 API별 원본 1페이지만 저장 |
 | `scripts/gongmae/check.py` | 글의 금액·비율이 JSON 표기(`*_txt`, `%`)와 같은지 대조 |
 | `scripts/gongmae/test_collect.py` | 가짜 응답 오프라인 테스트(코드 고친 뒤 실행) |
-| `.github/workflows/gongmae.yml` | 일요일 자동 실행 + 수동 실행(week·probe 입력) |
+| `scripts/gongmae/build_post.py` | 주간 JSON → 사이트 글·그래프·썸네일·등록 항목 |
+| `.github/workflows/gongmae.yml` | 일요일 자동 실행 + 수동 실행(week·probe 입력). 대상 주 = 실행 시각 +2일이 속한 주(예약이 늦어 월요일에 돌아도 같은 주) |
 | 브랜치 `gongmae-data` | `YYYY-wNN.json`, `latest.json`, `cache/`(실거래 월별 캐시). Vercel 배포 꺼 둠(`vercel.json` git.deploymentEnabled) |
 
 인증키: 저장소 Secrets `DATA_GO_KR_KEY`(공공데이터포털 일반 인증키 Decoding, 2026.11.29 등록). 키는 저장소·대화에 쓰지 않는다.
@@ -37,7 +38,8 @@
 ## 주간 절차(월요일)
 1. `git fetch origin gongmae-data` → `latest.json`이 가리키는 파일을 읽는다. 없거나 `counts.candidates`가 0이면 발행하지 않고 보고.
    - `market_sources.kb_reachable`이 false면(GitHub에서 KB 접속 실패) 이 작업 환경에서 `python3 scripts/gongmae/collect.py --enrich <파일>`로 시세만 다시 붙인 뒤 쓴다(KB는 키 없이 동작). 결과 JSON은 gongmae-data 브랜치에 커밋한다.
-2. 작업지시서 '브동산 연재 글 구성'대로 사이트 글·네이버 원고 작성. 숫자는 JSON의 `*_txt`·`%` 값을 그대로 쓴다.
+2. 사이트 글: `python3 scripts/gongmae/build_post.py <주간 JSON> <No> --date <발행일>` → `posts/gongmae-YYYY-wNN.html` + `posts/images/<slug>/`(chart-top.png·thumb.jpg·`_entry.json` = posts-data.js 등록용). 숫자·해설 문장 모두 JSON 값과 개수로만 만든다. 폰트는 `/tmp/nanum/`(scripts/shorts/README.md의 curl 한 줄). 네이버 원고는 같은 JSON으로 따로(작업지시서 '브동산 연재 글 구성').
+   - 시험 글(2026.12.1, w50 데이터)은 사이트에 올리지 않고 미리보기로만 확인: https://claude.ai/artifact/TpAw88m1si3aiFUZhBKXnS
 3. `python3 scripts/gongmae/check.py posts/<slug>.html <json>` 통과 후 등록·배포(통합 지침서 10장).
 4. 첫 4주는 TOP10 매칭 단지명(`market.complex`)을 눈으로 확인한다.
 
