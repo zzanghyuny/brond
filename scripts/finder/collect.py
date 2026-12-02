@@ -268,6 +268,43 @@ def _tiles(bbox: list[float]):
         lat += AM_TILE
 
 
+OVERPASS = "https://overpass-api.de/api/interpreter"
+
+
+def osm_stations(bbox: list[float], log: list) -> list[dict]:
+    """오픈스트리트맵 역(무료·키 없음). KB 역 목록에 없는 새 역(남위례·별내선 등)을 채운다. 출처 표시: © OpenStreetMap contributors."""
+    s, n, w, e = bbox
+    q = (f'[out:json][timeout:90];('
+         f'node["railway"~"^(station|halt)$"]({s},{w},{n},{e});'
+         f'node["public_transport"="station"]({s},{w},{n},{e}););out body;')
+    for k in range(3):
+        try:
+            req = urllib.request.Request(OVERPASS, data=urllib.parse.urlencode({"data": q}).encode(),
+                                         headers={"User-Agent": "brandongsan-finder/1.0 (https://www.brandongsan.com)"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                els = json.loads(r.read().decode()).get("elements") or []
+            break
+        except Exception as ex:  # noqa: BLE001
+            if k == 2:
+                log.append({"api": "OSM 역", "error": str(ex)[:160]})
+                return []
+            time.sleep(10 * (k + 1))
+    out = {}
+    for el in els:
+        t = el.get("tags") or {}
+        if t.get("railway") in ("construction", "proposed") or t.get("construction") or t.get("disused"):
+            continue
+        if t.get("station") not in (None, "subway", "light_rail", "train", "monorail") and t.get("railway") != "station":
+            continue
+        name = t.get("name:ko") or t.get("name")
+        if not name:
+            continue
+        name = re.sub(r"역$", "", name.strip())
+        out[name] = {"name": name, "line": t.get("line") or t.get("network") or t.get("operator") or "",
+                     "lat": el.get("lat"), "lon": el.get("lon"), "src": "OSM"}
+    return list(out.values())
+
+
 def amenities(kb: KB, bbox: list[float], log: list) -> dict:
     """역·초등학교(학구 포함)·중학교·학원·종합병원. 범위는 지역보다 넓게 잡혀 있어 경계 너머 시설도 함께 센다."""
     out = {"stations": {}, "elem": {}, "mid": {}, "academies": {}, "hospitals_general": {}}
@@ -298,7 +335,13 @@ def amenities(kb: KB, bbox: list[float], log: list) -> dict:
                     out[kind][f"{lat:.6f},{lon:.6f}"] = {"lat": lat, "lon": lon, "n": int(r.get("학원개수") or 1)}
                 elif str(r.get("대표종류코드")) == "01":           # 종합병원만
                     out[kind][f"{lat:.6f},{lon:.6f}"] = {"name": r.get("병원목록"), "lat": lat, "lon": lon}
-    return {k: list(v.values()) for k, v in out.items()}
+    res = {k: list(v.values()) for k, v in out.items()}
+    # KB 역 목록에 없는 역(이름 기준)은 OSM에서 더한다
+    have = {re.sub(r"역$", "", (st["name"] or "")) for st in res["stations"]}
+    for st in osm_stations(bbox, log):
+        if st["name"] not in have:
+            res["stations"].append(st)
+    return res
 
 
 # ---------------------------------------------------------------- probe
