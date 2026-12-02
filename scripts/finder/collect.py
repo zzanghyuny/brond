@@ -275,8 +275,11 @@ def osm_stations(bbox: list[float], log: list) -> list[dict]:
     """오픈스트리트맵 역(무료·키 없음). KB 역 목록에 없는 새 역(남위례·별내선 등)을 채운다. 출처 표시: © OpenStreetMap contributors."""
     s, n, w, e = bbox
     q = (f'[out:json][timeout:90];('
-         f'node["railway"~"^(station|halt)$"]({s},{w},{n},{e});'
-         f'node["public_transport"="station"]({s},{w},{n},{e}););out body;')
+         f'nwr["railway"~"^(station|halt)$"]({s},{w},{n},{e});'
+         f'nwr["public_transport"="station"]["bus"!="yes"]({s},{w},{n},{e});'
+         f'nwr["public_transport"="stop_position"]["subway"="yes"]({s},{w},{n},{e});'
+         f'nwr["public_transport"="stop_position"]["light_rail"="yes"]({s},{w},{n},{e});'
+         f'nwr["public_transport"="stop_position"]["tram"="yes"]({s},{w},{n},{e}););out center tags;')
     for k in range(3):
         try:
             req = urllib.request.Request(OVERPASS, data=urllib.parse.urlencode({"data": q}).encode(),
@@ -294,14 +297,22 @@ def osm_stations(bbox: list[float], log: list) -> list[dict]:
         t = el.get("tags") or {}
         if t.get("railway") in ("construction", "proposed") or t.get("construction") or t.get("disused"):
             continue
-        if t.get("station") not in (None, "subway", "light_rail", "train", "monorail") and t.get("railway") != "station":
+        if t.get("bus") == "yes" or t.get("amenity") == "bus_station" or "버스" in (t.get("name") or ""):
+            continue
+        rail = (t.get("railway") in ("station", "halt") or t.get("station") in ("subway", "light_rail", "train", "monorail")
+                or any(t.get(k) == "yes" for k in ("subway", "light_rail", "tram", "train")))
+        if not rail:
             continue
         name = t.get("name:ko") or t.get("name")
         if not name:
             continue
         name = re.sub(r"역$", "", name.strip())
-        out[name] = {"name": name, "line": t.get("line") or t.get("network") or t.get("operator") or "",
-                     "lat": el.get("lat"), "lon": el.get("lon"), "src": "OSM"}
+        lat = el.get("lat") or (el.get("center") or {}).get("lat")
+        lon = el.get("lon") or (el.get("center") or {}).get("lon")
+        if lat is None or lon is None:
+            continue
+        out.setdefault(name, {"name": name, "line": t.get("line") or t.get("network") or t.get("operator") or "",
+                              "lat": lat, "lon": lon, "src": "OSM"})
     return list(out.values())
 
 
