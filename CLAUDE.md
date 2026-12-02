@@ -4,6 +4,8 @@
 
 ## 브동산 통합 지침서 (2026.11.28) — 먼저 읽을 것
 - 모든 콘텐츠·배포·전달·표기 기준을 한 장으로 모은 **[docs/brond-master-guide.md](docs/brond-master-guide.md)**(프로젝트 문서 `claude/brond-master-guide.md`와 같은 내용)를 먼저 읽는다. 이 CLAUDE.md의 세부 규칙과 다르면 Paul에게 알리고 둘 다 고친다. 규칙을 바꿀 때는 이 지침서도 함께 고친다.
+- **지침 갱신 규칙(2026.12.3 Paul)**: 어느 채팅방에서든 Paul이 새 규칙·주기·양식을 정하면 **그 대화에서 바로** `docs/brond-master-guide.md`(→ 프로젝트 문서 `claude/brond-master-guide.md` 같은 내용으로)와 필요하면 이 CLAUDE.md를 고쳐 push한다. 매일 23:17(베트남) '지침서 취합' 예약 회차가 그날 프로젝트 대화들을 훑어 빠진 결정을 넣고 Paul께 짧게 보고한다. 규칙끼리 부딪히면 고치지 않고 묻는다.
+- **회사 이름 suenai**(2026.12.3, 옛 SUEN): 앞으로 만드는 콘텐츠만 바꾼다. 영상 끝 화면 표기는 `a suenai company`(소문자).
 
 ## Claude Code 세션에서 달라지는 점 (master 문서와의 차이, 2026.09.12 확인)
 
@@ -127,7 +129,7 @@ master 문서는 claude.ai 클라우드 채팅 세션 기준으로 작성돼 일
 - 보고에는 GitHub 링크 대신 드라이브 폴더 주소를 적는다. `naver-html/<slug>.html`은 manifest·표 PNG 스크립트가 읽는 작업 원본이라 저장소에 남아 있을 수 있지만 어사이드 전달은 드라이브 사본으로 한다.
 
 ## 청약 자동 글 배포는 Paul 대화 세션 안에서 돈다 (2026.11.28 Paul 지시)
-- 매일 8:47·14:47(베트남 시간) 예약 메시지가 Paul과의 브동산 대화로 들어와 `docs/cheongyak-scheduled-run.md` 절차대로 새 공고를 처리하고, 결과물은 Paul 컴퓨터의 `G:\내 드라이브\Aside 작업용 폴더\브동산 청약\` 아래 단지 폴더에 바로 저장한다(원본 화질). 보고도 그 대화로 한다. 각 회차가 다음 회차를 예약한다.
+- **3시간마다**(매일 02:47·05:47·08:47·11:47·14:47·17:47·20:47·23:47 베트남 시간, 2026.12.03 Paul — 이전 8:47·14:47) 예약 메시지가 Paul과의 브동산 대화로 들어와 `docs/cheongyak-scheduled-run.md` 절차대로 새 공고를 처리하고, 결과물은 Paul 컴퓨터의 `G:\내 드라이브\Aside 작업용 폴더\브동산 청약\` 아래 단지 폴더에 바로 저장한다(원본 화질). 보고도 그 대화로 한다. 각 회차가 다음 회차를 예약한다.
 
 ## 글 목록 카드에는 대표사진(썸네일)을 붙인다 (2026.11.28 Paul 지시)
 - 모든 글은 `posts/images/<slug>/thumb.jpg`(가로 720px)와 `posts-data.js`의 `thumb` 필드를 가진다. `feed.js`가 카드 오른쪽(폰은 위쪽)에 사진으로 보여 준다.
@@ -183,6 +185,7 @@ master 문서는 claude.ai 클라우드 채팅 세션 기준으로 작성돼 일
 - 신청은 사이트 신청서 → `api/order.js`(Resend) → seodangdog81@gmail.com 메일(평면도 첨부). 정기 작업 '줍줍찬스·3D 집들이 신청 확인'이 **3시간마다** 확인해 Paul께 알린다.
 - **Paul이 "입금완료"라고 하면 확인을 다시 받지 않고** 평면 데이터 작성 → `scripts/3d/build_order.py` → push → 고객 메일(승인 문구 그대로, HTML 첨부) → Paul께 결과물 동시 보고까지 끝낸다. 목표 1시간. 절차 전문 `docs/3d-production.md`.
 - 가격: 빈 집 4,900원 + 스타일 1번째 5,000·2번째 3,000·3번째 2,000·4번째부터 1,000(5가지 모두 16,900원). 스타일 5종: 화이트톤·브라운톤·내추럴 우드·모던 그레이·호텔식(2026.12.3 Paul). 걸어 보기에는 위치·방향 미니맵이 있다.
+- 홍보(2026.12.3 Paul): 청약 언박싱 사이트 글 맨 아래 3D 칸(`scripts/3d/apply_cta.py`), 네이버 청약 원고 맨 아래 3D 칸(`scripts/3d/apply_naver_cta.py`), 고객 결과물 위쪽 공유 줄(우리 집도 만들기 · 청약 단지 미리 둘러보기). 크몽·숨고 주문은 `--market`으로 만들고 고객 메일 대신 드라이브로(`docs/3d-production.md` 7장).
 - 무료 수정 없음, 링크는 `3d/r/<토큰>/`(noindex·목록 제외) 90일 뒤 삭제(`scripts/3d/deliveries.json`, 개인정보 없음). 자동 평면 읽기(API)는 비용 때문에 쓰지 않는다.
 
 ## 맞춤단지 찾기 `/finder/` — 리포트 유료 4,900원, 입금완료 한 마디면 고객 전달까지 (2026.12.3 Paul 지시)
@@ -190,3 +193,11 @@ master 문서는 claude.ai 클라우드 채팅 세션 기준으로 작성돼 일
 - 결제·발송은 3D 집들이와 같다: 신청서 → `api/finder-order.js`(Resend) → seodangdog81@gmail.com 메일(제목 `맞춤단지 리포트 신청 … [FDyymmdd-XXXX]`, 본문에 조건 JSON) → 계좌이체 → **Paul이 "입금완료"라고 하면 묻지 않고** `scripts/finder/build_order.py <신청번호> '<조건 JSON>'` → push → 고객 메일(링크 + HTML 첨부) → Paul께 동시 보고. 절차·메일 틀은 `docs/finder-production.md`(메일 문구는 Paul 승인 후 고정).
 - 링크는 `finder/r/<토큰>/`(noindex) 90일 뒤 삭제(`scripts/finder/deliveries.json`, 개인정보 없음). 데이터 갱신은 `scripts/finder/collect.py`(Actions `finder-collect`, `finder-data` 브랜치) → `score.py --web finder/data.json`(+`series.json`).
 - 배포 한도 주의(2026.12.3 Vercel 하루 100회 초과): finder 작업은 모아서 push한다.
+
+## 금리 정기 시리즈 — 주담대 가장 싼 은행 · 중도금 무이자 미분양 TOP5 (2026.12.2 Paul 지시, 매월)
+- 은행연합회 소비자포털 주담대(분할상환) 은행별 평균금리 공시 **다음 날**, 두 시리즈를 같은 호수로 함께 만든다: 쇼츠·카드뉴스 7장·사이트 월간 글 `mortgage-rate-YYYYMM`·네이버 원고. 은행 로고·권유 표현 금지, 공시값 그대로.
+- 중도금 무이자 TOP5는 선착순 계약 중 + 중도금 무이자 단지를 '3년 이자 절감액(단순 추정) = 대표 타입 분양가 하단 × 60% × 5대 은행 평균 × 3년' 큰 순으로(`scripts/shorts/rank/noint_rank.py`). 무이자 조건은 매달 공식 분양 페이지로 재확인(이자후불제 제외).
+- 드라이브 `브동산 랭킹 쇼츠\YYYY-MM-DD <시리즈명> M월호\`. 기준 프로젝트 문서 `claude/mortgage-cheapest-bank-plan.md`·`claude/noint-unsold-top5-plan.md`.
+
+## 어사이드 실적 보고 (2026.12.2 Paul 지시)
+- 배포·수정·삭제할 때마다 드라이브 'Aside 작업용 폴더'의 `00_Claude-작업로그.txt`에 한 줄씩 적는다(날짜·시간·무엇을·어디에). 어사이드는 `실적_날짜_시간` 파일을 올리고, 매일 10·15·20시(베트남) 알림 작업이 둘을 합쳐 Paul께 요약한다.

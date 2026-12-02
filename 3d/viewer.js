@@ -410,6 +410,7 @@
   sel.addEventListener('change', () => { const r = plan.rooms.filter(q => q.label !== false)[+sel.value]; if (r) goRoom(r); sel.value = ''; });
   const title = document.getElementById('planTitle'); if (title) title.textContent = plan.name;
   const note = document.getElementById('planNote'); if (note) note.textContent = plan.note || '';
+  const made = document.getElementById('made'); if (made && plan.delivered) { made.hidden = false; document.body.classList.add('has-made'); } // 고객 결과물: 공유 줄
 
   /* ---------- 크기·반복 ---------- */
   function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();

@@ -1,9 +1,10 @@
-# 브동산 청약 예약 회차 지시서 (매일 8:47·14:47 베트남 시간)
+# 브동산 청약 예약 회차 지시서 (3시간마다 — 매일 02:47·05:47·08:47·11:47·14:47·17:47·20:47·23:47 베트남 시간, 2026.12.03 Paul)
 
 2026.11.28 Paul 결정: 청약 자동 글 배포는 클라우드 새 세션이 아니라 **Paul과의 브동산 대화 세션 안에서** 예약 메시지(send_later)로 돈다. 결과 보고는 그 대화로 오고, 결과물은 Paul 컴퓨터(`jhi`)의 구글 드라이브 동기화 폴더에 바로 저장한다. 예약 메시지는 "이 문서를 읽고 그대로 하라"만 담고, 절차는 이 문서가 기준이다. 충돌하면 `CLAUDE.md`가 이긴다.
 
 ## 0. 다음 회차 예약 (가장 먼저)
-- `mcp__claude-code-remote__send_later`로 다음 회차를 건다: 지금이 오전 회차면 같은 날 14:47, 오후 회차면 다음 날 08:47 (`YYYY-MM-DDTHH:MM:00[Asia/Ho_Chi_Minh]`), `initiation: human_schedule`, 이름 `브동산 청약 회차 (MM.DD 오전|오후)`, 메시지는 받은 예약 메시지와 같은 문장.
+- `mcp__claude-code-remote__send_later`로 다음 회차를 건다: **지금 회차 시각 + 3시간**(02:47·05:47·08:47·11:47·14:47·17:47·20:47·23:47 중 다음 시각, 2026.12.03 Paul '주기를 매 세 시간으로'), `YYYY-MM-DDTHH:MM:00[Asia/Ho_Chi_Minh]`, `initiation: human_schedule`, 이름 `브동산 청약 회차 (3시간마다, MM.DD HH:MM)`, 메시지는 받은 예약 메시지와 같은 문장.
+- 새 공고도 없고 사이트에 넣을 영상 주소도 없으면 **push하지 않고** 보고는 한 줄로 한다(하루 8회라 Vercel 하루 100회 한도를 아낀다).
 - 이미 같은 시각 예약이 걸려 있으면(`list_triggers`) 새로 걸지 않는다. Paul이 "청약 예약 멈춰"라고 하면 더 걸지 않는다.
 
 ## 1. 저장소 준비
@@ -19,7 +20,7 @@
 - 새 공고가 없으면 아무것도 바꾸지 않고 6단계 한 줄 보고만 한다.
 
 ## 3. 단지마다 한 세트 (빠지면 그 단지는 미완성 — push하지 않는다)
-1. **사이트 글** `posts/<slug>.html`: realestate-post 스킬 1-1번 배치. 비교단지는 `scripts/beodongsan/comp_scan.py`로 전수 스캔 후 고정 기준(같은 생활권 이웃 1 + 가까운 중심권 신축 대단지 1), 후보 표 포함. 오피스텔 84는 아파트 59와 비교 후 ×0.9. 커버 = `chart-map-naver.png`(입지 개략도). 공식 홈페이지 이미지(조감도·위치도·배치도·동호수·평면 전부·커뮤니티) 최대한. 광고 문의 카드 금지. 등록: `posts-data.js`, `posts-manifest.json`(cover_candidates = 개략도 URL), `sitemap.xml`, `feed.xml`, `apply_coupang.py`, `scripts/build_thumbs.py`(목록 카드 대표사진).
+1. **사이트 글** `posts/<slug>.html`: realestate-post 스킬 1-1번 배치. 비교단지는 `scripts/beodongsan/comp_scan.py`로 전수 스캔 후 고정 기준(같은 생활권 이웃 1 + 가까운 중심권 신축 대단지 1), 후보 표 포함. 오피스텔 84는 아파트 59와 비교 후 ×0.9. 커버 = `chart-map-naver.png`(입지 개략도). 공식 홈페이지 이미지(조감도·위치도·배치도·동호수·평면 전부·커뮤니티) 최대한. 광고 문의 카드 금지. 등록: `posts-data.js`, `posts-manifest.json`(cover_candidates = 개략도 URL), `sitemap.xml`, `feed.xml`, `apply_coupang.py`, `scripts/3d/apply_cta.py posts/<slug>.html`(맨 아래 3D 집들이 칸, 2026.12.3), `scripts/build_thumbs.py`(목록 카드 대표사진).
 2. **네이버 원고**: `naver-html/goyang-hanshin-thehue-firstone.html`과 똑같은 양식. 대표사진은 입지 개략도. 섹션 5는 공식 이미지를 **번호 없이** 쭉 나열한 뒤 청약 일정 인포그래픽. 예상 프리미엄은 금액 먼저, 판정은 괄호(`+5,960만 (저평가)`). 표는 `scripts/naver_tables_to_png.py`로 PNG.
 3. **쇼츠 3편** (2026.11.28 Paul: 시네마틱 분양가 총정리 + 가격 맞히기 + 1분 총정리 세 편이 매 단지 기본. 숨은 한 줄은 요청할 때만):
    ① 시네마틱 분양가 총정리(나레이션 없음) `scripts/shorts/make_gen.py <키>` — `CFG`에 단지 추가(`slow=True`, `bridge`는 사이트 글 브릿지 숫자, 기준 예 `trivn`·`firstion`), `SHORTS_OUT=… python3 make_gen.py <키> <초…>`로 정지 화면 확인 → 렌더 → `<out>-shorts.mp4`·`<out>-thumbnail.png`
@@ -37,6 +38,7 @@
 - `naver-html/`·`shorts-upload/`에 새 파일을 커밋하지 않는다(작업 원본으로 `naver-html/<slug>.html`이 필요하면 CLAUDE.md 규칙대로).
 
 ## 4-1. 교차링크 (2026.11.28, 기준 `docs/cross-linking.md`)
+- 네이버 원고 맨 아래(면책 문구 바로 위)에 3D 집들이 칸: `python3 scripts/3d/apply_naver_cta.py naver-html/<slug>.html` (2026.12.3 Paul — 예시 3D 이미지 + '3D로 평면 확인하기' 링크. 이 이미지도 드라이브 `이미지/` 폴더에 원고 순서대로 넣는다).
 - 네이버 원고 결론의 홈페이지 링크 문장 바로 뒤에 한 줄: `<p>이 단지에 당첨되면 언제 얼마가 필요한지는 <a href="https://www.brandongsan.com/calc/cash-plan.html?apt=<slug>">브동산 계산기</a>에서 바로 계산해 볼 수 있습니다.</p>`
 - `05_쇼츠-업로드-정보.txt` 맨 위에 '교차링크 할 일' 블록: ① 각 쇼츠 '관련 동영상' = 같은 권역 최신 미분양 랭킹 본편(없으면 채널 최신 가로 영상) ② 네이버 클립은 '정보 스티커 → 블로그'로 이 단지 네이버 글 ③ 다 올린 뒤 `06_업로드주소.txt`에 주소 적기.
 - `06_업로드주소.txt`(빈 양식: 유튜브 쇼츠 1·2·3 / 네이버 블로그 글 / 네이버 클립)를 폴더에 함께 넣는다.

@@ -2,7 +2,7 @@
 """3D 집들이 주문 결과물 만들기 (2026.12.3).
 
 사용법:
-  python3 scripts/3d/build_order.py <plan.json> <신청번호> <스타일: empty 또는 white,brown,wood,grey,hotel 중 여러 개(쉼표), 한글 이름도 됨> [--token 기존토큰] [--out 폴더]
+  python3 scripts/3d/build_order.py <plan.json> <신청번호> <스타일: empty 또는 white,brown,wood,grey,hotel 중 여러 개(쉼표), 한글 이름도 됨> [--token 기존토큰] [--market] [--out 폴더]
 
 결과:
   1) 3d/r/<토큰>/index.html  — 사이트에 올릴 비공개 링크(검색 제외, 목록·사이트맵에 넣지 않음)
@@ -45,6 +45,8 @@ def main():
     plan['lockStyles'] = ['empty'] + keys
     plan['defaultStyle'] = keys[0] if keys else 'empty'
     plan.pop('preview', None)
+    # 하단 공유 줄(우리 집도 만들기 · 청약 단지 미리 둘러보기). 크몽·숨고 주문은 외부 링크 금지라 --market으로 끈다
+    plan['delivered'] = '--market' not in sys.argv
     plan.setdefault('note', '보내 주신 평면도로 브동산이 만든 3D입니다. 치수는 평면도 기준 근사치입니다.')
 
     tpl = open(os.path.join(ROOT, '3d', 'viewer.html'), encoding='utf-8').read()
