@@ -23,6 +23,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -249,8 +250,41 @@ def build_region(region: str, kb: KB, today: dt.date) -> dict:
 
 # ---------------------------------------------------------------- probe
 
+MOLIT = "https://apis.data.go.kr/1613000/"
+
+
+def probe_molit(out: Path):
+    """국토부 공동주택 단지 목록·기본정보 API가 저장소 인증키로 열리는지 확인(활용신청 확인용). 키는 출력하지 않는다."""
+    key = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    if not key:
+        print("molit: DATA_GO_KR_KEY 없음")
+        return
+    first = None
+    for name, path, params in (
+            ("aptlist-v4", "AptListService4/getSigunguAptList4", {"sigunguCode": "11740", "pageNo": 1, "numOfRows": 3}),
+            ("basis-v5", "AptBasisInfoServiceV5/getAphusBassInfoV5", None),
+            ("detail-v5", "AptBasisInfoServiceV5/getAphusDtlInfoV5", None)):
+        if params is None:
+            params = {"kaptCode": first or "A13410002"}
+        url = MOLIT + path + "?" + urllib.parse.urlencode({"serviceKey": key, **params})
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "brandongsan-finder/1.0"}),
+                                        timeout=40) as r:
+                code, raw = r.status, r.read()
+        except urllib.error.HTTPError as e:
+            code, raw = e.code, e.read()
+        except Exception as e:  # noqa: BLE001
+            code, raw = -1, str(e).encode()
+        (out / f"probe-molit-{name}.txt").write_bytes(raw[:20000])
+        if first is None:
+            m = re.search(rb"A\d{8}", raw)
+            first = m.group(0).decode() if m else None
+        print(f"molit {name}: HTTP {code} · {raw[:240]!r}")
+
+
 def probe(kb: KB, out: Path):
     out.mkdir(parents=True, exist_ok=True)
+    probe_molit(out)
     dump = {}
     bbox = regions_table()["서울특별시 강동구"]
     body = dict(MAP_BODY, startLat=bbox[0], endLat=bbox[0] + TILE, startLng=bbox[2] + 0.04, endLng=bbox[2] + 0.04 + TILE)
