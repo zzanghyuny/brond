@@ -38,7 +38,7 @@ MAX_AGE_YEARS = 35
 BANDS = {"59": (57.0, 62.0), "84": (82.0, 85.0)}
 
 # 공동주택 단지 목록·기본정보(국토교통부). 버전이 바뀌어 왔으므로 probe로 살아 있는 주소를 먼저 확인한다
-APT_LIST = os.environ.get("FINDER_APT_LIST", "https://apis.data.go.kr/1613000/AptListService3/getSigunguAptList3")
+APT_LIST = os.environ.get("FINDER_APT_LIST", "https://apis.data.go.kr/1613000/AptListService4/getSigunguAptList4")
 APT_BASIS = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV5/getAphusBassInfoV5"
 APT_DETAIL = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV5/getAphusDtlInfoV5"
 
@@ -142,9 +142,11 @@ def trade_key(emd: str, jibun: str) -> str:
     return f"{G.norm_emd(emd)}|{str(jibun).lstrip('0') or '0'}"
 
 
-def region_trades(sgg: str, key: str, cache: Path, today: dt.date, log: list) -> dict[str, list[dict]]:
-    """법정동+지번별로 59·84 매매 거래를 모은다(해제 신고 건 제외)."""
+def region_trades(sgg: str, key: str, cache: Path, today: dt.date, log: list,
+                  meta: dict | None = None) -> dict[str, list[dict]]:
+    """법정동+지번별로 59·84 매매 거래를 모은다(해제 신고 건 제외). meta에는 단지 이름·건축년도를 모은다."""
     by: dict[str, list[dict]] = {}
+    meta = meta if meta is not None else {}
     months = months_since(START_YM, today)
     for i, ym in enumerate(months):
         try:
@@ -161,6 +163,8 @@ def region_trades(sgg: str, key: str, cache: Path, today: dt.date, log: list) ->
             if not b or not amt:
                 continue
             k = trade_key(r.get("umdNm", ""), r.get("jibun", ""))
+            meta.setdefault(k, {"apt": r.get("aptNm"), "emd": r.get("umdNm"), "jibun": r.get("jibun"),
+                                "build_year": r.get("buildYear")})
             by.setdefault(k, []).append({
                 "band": b, "area": area, "man": int(amt),
                 "date": f"{r.get('dealYear')}-{int(r.get('dealMonth') or 0):02d}-{int(r.get('dealDay') or 0):02d}",
@@ -171,13 +175,19 @@ def region_trades(sgg: str, key: str, cache: Path, today: dt.date, log: list) ->
 # ---------------------------------------------------------------- KB
 
 def kb_match(name: str, emd: str, jibun: str, log: list) -> dict | None:
+    want = trade_key(emd, jibun)
+    res: list = []
     try:
         kb, kd = G._kb()
-        res = kb.search(name)
+        for q in (f"{emd} {jibun}", name):
+            if not q:
+                continue
+            res = kb.search(q)
+            if any((ej := emd_jibun(j)) and trade_key(*ej) == want for _, _, j in res):
+                break
     except Exception as e:  # noqa: BLE001
         log.append({"api": "KB 검색", "name": name, "error": str(e)[:160]})
         return None
-    want = trade_key(emd, jibun)
     for no, nm, juso in res:
         ej = emd_jibun(juso)
         if ej and trade_key(*ej) == want:
@@ -201,7 +211,9 @@ def kb_match(name: str, emd: str, jibun: str, log: list) -> dict | None:
                     prices.setdefault(b, []).append({"area": G.num(ex), "households": hh,
                                                      "general_man": G.num(s[0][1]), "avg_man": G.num(s[0][2]),
                                                      "as_of": s[0][3]})
-            return {"kb_no": no, "kb_name": nm, "lat": G.num(info.get("wgs84위도")), "lon": G.num(info.get("wgs84경도")),
+            return {"kb_no": no, "kb_name": nm, "kb_addr": juso, "households": G.num(info.get("총세대수")),
+                    "built_ym": info.get("준공년월"),
+                    "lat": G.num(info.get("wgs84위도")), "lon": G.num(info.get("wgs84경도")),
                     "parking_per_hh": info.get("세대당주차대수비율"), "builder": info.get("시공사명"), "prices": prices}
     return None
 
@@ -215,42 +227,64 @@ def build_region(region: str, key: str, cache: Path, today: dt.date) -> dict:
     if not code:
         return {"region": region, "error": "법정동코드 없음"}
     # 일반구가 있는 시(수원·성남 등)는 시 코드 아래 구 코드가 따로 있다 — 시범 지역에는 없음, 넓힐 때 추가
-    lst = apt_list(code, key)
-    trades = region_trades(code, key, cache, today, log)
-    cutoff = dt.date(today.year - MAX_AGE_YEARS, today.month, 1)
-    out, dropped = [], {"세대수 미달": 0, "35년 초과": 0, "59·84 거래·시세 없음": 0, "기본정보 오류": 0}
-    for row in lst:
-        kapt = row.get("kaptCode")
-        try:
-            rec = basis(kapt, key, cache / "basis")
-        except G.ApiError as e:
-            dropped["기본정보 오류"] += 1
-            log.append({"api": "기본정보", "kapt": kapt, "error": str(e)[:160]})
-            continue
-        b = rec["basis"]
-        hh = G.num(b.get("kaptdaCnt"))
-        ud = used_date(b)
-        if not hh or hh < MIN_HH:
-            dropped["세대수 미달"] += 1
-            continue
-        if ud and ud < cutoff:
-            dropped["35년 초과"] += 1
-            continue
-        ej = emd_jibun(b.get("kaptAddr"))
-        tr = trades.get(trade_key(*ej), []) if ej else []
-        kb = kb_match(b.get("kaptName") or row.get("kaptName"), *ej, log) if ej else None
-        if not tr and not (kb and kb.get("prices")):
-            dropped["59·84 거래·시세 없음"] += 1
-            continue
-        out.append({
-            "kapt": kapt, "name": b.get("kaptName"), "addr": b.get("kaptAddr"), "road": b.get("doroJuso"),
-            "households": int(hh), "used_date": ud.isoformat() if ud else None,
-            "builder": b.get("kaptBcompany"), "hall": b.get("codeHallNm"), "heat": b.get("codeHeatNm"),
-            "detail": {k: rec["detail"].get(k) for k in ("kaptdPcnt", "kaptdPcntu", "subwayLine", "subwayStation",
-                                                          "kaptdWtimesub", "convenientFacility", "educationFacility")},
-            "kb": kb, "trades": sorted(tr, key=lambda t: t["date"])})
-    return {"region": region, "lawd": code, "as_of": today.isoformat(), "listed": len(lst),
-            "candidates": len(out), "dropped": dropped, "complexes": out, "log": log[:200]}
+    meta: dict = {}
+    trades = region_trades(code, key, cache, today, log, meta)
+    try:
+        lst = apt_list(code, key)
+        source = "K-apt 단지 목록"
+    except G.ApiError as e:
+        # 활용신청 전에는 실거래 신고에 나온 단지(2021.1~, 59·84 거래 있음)를 후보로 쓴다
+        log.append({"api": "단지목록", "error": str(e)[:200], "fallback": "실거래 신고 단지 + KB 정보"})
+        lst, source = [], "실거래 신고 단지 + KB"
+    cutoff_year = today.year - MAX_AGE_YEARS
+    out, dropped = [], {"세대수 미달": 0, "35년 초과": 0, "KB 매칭 실패": 0, "59·84 거래·시세 없음": 0, "기본정보 오류": 0}
+    if lst:
+        for row in lst:
+            kapt = row.get("kaptCode")
+            try:
+                rec = basis(kapt, key, cache / "basis")
+            except G.ApiError as e:
+                dropped["기본정보 오류"] += 1
+                log.append({"api": "기본정보", "kapt": kapt, "error": str(e)[:160]})
+                continue
+            b = rec["basis"]
+            hh, ud = G.num(b.get("kaptdaCnt")), used_date(b)
+            if not hh or hh < MIN_HH:
+                dropped["세대수 미달"] += 1
+                continue
+            if ud and ud.year < cutoff_year:
+                dropped["35년 초과"] += 1
+                continue
+            ej = emd_jibun(b.get("kaptAddr"))
+            tr = trades.get(trade_key(*ej), []) if ej else []
+            kb = kb_match(b.get("kaptName") or row.get("kaptName"), *ej, log) if ej else None
+            if not tr and not (kb and kb.get("prices")):
+                dropped["59·84 거래·시세 없음"] += 1
+                continue
+            out.append({"kapt": kapt, "name": b.get("kaptName"), "addr": b.get("kaptAddr"), "road": b.get("doroJuso"),
+                        "households": int(hh), "used_date": ud.isoformat() if ud else None,
+                        "builder": b.get("kaptBcompany"), "hall": b.get("codeHallNm"), "heat": b.get("codeHeatNm"),
+                        "kb": kb, "trades": sorted(tr, key=lambda t: t["date"])})
+    else:
+        for k, m in meta.items():
+            by = str(m.get("build_year") or "")
+            if by.isdigit() and int(by) < cutoff_year:
+                dropped["35년 초과"] += 1
+                continue
+            kb = kb_match(m.get("apt"), m.get("emd"), m.get("jibun"), log)
+            if not kb or not kb.get("households"):
+                dropped["KB 매칭 실패"] += 1
+                continue
+            if kb["households"] < MIN_HH:
+                dropped["세대수 미달"] += 1
+                continue
+            out.append({"kapt": None, "name": kb.get("kb_name") or m.get("apt"), "rtms_name": m.get("apt"),
+                        "addr": kb.get("kb_addr"), "households": int(kb["households"]),
+                        "built_ym": kb.get("built_ym"), "build_year": by or None,
+                        "kb": kb, "trades": sorted(trades.get(k, []), key=lambda t: t["date"])})
+    return {"region": region, "lawd": code, "as_of": today.isoformat(), "source": source,
+            "listed": len(lst) or len(meta), "candidates": len(out), "dropped": dropped,
+            "complexes": out, "log": log[:200]}
 
 
 # ---------------------------------------------------------------- probe
@@ -276,7 +310,7 @@ def probe(key: str, out: Path):
     out.mkdir(parents=True, exist_ok=True)
     base = "https://apis.data.go.kr/1613000/"
     lists = {f"aptlist-{v}": base + p for v, p in (
-        ("v4", "AptListService4/getSigunguAptList4"), ("v3", "AptListService3/getSigunguAptList3"),
+        ("v4", "AptListService4/getSigunguAptList4"), ("v3", "AptListService4/getSigunguAptList4"),
         ("v2", "AptListService2/getSigunguAptList"), ("v3-total", "AptListService3/getTotalAptList3"),
         ("v4-total", "AptListService4/getTotalAptList4"))}
     first = None
