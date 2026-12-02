@@ -257,7 +257,7 @@ AM_TILE = 0.02
 
 
 def _tiles(bbox: list[float]):
-    s, n, w, e = bbox
+    s, n, w, e = bbox[0] - 0.02, bbox[1] + 0.02, bbox[2] - 0.02, bbox[3] + 0.02   # 경계 너머 시설도 센다
     lat = s
     while lat < n:
         lng = w
@@ -274,24 +274,26 @@ OVERPASS = "https://overpass-api.de/api/interpreter"
 def osm_stations(bbox: list[float], log: list) -> list[dict]:
     """오픈스트리트맵 역(무료·키 없음). KB 역 목록에 없는 새 역(남위례·별내선 등)을 채운다. 출처 표시: © OpenStreetMap contributors."""
     s, n, w, e = bbox
-    q = (f'[out:json][timeout:90];('
-         f'nwr["railway"~"^(station|halt)$"]({s},{w},{n},{e});'
-         f'nwr["public_transport"="station"]["bus"!="yes"]({s},{w},{n},{e});'
-         f'nwr["public_transport"="stop_position"]["subway"="yes"]({s},{w},{n},{e});'
-         f'nwr["public_transport"="stop_position"]["light_rail"="yes"]({s},{w},{n},{e});'
-         f'nwr["public_transport"="stop_position"]["tram"="yes"]({s},{w},{n},{e}););out center tags;')
+    s, n, w, e = s - 0.02, n + 0.02, w - 0.02, e + 0.02      # 경계 너머 역도 가까우면 쓴다
+    q = (f'[out:json][timeout:120];('
+         f'node["railway"~"^(station|halt)$"]({s},{w},{n},{e});'
+         f'node["station"~"^(subway|light_rail|train|monorail)$"]({s},{w},{n},{e}););out tags center;')
     for k in range(3):
         try:
             req = urllib.request.Request(OVERPASS, data=urllib.parse.urlencode({"data": q}).encode(),
                                          headers={"User-Agent": "brandongsan-finder/1.0 (https://www.brandongsan.com)"})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                els = json.loads(r.read().decode()).get("elements") or []
+            with urllib.request.urlopen(req, timeout=150) as r:
+                res = json.loads(r.read().decode())
+            if res.get("remark") and not res.get("elements"):      # 서버가 바빠 빈 결과를 줄 때
+                raise RuntimeError(res["remark"][:120])
+            els = res.get("elements") or []
+            time.sleep(5)
             break
         except Exception as ex:  # noqa: BLE001
             if k == 2:
                 log.append({"api": "OSM 역", "error": str(ex)[:160]})
                 return []
-            time.sleep(10 * (k + 1))
+            time.sleep(20 * (k + 1))
     out = {}
     for el in els:
         t = el.get("tags") or {}
@@ -349,9 +351,12 @@ def amenities(kb: KB, bbox: list[float], log: list) -> dict:
     res = {k: list(v.values()) for k, v in out.items()}
     # KB 역 목록에 없는 역(이름 기준)은 OSM에서 더한다
     have = {re.sub(r"역$", "", (st["name"] or "")) for st in res["stations"]}
+    added = []
     for st in osm_stations(bbox, log):
         if st["name"] not in have:
             res["stations"].append(st)
+            added.append(st["name"])
+    print(f"    OSM 역 보충 {len(added)}곳: {', '.join(added[:20])}", flush=True)
     return res
 
 
