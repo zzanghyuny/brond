@@ -1,0 +1,102 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-02T19:05:47Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 414685254,
+  "tags": {
+    "construction:railway": "station",
+    "name": "940",
+    "note": "지물 유형이 표시되지 않는다고 하여 잘못된 편집은 아니므로 참고 바랍니다.",
+    "operator": "서울교통공사",
+    "ref": "940",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8076737238,
+  "tags": {
+    "construction:railway": "station",
+    "name": "939",
+    "note": "지물 유형이 표시되지 않는다고 하여 잘못된 편집은 아니므로 참고 바랍니다.",
+    "operator": "서울교통공사",
+    "ref": "939",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8574527310,
+  "tags": {
+    "construction:public_transport": "station",
+    "construction:railway": "station",
+    "description": "수도권 광역급행철도 A노선의 삼성역 (GTX A)",
+    "name": "삼성",
+    "name:en": "Samseong",
+    "name:ko": "삼성",
+    "opening_date": "2023-12",
+    "railway:ref": "G삼성",
+    "ref:AFC": "9006",
+    "ref:XROIS": "3901175",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9435482529,
+  "tags": {
+    "addr:city": "하남시",
+    "addr:housenumber": "820",
+    "addr:province": "경기도",
+    "addr:street": "하남대로",
+    "description": "3호선 하남시청역 2028년 개업 예정.",
+    "name": "하남시청",
+    "name:en": "Hanam City Hall (Deokpung·Sinjang)",
+    "name:ja": "河南市庁(ハナムシチョン)",
+    "name:ko": "하남시청",
+    "operator": "서울교통공사",
+    "proposed:railway": "station",
+    "proposed:station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14015527131,
+  "tags": {
+    "construction:railway": "station",
+    "name": "942",
+    "note": "지물 유형이 표시되지 않는다고 하여 잘못된 편집은 아니므로 참고 바랍니다.",
+    "operator": "서울교통공사",
+    "ref": "942",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14068933220,
+  "tags": {
+    "construction:railway": "station",
+    "light_rail": "yes",
+    "name": "북서울꿈의숲",
+    "name:en": "Dream Forest",
+    "name:ko": "북서울꿈의숲",
+    "note": "지물 유형이 표시되지 않는다고 하여 잘못된 편집은 아니므로 참고 바랍니다.",
+    "operator": "로템SRS",
+    "railway:position": "7.0",
+    "station": "light_rail"
+  }
+}
+
+  ]
+}
