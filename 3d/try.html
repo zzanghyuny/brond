@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<link rel="canonical" href="https://www.brandongsan.com/3d/try.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7TD8E3J131"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7TD8E3J131');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 미리보기 — 브동산 3D 집들이</title><!-- brand-icons --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#111111"><meta property="og:image" content="https://www.brandongsan.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="평면도 사진을 올리면 자동으로 읽어 3D 빈 집 미리보기를 무료로 보여 드립니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
+<style>
+/* VOICE: 접수 창구 — 한 단계씩, 지금 무엇을 하는지 분명하게
+   IDEA: 견본주택 모형 제작대 — 도면을 올리면 옆에서 모형이 선다
+   PICTURE: 왼쪽 원본 평면도, 오른쪽 자동으로 선 3D(빈 집)
+   COLOUR and TYPE: 흰 종이 + 먹색 + 황동 한 점, 나눔고딕
+   LAYOUT: 1 올리기 → 2 읽기 → 3 확인(원본·3D 나란히) → 주문 */
+:root{color-scheme:light;--ink:#111;--soft:#555;--faint:#8a8a8a;--hair:#e3e3e3;--soft-bg:#fafafa;--brass:#C8A45C;--brass-bg:#f7f1e3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 'Nanum Gothic','Apple SD Gothic Neo','Malgun Gothic',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--ink)}
+h1,h2,h3{font-weight:800;margin:0;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{border-bottom:1px solid var(--hair)}
+.hrow{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font-size:19px;text-decoration:none}.brand b{font-weight:800}.brand span{color:var(--soft)}.brand em{font-style:normal;font-size:13px;color:var(--soft);margin-left:8px;font-weight:700}
+.hrow nav a{font-size:14.5px;font-weight:700;color:var(--soft);text-decoration:none}
+.head{padding-top:34px}
+.back{margin:0 0 10px;font-size:14.5px;font-weight:700}.back a{color:var(--soft);text-decoration:none}
+.head h1{font-size:clamp(26px,4vw,38px);line-height:1.25}
+.head p{color:var(--soft);margin:10px 0 0;max-width:660px}
+.card{margin-top:22px;border:1px solid var(--hair);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.step{display:flex;gap:10px;align-items:baseline;margin-bottom:14px}.step i{font-style:normal;background:var(--ink);color:#fff;border-radius:20px;font-size:12.5px;font-weight:800;padding:2px 10px}
+.step b{font-size:18px}
+.drop{display:grid;place-items:center;text-align:center;border:1.5px dashed #bdbdbd;border-radius:14px;min-height:190px;padding:18px;cursor:pointer;background:var(--soft-bg)}
+.drop.on{border-color:var(--ink);background:#fff}
+.drop img{max-height:260px;max-width:100%;border-radius:8px}
+.drop small{display:block;color:var(--faint);margin-top:6px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+label.f{display:grid;gap:6px;font-weight:800;font-size:14.5px}label.f small{font-weight:400;color:var(--faint)}
+input[type=text],select,textarea{font:inherit;font-size:16px;font-weight:400;border:1px solid #cfcfcf;border-radius:10px;padding:11px 12px;min-height:46px;background:#fff;color:var(--ink);width:100%}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:800;font-size:15.5px;text-decoration:none;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.solid{background:var(--ink);color:#fff}.btn[disabled]{opacity:.45;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.proto{margin:12px 0 0;font-size:14px;color:#5b4a26;background:var(--brass-bg);border:1px solid #ead9b4;border-radius:10px;padding:10px 12px}
+.msg{margin:12px 0 0;font-weight:700;min-height:1em}.msg.err{color:#b3261e}
+.wait{display:flex;gap:12px;align-items:center;color:var(--soft)}
+.spin{width:22px;height:22px;border:3px solid var(--hair);border-top-color:var(--ink);border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
+.res{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px}
+.pane{border:1px solid var(--hair);border-radius:14px;overflow:hidden;background:var(--soft-bg)}
+.pane h3{font-size:14px;padding:10px 14px;border-bottom:1px solid var(--hair);background:#fff}
+.pane .img{display:grid;place-items:center;height:440px;padding:12px}.pane .img img{max-width:100%;max-height:100%}
+.pane .v{position:relative;height:440px}.pane iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-size:14.5px}.facts span{white-space:nowrap}.facts b{font-weight:800}
+.warn{margin-top:12px;background:var(--brass-bg);border:1px solid #ead9b4;border-radius:12px;padding:12px 14px;font-size:14.5px;color:#5b4a26}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--hair)}th{color:var(--soft);font-weight:700}td.n{text-align:right;white-space:nowrap}
+.unlock{margin-top:18px;border-top:1px solid var(--hair);padding-top:16px}
+.unlock p{margin:0;color:var(--soft)}
+footer{margin-top:60px;border-top:1px solid var(--hair);padding:24px 0 40px;color:var(--faint);font-size:13.5px}footer p{margin:4px 0}
+[hidden]{display:none!important}
+@media(max-width:760px){.row,.res{grid-template-columns:minmax(0,1fr)}.pane .img{height:300px}.pane .v{height:62vh;min-height:380px}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow"><a class="brand" href="/3d/"><b>브</b><span>동산</span><em>3D 집들이</em></a><nav><a href="/3d/">← 3D 집들이로 돌아가기</a></nav></div></header>
+
+<main class="wrap">
+  <div class="head">
+    <p class="back"><a href="/3d/">← 돌아가기</a></p>
+    <h1>내 평면도로 무료 미리보기</h1>
+    <p>평면도 사진을 올리면 자동으로 읽어서 빈 집 3D를 바로 보여 드립니다. 맞게 읽었는지 직접 확인하고, 마음에 들 때만 주문하시면 됩니다.</p>
+  </div>
+
+  <div class="card" id="s1">
+    <div class="step"><i>1</i><b>평면도 올리기</b></div>
+    <label class="drop" id="drop" tabindex="0">
+      <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <div id="dropIn"><b>여기를 눌러 평면도 이미지를 고르세요</b><small>또는 끌어다 놓기 · JPG·PNG · 분양 카탈로그나 부동산 앱 평면도 캡처</small></div>
+    </label>
+    <div class="row">
+      <label class="f">전용면적(㎡) <small>예: 84.97 · 치수가 없을 때 크기를 맞춥니다</small><input type="text" id="area" inputmode="decimal" maxlength="10"></label>
+      <label class="f">발코니 확장<select id="ext"><option>전체 확장</option><option>일부 확장</option><option>비확장</option><option>모름</option></select></label>
+      <label class="f">참고 사항 <small>선택 · 예: 알파룸 있음</small><input type="text" id="memo" maxlength="200"></label>
+    </div>
+    <div class="btns">
+      <button class="btn solid" type="button" id="go" disabled>자동으로 읽기</button>
+      <button class="btn" type="button" id="demo">예시 평면으로 해 보기</button>
+    </div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <p class="proto">지금은 시제품이라 <b>자동 읽기 서버가 꺼져 있습니다.</b> 올린 평면도는 아직 읽히지 않습니다. '예시 평면으로 해 보기'는 올린 그림과 관계없이, 미리 만든 가상 평면으로 화면 흐름만 보여 줍니다.</p>
+  </div>
+
+  <div class="card" id="s2" hidden>
+    <div class="step"><i>2</i><b>읽는 중</b></div>
+    <div class="wait"><div class="spin"></div><span id="waitText">평면도에서 벽·문·창을 찾고 있습니다. 1~2분 걸릴 수 있습니다.</span></div>
+  </div>
+
+  <div class="card" id="s3" hidden>
+    <div class="step"><i>3</i><b id="s3title">맞게 읽었는지 확인해 주세요</b></div>
+    <div class="res">
+      <div class="pane"><h3>올리신 평면도</h3><div class="img"><img id="orig" alt="올리신 평면도"></div></div>
+      <div class="pane"><h3>자동으로 세운 3D (확인용 미리보기)</h3><div class="v" id="vbox"></div></div>
+    </div>
+    <div class="facts" id="facts"></div>
+    <div class="warn" id="warn" hidden></div>
+    <table><thead><tr><th>방</th><th style="text-align:right">크기</th><th style="text-align:right">면적</th></tr></thead><tbody id="rooms"></tbody></table>
+    <div class="unlock">
+      <p>맞게 읽었다면 주문해 주세요. 주문하시면 걸어 보기가 열리고, 고르신 구성에 따라 <b style="color:var(--ink)">스타일 1가지와 기본 가구</b>를 입혀 보내 드립니다. 방 위치가 틀렸다면 다른 평면도(치수가 적힌 것)로 다시 읽어 보세요.</p>
+      <div class="btns">
+        <a class="btn solid" href="/3d/#apply" id="order">맞아요, 주문할게요</a>
+        <button class="btn" type="button" id="again">다른 평면도로 다시 읽기</button>
+        <a class="btn" href="/3d/">← 돌아가기</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p>미리보기는 자동으로 읽은 결과라 틀릴 수 있으며, 실측·시공용이 아닌 참고용입니다. 올리신 평면도는 읽기에만 쓰고 저장하지 않습니다.</p>
+  <p>상호 브동산 · 이메일 seodangdog81@gmail.com · © 2026 브동산</p>
+</div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const ENDPOINT = '/api/plan-read';
+  let img = null; // { b64, mime, url }
+  let lastPlan = null;
+
+  const showStep = n => { $('s2').hidden = n !== 2; $('s3').hidden = n !== 3; if (n === 3) $('s3').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const say = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
+
+  // 이미지 고르기 → 1600px 이하 JPEG로 줄이기(서버 한도·속도)
+  function pick(file) {
+    if (!file || !/^image\//.test(file.type)) { say('이미지 파일을 골라 주세요.', true); return; }
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(im.width, im.height)), cv = document.createElement('canvas');
+      cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+      const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height);
+      const data = cv.toDataURL('image/jpeg', 0.9);
+      img = { b64: data.split(',')[1], mime: 'image/jpeg', url: data };
+      $('dropIn').innerHTML = '<img alt="고른 평면도"><small>다른 이미지를 고르려면 다시 누르세요</small>'; $('dropIn').querySelector('img').src = data;
+      $('drop').classList.add('on'); $('go').disabled = false; say('');
+    };
+    im.onerror = () => say('이미지를 열지 못했습니다. 다른 파일로 해 주세요.', true);
+    im.src = url;
+  }
+  $('file').addEventListener('change', e => pick(e.target.files[0]));
+  $('drop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+  ['dragover', 'dragenter'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('on'); }));
+  $('drop').addEventListener('drop', e => { e.preventDefault(); pick(e.dataTransfer.files[0]); });
+
+  $('go').addEventListener('click', async () => {
+    if (!img) return;
+    const area = parseFloat($('area').value);
+    if (!(area > 10 && area < 400)) { say('전용면적을 숫자로 적어 주세요. 예: 84.97', true); $('area').focus(); return; }
+    showStep(2); say('');
+    try {
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ image: img.b64, mime: img.mime, area, ext: $('ext').value, memo: $('memo').value }) });
+      let j = null; try { j = await r.json(); } catch (e) { /* 서버 없음 */ }
+      if (!r.ok || !j || !j.plan) throw new Error((j && j.error) || ([404, 405, 501].includes(r.status) ? '지금은 자동 읽기 서버가 꺼져 있어 올리신 평면도를 읽지 못했습니다(시제품). 서버를 연결하면 이 버튼으로 바로 읽습니다.' : '자동 읽기에 실패했습니다.'));
+      show(j.plan, j.check, img.url, area);
+    } catch (e) {
+      showStep(0); say(e.message === 'Failed to fetch' ? '지금은 자동 읽기 서버가 꺼져 있어 올리신 평면도를 읽지 못했습니다(시제품).' : e.message, true);
+    }
+  });
+
+  // 예시: 같은 데이터로 2D 평면도 그림을 만들고, 그 그림을 '읽은' 결과로 보여 준다
+  $('demo').addEventListener('click', async () => {
+    showStep(2); say(img ? '안내: 예시는 올리신 평면도를 읽지 않고, 미리 만든 가상 평면으로 보여 드립니다.' : ''); $('waitText').textContent = '예시 평면도를 읽는 과정을 보여 드리는 중입니다.';
+    const html = await (await fetch('/3d/viewer.html')).text();
+    const m = html.match(/<script type="application\/json" id="plan">([\s\S]*?)<\/script>/);
+    const plan = JSON.parse(m[1]);
+    const svg = drawPlan(plan); const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    $('area').value = '84.97';
+    setTimeout(() => {
+      const inside = plan.rooms.filter(r => r.type !== 'balcony').reduce((s, r) => s + r.rect[2] * r.rect[3], 0);
+      show(plan, { ok: true, scale: 1, overlaps: 0, insideArea: Math.round(inside * 10) / 10, rooms: plan.rooms.length, doors: plan.openings.filter(o => o.t === 'door').length, demo: true }, url, 84.97);
+    }, 1400);
+  });
+
+  function show(plan, chk, imgUrl, area) {
+    lastPlan = plan;
+    $('s3title').textContent = chk.demo ? '예시 결과 (올리신 평면도가 아닌 가상 평면입니다)' : '맞게 읽었는지 확인해 주세요';
+    document.querySelector('#s3 .pane h3').textContent = chk.demo ? '예시 평면도(가상)' : '올리신 평면도';
+    $('orig').src = imgUrl;
+    window.__PLAN__ = Object.assign({}, plan, { lockStyles: ['empty'], defaultStyle: 'empty', preview: '미리보기', name: plan.name || '내 평면도', note: '자동으로 읽은 빈 집입니다. 주문하면 화이트·스타일·가구가 들어갑니다.' });
+    $('vbox').innerHTML = ''; const fr = document.createElement('iframe'); fr.title = '자동으로 세운 3D 미리보기'; fr.src = '/3d/viewer.html#empty'; $('vbox').appendChild(fr);
+    const ratio = area ? chk.insideArea / area : 0;
+    $('facts').innerHTML = '';
+    [['읽은 방', chk.rooms + '개'], ['문', chk.doors + '개'], ['방 면적 합', chk.insideArea + '㎡'], ['크기 기준', plan.dims ? '평면도 치수' : '전용면적으로 맞춤']].forEach(([k, v]) => {
+      const s = document.createElement('span'); s.innerHTML = '<b></b> '; s.firstChild.textContent = k; s.append(v); $('facts').appendChild(s);
+    });
+    const warns = [];
+    if (chk.overlaps) warns.push('겹쳐 읽힌 방이 ' + chk.overlaps + '곳 있습니다.');
+    if (ratio && (ratio < 0.95 || ratio > 1.4)) warns.push('방 면적 합이 전용면적과 차이가 큽니다. 확장 여부나 면적을 확인해 주세요.');
+    if (plan.notes) warns.push('읽으면서 추정한 부분: ' + plan.notes);
+    if (chk.demo) warns.push('예시 평면입니다. 실제 서비스에서는 올리신 평면도를 같은 방식으로 읽습니다.');
+    $('warn').hidden = !warns.length; $('warn').textContent = warns.join(' ');
+    $('rooms').innerHTML = '';
+    plan.rooms.filter(r => r.label !== false).forEach(r => {
+      const tr = document.createElement('tr'); const [, , w, d] = r.rect;
+      [r.name, w.toFixed(1) + ' × ' + d.toFixed(1) + 'm', (w * d).toFixed(1) + '㎡'].forEach((t, i) => { const td = document.createElement('td'); td.textContent = t; if (i) td.className = 'n'; tr.appendChild(td); });
+      $('rooms').appendChild(tr);
+    });
+    showStep(3);
+  }
+
+  $('order').addEventListener('click', () => { try { if (img) sessionStorage.setItem('order3d', JSON.stringify({ url: img.url, area: $('area').value })); } catch (e) { /* 저장 공간 부족 */ } });
+  $('again').addEventListener('click', () => { showStep(0); $('s1').scrollIntoView({ behavior: 'smooth' }); $('file').click(); });
+
+  // 2D 평면도 그림(예시용): 방 경계를 벽으로 그리고 문·창 자리를 뚫는다
+  function drawPlan(p) {
+    let X = 0, Z = 0; p.rooms.forEach(r => { X = Math.max(X, r.rect[0] + r.rect[2]); Z = Math.max(Z, r.rect[1] + r.rect[3]); });
+    const S = 60, pad = 40, W = X * S + pad * 2, H = Z * S + pad * 2, q = v => (v * S + pad).toFixed(1);
+    let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>';
+    p.rooms.forEach(r => { const [x, z, w, d] = r.rect; s += '<rect x="' + q(x) + '" y="' + q(z) + '" width="' + (w * S) + '" height="' + (d * S) + '" fill="' + (r.type === 'bath' ? '#eef3f5' : r.type === 'entry' || r.type === 'utility' ? '#f2f2f2' : '#fbf8f1') + '" stroke="#222" stroke-width="7"/>'; });
+    p.openings.forEach(o => {
+      const col = o.t === 'window' ? '#fff' : (o.t === 'open' ? '#fbf8f1' : '#fff');
+      if (o.a === 'h') s += '<rect x="' + q(o.s) + '" y="' + (o.at * S + pad - 5) + '" width="' + ((o.e - o.s) * S) + '" height="10" fill="' + col + '"/>' + (o.t === 'window' ? '<line x1="' + q(o.s) + '" x2="' + q(o.e) + '" y1="' + q(o.at) + '" y2="' + q(o.at) + '" stroke="#222" stroke-width="2"/>' : '');
+      else s += '<rect x="' + (o.at * S + pad - 5) + '" y="' + q(o.s) + '" width="10" height="' + ((o.e - o.s) * S) + '" fill="' + col + '"/>' + (o.t === 'window' ? '<line x1="' + q(o.at) + '" x2="' + q(o.at) + '" y1="' + q(o.s) + '" y2="' + q(o.e) + '" stroke="#222" stroke-width="2"/>' : '');
+    });
+    p.rooms.filter(r => r.label !== false).forEach(r => { const [x, z, w, d] = r.rect; s += '<text x="' + q(x + w / 2) + '" y="' + q(z + d / 2) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#333">' + r.name.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</text>'; });
+    return s + '</svg>';
+  }
+}
+</script>
+</body>
+</html>
