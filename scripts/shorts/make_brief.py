@@ -673,46 +673,47 @@ def build_audio(path):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype(np.int16).tobytes())
 
 def thumbnail(path):
-    """2026.12.02 Paul 확정 '2안 1분 체크리스트': 조감도 + 단지명 → 황동 띠 '청약 전 1분 총정리' → 질문 5개(답 일부는 공개, 궁금한 것은 '?')
-    → '60초면 다 나와요'. 답은 JSON thumb.answers(5개, '?'·'?개'는 가림). 없으면 계약금만 공개하고 나머지는 '?'.
-    사진은 JSON thumb.photo(기본 aerial.jpg, 공식 조감도). 숫자는 영상·글과 같은 값만."""
+    """2026.12.02 Paul 확정 '3안 1분이면 끝' + 예상 프리미엄 '?' 살짝: 공식 조감도(어둡게) 전면 → 지역·단지명 → 큰 '1분' '이면 끝!'
+    → 황동 테두리 '예상 프리미엄 ?' → '청약 전 알아야 할 5가지' + 다섯 칸(프리미엄 칸만 황동). 사진은 JSON thumb.photo(기본 aerial.jpg).
+    숫자는 넣지 않는다(예상 프리미엄은 항상 '?')."""
     from PIL import ImageEnhance
     th = C.get('thumb', {})
     BGc = (8, 8, 9); INKc = (246, 243, 236); SOFTc = (190, 186, 177); BRc = (200, 164, 92); BRH = (226, 194, 124)
-    def fnt(px, w): return F(px, w)
-    def tw(t, px, w): return fnt(px, w).getlength(t)
+    def tw(t, px, w): return F(px, w).getlength(t)
     def fit(t, px, w, mx):
         while px > 20 and tw(t, px, w) > mx: px -= 2
         return px
     im = Image.new('RGBA', (W, H), BGc + (255,))
     ph = Image.open(C['img'] + th.get('photo', 'aerial.jpg')).convert('RGB')
-    r = max(W / ph.width, 560 / ph.height); ph = ph.resize((int(ph.width * r + 1), int(ph.height * r + 1)), Image.LANCZOS)
-    fx, fy = th.get('focus', [0.42, 0.45]); l = int((ph.width - W) * fx); t = int((ph.height - 560) * fy)
-    ph = ImageEnhance.Brightness(ph.crop((l, t, l + W, t + 560))).enhance(0.8); im.paste(ph, (0, 0))
+    r = max(W / ph.width, H / ph.height); ph = ph.resize((int(ph.width * r + 1), int(ph.height * r + 1)), Image.LANCZOS)
+    fx, fy = th.get('focus', [0.40, 0.5]); l = int((ph.width - W) * fx); t = int((ph.height - H) * fy)
+    im.paste(ImageEnhance.Brightness(ph.crop((l, t, l + W, t + H))).enhance(0.42), (0, 0))
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
-    for y in range(300, 560): od.line([(0, y), (W, y)], fill=BGc + (int(255 * (y - 300) / 260),))
+    for y in range(0, 520): od.line([(0, y), (W, y)], fill=BGc + (int(210 * (1 - y / 520)),))
+    for y in range(1250, H): od.line([(0, y), (W, y)], fill=BGc + (int(240 * (y - 1250) / (H - 1250)),))
     im.alpha_composite(ov); d = ImageDraw.Draw(im)
     def T(xy, t, px, fill, w, anchor='mm', stroke=0):
-        d.text(xy, t, font=fnt(px, w), fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=BGc)
-    T((W / 2, 392), C['region'], fit(C['region'], 40, 'B', 980), BRH, 'B')
-    T((W / 2, 470), C['name'], fit(C['name'], 96, 'K', 990), INKc, 'K', stroke=6)
-    d.rectangle((0, 560, W, 700), fill=BRc)
-    T((W / 2, 630), '청약 전 1분 총정리', 84, BGc, 'K')
-    qs = (th.get('questions') or ['당첨되면 현금 얼마?', '예상 프리미엄 얼마?', '어떤 동네?', '단지·평면은?', '공고문 속 함정은?'])[:5]
-    c0 = C['cash']['cards'][0]
-    dflt = ['계약금 ' + (c0.get('vtxt') or f"{c0['v']:,}{c0.get('unit', '')}"), '?', '?', '?', '?개']
-    ans = (th.get('answers') or dflt)[:5]
-    y = 810
-    for i, (q, a) in enumerate(zip(qs, ans)):
-        d.rounded_rectangle((70, y - 72, W - 70, y + 72), radius=20, fill=(18, 18, 20), outline=(58, 56, 52), width=2)
-        T((120, y), str(i + 1), 56, BRc, 'K', 'lm')
-        T((190, y), q, fit(q, 50, 'X', 520), INKc, 'X', 'lm')
-        hid = a.startswith('?')
-        T((W - 110, y), a, 66 if hid else fit(a, 56, 'K', 300), BRH if hid else SOFTc, 'K', 'rm')
-        y += 168
-    T((W / 2, 1680), '60초면 다 나와요', 60, INKc, 'K')
-    bx = W / 2 - (tw('브', 40, 'K') + tw('동산', 40, 'M')) / 2
-    d.text((bx, 1820), '브', font=fnt(40, 'K'), fill=INKc, anchor='lm'); d.text((bx + tw('브', 40, 'K'), 1820), '동산', font=fnt(40, 'M'), fill=SOFTc, anchor='lm')
+        d.text(xy, t, font=F(px, w), fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=BGc)
+    X = W / 2
+    T((X, 222), C['region'], fit(C['region'], 40, 'B', 980), BRH, 'B')
+    T((X, 300), C['name'], fit(C['name'], 112, 'K', 990), INKc, 'K', stroke=6)
+    T((X, 790), '1분', 470, BRH, 'K', stroke=10)
+    T((X, 1075), '이면 끝!', 150, INKc, 'K', stroke=8)
+    # 예상 프리미엄 '?' — 약하게(테두리만 황동, 반투명 바탕)
+    lab, q = '예상 프리미엄', '?'
+    pw = tw(lab, 50, 'X') + 26 + tw(q, 70, 'K') + 80; py = 1248
+    d.rounded_rectangle((X - pw / 2, py - 52, X + pw / 2, py + 52), radius=52, fill=(12, 12, 14, 210), outline=BRc, width=3)
+    T((X - pw / 2 + 40, py + 2), lab, 50, SOFTc, 'X', 'lm')
+    T((X + pw / 2 - 40, py + 4), q, 70, BRH, 'K', 'rm')
+    T((X, 1395), '청약 전 알아야 할 5가지', 62, INKc, 'K', stroke=4)
+    chs = th.get('chips') or ['현금', '프리미엄', '입지', '평면', '유의사항']
+    x0, ww = 110, (W - 220) / 5
+    for i, c in enumerate(chs[:5]):
+        cx = x0 + ww * i + ww / 2; hi = c.startswith('프리미엄')
+        d.rounded_rectangle((cx - ww / 2 + 8, 1478, cx + ww / 2 - 8, 1578), radius=18, fill=BRc if hi else (20, 20, 22, 230), outline=BRc, width=3)
+        T((cx, 1530), c, fit(c, 40, 'X', ww - 30), BGc if hi else INKc, 'X')
+    bx = X - (tw('브', 40, 'K') + tw('동산', 40, 'M')) / 2
+    d.text((bx, 1820), '브', font=F(40, 'K'), fill=INKc, anchor='lm'); d.text((bx + tw('브', 40, 'K'), 1820), '동산', font=F(40, 'M'), fill=SOFTc, anchor='lm')
     im.convert('RGB').save(path)
 
 def render():

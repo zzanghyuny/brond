@@ -28,7 +28,7 @@ def wav_len(p):
 if sys.argv[2] == 'tts':
     import edge_tts, edge_tts.communicate as EC
     ca = '/root/.ccr/ca-bundle.crt'
-    if os.path.exists(ca): EC._SSL_CTX = ssl.create_default_context(cafile=ca)
+    if os.path.exists(ca): EC._SSL_CTX = EC.SSL_CTX = ssl.create_default_context(cafile=ca)   # edge-tts 7.x는 SSL_CTX
     os.makedirs(TTS, exist_ok=True)
     for sid, txt in SCN:
         asyncio.run(edge_tts.Communicate(txt, VOICE[0], rate=VOICE[1], pitch=VOICE[2]).save(TTS + sid + '.mp3'))

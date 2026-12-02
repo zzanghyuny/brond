@@ -149,7 +149,7 @@ master 문서는 claude.ai 클라우드 채팅 세션 기준으로 작성돼 일
 
 ## 공매 브리핑 '수도권 공매' 주간 (2026.11.29 Paul 지시, 2026.12.1 자동 배포 확정 — 첫 글 12.4(금))
 - 매주 **목요일 23:00(KST)** GitHub Actions `gongmae-weekly`가 다음 주 입찰 공매·KB 시세·이번 주 개찰 결과를 수집·계산해 **`gongmae-data` 브랜치**에 JSON으로 쌓는다(이 브랜치는 Vercel 배포 꺼 둠). **금요일 아침 글**(아파트·오피스텔 각 TOP10 + 종류별 TOP3 자세히, 물건마다 온비드 사진, 폰 폭 카드 목록 — Paul 2026.12.1)은 그 JSON 값만 인용하고 `scripts/gongmae/check.py`로 숫자를 대조한다. AI는 숫자를 계산하지 않는다.
-- **매주 금요일 7:37(베트남) 정기 작업 '브동산 공매 브리핑 주간 발행'이 사이트 글·네이버 원고를 만들어 묻지 않고 push하고, 네이버 원고·이미지를 드라이브 `Aside 작업용 폴더\브동산 공매 브리핑\`에 올린 뒤 보고한다**(Paul 2026.12.1 "자동수집하고 매주 배포"). 생성기 `scripts/gongmae/`(build_post·build_naver·check·register).
+- **매주 금요일 7:37(베트남) 정기 작업 '브동산 공매 브리핑 주간 발행'이 사이트 글·네이버 원고·쇼츠 2편(아파트 TOP5·오피스텔 TOP5, 유튜브 쇼츠·네이버 클립 공통)·카드뉴스 10장을 한 번에 만들어 묻지 않고 push하고, 전달물을 드라이브 `Aside 작업용 폴더\브동산 공매 브리핑\`에 올린 뒤 보고한다**(Paul 2026.12.1 "자동수집하고 매주 배포", 12.2 "카드뉴스·쇼츠·클립도 같이 동시에"). 생성기 `scripts/gongmae/`(build_post·build_naver·build_shorts·check·register) + `scripts/shorts/make_rank.py` + `scripts/cardnews/gongmae.py`.
 - 권리분석 판정·투자 권유·물건별 개별 페이지 금지. 절차·API·계산 규칙은 `docs/gongmae-runbook.md`, 범위·글 구성은 작업지시서(https://claude.ai/artifact/SLRJVHxjJD3L3b6Mzc9qdm).
 - 인증키는 저장소 Secrets `DATA_GO_KR_KEY`에만 둔다.
 
