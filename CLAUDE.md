@@ -184,3 +184,9 @@ master 문서는 claude.ai 클라우드 채팅 세션 기준으로 작성돼 일
 - **Paul이 "입금완료"라고 하면 확인을 다시 받지 않고** 평면 데이터 작성 → `scripts/3d/build_order.py` → push → 고객 메일(승인 문구 그대로, HTML 첨부) → Paul께 결과물 동시 보고까지 끝낸다. 목표 1시간. 절차 전문 `docs/3d-production.md`.
 - 가격: 빈 집 4,900원 + 스타일 1번째 5,000·2번째 3,000·3번째 2,000·4번째부터 1,000(5가지 모두 16,900원). 스타일 5종: 화이트톤·브라운톤·내추럴 우드·모던 그레이·호텔식(2026.12.3 Paul). 걸어 보기에는 위치·방향 미니맵이 있다.
 - 무료 수정 없음, 링크는 `3d/r/<토큰>/`(noindex·목록 제외) 90일 뒤 삭제(`scripts/3d/deliveries.json`, 개인정보 없음). 자동 평면 읽기(API)는 비용 때문에 쓰지 않는다.
+
+## 맞춤단지 찾기 `/finder/` — 리포트 유료 4,900원, 입금완료 한 마디면 고객 전달까지 (2026.12.3 Paul 지시)
+- 시범(강동·송파·하남, 검색 제외·메뉴 미노출). 검색 결과 상위 5곳 카드·지도는 무료, **맞춤 분석 리포트는 4,900원**이다. 리포트는 ① 점수표만 보이고 ②~⑧은 제목만 흐리게, 그 아래 '샘플 리포트 전체 보기'(`/finder/?sample=1`, 예시 조건 전체 공개)와 신청서가 있다.
+- 결제·발송은 3D 집들이와 같다: 신청서 → `api/finder-order.js`(Resend) → seodangdog81@gmail.com 메일(제목 `맞춤단지 리포트 신청 … [FDyymmdd-XXXX]`, 본문에 조건 JSON) → 계좌이체 → **Paul이 "입금완료"라고 하면 묻지 않고** `scripts/finder/build_order.py <신청번호> '<조건 JSON>'` → push → 고객 메일(링크 + HTML 첨부) → Paul께 동시 보고. 절차·메일 틀은 `docs/finder-production.md`(메일 문구는 Paul 승인 후 고정).
+- 링크는 `finder/r/<토큰>/`(noindex) 90일 뒤 삭제(`scripts/finder/deliveries.json`, 개인정보 없음). 데이터 갱신은 `scripts/finder/collect.py`(Actions `finder-collect`, `finder-data` 브랜치) → `score.py --web finder/data.json`(+`series.json`).
+- 배포 한도 주의(2026.12.3 Vercel 하루 100회 초과): finder 작업은 모아서 push한다.

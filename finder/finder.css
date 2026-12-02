@@ -54,7 +54,7 @@
 
 /* 맞춤 분석 리포트 — 앞부분만 보이고 아래는 흐리게 → '전체 보기' */
 .fd-report{ border:1px solid var(--hair); border-radius:14px; padding:0 22px 10px; margin:26px 0 0; background:#fff; position:relative; font-size:14.5px; line-height:1.7; overflow:hidden; }
-.fd-report.locked{ max-height:640px; }
+.fd-report.locked{ max-height:1060px; }
 .fd-report.locked::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:240px; background:linear-gradient(to bottom, rgba(255,255,255,0), #fff 82%); pointer-events:none; }
 .fd-report .nw{ white-space:nowrap; }
 .rp-cover{ margin:0 -22px; padding:22px 22px 18px; background:#111; color:#fff; }
@@ -116,3 +116,41 @@
 .fd-more{ display:block; width:100%; font:inherit; font-size:15.5px; font-weight:800; padding:14px 12px 12px; margin:-6px 0 30px; border:1px solid var(--brass); border-radius:0 0 14px 14px; background:var(--brass-tint); color:var(--brass-ink); cursor:pointer; position:relative; z-index:1; line-height:1.3; }
 .fd-more small{ display:block; font-size:12px; font-weight:700; margin-top:3px; color:var(--brass-ink); opacity:.85; }
 .fd-more:hover{ background:#F6EED8; }
+
+/* 유료 리포트(4,900원) — 잠긴 부분은 구성만 흐리게, 아래에 신청 상자 */
+.rp-ghost{ padding:6px 0 0; user-select:none; }
+.rp-ghost .gh-fig{ filter:blur(4px); opacity:.6; }
+.rp-ghost .gh{ padding:16px 0 8px; border-top:1px solid var(--hair); }
+.rp-ghost .gh b{ display:block; font-size:15px; margin-bottom:10px; color:#777; }
+.rp-ghost .gh-fig i{ display:block; height:12px; border-radius:99px; background:#cfcfcf; margin:8px 0; }
+.rp-ghost .gh-fig i:first-child{ background:var(--brass); }
+.rp-ghost .gh-map{ display:block; height:120px; border-radius:10px; background:repeating-linear-gradient(135deg,#eee 0 12px,#f6f6f6 12px 24px); }
+.rp-sample{ display:inline-block; font-size:12px; font-weight:800; color:#111; background:var(--brass); border-radius:4px; padding:1px 8px; margin-bottom:8px; }
+.fd-buy{ border:1px solid var(--brass); background:var(--brass-tint); border-radius:0 0 14px 14px; margin:-1px 0 30px; padding:18px 20px; position:relative; z-index:1; }
+.fd-buy.after{ border-radius:14px; margin-top:18px; }
+.fd-buy p{ margin:6px 0 12px; font-size:14px; color:var(--ink-soft); line-height:1.7; word-break:keep-all; }
+.fd-buy-h{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.fd-buy-h b{ font-size:18px; }
+.fd-price-tag{ font-size:22px; font-weight:800; color:var(--brass-ink); font-variant-numeric:tabular-nums; }
+.fd-buy-b{ display:flex; flex-wrap:wrap; gap:8px; }
+.fd-btn{ display:inline-flex; align-items:center; justify-content:center; font:inherit; font-size:15px; font-weight:800; padding:12px 16px; border-radius:10px; cursor:pointer; text-decoration:none; flex:1 1 200px; min-height:46px; }
+.fd-btn.solid{ background:#111; color:#fff; border:1px solid #111; }
+.fd-btn.line{ background:#fff; color:#111; border:1px solid #111; }
+.fd-btn.wide{ width:100%; flex:none; }
+.fd-btn:hover{ text-decoration:none; opacity:.9; }
+.fd-order{ margin-top:14px; padding-top:14px; border-top:1px solid rgba(0,0,0,.1); }
+.fd-order input[type=text], .fd-order input[type=email]{ width:100%; font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--hair); border-radius:8px; background:#fff; }
+.fd-order .fld label{ display:block; font-size:14px; font-weight:800; margin-bottom:6px; }
+.fd-order .chk span{ font-size:13px; line-height:1.6; color:var(--ink-soft); word-break:keep-all; }
+.fd-total{ display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #111; padding:10px 0 4px; margin:6px 0; }
+.fd-total b{ font-size:20px; }
+.fd-msg{ min-height:1.2em; font-size:13.5px; color:#B42318; margin:4px 0 8px; }
+.fd-note{ font-size:12.5px; margin:8px 0 0 !important; }
+.fd-done{ margin-top:14px; border-top:1px solid rgba(0,0,0,.1); padding-top:12px; }
+.fd-done h3{ font-size:16px; margin:0 0 10px; }
+.fd-done dl{ display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0 0 10px; font-size:14.5px; }
+.fd-done dt{ color:var(--ink-faint); }
+.fd-done dd{ margin:0; font-weight:800; word-break:break-all; }
+.fd-policy{ margin-top:12px; font-size:13px; }
+.fd-policy ul{ padding-left:18px; margin:8px 0 0; color:var(--ink-soft); line-height:1.7; }
+.fd-order-mode #f, .fd-order-mode .fd-pilot{ display:none; }

@@ -20,6 +20,11 @@
     teen: { elem: 0.05, cls: 0.05, mid: 0.40, acad: 0.50 }
   };
   var DEF_PRI = ['school', 'transit', 'price'];
+  // 유료 리포트(2026.12.3 Paul: 4,900원, 결제·발송은 3D 집들이와 같은 방식 — 계좌이체 → 입금 확인 → 메일)
+  var PAY = { price: 4900, acct: '국민은행 59190101200577 (예금주 김혜인)', hours: 24, endpoint: '/api/finder-order' };
+  // 샘플 리포트 조건(누구나 전체를 볼 수 있는 예시)
+  var SAMPLE = { regions: ['서울특별시 강동구', '서울특별시 송파구', '경기도 하남시'], band: '84', budget: 13, age: 99, kid: 'elem', pri: ['school', 'transit', 'price'] };
+  var MODE = 'free';        // free: 앞부분만 · sample: 샘플 전체 · order: 구매자용 전체
 
   var $ = function (id) { return document.getElementById(id); };
   var DATA = null;
@@ -93,6 +98,18 @@
     };
   }
 
+  function applyCond(c) {
+    [].forEach.call(document.querySelectorAll('input[name=rg]'), function (x) { x.checked = c.regions.indexOf(x.value) >= 0; });
+    var set = function (n, val) { var x = document.querySelector('input[name=' + n + '][value="' + val + '"]'); if (x) x.checked = true; };
+    set('band', c.band); set('age', String(c.age)); set('kid', c.kid);
+    $('budget').value = c.budget;
+    ['p1', 'p2', 'p3'].forEach(function (id, i) { $(id).value = c.pri[i] || ''; });
+  }
+  function sameCond(a, b) {
+    var k = function (c) { return [c.regions.slice().sort().join(','), c.band, +c.budget, +c.age, c.kid, c.pri.join(',')].join('|'); };
+    return k(a) === k(b);
+  }
+
   function rank(q, cap) {
     var thisYear = +DATA.as_of.slice(0, 4);
     var pool = DATA.rows.filter(function (r) {
@@ -108,9 +125,10 @@
     return { pool: pool, list: list, w: w };
   }
 
-  function run() {
+  function run(ev) {
     if (!DATA) return;
     var q = readForm();
+    if (MODE !== 'order') MODE = sameCond(q, SAMPLE) && (MODE === 'sample' || /[?&]sample=1/.test(location.search)) ? 'sample' : 'free';
     var out = $('out');
     if (!q.regions.length) { out.innerHTML = '<div class="fd-empty">지역을 한 곳 이상 골라 주세요.</div>'; return; }
     if (!(q.budget > 0)) { out.innerHTML = '<div class="fd-empty">예산을 억 원 단위로 넣어 주세요.</div>'; return; }
@@ -134,7 +152,7 @@
     out.innerHTML = html;
     maps(top);
     mountReport(q, res, top);
-    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (MODE !== 'order') out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function bar(label, v, note) {
@@ -591,36 +609,98 @@
       '<p class="rp-cap">점수는 브동산 기준으로 낸 참고값이며 투자 권유가 아닙니다. 자료: KB부동산(시세·단지·학교·학원·병원·역), 지도 © OpenStreetMap contributors · OpenMapTiles · OpenFreeMap.</p></section>';
   }
 
+  function cover(q, res, top) {
+    var pri = q.pri.filter(Boolean).map(function (k, i) { return (i + 1) + '순위 ' + ITEM_SHORT[k]; }).join(' · ');
+    var o = window.FINDER_ORDER;
+    return '<div class="rp-cover">' + (MODE === 'sample' ? '<span class="rp-sample">샘플 리포트 · 예시 조건</span>' : '') +
+      '<span class="rp-k">브동산 맞춤 분석 리포트' + (MODE === 'order' && o ? ' · ' + esc(o.id) + ' · ' + esc(o.issued) + ' 발행' : '') + '</span>' +
+      '<h2>' + q.regions.map(shortRegion).join('·') + ' <span class="nw">전용 ' + q.band + '㎡</span> <span class="nw">' + q.budget + '억 이하</span>, 우리 가족 맞춤 ' + top.length + '곳</h2>' +
+      '<div class="rp-chips"><span>' + KID_NAME[q.kid] + '</span>' + (pri ? '<span>' + pri + '</span>' : '') + (q.age < 99 ? '<span>준공 ' + q.age + '년 이내</span>' : '') +
+      '<span>후보 ' + res.list.length + '곳 비교</span><span>KB시세 ' + ym(DATA.kb_ym) + '</span></div></div>';
+  }
+  // 잠긴 부분: 실제 숫자 없이 구성만 흐리게 보여 준다(내용은 결제 후 리포트에만 들어간다)
+  function ghost() {
+    var bar = function (w) { return '<i style="width:' + w + '%"></i>'; };
+    var secs = ['② 다섯 곳은 어디에 있나 — 순위 지도', '③ 가격 — 예산 대비 · 2020년~ KB시세 흐름 · 덜 오름×거래 사분면', '④ 아이 키우기와 출퇴근 — 학교·역 거리, 학원 수, 학급 규모',
+      '⑤ 1위는 왜 1위인가 — 2위와 항목별 차이', '⑥ 단지별 한 장 요약 — 점수판·강점·아쉬운 점', '⑦ 예산을 1억 바꾸면', '⑧ 계약 전에 꼭 확인하세요'];
+    return '<div class="rp-ghost" aria-hidden="true">' + secs.map(function (t, i) {
+      return '<div class="gh"><b>' + t + '</b><div class="gh-fig">' + (i === 0 ? '<span class="gh-map"></span>' : [86, 62, 74, 48, 68].map(bar).join('')) + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function cta(q) {
+    return '<div class="fd-buy" id="fdBuy"><div class="fd-buy-h"><b>맞춤 분석 리포트</b><span class="fd-price-tag">' + won(PAY.price) + '</span></div>' +
+      '<p>지금 조건(' + q.regions.map(shortRegion).join('·') + ' · ' + q.band + '㎡ · ' + q.budget + '억 이하)으로 위 ②~⑧을 모두 담은 리포트를 만들어 메일로 보내 드립니다. 링크와 HTML 파일로 받아 폰·PC에서 보고 가족과 나눌 수 있습니다.</p>' +
+      '<div class="fd-buy-b"><a class="fd-btn line" href="/finder/?sample=1#fdReport" target="_blank" rel="noopener">샘플 리포트 전체 보기</a>' +
+      '<button type="button" class="fd-btn solid" id="fdOrderOpen">이 조건으로 리포트 신청하기</button></div>' +
+      '<form class="fd-order" id="fdOrder" hidden novalidate>' +
+      '<div class="row2"><div class="fld"><label for="oName">이름 <small class="fd-mute">입금자명과 같게</small></label><input type="text" id="oName" maxlength="20" autocomplete="name"></div>' +
+      '<div class="fld"><label for="oEmail">리포트 받을 이메일</label><input type="email" id="oEmail" maxlength="80" autocomplete="email"></div></div>' +
+      '<label class="chk"><input type="checkbox" id="oAgree"> <span>리포트는 브동산 기준의 참고 자료이며 투자 권유가 아닌 점, 리포트를 보낸 뒤에는 단순 변심 환불이 제한되는 점(샘플로 미리 확인), 발송을 위해 이름·이메일·검색 조건을 받아 90일 뒤 지우는 데 동의합니다.</span></label>' +
+      '<div class="fd-total"><span>입금 금액</span><b>' + won(PAY.price) + '</b></div>' +
+      '<p class="fd-msg" id="oMsg" aria-live="polite"></p>' +
+      '<button type="submit" class="fd-btn solid wide" id="oSend">신청하고 입금 계좌 받기</button>' +
+      '<p class="fd-mute fd-note">신청하면 입금 계좌가 바로 나옵니다. ' + PAY.hours + '시간 안에 입금해 주시면, 입금 확인 후 ' + PAY.hours + '시간 안에 리포트를 보내 드립니다.</p></form>' +
+      '<div class="fd-done" id="fdDone" hidden></div>' +
+      '<details class="fd-policy"><summary>환불·개인정보 안내</summary><ul>' +
+      '<li>리포트를 보내기 전에 취소하시면 전액 돌려 드립니다.</li>' +
+      '<li>리포트를 보낸 뒤에는 단순 변심으로 인한 환불이 제한됩니다. 샘플 리포트로 내용을 먼저 확인해 주세요.</li>' +
+      '<li>리포트가 이 페이지의 안내와 다르면 다시 보내 드리거나 환불해 드립니다.</li>' +
+      '<li>받는 정보: 이름, 이메일, 검색 조건 · 쓰는 곳: 리포트 발송과 입금 확인 · 보관: 발송 후 90일이 지나면 지웁니다(받으신 파일은 계속 쓰실 수 있습니다).</li>' +
+      '<li>현금영수증·세금계산서는 현재 발급되지 않습니다.</li></ul></details></div>';
+  }
+  function won(n) { return n.toLocaleString('ko-KR') + '원'; }
+
   function report(q, res, top) {
     if (!top.length) return '';
     CHARTS = [];
-    var pri = q.pri.filter(Boolean).map(function (k, i) { return (i + 1) + '순위 ' + ITEM_SHORT[k]; }).join(' · ');
-    return '<div class="fd-report locked" id="fdReport">' +
-      '<div class="rp-cover"><span class="rp-k">브동산 맞춤 분석 리포트</span><h2>' + q.regions.map(shortRegion).join('·') + ' <span class="nw">전용 ' + q.band + '㎡</span> <span class="nw">' + q.budget + '억 이하</span>, 우리 가족 맞춤 ' + top.length + '곳</h2>' +
-      '<div class="rp-chips"><span>' + KID_NAME[q.kid] + '</span>' + (pri ? '<span>' + pri + '</span>' : '') + (q.age < 99 ? '<span>준공 ' + q.age + '년 이내</span>' : '') +
-      '<span>후보 ' + res.list.length + '곳 비교</span><span>KB시세 ' + ym(DATA.kb_ym) + '</span></div></div>' +
+    if (MODE === 'free') {
+      return '<div class="fd-report locked" id="fdReport">' + cover(q, res, top) + secScore(top) + ghost() + '</div>' + cta(q);
+    }
+    return '<div class="fd-report" id="fdReport">' + cover(q, res, top) +
       secScore(top) + secMap(top) + secPrice(q, res, top) + secPlace(q, top) + secWhy(q, res, top) + secEach(top) + secBudget(q, top) + secCheck() +
-      '</div><button type="button" class="fd-more" id="fdMore">리포트 전체 보기<small>지금은 무료 · 곧 유료로 바뀝니다</small></button>';
+      '</div>' + (MODE === 'sample' ? '<div class="fd-buy after"><p><b>내 조건으로 받아 보세요.</b> 위 샘플은 예시 조건입니다. 위쪽에서 지역·예산·아이 단계·우선순위를 바꿔 찾은 뒤, 결과 아래에서 ' + won(PAY.price) + '에 신청하실 수 있습니다.</p>' +
+        '<a class="fd-btn solid" href="#f">내 조건 넣으러 가기</a></div>' : '');
   }
   function mountReport(q, res, top) {
     var rep = $('fdReport'); if (!rep) return;
     drawCharts();
+    if (MODE === 'free') { mountOrder(q); return; }
     if (RO) RO.observe(rep);
     loadSeries(function () { trendCharts(top, q); });
-    var more = $('fdMore');
-    if (more) more.addEventListener('click', function () {
-      rep.classList.remove('locked');
-      more.parentNode.removeChild(more);
-      try { if (window.gtag) gtag('event', 'finder_report_open', { regions: q.regions.length, band: q.band, budget: q.budget }); } catch (e) { /* 없음 */ }
-      drawOverview(top);
-      setTimeout(drawCharts, 50);
-    });
     if ('IntersectionObserver' in window) {
       var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { drawOverview(top); io2.disconnect(); } }); });
       var m = $('fdMapAll'); if (m) io2.observe(m);
-    }
+    } else drawOverview(top);
+    if (MODE === 'sample') ga('finder_sample_view', {});
   }
-
+  function ga(ev, o) { try { if (window.gtag) gtag('event', ev, o); } catch (e) { /* 없음 */ } }
+  function mountOrder(q) {
+    var open = $('fdOrderOpen'), f = $('fdOrder');
+    if (!open || !f) return;
+    open.addEventListener('click', function () { f.hidden = false; open.hidden = true; $('oName').focus(); ga('finder_order_open', { band: q.band, budget: q.budget }); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = $('oMsg'), name = $('oName').value.trim(), email = $('oEmail').value.trim();
+      if (!name) { msg.textContent = '이름을 적어 주세요.'; return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = '이메일을 확인해 주세요.'; return; }
+      if (!$('oAgree').checked) { msg.textContent = '안내 항목에 동의해 주세요.'; return; }
+      var btn = $('oSend'); btn.disabled = true; msg.textContent = '접수하는 중…';
+      fetch(PAY.endpoint, { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: name, email: email, cond: q, agree: true }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (x) {
+          if (!x.ok) throw new Error(x.j && x.j.error || '접수하지 못했습니다');
+          var j = x.j, d = $('fdDone');
+          f.hidden = true;
+          d.innerHTML = '<h3>접수됐습니다. ' + PAY.hours + '시간 안에 입금해 주세요</h3><dl><dt>신청번호</dt><dd>' + esc(j.id) + '</dd><dt>입금 계좌</dt><dd>' + esc(PAY.acct) + '</dd>' +
+            '<dt>입금 금액</dt><dd>' + esc(won(j.total)) + '</dd><dt>입금자명</dt><dd>' + esc(j.name) + '</dd><dt>입금 기한</dt><dd>신청 후 ' + PAY.hours + '시간 안</dd></dl>' +
+            '<p class="fd-mute">입금이 확인되면 ' + PAY.hours + '시간 안에 리포트를 ' + esc(email) + '로 보내 드립니다. 신청번호를 적어 두세요.</p>';
+          d.hidden = false;
+          ga('finder_order_submit', { band: q.band, budget: q.budget });
+        })
+        .catch(function (err) { btn.disabled = false; msg.textContent = err.message + ' — 잠시 뒤 다시 시도해 주세요.'; });
+    });
+  }
 
   function noPriceBox(q) {
     var list = (DATA.no_kb_price || []).filter(function (g) { return q.regions.indexOf(g.region) >= 0; });
@@ -647,9 +727,19 @@
 
   function init() {
     fillPri();
-    $('go').addEventListener('click', run);
+    $('go').addEventListener('click', function () { if (MODE === 'sample') MODE = 'free'; run(); });
     (window.FINDER_DATA ? Promise.resolve(window.FINDER_DATA) : fetch('/finder/data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })).then(function (d) {
       DATA = d;
+      if (window.FINDER_ORDER) {                         // 구매자에게 보내는 리포트(조건 고정·전체 공개)
+        MODE = 'order'; document.body.classList.add('fd-order-mode');
+        var o = window.FINDER_ORDER, h1 = document.querySelector('.finder-page h1'), lede = document.querySelector('.finder-page .calc-lede');
+        if (h1) h1.textContent = '맞춤 분석 리포트';
+        if (lede) lede.textContent = '신청번호 ' + o.id + ' · ' + o.issued + ' 발행. 신청하신 조건으로 고른 단지와 분석입니다. 발행 당시 KB시세 기준이라 다시 열어도 내용이 바뀌지 않습니다.';
+        applyCond(o.cond); run();
+      } else if (/[?&]sample=1/.test(location.search)) { // 샘플 리포트
+        MODE = 'sample'; applyCond(SAMPLE); run();
+        setTimeout(function () { var r = $('fdReport'); if (r) r.scrollIntoView({ block: 'start' }); }, 300);
+      }
       $('asof').textContent = 'KB시세 ' + ym(d.kb_ym) + ' 기준 · 거래량 ' + ym(d.turnover_months[0]) + '~' + ym(d.turnover_months[1]) +
         ' · ' + d.rows.length + '개 단지·평형';
       var osm = d.rows.some(function (r) { return r.features && r.features.station && r.features.station.src === 'OSM'; });
