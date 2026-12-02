@@ -13,7 +13,8 @@ today = dt.date.fromisoformat(S['date']); yday = today - dt.timedelta(1)
 mstart = yday.replace(day=1)
 WD = '월화수목금토일'
 BIZ = ['브동산', '효도노트', '멍냥노트', 'Soi Gia Du An']
-BIZC = {'브동산': '#111111', '효도노트': '#8A8A8A', '멍냥노트': '#C9C9C9', 'Soi Gia Du An': '#C8A45C'}
+BIZC = {'브동산': '#111111', '효도노트': '#8A8A8A', '멍냥노트': '#FFFFFF', 'Soi Gia Du An': '#C8A45C'}
+BIZS = {'멍냥노트': '#555555'}
 
 def won(v):
     return f'{v:,.0f}'
@@ -82,7 +83,7 @@ def daily_chart():
     mx = max(sum(v.values()) for v in per.values()) or 1
     step = 10 ** max(0, len(str(int(mx))) - 1); mx = ((int(mx) // step) + 1) * step
     bw = iw / max(len(days), 1) * 0.62
-    o = [f'<div class="chartbox"><div class="legend">' + ''.join(f'<span><i style="background:{BIZC[bz]}"></i>{bz}</span>' for bz in BIZ[:3]) + f'</div><svg viewBox="0 0 {w} {h}" class="bars">']
+    o = [f'<div class="chartbox"><div class="legend">' + ''.join(f'<span><i style="background:{BIZC[bz]};border:{"1.2px solid #555" if bz in BIZS else "0"};height:9px;width:14px"></i>{bz}</span>' for bz in BIZ[:3]) + f'</div><svg viewBox="0 0 {w} {h}" class="bars">']
     for k in range(5):
         v = mx * k / 4; y = t + ih * (1 - v / mx)
         o.append(f'<line x1="{l}" x2="{w-r}" y1="{y:.1f}" y2="{y:.1f}" stroke="#E3E3E3"/><text x="{l-6}" y="{y+4:.1f}" text-anchor="end" class="ax">{won(v)}</text>')
@@ -92,7 +93,7 @@ def daily_chart():
             v = per[d][bz]
             if not v: continue
             y0 = t + ih * (1 - (acc + v) / mx); hh = ih * v / mx; acc += v
-            o.append(f'<rect x="{x:.1f}" y="{y0:.1f}" width="{bw:.1f}" height="{hh:.1f}" fill="{BIZC[bz]}"><title>{d.month}/{d.day} {bz} {won(v)}원</title></rect>')
+            o.append(f'<rect x="{x:.1f}" y="{y0:.1f}" width="{bw:.1f}" height="{hh:.1f}" fill="{BIZC[bz]}" stroke="{BIZS.get(bz, 'none')}" stroke-width="1.2"><title>{d.month}/{d.day} {bz} {won(v)}원</title></rect>')
         if len(days) <= 12 or i % 5 == 0 or d == yday:
             o.append(f'<text x="{x+bw/2:.1f}" y="{h-6}" text-anchor="middle" class="ax">{d.month}/{d.day}</text>')
     o.append('</svg></div>')
@@ -124,7 +125,7 @@ def line_chart(series, labels, w=640, h=200, P=(36, 14, 24, 26)):
     for s in series:
         pts = [(X(i), Y(v)) for i, v in enumerate(s['d']) if v is not None]
         if not pts: continue
-        o.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="{s["c"]}" stroke-width="{s.get("w", 2)}" stroke-linejoin="round" stroke-linecap="round"/>')
+        o.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="{s["c"]}" stroke-width="{s.get("w", 2)}" {('stroke-dasharray="' + s['dash'] + '"') if s.get('dash') else ''} stroke-linejoin="round" stroke-linecap="round"/>')
         x, y = pts[-1]; o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{s.get("dot", s["c"])}" stroke="#fff" stroke-width="1.5"/>')
     o.append('</svg>'); return ''.join(o)
 
@@ -136,7 +137,7 @@ def spark(d, w=120, h=34, c='#111'):
     x, y = pts[-1]
     return f'<svg viewBox="0 0 {w} {h}" class="spark"><polyline points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="none" stroke="{c}" stroke-width="1.6"/><circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="#C8A45C"/></svg>'
 
-chart = line_chart([{'d': G['meong'], 'c': '#C9C9C9'}, {'d': G['hyodo'], 'c': '#8A8A8A'}, {'d': G['brond'], 'c': '#111111', 'w': 2.4, 'dot': '#C8A45C'}], G['labels'])
+chart = line_chart([{'d': G['meong'], 'c': '#555555', 'dash': '6 4', 'w': 2}, {'d': G['hyodo'], 'c': '#8A8A8A'}, {'d': G['brond'], 'c': '#111111', 'w': 2.4, 'dot': '#C8A45C'}], G['labels'])
 
 cards = []
 for c in S['cards']:

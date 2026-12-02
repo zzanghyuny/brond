@@ -42,6 +42,19 @@
 
 <div class="kpis">{{KPIS}}</div>
 
+<section id="business">
+  <div class="sec-h"><h2>사업별 현황</h2><span>사이트 = 구글 애널리틱스·서치콘솔 · 블로그·클립·유튜브 = 어사이드 일일보고</span></div>
+  <div class="biz">{{CARDS}}</div>
+</section>
+
+<section id="traffic">
+  <div class="sec-h"><h2>사이트 방문자 추이</h2><span>최근 30일 · 일별 사용자 수 · 구글 애널리틱스</span></div>
+  <div class="chartbox">
+    <div class="legend"><span><i style="background:#111"></i>브동산</span><span><i style="background:#8A8A8A;height:3px"></i>효도노트 (실선)</span><span><i style="background:repeating-linear-gradient(90deg,#555 0 6px,transparent 6px 10px);height:3px;width:26px"></i>멍냥노트 (점선)</span><span><i style="background:#C8A45C;width:8px;height:8px;border-radius:50%"></i>어제</span></div>
+    {{CHART}}
+  </div>
+</section>
+
 <section id="revenue">
   <div class="sec-h"><h2>수입 현황</h2><span>원 · 비용 제외 · 발생 = 각 서비스 화면 값 · 입금 = 사장님 입력</span></div>
   <div class="tablewrap"><table>
@@ -60,23 +73,12 @@
   {{DEPOSITS}}
 </section>
 
-<section id="business">
-  <div class="sec-h"><h2>사업별 현황</h2><span>사이트 = 구글 애널리틱스·서치콘솔 · 블로그·클립·유튜브 = 어사이드 일일보고</span></div>
-  <div class="biz">{{CARDS}}</div>
-</section>
 
 <section id="top">
   <div class="sec-h"><h2>반응 좋은 콘텐츠</h2><span>채널마다 상위 · 조회·클릭 숫자 그대로</span></div>
   <div class="tops">{{TOP}}</div>
 </section>
 
-<section id="traffic">
-  <div class="sec-h"><h2>사이트 방문자 추이</h2><span>최근 30일 · 일별 사용자 수 · 구글 애널리틱스</span></div>
-  <div class="chartbox">
-    <div class="legend"><span><i style="background:#111"></i>브동산</span><span><i style="background:#8A8A8A"></i>효도노트</span><span><i style="background:#C9C9C9"></i>멍냥노트</span><span><i style="background:#C8A45C;width:8px;height:8px;border-radius:50%"></i>어제</span></div>
-    {{CHART}}
-  </div>
-</section>
 
 <section id="yesterday">
   <div class="sec-h"><h2>어제 한 일</h2><span>{{YDAY}} 07:30 ~ 오늘 07:30</span></div>
