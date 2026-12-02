@@ -2,7 +2,7 @@
 """월간 미분양 통계 네이버 원고 — naver-html/unsold-stats-YYYY-MM.html (작업 원본, 커밋하지 않음 · 어사이드 전달은 드라이브 사본)
   python3 build_naver.py scripts/unsold_stats/2026-10.json
 그다음: python3 scripts/naver_tables_to_png.py naver-html/<slug>.html posts/images/<slug> <slug>
-        python3 scripts/shopconnect/apply_naver_shop.py <slug>
+        (쇼핑커넥트 칸 없음, 2026.12.02)
 """
 import json, os, sys, html
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))

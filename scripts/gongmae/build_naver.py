@@ -3,7 +3,7 @@
 
   python3 scripts/gongmae/build_naver.py <주간 JSON>
 그다음: python3 scripts/naver_tables_to_png.py naver-html/<slug>.html posts/images/<slug> <slug>
-        python3 scripts/shopconnect/apply_naver_shop.py <slug>
+        (쇼핑커넥트 칸 없음, 2026.12.02)
         python3 scripts/gongmae/check.py naver-html/<slug>.html <주간 JSON>
 
 사이트 글(build_post.py)을 먼저 만들어 사진·그래프(posts/images/<slug>/)가 있어야 한다. 숫자는 JSON 값 그대로.
