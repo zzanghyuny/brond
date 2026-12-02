@@ -17,6 +17,10 @@ on:
         description: "API 응답 원본만 저장(true/false)"
         required: false
         default: "false"
+      amenities_only:
+        description: "이미 받은 지역 파일에 주변 시설(역·학교·학원·종합병원)만 새로 붙임(true/false)"
+        required: false
+        default: "false"
       debug:
         description: "KB 단지번호를 쉼표로 — 타입·월별 시세 원본만 저장(탈락 사유 점검용)"
         required: false
@@ -56,6 +60,7 @@ jobs:
         run: |
           ARGS="--out ../fdata"
           if [ "${{ github.event.inputs.probe }}" = "true" ]; then ARGS="$ARGS --probe"; fi
+          if [ "${{ github.event.inputs.amenities_only }}" = "true" ]; then ARGS="$ARGS --amenities-only"; fi
           if [ -n "${{ github.event.inputs.debug }}" ]; then ARGS="$ARGS --debug ${{ github.event.inputs.debug }}"; fi
           if [ -n "${{ github.event.inputs.regions }}" ]; then ARGS="$ARGS --regions \"${{ github.event.inputs.regions }}\""; fi
           eval python3 scripts/finder/collect.py $ARGS

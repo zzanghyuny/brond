@@ -243,9 +243,62 @@ def build_region(region: str, kb: KB, today: dt.date) -> dict:
                     "built": info.get("준공년월일") or info.get("준공년월"), "builder": info.get("시공사명"),
                     "parking_per_hh": info.get("세대당주차대수비율"), "max_floor": info.get("최고층수"),
                     "lat": num(info.get("wgs84위도")), "lon": num(info.get("wgs84경도")), "types": types})
+    am = amenities(kb, bbox, log)
+    print(f"  {region}: 시설 " + ", ".join(f"{k} {len(v)}" for k, v in am.items()), flush=True)
     kb.flush()
-    return {"region": region, "as_of": today.isoformat(), "source": "KB부동산", "listed": len(listed),
+    return {"region": region, "as_of": today.isoformat(), "source": "KB부동산", "amenities": am, "listed": len(listed),
             "candidates": len(out), "dropped": dropped, "dropped_list": gone, "complexes": out, "log": log[:200]}
+
+
+# ---------------------------------------------------------------- 주변 시설(KB 입지 지도, 키 없음·무료)
+
+HONEY = "land-complex/honeyLocation/"
+AM_TILE = 0.02
+
+
+def _tiles(bbox: list[float]):
+    s, n, w, e = bbox
+    lat = s
+    while lat < n:
+        lng = w
+        while lng < e:
+            yield {"zoomLevel": 16, "startLat": round(lat, 6), "endLat": round(min(lat + AM_TILE, n), 6),
+                   "startLng": round(lng, 6), "endLng": round(min(lng + AM_TILE, e), 6)}
+            lng += AM_TILE
+        lat += AM_TILE
+
+
+def amenities(kb: KB, bbox: list[float], log: list) -> dict:
+    """역·초등학교(학구 포함)·중학교·학원·종합병원. 범위는 지역보다 넓게 잡혀 있어 경계 너머 시설도 함께 센다."""
+    out = {"stations": {}, "elem": {}, "mid": {}, "academies": {}, "hospitals_general": {}}
+    for box in _tiles(bbox):
+        for kind, path, extra in (("stations", "subwayMarkerList", {}), ("elem", "schoolMarkerList", {"schoolCode": "03"}),
+                                  ("mid", "schoolMarkerList", {"schoolCode": "04"}),
+                                  ("academies", "academyMarkerList", {"academyCode": "01"}),
+                                  ("hospitals_general", "hospitalMarkerList", {})):
+            try:
+                rows = data(kb.get(HONEY + path, **box, **extra)) or []
+            except RuntimeError as ex:
+                log.append({"api": f"입지 {kind}", "tile": box, "error": str(ex)[:160]})
+                continue
+            for r in rows if isinstance(rows, list) else []:
+                lat, lon = num(r.get("wgs84위도")), num(r.get("wgs84경도"))
+                if lat is None or lon is None:
+                    continue
+                if kind == "stations":
+                    key = f"{r.get('지하철역명')}|{r.get('지하철호선명')}"
+                    out[kind][key] = {"name": r.get("지하철역명"), "line": r.get("지하철호선명"), "lat": lat, "lon": lon}
+                elif kind in ("elem", "mid"):
+                    poly = r.get("wgs84폴리곤")
+                    out[kind][r.get("학교식별자") or f"{lat},{lon}"] = {
+                        "name": r.get("학교명"), "lat": lat, "lon": lon, "type": r.get("학교설립구분명"),
+                        "class_size": num(r.get("학급당학생수")), "students": num(r.get("전체학생수")),
+                        "polygon": poly if poly and poly != "None" else None}
+                elif kind == "academies":
+                    out[kind][f"{lat:.6f},{lon:.6f}"] = {"lat": lat, "lon": lon, "n": int(r.get("학원개수") or 1)}
+                elif str(r.get("대표종류코드")) == "01":           # 종합병원만
+                    out[kind][f"{lat:.6f},{lon:.6f}"] = {"name": r.get("병원목록"), "lat": lat, "lon": lon}
+    return {k: list(v.values()) for k, v in out.items()}
 
 
 # ---------------------------------------------------------------- probe
@@ -325,6 +378,7 @@ def debug(kb: KB, nos: list[str], out: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--debug", default="")
+    ap.add_argument("--amenities-only", action="store_true", help="이미 받은 지역 파일에 주변 시설만 새로 붙인다")
     ap.add_argument("--regions", default=",".join(PILOT))
     ap.add_argument("--out", default=str(HERE / "data"))
     ap.add_argument("--probe", action="store_true")
@@ -334,6 +388,17 @@ def main():
     iso = today.isocalendar()
     # KB 원본 응답은 커서(지역 3곳에 100MB 넘음) 데이터 브랜치에 남기지 않고 실행 임시 폴더에만 둔다
     kb = KB(Path(os.environ.get("RUNNER_TEMP", "/tmp")) / f"kb-{iso.year}w{iso.week:02d}.json")
+    if a.amenities_only:
+        for f in sorted((out / "regions").glob("*.json")):
+            d = json.loads(f.read_text("utf-8"))
+            if d.get("source") != "KB부동산" or d["region"] not in regions_table():
+                continue
+            log: list = []
+            d["amenities"] = amenities(kb, regions_table()[d["region"]], log)
+            d.setdefault("log", []).extend(log[:50])
+            f.write_text(json.dumps(d, ensure_ascii=False, indent=1), "utf-8")
+            print(d["region"], {k: len(v) for k, v in d["amenities"].items()}, flush=True)
+        return
     if a.debug:
         debug(kb, [x.strip() for x in a.debug.split(",") if x.strip()], out / "probe")
         return

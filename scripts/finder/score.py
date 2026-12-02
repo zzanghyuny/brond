@@ -49,6 +49,59 @@ def km(a, b) -> float:
     return 12742 * math.asin(math.sqrt(h))
 
 
+# ---------------------------------------------------------------- 주변 시설 값(직선거리, 1차 시범 — 무료 방식)
+
+def _in_ring(lat: float, lon: float, ring: list) -> bool:
+    inside, j = False, len(ring) - 1
+    for i in range(len(ring)):
+        yi, xi = ring[i][0], ring[i][1]
+        yj, xj = ring[j][0], ring[j][1]
+        if (xi > lon) != (xj > lon) and lat < (yj - yi) * (lon - xi) / ((xj - xi) or 1e-12) + yi:
+            inside = not inside
+        j = i
+    return inside
+
+
+def in_zone(lat: float, lon: float, poly: str | None) -> bool:
+    """KB 학구 폴리곤(MultiPolygon, 좌표는 [위도, 경도])."""
+    if not poly:
+        return False
+    try:
+        g = json.loads(poly)
+    except ValueError:
+        return False
+    for p in g.get("coordinates") or []:
+        if p and _in_ring(lat, lon, p[0]) and not any(_in_ring(lat, lon, h) for h in p[1:]):
+            return True
+    return False
+
+
+def features(c: dict, am: dict) -> dict:
+    if not (c.get("lat") and c.get("lon")) or not am:
+        return {}
+    here = (c["lat"], c["lon"])
+    m = lambda o: round(km(here, (o["lat"], o["lon"])) * 1000)  # noqa: E731
+    f: dict = {"distance": "직선거리(1차 시범)"}
+    st = sorted(am.get("stations") or [], key=m)
+    if st:
+        f["station"] = {"name": st[0]["name"], "line": st[0]["line"], "m": m(st[0])}
+        f["lines_1km"] = sorted({s["line"] for s in st if m(s) <= 1000})
+    el = am.get("elem") or []
+    zone = [e for e in el if in_zone(c["lat"], c["lon"], e.get("polygon"))]
+    pick = min(zone, key=m) if zone else (min(el, key=m) if el else None)
+    if pick:
+        f["elem"] = {"name": pick["name"], "m": m(pick), "by_zone": bool(zone),
+                     "class_size": pick.get("class_size"), "students": pick.get("students")}
+    mid = sorted(am.get("mid") or [], key=m)
+    if mid:
+        f["mid"] = {"name": mid[0]["name"], "m": m(mid[0]), "class_size": mid[0].get("class_size")}
+    f["academies_1km"] = sum(a["n"] for a in am.get("academies") or [] if m(a) <= 1000)
+    hg = sorted(am.get("hospitals_general") or [], key=m)
+    if hg:
+        f["hospital_general"] = {"name": hg[0]["name"], "m": m(hg[0])}
+    return f
+
+
 def band_row(c: dict, band: str) -> dict | None:
     ts = [t for t in c["types"] if t.get("band") == band and any(p for _, p, _ in t.get("series") or [])]
     if not ts:
@@ -83,8 +136,10 @@ def score(regions_dir: Path, today: dt.date) -> dict:
             no_price.append({"region": d["region"], "kb_no": g.get("kb_no"), "name": g.get("name"),
                              "households": g.get("hh"), "built": g.get("built"),
                              "reason": "입주 초기 신축 — KB시세 산정 전" if new else "KB시세 미제공(공공분양·임대 등)"})
+        am = d.get("amenities") or {}
         for c in d.get("complexes", []):
             n_complex += 1
+            feat = features(c, am)
             deals = sum(q for t in c["types"] for ym, _, q in t.get("series") or [] if first <= ym <= last_done)
             turnover = deals / c["households"] * 100 if c.get("households") else None
             by = str(c.get("built") or "")[:4]
@@ -95,7 +150,8 @@ def score(regions_dir: Path, today: dt.date) -> dict:
                                  "households": c["households"], "built_year": int(by) if by.isdigit() else None,
                                  "pos": (c["lat"], c["lon"]) if c.get("lat") and c.get("lon") else None,
                                  "band": band, "deals_6m": deals,
-                                 "turnover_6m_pct": round(turnover, 2) if turnover is not None else None, **v})
+                                 "turnover_6m_pct": round(turnover, 2) if turnover is not None else None,
+                                 "features": feat, **v})
     for r in rows:
         ps, scope = [], "near"
         for scope in ("near", "region"):
