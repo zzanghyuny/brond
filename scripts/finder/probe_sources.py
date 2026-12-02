@@ -83,12 +83,39 @@ def molit(out: Path):
         show(out, name, code, raw)
 
 
+def overpass(out: Path):
+    """송파·하남 남쪽(위례) 범위의 OSM 역 원본 이름·태그를 확인."""
+    q = ('[out:json][timeout:90];('
+         'nwr["railway"~"^(station|halt)$"](37.465,127.10,37.50,127.16);'
+         'nwr["public_transport"~"station|stop_position"](37.465,127.10,37.50,127.16);'
+         'nwr["name"~"남위례|암사역사공원|장자호수공원"];'
+         ');out center tags;')
+    req = urllib.request.Request("https://overpass-api.de/api/interpreter",
+                                 data=urllib.parse.urlencode({"data": q}).encode(),
+                                 headers={"User-Agent": "brandongsan-finder/1.0 (https://www.brandongsan.com)"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            raw = r.read()
+    except Exception as e:  # noqa: BLE001
+        print("overpass: 실패", e)
+        return
+    (out / "src-overpass.json").write_bytes(raw[:200000])
+    els = json.loads(raw.decode()).get("elements") or []
+    print("overpass:", len(els), "개")
+    for el in els[:60]:
+        t = el.get("tags") or {}
+        keep = {k: t[k] for k in ("name", "railway", "public_transport", "station", "subway", "light_rail", "tram",
+                                  "bus", "line", "network", "construction") if k in t}
+        print("  ", el.get("type"), keep)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    overpass(out)
     kb(out)
     molit(out)
 
