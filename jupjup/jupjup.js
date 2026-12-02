@@ -142,14 +142,11 @@
     if (open) {
       var held = (holds || []).filter(function (h) { return h.site === site; }).length;
       var free = slots - mine.length - held;
-      if (held > 0) html += '<p class="jj-note">입금 확인을 기다리는 신청 ' + held + '건이 칸을 맡아 두었습니다.</p>';
       var slotEl = box.querySelector('.jj-slot');
       if (free > 0 && slotEl) {
-        var em = slotEl.querySelector('[data-free]');
-        if (em) em.textContent = slots + '칸 중 ' + free + '칸 비어 있음';
         html += slotEl.outerHTML;
       }
-      if (free <= 0) html += '<p class="jj-note">이 단지 상담사 카드 ' + slots + '칸이 모두 찼습니다. 기간이 끝나는 칸이 생기면 다시 열립니다.</p>';
+      if (free <= 0) html += '<p class="jj-note">지금은 이 단지 상담사 신청을 받지 않습니다. 자리가 나면 다시 열립니다.</p>';
     } else if (!mine.length) {
       html = box.innerHTML;
     }
