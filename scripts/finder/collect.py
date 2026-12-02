@@ -151,7 +151,8 @@ def num(v):
 def complex_info(kb: KB, no: str) -> dict:
     m = data(kb.get("land-complex/complex/main", 단지기본일련번호=no)) or {}
     return {k: m.get(k) for k in ("단지명", "준공년월", "준공년월일", "총세대수", "시공사명", "세대당주차대수비율",
-                                  "도로기본주소", "지번주소", "법정동코드", "wgs84위도", "wgs84경도", "최고층수")}
+                                  "도로기본주소", "지번주소", "법정동코드", "법정동명", "읍면동명", "동명",
+                                  "wgs84위도", "wgs84경도", "최고층수")}
 
 
 def type_list(kb: KB, no: str) -> list[dict]:
@@ -240,6 +241,7 @@ def build_region(region: str, kb: KB, today: dt.date) -> dict:
             continue
         out.append({"kb_no": no, "name": info.get("단지명"), "addr": info.get("지번주소") or info.get("도로기본주소"),
                     "road": info.get("도로기본주소"), "households": int(hh),
+                    "dong": info.get("법정동명") or info.get("읍면동명") or info.get("동명"), "lawd": info.get("법정동코드"),
                     "built": info.get("준공년월일") or info.get("준공년월"), "builder": info.get("시공사명"),
                     "parking_per_hh": info.get("세대당주차대수비율"), "max_floor": info.get("최고층수"),
                     "lat": num(info.get("wgs84위도")), "lon": num(info.get("wgs84경도")), "types": types})

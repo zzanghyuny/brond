@@ -1,0 +1,81 @@
+<div class="wrap"><div class="page calc-page finder-page">
+  <span class="fd-pilot">시범 운영 · 강동구 · 송파구 · 하남시</span>
+  <h1>우리 가족 맞춤 단지 찾기</h1>
+  <p class="calc-lede">예산과 평형, 아이 나이, 가장 중요한 것 세 가지를 고르면 조건에 맞는 아파트 가운데 우리 가족에게 맞는 단지 5곳을 골라 드립니다. 시세는 KB시세, 학교·역·병원은 단지에서 잰 거리로 비교합니다.</p>
+  <span class="calc-asof" id="asof">불러오는 중…</span>
+
+  <form class="calc-card" id="f" onsubmit="return false">
+    <h2>어디서, 어떤 집을</h2>
+    <div class="fld">
+      <span class="lbl">지역 <small class="fd-mute">여러 곳 고를 수 있어요</small></span>
+      <div class="seg" id="regions">
+        <label><input type="checkbox" name="rg" value="서울특별시 강동구" checked>강동구</label>
+        <label><input type="checkbox" name="rg" value="서울특별시 송파구" checked>송파구</label>
+        <label><input type="checkbox" name="rg" value="경기도 하남시" checked>하남시</label>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="fld">
+        <span class="lbl">평형 (전용면적)</span>
+        <div class="seg">
+          <label><input type="radio" name="band" value="59">59㎡ (25평형)</label>
+          <label><input type="radio" name="band" value="84" checked>84㎡ (34평형)</label>
+        </div>
+      </div>
+      <div class="fld">
+        <label for="budget">예산 (매매가 최대)</label>
+        <div class="unit"><input type="number" id="budget" min="1" max="60" step="0.5" value="13" inputmode="decimal"><span>억 원</span></div>
+        <span class="hint">KB시세가 이 금액 이하인 단지만 봅니다.</span>
+      </div>
+    </div>
+    <div class="fld">
+      <span class="lbl">단지 연식</span>
+      <div class="seg">
+        <label><input type="radio" name="age" value="99" checked>상관없음</label>
+        <label><input type="radio" name="age" value="20">20년 이내</label>
+        <label><input type="radio" name="age" value="10">10년 이내</label>
+        <label><input type="radio" name="age" value="5">5년 이내</label>
+      </div>
+    </div>
+
+    <h2>우리 가족</h2>
+    <div class="fld">
+      <span class="lbl">아이</span>
+      <div class="seg">
+        <label><input type="radio" name="kid" value="none">없음·계획 중</label>
+        <label><input type="radio" name="kid" value="pre">미취학</label>
+        <label><input type="radio" name="kid" value="elem" checked>초등학생</label>
+        <label><input type="radio" name="kid" value="teen">중·고등학생</label>
+      </div>
+      <span class="hint">아이 나이에 따라 학교·육아 점수에서 초등학교와 중학교·학원의 비중이 달라집니다.</span>
+    </div>
+    <div class="fld">
+      <span class="lbl">가장 중요한 것 세 가지 <small class="fd-mute">순서대로</small></span>
+      <div class="row3">
+        <select id="p1" aria-label="1순위"></select>
+        <select id="p2" aria-label="2순위"></select>
+        <select id="p3" aria-label="3순위"></select>
+      </div>
+      <span class="hint">1순위 45%, 2순위 30%, 3순위 15%, 고르지 않은 항목 10%로 합칩니다.</span>
+    </div>
+    <button type="button" class="fd-go" id="go">맞춤 단지 찾기</button>
+  </form>
+
+  <div id="out" aria-live="polite"></div>
+
+  <div class="calc-notes">
+    <h2>어떻게 고르나요</h2>
+    <ul>
+      <li><b>가격 매력</b> — 지난 1년 KB시세 상승률과 2021~22년 고점 대비 회복률을 주변 비슷한 단지(같은 평형·연식 ±7년·1.2km 안, 3곳이 안 되면 같은 구·시) 평균과 비교해 <b>덜 오른 정도</b>(70%)와, 최근 6개월 거래량을 세대수로 나눈 <b>회전율</b>(30%, 같은 구·시 중간값 대비)을 봅니다. KB시세 이력이 1년이 안 된 단지는 가격 매력을 빼고 나머지로 비교합니다.</li>
+      <li><b>학교·육아</b> — 배정 추정 초등학교 거리와 학급당 학생 수, 가장 가까운 중학교 거리, 1km 안 학원 수.</li>
+      <li><b>교통·인프라</b> — 가장 가까운 지하철·전철역 거리(70%), 1km 안에 지나는 노선 수(30%).</li>
+      <li><b>생활</b> — 가장 가까운 종합병원 거리. 대형마트·공원은 다음 단계에 더합니다.</li>
+      <li>거리는 단지 중심에서 잰 <b>직선거리</b>입니다. 실제 걷는 길은 보통 1.2~1.4배 깁니다.</li>
+      <li>초등학교는 KB부동산 학구도에 단지가 들어가는 학교를 '배정 추정'으로 보여 줍니다. 실제 배정은 관할 교육지원청에서 꼭 확인하세요.</li>
+      <li>200세대 이상, 준공 35년 이내 아파트만 봅니다. KB시세가 아직 없는 단지(입주 초기 신축·공공분양 등)는 순위에서 빼고 따로 알려 드립니다.</li>
+      <li>점수는 브동산이 정한 기준으로 낸 참고값이며 투자 권유가 아닙니다.</li>
+    </ul>
+    <p class="fd-src" id="src">자료: KB부동산 KB시세(매매 일반거래가)·단지 정보·학교·학원·병원·역</p>
+  </div>
+</div></div>
+<script src="/finder/finder.js" defer></script>

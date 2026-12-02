@@ -1,0 +1,34 @@
+/* 브동산 맞춤단지 찾기 — 계산기 스타일(calc.css) 위에 얹는다. 흑백 + 황동 포인트 */
+.fd-pilot{ display:inline-block; font-size:12.5px; font-weight:800; color:var(--brass-ink); background:var(--brass-tint); border:1px solid var(--brass); border-radius:999px; padding:3px 10px; margin-bottom:10px; }
+.fd-mute{ color:var(--ink-faint); font-weight:400; }
+.seg input[type=checkbox]{ position:absolute; opacity:0; pointer-events:none; }
+.finder-page select{ width:100%; font:inherit; font-size:14.5px; padding:10px 12px; border:1px solid var(--hair); border-radius:8px; background:#fff; color:var(--ink); }
+.fd-go{ width:100%; font:inherit; font-size:16px; font-weight:800; padding:14px; border:0; border-radius:10px; background:var(--ink); color:#fff; cursor:pointer; margin:6px 0 18px; }
+.fd-go:hover{ background:#000; }
+
+.fd-sum{ font-size:15px; margin:28px 0 12px; line-height:1.7; }
+.fd-empty{ border:1px solid var(--hair); border-radius:10px; padding:18px; font-size:14.5px; color:var(--ink-soft); margin:12px 0; }
+
+.fd-card{ border:1px solid var(--hair); border-radius:12px; padding:20px 20px 8px; margin:0 0 14px; background:#fff; }
+.fd-card:first-of-type{ border-color:var(--brass); }
+.fd-head{ display:flex; align-items:flex-start; gap:12px; }
+.fd-rank{ flex:0 0 auto; width:30px; height:30px; border-radius:8px; background:var(--ink); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:15px; }
+.fd-card:first-of-type .fd-rank{ background:var(--brass); }
+.fd-title{ flex:1 1 auto; min-width:0; }
+.fd-title h3{ margin:0; font-size:18px; line-height:1.35; }
+.fd-meta{ margin:3px 0 0; font-size:13px; color:var(--ink-soft); }
+.fd-score{ flex:0 0 auto; text-align:right; }
+.fd-score b{ display:block; font-size:26px; line-height:1.1; font-variant-numeric:tabular-nums; }
+.fd-score span{ font-size:11.5px; color:var(--ink-faint); }
+.fd-price{ display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; margin:14px 0 4px; padding-top:12px; border-top:1px solid var(--hair); }
+.fd-price .k{ font-size:12.5px; font-weight:800; color:var(--brass-ink); }
+.fd-price b{ font-size:22px; font-variant-numeric:tabular-nums; }
+.fd-price .fd-mute{ font-size:12.5px; }
+.fd-card .bar .b-note{ line-height:1.6; }
+.fd-flag{ display:inline-block; font-size:11.5px; border:1px solid var(--hair); border-radius:4px; padding:0 5px; color:var(--ink-soft); margin-left:2px; }
+
+.fd-nokb{ border:1px dashed var(--hair); border-radius:10px; padding:14px 16px; margin:18px 0 8px; }
+.fd-nokb p{ font-size:13px; margin:8px 0; }
+.fd-nokb ul{ margin:6px 0 0; padding-left:18px; font-size:14px; line-height:1.8; }
+.fd-src{ font-size:12.5px; color:var(--ink-faint); }
+@media (max-width:520px){ .fd-title h3{ font-size:16.5px; } .fd-score b{ font-size:22px; } .fd-card{ padding:16px 16px 6px; } }
