@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-02",
+ "as_of": "2026-12-03",
  "source": "KB부동산 KB시세(월별)",
  "turnover_months": [
   "202606",
@@ -32,6 +32,7 @@
    "recovery_pct_peer_avg": 116.9,
    "recovery_pct_gap": -0.3,
    "underrise": 1.4,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -62,6 +63,7 @@
    "recovery_pct_peer_avg": 123.8,
    "recovery_pct_gap": null,
    "underrise": -3.3,
+   "price_flag": "2021~22 시세 기록 없음",
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -92,6 +94,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": -4.6,
+   "price_flag": "2021~22 시세 기록 없음",
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -122,6 +125,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": -2.3,
+   "price_flag": "고점 이후 입주",
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -152,6 +156,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": 5.4,
+   "price_flag": "고점 이후 입주",
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -182,6 +187,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": 7.6,
+   "price_flag": "고점 이후 입주",
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -212,6 +218,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": -5.6,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -242,6 +249,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": 5.0,
+   "price_flag": "2021~22 시세 기록 없음",
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -272,6 +280,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": -4.6,
+   "price_flag": "고점 이후 입주",
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -302,6 +311,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": -6.6,
+   "price_flag": "고점 이후 입주",
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -332,6 +342,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": 0.6,
+   "price_flag": "고점 이후 입주",
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -362,6 +373,7 @@
    "recovery_pct_peer_avg": 103.2,
    "recovery_pct_gap": 3.2,
    "underrise": -0.4,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -392,6 +404,7 @@
    "recovery_pct_peer_avg": 97.2,
    "recovery_pct_gap": -8.3,
    "underrise": -5.7,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -422,6 +435,7 @@
    "recovery_pct_peer_avg": 102.3,
    "recovery_pct_gap": null,
    "underrise": 5.7,
+   "price_flag": "2021~22 시세 기록 없음",
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -452,6 +466,7 @@
    "recovery_pct_peer_avg": 103.2,
    "recovery_pct_gap": 2.3,
    "underrise": 2.5,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -482,6 +497,7 @@
    "recovery_pct_peer_avg": 103.6,
    "recovery_pct_gap": 1.4,
    "underrise": -2.8,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -512,6 +528,7 @@
    "recovery_pct_peer_avg": 102.9,
    "recovery_pct_gap": 0.4,
    "underrise": 1.2,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -542,6 +559,7 @@
    "recovery_pct_peer_avg": 103.6,
    "recovery_pct_gap": 1.5,
    "underrise": 2.9,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -572,6 +590,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": null
@@ -602,6 +621,7 @@
    "recovery_pct_peer_avg": 101.0,
    "recovery_pct_gap": -11.5,
    "underrise": -10.2,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -632,6 +652,7 @@
    "recovery_pct_peer_avg": 100.5,
    "recovery_pct_gap": 5.0,
    "underrise": 2.0,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -662,6 +683,7 @@
    "recovery_pct_peer_avg": 105.7,
    "recovery_pct_gap": 8.3,
    "underrise": 14.2,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -692,6 +714,7 @@
    "recovery_pct_peer_avg": 105.4,
    "recovery_pct_gap": -8.3,
    "underrise": -13.9,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -722,6 +745,7 @@
    "recovery_pct_peer_avg": 104.3,
    "recovery_pct_gap": -4.3,
    "underrise": -5.5,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -752,6 +776,7 @@
    "recovery_pct_peer_avg": 100.5,
    "recovery_pct_gap": -7.9,
    "underrise": -5.8,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -782,6 +807,7 @@
    "recovery_pct_peer_avg": 107.3,
    "recovery_pct_gap": 8.2,
    "underrise": 4.0,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -812,6 +838,7 @@
    "recovery_pct_peer_avg": 103.0,
    "recovery_pct_gap": 4.8,
    "underrise": 1.9,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -842,6 +869,7 @@
    "recovery_pct_peer_avg": 102.9,
    "recovery_pct_gap": 5.7,
    "underrise": -0.5,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -872,6 +900,7 @@
    "recovery_pct_peer_avg": 99.2,
    "recovery_pct_gap": 0.8,
    "underrise": -4.4,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -902,6 +931,7 @@
    "recovery_pct_peer_avg": 108.2,
    "recovery_pct_gap": 11.3,
    "underrise": 11.1,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -932,6 +962,7 @@
    "recovery_pct_peer_avg": 103.4,
    "recovery_pct_gap": 0.1,
    "underrise": 1.9,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -962,6 +993,7 @@
    "recovery_pct_peer_avg": 104.6,
    "recovery_pct_gap": 6.7,
    "underrise": 3.4,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -992,6 +1024,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": null
@@ -1022,6 +1055,7 @@
    "recovery_pct_peer_avg": 117.3,
    "recovery_pct_gap": 9.9,
    "underrise": 5.4,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -1052,6 +1086,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "2021~22 시세 기록 없음",
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": null
@@ -1082,6 +1117,7 @@
    "recovery_pct_peer_avg": 105.6,
    "recovery_pct_gap": -0.1,
    "underrise": 2.4,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -1112,6 +1148,7 @@
    "recovery_pct_peer_avg": 103.3,
    "recovery_pct_gap": 5.7,
    "underrise": 8.2,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -1142,6 +1179,7 @@
    "recovery_pct_peer_avg": 104.1,
    "recovery_pct_gap": -25.0,
    "underrise": -21.9,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -1172,6 +1210,7 @@
    "recovery_pct_peer_avg": 104.7,
    "recovery_pct_gap": -7.4,
    "underrise": -7.2,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -1202,6 +1241,7 @@
    "recovery_pct_peer_avg": 108.0,
    "recovery_pct_gap": 1.6,
    "underrise": 4.7,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -1232,6 +1272,7 @@
    "recovery_pct_peer_avg": 117.2,
    "recovery_pct_gap": 6.7,
    "underrise": 3.1,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -1262,6 +1303,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": null
@@ -1292,6 +1334,7 @@
    "recovery_pct_peer_avg": 115.1,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": null
@@ -1322,6 +1365,7 @@
    "recovery_pct_peer_avg": 120.0,
    "recovery_pct_gap": 8.0,
    "underrise": 2.7,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -1352,6 +1396,7 @@
    "recovery_pct_peer_avg": 102.8,
    "recovery_pct_gap": -5.2,
    "underrise": -5.3,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -1382,6 +1427,7 @@
    "recovery_pct_peer_avg": 108.5,
    "recovery_pct_gap": -3.3,
    "underrise": -4.3,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -1412,6 +1458,7 @@
    "recovery_pct_peer_avg": 105.5,
    "recovery_pct_gap": -7.4,
    "underrise": -6.7,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -1442,6 +1489,7 @@
    "recovery_pct_peer_avg": 117.5,
    "recovery_pct_gap": 14.4,
    "underrise": 9.1,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -1472,6 +1520,7 @@
    "recovery_pct_peer_avg": 123.8,
    "recovery_pct_gap": null,
    "underrise": -2.3,
+   "price_flag": "고점 이후 입주",
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -1502,6 +1551,7 @@
    "recovery_pct_peer_avg": 105.5,
    "recovery_pct_gap": -13.6,
    "underrise": -11.1,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -1532,6 +1582,7 @@
    "recovery_pct_peer_avg": 108.4,
    "recovery_pct_gap": -1.1,
    "underrise": -1.9,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -1562,6 +1613,7 @@
    "recovery_pct_peer_avg": 114.7,
    "recovery_pct_gap": 0.9,
    "underrise": -1.2,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -1592,6 +1644,7 @@
    "recovery_pct_peer_avg": 116.1,
    "recovery_pct_gap": 4.6,
    "underrise": -0.1,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -1622,6 +1675,7 @@
    "recovery_pct_peer_avg": 129.4,
    "recovery_pct_gap": 3.8,
    "underrise": 1.0,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -1652,6 +1706,7 @@
    "recovery_pct_peer_avg": 113.1,
    "recovery_pct_gap": -4.4,
    "underrise": -3.2,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -1682,6 +1737,7 @@
    "recovery_pct_peer_avg": 115.3,
    "recovery_pct_gap": -2.7,
    "underrise": -1.7,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -1712,6 +1768,7 @@
    "recovery_pct_peer_avg": 118.6,
    "recovery_pct_gap": 7.3,
    "underrise": 5.6,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -1742,6 +1799,7 @@
    "recovery_pct_peer_avg": 118.1,
    "recovery_pct_gap": 2.9,
    "underrise": 2.8,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -1772,6 +1830,7 @@
    "recovery_pct_peer_avg": 122.3,
    "recovery_pct_gap": -15.4,
    "underrise": -9.0,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -1802,6 +1861,7 @@
    "recovery_pct_peer_avg": 115.2,
    "recovery_pct_gap": -15.5,
    "underrise": -8.2,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -1832,6 +1892,7 @@
    "recovery_pct_peer_avg": 111.2,
    "recovery_pct_gap": -1.9,
    "underrise": -0.0,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -1862,6 +1923,7 @@
    "recovery_pct_peer_avg": 111.1,
    "recovery_pct_gap": 7.8,
    "underrise": 4.5,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -1892,6 +1954,7 @@
    "recovery_pct_peer_avg": 128.5,
    "recovery_pct_gap": 1.8,
    "underrise": 3.5,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -1922,6 +1985,7 @@
    "recovery_pct_peer_avg": 117.7,
    "recovery_pct_gap": -0.5,
    "underrise": -2.0,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -1952,6 +2016,7 @@
    "recovery_pct_peer_avg": 116.9,
    "recovery_pct_gap": -2.3,
    "underrise": -1.8,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -1982,6 +2047,7 @@
    "recovery_pct_peer_avg": 117.0,
    "recovery_pct_gap": -2.3,
    "underrise": -0.7,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2012,6 +2078,7 @@
    "recovery_pct_peer_avg": 117.9,
    "recovery_pct_gap": 3.5,
    "underrise": 3.8,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -2042,6 +2109,7 @@
    "recovery_pct_peer_avg": 130.7,
    "recovery_pct_gap": 11.8,
    "underrise": 10.0,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -2072,6 +2140,7 @@
    "recovery_pct_peer_avg": 119.3,
    "recovery_pct_gap": -0.5,
    "underrise": -1.1,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -2102,6 +2171,7 @@
    "recovery_pct_peer_avg": 122.0,
    "recovery_pct_gap": -9.9,
    "underrise": -6.1,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2132,6 +2202,7 @@
    "recovery_pct_peer_avg": 117.2,
    "recovery_pct_gap": -5.6,
    "underrise": -3.6,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2162,6 +2233,7 @@
    "recovery_pct_peer_avg": 118.7,
    "recovery_pct_gap": 3.9,
    "underrise": 4.0,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -2192,6 +2264,7 @@
    "recovery_pct_peer_avg": 119.5,
    "recovery_pct_gap": 3.8,
    "underrise": 0.8,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -2222,6 +2295,7 @@
    "recovery_pct_peer_avg": 128.8,
    "recovery_pct_gap": -1.4,
    "underrise": 0.1,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -2252,6 +2326,7 @@
    "recovery_pct_peer_avg": 118.3,
    "recovery_pct_gap": -4.9,
    "underrise": -1.3,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -2282,6 +2357,7 @@
    "recovery_pct_peer_avg": 128.1,
    "recovery_pct_gap": -6.5,
    "underrise": -6.0,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2312,6 +2388,7 @@
    "recovery_pct_peer_avg": 118.2,
    "recovery_pct_gap": -6.8,
    "underrise": -4.0,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2342,6 +2419,7 @@
    "recovery_pct_peer_avg": 118.3,
    "recovery_pct_gap": -5.7,
    "underrise": -1.9,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2372,6 +2450,7 @@
    "recovery_pct_peer_avg": 120.4,
    "recovery_pct_gap": 8.7,
    "underrise": 3.0,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -2402,6 +2481,7 @@
    "recovery_pct_peer_avg": 127.6,
    "recovery_pct_gap": -3.8,
    "underrise": -2.4,
+   "price_flag": null,
    "turnover_region_median": 2.3,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2432,6 +2512,7 @@
    "recovery_pct_peer_avg": 127.0,
    "recovery_pct_gap": 7.4,
    "underrise": 3.8,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -2462,6 +2543,7 @@
    "recovery_pct_peer_avg": 118.3,
    "recovery_pct_gap": -6.7,
    "underrise": -6.5,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2492,6 +2574,7 @@
    "recovery_pct_peer_avg": 128.5,
    "recovery_pct_gap": 8.5,
    "underrise": 7.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -2522,6 +2605,7 @@
    "recovery_pct_peer_avg": 119.2,
    "recovery_pct_gap": -4.9,
    "underrise": 1.8,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -2552,6 +2636,7 @@
    "recovery_pct_peer_avg": 128.2,
    "recovery_pct_gap": 1.2,
    "underrise": 3.8,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -2582,6 +2667,7 @@
    "recovery_pct_peer_avg": 120.2,
    "recovery_pct_gap": 0.6,
    "underrise": -7.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2612,6 +2698,7 @@
    "recovery_pct_peer_avg": 127.1,
    "recovery_pct_gap": -8.6,
    "underrise": -4.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2642,6 +2729,7 @@
    "recovery_pct_peer_avg": 119.5,
    "recovery_pct_gap": -7.1,
    "underrise": -3.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2672,6 +2760,7 @@
    "recovery_pct_peer_avg": 127.5,
    "recovery_pct_gap": -8.2,
    "underrise": -4.7,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2702,6 +2791,7 @@
    "recovery_pct_peer_avg": 122.1,
    "recovery_pct_gap": -4.5,
    "underrise": 0.0,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2732,6 +2822,7 @@
    "recovery_pct_peer_avg": 128.5,
    "recovery_pct_gap": -5.1,
    "underrise": -1.6,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2762,6 +2853,7 @@
    "recovery_pct_peer_avg": 118.6,
    "recovery_pct_gap": -9.7,
    "underrise": -5.5,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2792,6 +2884,7 @@
    "recovery_pct_peer_avg": 129.8,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": null
@@ -2822,6 +2915,7 @@
    "recovery_pct_peer_avg": 124.3,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": null
@@ -2852,6 +2946,7 @@
    "recovery_pct_peer_avg": 124.3,
    "recovery_pct_gap": 2.3,
    "underrise": 4.5,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -2882,6 +2977,7 @@
    "recovery_pct_peer_avg": 118.0,
    "recovery_pct_gap": 7.4,
    "underrise": 13.6,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -2912,6 +3008,7 @@
    "recovery_pct_peer_avg": 117.3,
    "recovery_pct_gap": -1.1,
    "underrise": 0.3,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -2942,6 +3039,7 @@
    "recovery_pct_peer_avg": 111.2,
    "recovery_pct_gap": -13.2,
    "underrise": -13.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -2972,6 +3070,7 @@
    "recovery_pct_peer_avg": 123.4,
    "recovery_pct_gap": -0.9,
    "underrise": -2.6,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -3002,6 +3101,7 @@
    "recovery_pct_peer_avg": 118.3,
    "recovery_pct_gap": 2.2,
    "underrise": 0.5,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -3032,6 +3132,7 @@
    "recovery_pct_peer_avg": 119.8,
    "recovery_pct_gap": 16.3,
    "underrise": 20.3,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -3062,6 +3163,7 @@
    "recovery_pct_peer_avg": 128.5,
    "recovery_pct_gap": 13.6,
    "underrise": 7.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -3092,6 +3194,7 @@
    "recovery_pct_peer_avg": 120.7,
    "recovery_pct_gap": 8.2,
    "underrise": 3.7,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -3122,6 +3225,7 @@
    "recovery_pct_peer_avg": 129.8,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": null
@@ -3152,6 +3256,7 @@
    "recovery_pct_peer_avg": 124.3,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": null
@@ -3182,6 +3287,7 @@
    "recovery_pct_peer_avg": 129.8,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": null
@@ -3212,6 +3318,7 @@
    "recovery_pct_peer_avg": 127.1,
    "recovery_pct_gap": 7.8,
    "underrise": 9.4,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -3242,6 +3349,7 @@
    "recovery_pct_peer_avg": 118.2,
    "recovery_pct_gap": -7.4,
    "underrise": -7.3,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -3272,6 +3380,7 @@
    "recovery_pct_peer_avg": 118.0,
    "recovery_pct_gap": -6.4,
    "underrise": -7.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -3302,6 +3411,7 @@
    "recovery_pct_peer_avg": 114.7,
    "recovery_pct_gap": -2.1,
    "underrise": -2.8,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -3332,6 +3442,7 @@
    "recovery_pct_peer_avg": 128.8,
    "recovery_pct_gap": 6.6,
    "underrise": -3.7,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -3362,6 +3473,7 @@
    "recovery_pct_peer_avg": 121.1,
    "recovery_pct_gap": 10.5,
    "underrise": 4.6,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -3392,6 +3504,7 @@
    "recovery_pct_peer_avg": 128.3,
    "recovery_pct_gap": -6.9,
    "underrise": -5.8,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -3422,6 +3535,7 @@
    "recovery_pct_peer_avg": 121.8,
    "recovery_pct_gap": 2.6,
    "underrise": 2.3,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -3452,6 +3566,7 @@
    "recovery_pct_peer_avg": 119.2,
    "recovery_pct_gap": -1.4,
    "underrise": 4.5,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -3482,6 +3597,7 @@
    "recovery_pct_peer_avg": 128.3,
    "recovery_pct_gap": -3.4,
    "underrise": -1.8,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -3512,6 +3628,7 @@
    "recovery_pct_peer_avg": 117.4,
    "recovery_pct_gap": 4.2,
    "underrise": 0.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -3542,6 +3659,7 @@
    "recovery_pct_peer_avg": 128.2,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": null
@@ -3572,6 +3690,7 @@
    "recovery_pct_peer_avg": 115.2,
    "recovery_pct_gap": -0.1,
    "underrise": 4.7,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -3602,6 +3721,7 @@
    "recovery_pct_peer_avg": 124.6,
    "recovery_pct_gap": 15.3,
    "underrise": 12.7,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -3632,6 +3752,7 @@
    "recovery_pct_peer_avg": 117.8,
    "recovery_pct_gap": 8.5,
    "underrise": 6.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -3662,6 +3783,7 @@
    "recovery_pct_peer_avg": 124.2,
    "recovery_pct_gap": 12.0,
    "underrise": 10.8,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -3692,6 +3814,7 @@
    "recovery_pct_peer_avg": 119.3,
    "recovery_pct_gap": 9.5,
    "underrise": 4.8,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -3722,6 +3845,7 @@
    "recovery_pct_peer_avg": 123.3,
    "recovery_pct_gap": 18.0,
    "underrise": 15.4,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -3752,6 +3876,7 @@
    "recovery_pct_peer_avg": 118.9,
    "recovery_pct_gap": 25.2,
    "underrise": 22.4,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -3782,6 +3907,7 @@
    "recovery_pct_peer_avg": 127.7,
    "recovery_pct_gap": null,
    "underrise": -10.8,
+   "price_flag": "2021~22 시세 기록 없음",
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -3812,6 +3938,7 @@
    "recovery_pct_peer_avg": 123.5,
    "recovery_pct_gap": null,
    "underrise": -2.1,
+   "price_flag": "2021~22 시세 기록 없음",
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -3842,6 +3969,7 @@
    "recovery_pct_peer_avg": 127.5,
    "recovery_pct_gap": -12.4,
    "underrise": -13.7,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -3872,6 +4000,7 @@
    "recovery_pct_peer_avg": 120.0,
    "recovery_pct_gap": -12.4,
    "underrise": -11.7,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -3902,6 +4031,7 @@
    "recovery_pct_peer_avg": 128.2,
    "recovery_pct_gap": 6.1,
    "underrise": -2.3,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -3932,6 +4062,7 @@
    "recovery_pct_peer_avg": 124.3,
    "recovery_pct_gap": 7.9,
    "underrise": 1.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -3962,6 +4093,7 @@
    "recovery_pct_peer_avg": 132.3,
    "recovery_pct_gap": 9.9,
    "underrise": 5.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -3992,6 +4124,7 @@
    "recovery_pct_peer_avg": 127.7,
    "recovery_pct_gap": 8.9,
    "underrise": 2.6,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -4022,6 +4155,7 @@
    "recovery_pct_peer_avg": 124.9,
    "recovery_pct_gap": -5.5,
    "underrise": -0.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -4052,6 +4186,7 @@
    "recovery_pct_peer_avg": 112.8,
    "recovery_pct_gap": -12.5,
    "underrise": -4.4,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -4082,6 +4217,7 @@
    "recovery_pct_peer_avg": 127.0,
    "recovery_pct_gap": -12.1,
    "underrise": -15.5,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -4112,6 +4248,7 @@
    "recovery_pct_peer_avg": 115.5,
    "recovery_pct_gap": -1.5,
    "underrise": -6.3,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -4142,6 +4279,7 @@
    "recovery_pct_peer_avg": 128.3,
    "recovery_pct_gap": -1.2,
    "underrise": -1.4,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -4172,6 +4310,7 @@
    "recovery_pct_peer_avg": 115.9,
    "recovery_pct_gap": -7.2,
    "underrise": -10.6,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -4202,6 +4341,7 @@
    "recovery_pct_peer_avg": 116.8,
    "recovery_pct_gap": -8.8,
    "underrise": -13.3,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -4232,6 +4372,7 @@
    "recovery_pct_peer_avg": 134.2,
    "recovery_pct_gap": -4.4,
    "underrise": -2.7,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -4262,6 +4403,7 @@
    "recovery_pct_peer_avg": 123.5,
    "recovery_pct_gap": 5.5,
    "underrise": 9.3,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -4292,6 +4434,7 @@
    "recovery_pct_peer_avg": 131.3,
    "recovery_pct_gap": -0.1,
    "underrise": 3.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -4322,6 +4465,7 @@
    "recovery_pct_peer_avg": 118.8,
    "recovery_pct_gap": 1.1,
    "underrise": 5.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -4352,6 +4496,7 @@
    "recovery_pct_peer_avg": 130.2,
    "recovery_pct_gap": -5.0,
    "underrise": 5.5,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -4382,6 +4527,7 @@
    "recovery_pct_peer_avg": 120.4,
    "recovery_pct_gap": -3.2,
    "underrise": 2.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -4412,6 +4558,7 @@
    "recovery_pct_peer_avg": 120.7,
    "recovery_pct_gap": -12.8,
    "underrise": -3.5,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -4442,6 +4589,7 @@
    "recovery_pct_peer_avg": 128.2,
    "recovery_pct_gap": 16.7,
    "underrise": 9.8,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -4472,6 +4620,7 @@
    "recovery_pct_peer_avg": 125.2,
    "recovery_pct_gap": -6.6,
    "underrise": 2.6,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -4502,6 +4651,7 @@
    "recovery_pct_peer_avg": 124.1,
    "recovery_pct_gap": 2.7,
    "underrise": 8.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -4532,6 +4682,7 @@
    "recovery_pct_peer_avg": 127.9,
    "recovery_pct_gap": -3.0,
    "underrise": 6.6,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -4562,6 +4713,7 @@
    "recovery_pct_peer_avg": 119.1,
    "recovery_pct_gap": -9.3,
    "underrise": 0.0,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -4592,6 +4744,7 @@
    "recovery_pct_peer_avg": 127.2,
    "recovery_pct_gap": -5.4,
    "underrise": 0.0,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -4622,6 +4775,7 @@
    "recovery_pct_peer_avg": 123.4,
    "recovery_pct_gap": -1.2,
    "underrise": 2.6,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -4652,6 +4806,7 @@
    "recovery_pct_peer_avg": 124.4,
    "recovery_pct_gap": 3.9,
    "underrise": 0.5,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -4682,6 +4837,7 @@
    "recovery_pct_peer_avg": 119.3,
    "recovery_pct_gap": 1.8,
    "underrise": -1.3,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -4712,6 +4868,7 @@
    "recovery_pct_peer_avg": 128.4,
    "recovery_pct_gap": 2.3,
    "underrise": 7.3,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -4742,6 +4899,7 @@
    "recovery_pct_peer_avg": 116.7,
    "recovery_pct_gap": -19.7,
    "underrise": -9.1,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -4772,6 +4930,7 @@
    "recovery_pct_peer_avg": 130.5,
    "recovery_pct_gap": 7.0,
    "underrise": 2.6,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -4802,6 +4961,7 @@
    "recovery_pct_peer_avg": 126.1,
    "recovery_pct_gap": 11.6,
    "underrise": 5.4,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -4832,6 +4992,7 @@
    "recovery_pct_peer_avg": 129.9,
    "recovery_pct_gap": -4.5,
    "underrise": 0.4,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -4862,6 +5023,7 @@
    "recovery_pct_peer_avg": 123.6,
    "recovery_pct_gap": -11.4,
    "underrise": -1.7,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -4892,6 +5054,7 @@
    "recovery_pct_peer_avg": 128.1,
    "recovery_pct_gap": 1.2,
    "underrise": -1.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -4922,6 +5085,7 @@
    "recovery_pct_peer_avg": 116.3,
    "recovery_pct_gap": 10.9,
    "underrise": 9.0,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -4952,6 +5116,7 @@
    "recovery_pct_peer_avg": 128.3,
    "recovery_pct_gap": -11.3,
    "underrise": -7.8,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -4982,6 +5147,7 @@
    "recovery_pct_peer_avg": 130.5,
    "recovery_pct_gap": -1.0,
    "underrise": -0.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5012,6 +5178,7 @@
    "recovery_pct_peer_avg": 125.3,
    "recovery_pct_gap": -2.9,
    "underrise": -1.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5042,6 +5209,7 @@
    "recovery_pct_peer_avg": 130.3,
    "recovery_pct_gap": -2.2,
    "underrise": 2.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -5072,6 +5240,7 @@
    "recovery_pct_peer_avg": 124.1,
    "recovery_pct_gap": -8.8,
    "underrise": -3.4,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5102,6 +5271,7 @@
    "recovery_pct_peer_avg": 130.7,
    "recovery_pct_gap": null,
    "underrise": -1.1,
+   "price_flag": "고점 이후 입주",
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5132,6 +5302,7 @@
    "recovery_pct_peer_avg": 123.0,
    "recovery_pct_gap": null,
    "underrise": 0.9,
+   "price_flag": "고점 이후 입주",
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -5162,6 +5333,7 @@
    "recovery_pct_peer_avg": 125.7,
    "recovery_pct_gap": -1.2,
    "underrise": -3.5,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5192,6 +5364,7 @@
    "recovery_pct_peer_avg": 114.5,
    "recovery_pct_gap": 9.1,
    "underrise": 7.3,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -5222,6 +5395,7 @@
    "recovery_pct_peer_avg": 127.7,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": null
@@ -5252,6 +5426,7 @@
    "recovery_pct_peer_avg": 128.6,
    "recovery_pct_gap": -0.7,
    "underrise": -0.0,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -5282,6 +5457,7 @@
    "recovery_pct_peer_avg": 116.6,
    "recovery_pct_gap": -2.6,
    "underrise": -3.0,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -5312,6 +5488,7 @@
    "recovery_pct_peer_avg": 128.1,
    "recovery_pct_gap": 1.2,
    "underrise": -1.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5342,6 +5519,7 @@
    "recovery_pct_peer_avg": 116.7,
    "recovery_pct_gap": 10.9,
    "underrise": 8.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -5372,6 +5550,7 @@
    "recovery_pct_peer_avg": 122.9,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": null
@@ -5402,6 +5581,7 @@
    "recovery_pct_peer_avg": 129.2,
    "recovery_pct_gap": -1.9,
    "underrise": -1.0,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5432,6 +5612,7 @@
    "recovery_pct_peer_avg": 117.3,
    "recovery_pct_gap": -1.1,
    "underrise": -1.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5462,6 +5643,7 @@
    "recovery_pct_peer_avg": 117.5,
    "recovery_pct_gap": -3.2,
    "underrise": -4.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5492,6 +5674,7 @@
    "recovery_pct_peer_avg": 117.6,
    "recovery_pct_gap": -0.8,
    "underrise": -1.1,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5522,6 +5705,7 @@
    "recovery_pct_peer_avg": 128.2,
    "recovery_pct_gap": -1.1,
    "underrise": -0.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5552,6 +5736,7 @@
    "recovery_pct_peer_avg": 117.8,
    "recovery_pct_gap": -0.6,
    "underrise": -0.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5582,6 +5767,7 @@
    "recovery_pct_peer_avg": 116.3,
    "recovery_pct_gap": -2.1,
    "underrise": -1.9,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5612,6 +5798,7 @@
    "recovery_pct_peer_avg": 129.4,
    "recovery_pct_gap": 0.1,
    "underrise": 1.0,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -5642,6 +5829,7 @@
    "recovery_pct_peer_avg": 117.7,
    "recovery_pct_gap": 0.7,
    "underrise": 0.4,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -5672,6 +5860,7 @@
    "recovery_pct_peer_avg": 115.7,
    "recovery_pct_gap": -2.7,
    "underrise": -2.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5702,6 +5891,7 @@
    "recovery_pct_peer_avg": 115.7,
    "recovery_pct_gap": -2.7,
    "underrise": -2.2,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5732,6 +5922,7 @@
    "recovery_pct_peer_avg": 115.8,
    "recovery_pct_gap": -1.2,
    "underrise": -0.6,
+   "price_flag": null,
    "turnover_region_median": 0.98,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -5762,6 +5953,7 @@
    "recovery_pct_peer_avg": 130.5,
    "recovery_pct_gap": null,
    "underrise": -5.0,
+   "price_flag": "2021~22 시세 기록 없음",
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -5792,6 +5984,7 @@
    "recovery_pct_peer_avg": 123.5,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": null
@@ -5822,6 +6015,7 @@
    "recovery_pct_peer_avg": 130.5,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 0.98,
    "active": true,
    "quadrant": null
@@ -5852,6 +6046,7 @@
    "recovery_pct_peer_avg": 127.1,
    "recovery_pct_gap": 8.2,
    "underrise": 4.1,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -5882,6 +6077,7 @@
    "recovery_pct_peer_avg": 125.4,
    "recovery_pct_gap": 1.9,
    "underrise": 8.0,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -5912,6 +6108,7 @@
    "recovery_pct_peer_avg": 130.9,
    "recovery_pct_gap": 2.1,
    "underrise": 0.2,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -5942,6 +6139,7 @@
    "recovery_pct_peer_avg": 131.3,
    "recovery_pct_gap": 0.4,
    "underrise": 2.8,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -5972,6 +6170,7 @@
    "recovery_pct_peer_avg": 130.1,
    "recovery_pct_gap": -9.2,
    "underrise": -6.9,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -6002,6 +6201,7 @@
    "recovery_pct_peer_avg": 130.2,
    "recovery_pct_gap": -1.5,
    "underrise": -0.2,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -6032,6 +6232,7 @@
    "recovery_pct_peer_avg": 131.3,
    "recovery_pct_gap": 5.0,
    "underrise": 5.7,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -6062,6 +6263,7 @@
    "recovery_pct_peer_avg": 130.1,
    "recovery_pct_gap": -6.0,
    "underrise": -5.0,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -6092,6 +6294,7 @@
    "recovery_pct_peer_avg": 130.4,
    "recovery_pct_gap": -2.8,
    "underrise": -1.4,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -6122,6 +6325,7 @@
    "recovery_pct_peer_avg": 132.1,
    "recovery_pct_gap": 12.2,
    "underrise": 7.3,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -6152,6 +6356,7 @@
    "recovery_pct_peer_avg": 130.2,
    "recovery_pct_gap": -1.5,
    "underrise": -0.2,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -6182,6 +6387,7 @@
    "recovery_pct_peer_avg": 130.6,
    "recovery_pct_gap": 0.7,
    "underrise": 1.9,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -6212,6 +6418,7 @@
    "recovery_pct_peer_avg": 130.5,
    "recovery_pct_gap": 0.3,
    "underrise": -1.7,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -6242,6 +6449,7 @@
    "recovery_pct_peer_avg": 129.0,
    "recovery_pct_gap": -3.4,
    "underrise": -0.2,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -6272,6 +6480,7 @@
    "recovery_pct_peer_avg": 131.3,
    "recovery_pct_gap": 8.8,
    "underrise": -0.5,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -6302,6 +6511,7 @@
    "recovery_pct_peer_avg": 130.8,
    "recovery_pct_gap": -10.1,
    "underrise": -10.9,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -6332,6 +6542,7 @@
    "recovery_pct_peer_avg": 127.9,
    "recovery_pct_gap": 5.6,
    "underrise": -6.3,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -6362,6 +6573,7 @@
    "recovery_pct_peer_avg": 129.8,
    "recovery_pct_gap": 3.5,
    "underrise": 2.7,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -6392,6 +6604,7 @@
    "recovery_pct_peer_avg": 130.3,
    "recovery_pct_gap": -1.8,
    "underrise": -5.5,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -6422,6 +6635,7 @@
    "recovery_pct_peer_avg": 135.5,
    "recovery_pct_gap": 13.5,
    "underrise": 10.6,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -6452,6 +6666,7 @@
    "recovery_pct_peer_avg": 126.2,
    "recovery_pct_gap": 2.4,
    "underrise": 0.8,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -6482,6 +6697,7 @@
    "recovery_pct_peer_avg": 130.7,
    "recovery_pct_gap": 16.4,
    "underrise": 13.2,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -6512,6 +6728,7 @@
    "recovery_pct_peer_avg": 133.1,
    "recovery_pct_gap": 3.7,
    "underrise": -1.5,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -6542,6 +6759,7 @@
    "recovery_pct_peer_avg": 131.2,
    "recovery_pct_gap": -3.8,
    "underrise": 0.8,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -6572,6 +6790,7 @@
    "recovery_pct_peer_avg": 124.2,
    "recovery_pct_gap": -7.5,
    "underrise": -12.7,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -6602,6 +6821,7 @@
    "recovery_pct_peer_avg": 128.8,
    "recovery_pct_gap": -13.4,
    "underrise": -9.8,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -6632,6 +6852,7 @@
    "recovery_pct_peer_avg": 124.9,
    "recovery_pct_gap": -4.0,
    "underrise": 3.0,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -6662,6 +6883,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": 6.8,
+   "price_flag": "고점 이후 입주",
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -6692,6 +6914,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": 13.9,
+   "price_flag": "고점 이후 입주",
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -6722,6 +6945,7 @@
    "recovery_pct_peer_avg": 132.0,
    "recovery_pct_gap": -16.8,
    "underrise": -12.0,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -6752,6 +6976,7 @@
    "recovery_pct_peer_avg": 121.9,
    "recovery_pct_gap": -26.2,
    "underrise": -16.9,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -6782,6 +7007,7 @@
    "recovery_pct_peer_avg": 135.2,
    "recovery_pct_gap": 18.9,
    "underrise": 15.4,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -6812,6 +7038,7 @@
    "recovery_pct_peer_avg": 129.3,
    "recovery_pct_gap": 0.7,
    "underrise": 11.4,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -6842,6 +7069,7 @@
    "recovery_pct_peer_avg": 125.9,
    "recovery_pct_gap": 1.1,
    "underrise": 10.5,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -6872,6 +7100,7 @@
    "recovery_pct_peer_avg": 135.1,
    "recovery_pct_gap": 1.6,
    "underrise": -0.8,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -6902,6 +7131,7 @@
    "recovery_pct_peer_avg": 126.1,
    "recovery_pct_gap": -14.1,
    "underrise": -7.1,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -6932,6 +7162,7 @@
    "recovery_pct_peer_avg": 129.4,
    "recovery_pct_gap": -13.5,
    "underrise": -9.1,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -6962,6 +7193,7 @@
    "recovery_pct_peer_avg": 127.6,
    "recovery_pct_gap": -4.0,
    "underrise": -5.5,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -6992,6 +7224,7 @@
    "recovery_pct_peer_avg": 137.8,
    "recovery_pct_gap": 12.6,
    "underrise": 2.5,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -7022,6 +7255,7 @@
    "recovery_pct_peer_avg": 132.1,
    "recovery_pct_gap": 11.2,
    "underrise": 5.5,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -7052,6 +7286,7 @@
    "recovery_pct_peer_avg": 134.4,
    "recovery_pct_gap": 12.7,
    "underrise": 2.5,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -7082,6 +7317,7 @@
    "recovery_pct_peer_avg": 132.4,
    "recovery_pct_gap": 6.2,
    "underrise": 2.8,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -7112,6 +7348,7 @@
    "recovery_pct_peer_avg": 126.0,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": null
@@ -7142,6 +7379,7 @@
    "recovery_pct_peer_avg": 135.6,
    "recovery_pct_gap": -1.5,
    "underrise": 9.8,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -7172,6 +7410,7 @@
    "recovery_pct_peer_avg": 125.4,
    "recovery_pct_gap": -14.0,
    "underrise": -0.3,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -7202,6 +7441,7 @@
    "recovery_pct_peer_avg": 133.3,
    "recovery_pct_gap": -14.5,
    "underrise": -9.2,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -7232,6 +7472,7 @@
    "recovery_pct_peer_avg": 127.1,
    "recovery_pct_gap": -12.1,
    "underrise": -3.9,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -7262,6 +7503,7 @@
    "recovery_pct_peer_avg": 124.7,
    "recovery_pct_gap": -5.1,
    "underrise": -7.5,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -7292,6 +7534,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": -18.2,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -7322,6 +7565,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": -17.1,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -7352,6 +7596,7 @@
    "recovery_pct_peer_avg": 126.2,
    "recovery_pct_gap": 3.2,
    "underrise": -5.5,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -7382,6 +7627,7 @@
    "recovery_pct_peer_avg": 128.5,
    "recovery_pct_gap": null,
    "underrise": -3.2,
+   "price_flag": "고점 이후 입주",
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -7412,6 +7658,7 @@
    "recovery_pct_peer_avg": null,
    "recovery_pct_gap": null,
    "underrise": 4.0,
+   "price_flag": "고점 이후 입주",
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -7442,6 +7689,7 @@
    "recovery_pct_peer_avg": 133.7,
    "recovery_pct_gap": 5.1,
    "underrise": -7.1,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -7472,6 +7720,7 @@
    "recovery_pct_peer_avg": 127.9,
    "recovery_pct_gap": 14.9,
    "underrise": -2.2,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -7502,6 +7751,7 @@
    "recovery_pct_peer_avg": 133.5,
    "recovery_pct_gap": 1.6,
    "underrise": -9.4,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -7532,6 +7782,7 @@
    "recovery_pct_peer_avg": 127.9,
    "recovery_pct_gap": 14.9,
    "underrise": -2.2,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -7562,6 +7813,7 @@
    "recovery_pct_peer_avg": 134.8,
    "recovery_pct_gap": -2.1,
    "underrise": 6.8,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -7592,6 +7844,7 @@
    "recovery_pct_peer_avg": 123.4,
    "recovery_pct_gap": -2.1,
    "underrise": 1.1,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -7622,6 +7875,7 @@
    "recovery_pct_peer_avg": 130.0,
    "recovery_pct_gap": 22.0,
    "underrise": 8.3,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -7652,6 +7906,7 @@
    "recovery_pct_peer_avg": 148.2,
    "recovery_pct_gap": 10.6,
    "underrise": 13.5,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -7682,6 +7937,7 @@
    "recovery_pct_peer_avg": 133.0,
    "recovery_pct_gap": 0.7,
    "underrise": 4.9,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -7712,6 +7968,7 @@
    "recovery_pct_peer_avg": 140.7,
    "recovery_pct_gap": -7.6,
    "underrise": -4.7,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -7742,6 +7999,7 @@
    "recovery_pct_peer_avg": 124.0,
    "recovery_pct_gap": -7.9,
    "underrise": -4.2,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -7772,6 +8030,7 @@
    "recovery_pct_peer_avg": 140.9,
    "recovery_pct_gap": -6.7,
    "underrise": -5.7,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -7802,6 +8061,7 @@
    "recovery_pct_peer_avg": 124.4,
    "recovery_pct_gap": -5.8,
    "underrise": -2.1,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -7832,6 +8092,7 @@
    "recovery_pct_peer_avg": 132.1,
    "recovery_pct_gap": 9.0,
    "underrise": 5.0,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -7862,6 +8123,7 @@
    "recovery_pct_peer_avg": 125.7,
    "recovery_pct_gap": 8.7,
    "underrise": 4.5,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -7892,6 +8154,7 @@
    "recovery_pct_peer_avg": 124.8,
    "recovery_pct_gap": -17.8,
    "underrise": -3.9,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -7922,6 +8185,7 @@
    "recovery_pct_peer_avg": 131.7,
    "recovery_pct_gap": 9.3,
    "underrise": -0.3,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -7952,6 +8216,7 @@
    "recovery_pct_peer_avg": 129.6,
    "recovery_pct_gap": 3.5,
    "underrise": 8.3,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -7982,6 +8247,7 @@
    "recovery_pct_peer_avg": 126.0,
    "recovery_pct_gap": -3.6,
    "underrise": 1.6,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -8012,6 +8278,7 @@
    "recovery_pct_peer_avg": 130.0,
    "recovery_pct_gap": 6.6,
    "underrise": 9.9,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -8042,6 +8309,7 @@
    "recovery_pct_peer_avg": 125.7,
    "recovery_pct_gap": -0.7,
    "underrise": 0.6,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -8072,6 +8340,7 @@
    "recovery_pct_peer_avg": 127.8,
    "recovery_pct_gap": -18.8,
    "underrise": -13.6,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -8102,6 +8371,7 @@
    "recovery_pct_peer_avg": 134.8,
    "recovery_pct_gap": -1.6,
    "underrise": 5.5,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -8132,6 +8402,7 @@
    "recovery_pct_peer_avg": 127.7,
    "recovery_pct_gap": 4.0,
    "underrise": 9.9,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -8162,6 +8433,7 @@
    "recovery_pct_peer_avg": 126.0,
    "recovery_pct_gap": null,
    "underrise": null,
+   "price_flag": "판단 이력 부족",
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": null
@@ -8192,6 +8464,7 @@
    "recovery_pct_peer_avg": 123.7,
    "recovery_pct_gap": -16.5,
    "underrise": -10.3,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -8222,6 +8495,7 @@
    "recovery_pct_peer_avg": 117.4,
    "recovery_pct_gap": -5.8,
    "underrise": -3.8,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -8252,6 +8526,7 @@
    "recovery_pct_peer_avg": 127.0,
    "recovery_pct_gap": -13.6,
    "underrise": -9.2,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -8282,6 +8557,7 @@
    "recovery_pct_peer_avg": 129.0,
    "recovery_pct_gap": 0.8,
    "underrise": 5.6,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -8312,6 +8588,7 @@
    "recovery_pct_peer_avg": 120.6,
    "recovery_pct_gap": -1.9,
    "underrise": 3.2,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -8342,6 +8619,7 @@
    "recovery_pct_peer_avg": 116.0,
    "recovery_pct_gap": -18.1,
    "underrise": -10.1,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -8372,6 +8650,7 @@
    "recovery_pct_peer_avg": 125.5,
    "recovery_pct_gap": -0.1,
    "underrise": -2.8,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -8402,6 +8681,7 @@
    "recovery_pct_peer_avg": 117.4,
    "recovery_pct_gap": -5.2,
    "underrise": -9.4,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "더 올랐고 거래 활발"
@@ -8432,6 +8712,7 @@
    "recovery_pct_peer_avg": 123.7,
    "recovery_pct_gap": -12.8,
    "underrise": -7.8,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "더 올랐고 거래 뜸"
@@ -8462,6 +8743,7 @@
    "recovery_pct_peer_avg": 118.5,
    "recovery_pct_gap": 4.5,
    "underrise": 0.4,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -8492,6 +8774,7 @@
    "recovery_pct_peer_avg": 122.8,
    "recovery_pct_gap": 2.6,
    "underrise": 1.1,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -8522,6 +8805,7 @@
    "recovery_pct_peer_avg": 117.7,
    "recovery_pct_gap": 0.8,
    "underrise": 0.8,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -8552,6 +8836,7 @@
    "recovery_pct_peer_avg": 126.7,
    "recovery_pct_gap": 16.6,
    "underrise": 6.7,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -8582,6 +8867,7 @@
    "recovery_pct_peer_avg": 118.9,
    "recovery_pct_gap": 10.1,
    "underrise": 4.2,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": true,
    "quadrant": "덜 올랐고 거래 활발"
@@ -8612,6 +8898,7 @@
    "recovery_pct_peer_avg": 125.8,
    "recovery_pct_gap": 1.7,
    "underrise": 4.0,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
@@ -8642,14 +8929,152 @@
    "recovery_pct_peer_avg": 119.1,
    "recovery_pct_gap": 9.8,
    "underrise": 3.7,
+   "price_flag": null,
    "turnover_region_median": 1.06,
    "active": false,
    "quadrant": "덜 올랐고 거래 뜸"
   }
  ],
+ "no_kb_price": [
+  {
+   "region": "경기도 하남시",
+   "kb_no": "312980",
+   "name": "위례아너스포레",
+   "households": 411,
+   "built": "2023.06",
+   "reason": "KB시세 미제공(공공분양·임대 등)"
+  },
+  {
+   "region": "경기도 하남시",
+   "kb_no": "2297732",
+   "name": "감일스윗시티1단지",
+   "households": 669,
+   "built": "2020.03",
+   "reason": "KB시세 미제공(공공분양·임대 등)"
+  },
+  {
+   "region": "경기도 하남시",
+   "kb_no": "2170436",
+   "name": "감일스윗시티10단지",
+   "households": 753,
+   "built": "2020.01",
+   "reason": "KB시세 미제공(공공분양·임대 등)"
+  },
+  {
+   "region": "경기도 하남시",
+   "kb_no": "22981",
+   "name": "블루밍더클래식",
+   "households": 220,
+   "built": "2010.08",
+   "reason": "KB시세 미제공(공공분양·임대 등)"
+  },
+  {
+   "region": "경기도 하남시",
+   "kb_no": "1925481",
+   "name": "미사강변브라운스톤엔에이치에프",
+   "households": 871,
+   "built": "2018.11",
+   "reason": "KB시세 미제공(공공분양·임대 등)"
+  },
+  {
+   "region": "경기도 하남시",
+   "kb_no": "2135826",
+   "name": "미사강변아란티움",
+   "households": 688,
+   "built": "2018.10",
+   "reason": "KB시세 미제공(공공분양·임대 등)"
+  },
+  {
+   "region": "경기도 하남시",
+   "kb_no": "37388",
+   "name": "미사강변효성해링턴플레이스엔에이치에프",
+   "households": 1401,
+   "built": "2017.09",
+   "reason": "KB시세 미제공(공공분양·임대 등)"
+  },
+  {
+   "region": "경기도 하남시",
+   "kb_no": "707607",
+   "name": "미사강변리슈빌NHF",
+   "households": 996,
+   "built": "2018.01",
+   "reason": "KB시세 미제공(공공분양·임대 등)"
+  },
+  {
+   "region": "서울특별시 강동구",
+   "kb_no": "1084056",
+   "name": "더샵둔촌포레",
+   "households": 572,
+   "built": "2024.10",
+   "reason": "입주 초기 신축 — KB시세 산정 전"
+  },
+  {
+   "region": "서울특별시 강동구",
+   "kb_no": "314683",
+   "name": "강동중흥S-클래스(주상복합)",
+   "households": 999,
+   "built": "2024.12",
+   "reason": "입주 초기 신축 — KB시세 산정 전"
+  },
+  {
+   "region": "서울특별시 강동구",
+   "kb_no": "1072908",
+   "name": "e편한세상강동프레스티지원",
+   "households": 535,
+   "built": "2026.01",
+   "reason": "입주 초기 신축 — KB시세 산정 전"
+  },
+  {
+   "region": "서울특별시 강동구",
+   "kb_no": "429152",
+   "name": "e편한세상고덕어반브릿지",
+   "households": 593,
+   "built": "2024.02",
+   "reason": "입주 초기 신축 — KB시세 산정 전"
+  },
+  {
+   "region": "서울특별시 송파구",
+   "kb_no": "1082473",
+   "name": "힐스테이트e편한세상문정",
+   "households": 1265,
+   "built": "2024.08",
+   "reason": "입주 초기 신축 — KB시세 산정 전"
+  },
+  {
+   "region": "서울특별시 송파구",
+   "kb_no": "323275",
+   "name": "송파레이크힐",
+   "households": 394,
+   "built": "2021.08",
+   "reason": "KB시세 미제공(공공분양·임대 등)"
+  },
+  {
+   "region": "서울특별시 송파구",
+   "kb_no": "323274",
+   "name": "포레나송파",
+   "households": 1282,
+   "built": "2021.08",
+   "reason": "KB시세 미제공(공공분양·임대 등)"
+  },
+  {
+   "region": "서울특별시 송파구",
+   "kb_no": "2103378",
+   "name": "잠실르엘",
+   "households": 1865,
+   "built": "2026.01",
+   "reason": "입주 초기 신축 — KB시세 산정 전"
+  }
+ ],
  "counts": {
   "complexes": 189,
   "rows": 288,
+  "no_kb_price": 16,
+  "price_flags": {
+   "고점 이후 입주": 13,
+   "2021~22 시세 기록 없음": 8,
+   "1년 전 시세 없음": 0,
+   "판단 이력 부족": 14
+  },
   "with_underrise": 271
  }
 }
