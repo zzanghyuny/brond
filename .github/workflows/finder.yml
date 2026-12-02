@@ -30,13 +30,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: finder-collect
+  group: finder-collect-${{ github.run_id }}   # 지역 묶음을 동시에 여러 개 돌릴 수 있게(2026.12.3). 같은 지역을 겹쳐 넣지 말 것
   cancel-in-progress: false
 
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
 
@@ -54,20 +54,41 @@ jobs:
             git worktree add --orphan -b finder-data ../fdata
           fi
 
-      - name: 수집
+      - name: 수집 (지역 하나가 끝날 때마다 바로 저장 — 중간에 끊겨도 끝난 지역은 남는다)
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          IN_REGIONS: ${{ github.event.inputs.regions }}
+          IN_PROBE: ${{ github.event.inputs.probe }}
+          IN_AMEN: ${{ github.event.inputs.amenities_only }}
+          IN_DEBUG: ${{ github.event.inputs.debug }}
         run: |
-          ARGS="--out ../fdata"
-          if [ "${{ github.event.inputs.probe }}" = "true" ]; then ARGS="$ARGS --probe"; fi
-          if [ "${{ github.event.inputs.amenities_only }}" = "true" ]; then ARGS="$ARGS --amenities-only"; fi
-          if [ -n "${{ github.event.inputs.debug }}" ]; then ARGS="$ARGS --debug ${{ github.event.inputs.debug }}"; fi
-          if [ -n "${{ github.event.inputs.regions }}" ]; then ARGS="$ARGS --regions \"${{ github.event.inputs.regions }}\""; fi
-          eval python3 scripts/finder/collect.py $ARGS
-          if [ "${{ github.event.inputs.probe }}" = "true" ]; then
+          save() {
+            ( cd ../fdata
+              git add -A
+              git reset -q -- latest.json score.json 2>/dev/null || true
+              git checkout -q -- latest.json score.json 2>/dev/null || true
+              if ! git diff --cached --quiet; then
+                git commit -q -m "finder: $(date -u +%Y-%m-%dT%H:%MZ) 수집 $1"
+                for k in 1 2 3 4; do git pull -q --rebase origin finder-data && git push -q origin finder-data && break; sleep 4; done
+              fi )
+          }
+          if [ "$IN_PROBE" = "true" ]; then
+            python3 scripts/finder/collect.py --out ../fdata --probe
             python3 scripts/finder/probe_sources.py --out ../fdata/probe
-          fi
-          if [ "${{ github.event.inputs.probe }}" != "true" ] && [ -z "${{ github.event.inputs.debug }}" ]; then
+          elif [ -n "$IN_DEBUG" ]; then
+            python3 scripts/finder/collect.py --out ../fdata --debug "$IN_DEBUG"
+          elif [ "$IN_AMEN" = "true" ]; then
+            python3 scripts/finder/collect.py --out ../fdata --amenities-only
+            python3 scripts/finder/score.py ../fdata/regions --out ../fdata/score.json
+          elif [ -n "$IN_REGIONS" ]; then
+            IFS=',' read -ra RS <<< "$IN_REGIONS"
+            for r in "${RS[@]}"; do
+              r="$(echo "$r" | xargs)"; [ -z "$r" ] && continue
+              python3 scripts/finder/collect.py --out ../fdata --regions "$r" || echo "::warning::$r 수집 실패"
+              save "$r"
+            done
+          else
+            python3 scripts/finder/collect.py --out ../fdata
             python3 scripts/finder/score.py ../fdata/regions --out ../fdata/score.json
           fi
 
