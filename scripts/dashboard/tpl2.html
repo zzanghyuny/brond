@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>suenai 일일 업무보고</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+{{STYLE}}
+<style>
+.bars{width:100%;height:auto;display:block}
+.bars .ax{font-size:11px;fill:#8A8A8A;font-family:inherit}
+.empty{border:1px dashed var(--hair);border-radius:12px;padding:22px;text-align:center;color:var(--ink-faint);font-size:13.5px}
+.mini{font-size:12.5px;color:var(--ink-faint);margin-top:8px}
+.grp td{background:var(--soft);font-size:12px;font-weight:800;color:var(--ink-soft);padding:7px 10px}
+@media (max-width:600px){#revenue tr.grp{display:block;padding:0}#revenue tr.grp td{display:block}}
+</style>
+</head>
+<body>
+{{BANNER}}
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="mark"><b>suenai</b> · 브동산 · 효도노트 · 멍냥노트 · Soi Gia Du An</div>
+    <h1>일일 업무보고</h1>
+  </div>
+  <div class="when"><strong>{{DATE_LONG}}</strong>07:30 베트남 시간 · 어제 {{YDAY}} 기준</div>
+</header>
+<p class="lead">{{LEAD}}</p>
+
+<div class="kpis">{{KPIS}}</div>
+
+<section id="revenue">
+  <div class="sec-h"><h2>수입 현황</h2><span>원 · 비용 제외 · 발생 = 각 서비스 화면 값 · 입금 = 사장님 입력</span></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>수입원</th><th>대상</th><th class="num">어제</th><th class="num">12월 누적</th><th class="num">전체 누적</th><th>상태</th></tr></thead>
+    <tbody>{{REV_ROWS}}</tbody>
+  </table></div>
+</section>
+
+<section id="adpost">
+  <div class="sec-h"><h2>일별 발생 수입</h2><span>{{MONTH_LABEL}} · 블로그·사이트별</span></div>
+  {{DAILY_CHART}}
+</section>
+
+<section id="deposits">
+  <div class="sec-h"><h2>입금 내역</h2><span>사장님 입력 · '수입 장부' 시트</span></div>
+  {{DEPOSITS}}
+</section>
+
+<section id="business">
+  <div class="sec-h"><h2>사업별 현황</h2><span>사이트 = 구글 애널리틱스·서치콘솔 · 블로그·클립·유튜브 = 어사이드 일일보고</span></div>
+  <div class="biz">{{CARDS}}</div>
+</section>
+
+<section id="traffic">
+  <div class="sec-h"><h2>사이트 방문자 추이</h2><span>최근 30일 · 일별 사용자 수 · 구글 애널리틱스</span></div>
+  <div class="chartbox">
+    <div class="legend"><span><i style="background:#111"></i>브동산</span><span><i style="background:#8A8A8A"></i>효도노트</span><span><i style="background:#C9C9C9"></i>멍냥노트</span><span><i style="background:#C8A45C;width:8px;height:8px;border-radius:50%"></i>어제</span></div>
+    {{CHART}}
+  </div>
+</section>
+
+<section id="yesterday">
+  <div class="sec-h"><h2>어제 한 일</h2><span>{{YDAY}} 07:30 ~ 오늘 07:30</span></div>
+  <div class="two">
+    <div class="log"><h3>Claude <span class="tag">{{CLAUDE_TAG}}</span></h3><ul>{{CLAUDE}}</ul></div>
+    <div class="log"><h3>어사이드 <span class="tag">{{ASIDE_TAG}}</span></h3><ul>{{ASIDE}}</ul></div>
+  </div>
+</section>
+
+<section id="checks">
+  <div class="sec-h"><h2>확인 필요</h2><span>막힌 것 · 결정이 필요한 것</span></div>
+  <div class="checks">{{CHECKS}}</div>
+</section>
+
+<section id="today">
+  <div class="sec-h"><h2>오늘 예정</h2><span>{{TODAY_SHORT}} · 베트남 시간</span></div>
+  <div class="plan">{{PLAN}}</div>
+</section>
+
+<footer>
+  <b>자료 출처</b> · {{SOURCES}} · 비용은 넣지 않고 수입만 셉니다. 숫자는 각 화면 값 그대로이며 추정하지 않습니다. 갱신 {{GENERATED}}
+</footer>
+</div>
+</body>
+</html>
