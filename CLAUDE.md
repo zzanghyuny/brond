@@ -178,3 +178,8 @@ master 문서는 claude.ai 클라우드 채팅 세션 기준으로 작성돼 일
 - **주 2편 화·토 18:43(베트남, 이 대화 예약) 작업**이 (2026.12.2 Paul: 주 3편→2편, 청약 공고가 몰리는 목·금을 피해 화·토) 라인업 순서대로 한 편씩 만들고, **운영자 승인 없이** 검수 후 사이트 push + 드라이브 `Aside 작업용 폴더\브동산 BRAND INSIGHT\` 저장까지 한다(Paul 2026.12.1 "앞으로 일정에 맞게 자동 게시하고 구글드라이브에 저장까지").
 - 절차·라인업·환경: `scripts/brand-insight/RUNBOOK.md`. 기준 예 `scripts/brand-insight/ep01/`, 공용 코드 `scripts/brand-insight/lib/`(영상 엔진 `vid.py`, 작업 폴더는 `BI_WORK`).
 - 사진은 위키미디어 공용·Pexels만(저작자·라이선스 표기). 브랜드 로고·광고 영상·연예인·공인 사진·생성형 이미지는 쓰지 않는다. 광고 문의·쿠팡 카드 없음.
+
+## 3D 집들이 `/3d/` — 입금완료 한 마디면 묻지 않고 고객 전달까지 (2026.12.3 Paul 지시)
+- 신청은 사이트 신청서 → `api/order.js`(Resend) → seodangdog81@gmail.com 메일(평면도 첨부). 정기 작업 '줍줍찬스·3D 집들이 신청 확인'이 **3시간마다** 확인해 Paul께 알린다.
+- **Paul이 "입금완료"라고 하면 확인을 다시 받지 않고** 평면 데이터 작성 → `scripts/3d/build_order.py` → push → 고객 메일(승인 문구 그대로, HTML 첨부) → Paul께 결과물 동시 보고까지 끝낸다. 목표 1시간. 절차 전문 `docs/3d-production.md`.
+- 무료 수정 없음, 링크는 `3d/r/<토큰>/`(noindex·목록 제외) 90일 뒤 삭제(`scripts/3d/deliveries.json`, 개인정보 없음). 자동 평면 읽기(API)는 비용 때문에 쓰지 않는다.
