@@ -251,7 +251,8 @@ HEAD = '''<!doctype html>
 
 def head(title, desc, canon, og_img='', robots=''):
     og = f'<meta property="og:image" content="{e(SITE + og_img)}">\n' if og_img else ''
-    rb = '<meta name="robots" content="noindex,nofollow">\n' if robots else ''
+    # robots=True → noindex,nofollow(결제 결과 등), 문자열이면 그 값(단지 페이지는 'noindex,follow' — 애드센스 '가치 없는 콘텐츠' 대응, 2026.12.3)
+    rb = f'<meta name="robots" content="{robots if isinstance(robots, str) else "noindex,nofollow"}">\n' if robots else ''
     return HEAD.format(title=e(title), desc=e(desc), canon=e(canon), og_img=og, robots=rb)
 
 
@@ -405,7 +406,7 @@ def build_detail(s, same_region, plans):
     plan0 = plans['plans'][0]
     title = f"{s['name']} 선착순 분양 | {s['area']} {comma(s['n'])}세대, {s['size']}㎡ 최고 {eok(s['price'])} — 브동산 줍줍찬스"
     desc = f"{s['area']} {s['name']}({comma(s['n'])}세대, {s['builder']}) 선착순 동·호 지정 계약 정보. {', '.join(s['points'][:2])}."
-    out = head(title, desc, f"{SITE}/jupjup/{s['key']}.html", og_img=(img or {}).get('url', ''))
+    out = head(title, desc, f"{SITE}/jupjup/{s['key']}.html", og_img=(img or {}).get('url', ''), robots='noindex,follow')
     out += f'''
 <div class="wrap jj-crumb"><a href="/jupjup/">줍줍찬스</a> <span aria-hidden="true">›</span> <a href="/jupjup/?r={s['rid']}">{e(s['rlabel'])}</a></div>
 <div class="wrap jj-head">
@@ -464,7 +465,7 @@ def build_agent_transfer(sites, regions):
         for i, p in enumerate(PLANS['plans']))
     acct = f'{T["bank"]} {T["account"]} (예금주 {T["holder"]})'
     out = head('상담사 카드 신청 — 브동산 줍줍찬스', '줍줍찬스 단지 페이지 맨 아래에 분양 상담사 연락처 카드를 올립니다. 계좌이체 후 메일로 신청.',
-               f'{SITE}/jupjup/agent.html')
+               f'{SITE}/jupjup/agent.html', robots='noindex,follow')
     out += f'''
 <div class="wrap jj-crumb"><a href="/jupjup/">줍줍찬스</a> <span aria-hidden="true">›</span> 상담사 카드 신청</div>
 <div class="wrap jj-head">
@@ -562,7 +563,7 @@ def build_agent_pages(sites, regions):
 
     plan_rows = ''.join(f'<tr><th scope="row">{e(p["label"])}</th><td>{comma(p["price"])}원 · {p["days"]}일 게재</td></tr>' for p in PLANS['plans'])
     biz_rows = ''.join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in BUSINESS.items() if not str(v).startswith('['))
-    out = head('상담사 광고 약관·환불 규정 — 브동산 줍줍찬스', '브동산 줍줍찬스 상담사 카드 광고의 이용 조건과 환불 규정', f'{SITE}/jupjup/terms.html')
+    out = head('상담사 광고 약관·환불 규정 — 브동산 줍줍찬스', '브동산 줍줍찬스 상담사 카드 광고의 이용 조건과 환불 규정', f'{SITE}/jupjup/terms.html', robots='noindex,follow')
     out += f'''
 <!-- 초안: 오픈 전 법률 검토를 받아 확정한다. -->
 <div class="wrap page jj-terms">
@@ -678,7 +679,8 @@ def main():
     # 줍줍에 들어온 단지의 청약 분석 글 중 예상 프리미엄이 분양가 대비 -3%보다 낮은 글은 내리고 줍줍 페이지로 연결
     import takedown
     taken = takedown.run(sites)
-    update_sitemap([s['key'] for s in sites + closed] + ['agent.html', 'terms.html'])
+    # 2026.12.3: 사이트맵에는 줍줍찬스 첫 화면만 둔다(단지 페이지·신청·약관은 noindex — 애드센스 '가치가 별로 없는 콘텐츠' 반려 대응)
+    update_sitemap([])
     update_nav()
     update_privacy()
     print(f'jupjup: {len(sites)} open, {len(closed)} closed, {len(regions)} regions, {len(taken)} 청약 글 리다이렉트')

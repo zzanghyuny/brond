@@ -115,6 +115,7 @@ master 문서는 claude.ai 클라우드 채팅 세션 기준으로 작성돼 일
 - **지금은 계좌이체 + 메일 신청 방식(Paul 2026.11.26)**: 상담사가 `/jupjup/agent.html`에서 정보를 입력하면 메일 앱이 열려 `seodangdog81@gmail.com`으로 '[줍줍찬스 신청]' 메일을 보내고, 24시간 안에 입금한다. 정기 확인 작업(하루 2번)이 Gmail에서 새 신청을 찾아 `scripts/jupjup/agents_cli.py hold`로 칸을 맡기고(holds.json, 개인정보 없음), 카드를 검증해 둔 뒤 Paul에게 입금 여부를 묻는다. **Paul이 입금됐다고 답한 신청만** `agents_cli.py card`로 게재한다. 24시간 안에 입금 확인이 안 되면 `release`로 칸을 푼다. 상담사에게 메일을 보내지 않는다. 은행 입금 내역은 직접 확인하지 않는다(Paul 답변이 기준).
 - 카드결제(토스) 코드(`api/jupjup-*.js`, plans.json `payment: "card"`)는 사업자등록·가맹 후 쓰려고 남겨 둔 것이다. 상담사 카드는 단지 정보·순서에 영향을 주지 않는다.
 - **줍줍에 들어온 단지의 청약 분석 글 정리(Paul 2026.11.26)**: 같은 단지의 '부동산이야기' 청약 글 중 예상 프리미엄이 **분양가 대비 −3%보다 낮은 글은 사이트에서 내리고** `vercel.json` 영구 리다이렉트로 `/jupjup/<key>.html`에 연결한다(posts-data.js·sitemap·feed·realestate/archive 목록에서 제거, 글 파일은 남김). −3% 이내·플러스 글은 그대로 둔다. 상담사 결제 여부와 무관하게 같은 기준. 이번에 내린 9편은 `scripts/jupjup/takedown.json`에 기록돼 있고 빌더가 그 상태를 유지한다. **단지와 글을 자동으로 짝짓지 않는다** — 새 단지는 Paul이 지시할 때만 기록에 추가한다. 미분양 랭킹 글·홈 권역별 1위는 이 규칙 대상이 아니다.
+- **검색 노출(2026.12.3, 애드센스 '가치가 별로 없는 콘텐츠' 반려 대응)**: 단지 페이지·`agent.html`·`terms.html`은 `noindex,follow`, sitemap에는 `/jupjup/` 첫 화면만 둔다(`build_jupjup.py`가 유지). 짧은 뉴스 요약 글(본문 1,000자 미만) 11편도 보강 전까지 `noindex,follow`. 새 글은 본문이 얇으면 올리지 않는다.
 - `jupjup/agents.json`·`holds.json`·`jupjup/agents/*.jpg`를 고칠 때는 push 직전 fetch·병합 규칙을 그대로 지킨다.
 
 ## 어사이드 전달물은 구글 드라이브에 올린다 — GitHub 아님 (2026.11.28 Paul 지시, 항상 적용 — 이 문서·docs·스킬의 이전 'GitHub naver-html/·shorts-upload/로 전달' 규칙보다 우선)
