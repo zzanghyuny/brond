@@ -17,13 +17,13 @@ SITE = 'https://www.brandongsan.com'
 ADJ_ASOF = '2026.7.1 지정 기준'
 
 PAGES = {
-    'index': ('브동산 계산기 — 청약 가점·당첨 자금·취득세', '청약 가점, 청약 당첨 후 필요한 돈, 아파트 취득세를 공식 기준(주택공급에 관한 규칙·지방세법)대로 바로 계산하는 브동산 계산기 모음.'),
+    'index': ('브동산 시뮬레이터 — 청약 가점·당첨 자금·취득세·3D 집들이', '청약 가점, 청약 당첨 후 필요한 돈, 아파트 취득세를 공식 기준대로 계산하고, 평면도로 이사 갈 집을 3D로 미리 걸어 보는 브동산 시뮬레이터 모음.'),
     'cheongyak-score': ('청약 가점 계산기 (84점 만점) — 브동산', '무주택 기간·부양가족·청약통장 가입 기간으로 청약 가점을 계산합니다. 주택공급에 관한 규칙 [별표 1] 기준, 배우자 통장 가산 반영.'),
     'cash-plan': ('청약 당첨되면 필요한 돈 계산기 — 브동산', '계약금·중도금·잔금, 취득세, 옵션, 후불 이자까지 더해 청약 당첨 후 계약할 때와 입주할 때 필요한 내 돈을 계산합니다.'),
     'acquisition-tax': ('아파트 취득세 계산기 (2026) — 브동산', '주택 수·조정대상지역·면적에 따른 아파트 취득세, 지방교육세, 농어촌특별세를 계산하고 생애최초 감면을 반영합니다.'),
 }
 MORE = [('cheongyak-score', '청약 가점 계산기', '84점 만점 가점'), ('cash-plan', '당첨되면 필요한 돈', '계약·입주 자금'),
-        ('acquisition-tax', '취득세 계산기', '중과·생애최초 감면'), ('index', '계산기 모음', '전체 보기')]
+        ('acquisition-tax', '취득세 계산기', '중과·생애최초 감면'), ('index', '시뮬레이터 모음', '전체 보기')]
 
 HEAD = '''<!doctype html>
 <html lang="ko">
@@ -62,7 +62,7 @@ HEAD = '''<!doctype html>
       <a href="/">홈</a>
       <a href="/realestate.html">부동산이야기</a>
       <a href="/jupjup/">줍줍찬스</a>
-      <a href="/calc/">계산기</a>
+      <a href="/calc/">시뮬레이터</a>
       <a href="/brand.html">브랜드이야기</a>
       <a href="/space-story.html">공간이야기</a>
       <a href="/city-story.html">도시이야기</a>
@@ -106,7 +106,7 @@ def main():
 
 
 def update_nav():
-    """루트 페이지와 줍줍찬스 템플릿 상단 메뉴에 '계산기'를 넣는다(줍줍찬스 바로 뒤)."""
+    """루트 페이지와 줍줍찬스 템플릿 상단 메뉴에 '시뮬레이터'(주소 /calc/)를 넣는다(줍줍찬스 바로 뒤)."""
     files = [os.path.join(ROOT, f) for f in os.listdir(ROOT) if f.endswith('.html')]
     files.append(os.path.join(ROOT, 'scripts', 'jupjup', 'build_jupjup.py'))
     jj = os.path.join(ROOT, 'jupjup')
@@ -118,7 +118,7 @@ def update_nav():
         nav = t.split('class="site-nav"', 1)[1].split('</nav>', 1)[0]
         if '/calc/' in nav:
             continue
-        t2 = re.sub(r'(<a href="/jupjup/">줍줍찬스</a>)(\s*)', lambda m: m.group(1) + m.group(2) + '<a href="/calc/">계산기</a>' + m.group(2), t, count=1)
+        t2 = re.sub(r'(<a href="/jupjup/">줍줍찬스</a>)(\s*)', lambda m: m.group(1) + m.group(2) + '<a href="/calc/">시뮬레이터</a>' + m.group(2), t, count=1)
         if t2 != t:
             open(f, 'w', encoding='utf-8').write(t2)
 

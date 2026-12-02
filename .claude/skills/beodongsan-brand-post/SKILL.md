@@ -43,7 +43,7 @@ Artifact는 외부 이미지 호스트를 CSP로 차단하므로 **data: URI(bas
 
 ## 4. 말단 AD 카드 — "광고 신청하기" CTA (모든 포스팅 표준 구성요소, 작성 시 처음부터 포함)
 각 포스팅 맨 아래 `section#ad`의 `.sponsor` 카드(가상 예시 상담 카드)와 별개로, 실제 광고주가 신청할 수 있는 진짜 동작하는 CTA를 점선 구분선 아래에 추가한다.
-- 구성: 안내 문구("이 자리에 광고를 원하는 부동산·분양 담당자이신가요?") + "광고 신청하기" 버튼(`.btn-outline`, `mailto:0324jhkim@gmail.com?subject=...&body=...` — 단지명/문의칸 미리 채움, URL 인코딩 필요) + 이메일 주소(`<code>`) + "복사" 버튼(`navigator.clipboard.writeText` 우선, 실패 시 숨김 textarea + `execCommand('copy')` 폴백, 성공 시 버튼 텍스트 "복사됨"으로 1.5초간 표시).
+- 구성: 안내 문구("이 자리에 광고를 원하는 부동산·분양 담당자이신가요?") + "광고 신청하기" 버튼(`.btn-outline`, `mailto:seodangdog81@gmail.com?subject=...&body=...` — 단지명/문의칸 미리 채움, URL 인코딩 필요) + 이메일 주소(`<code>`) + "복사" 버튼(`navigator.clipboard.writeText` 우선, 실패 시 숨김 textarea + `execCommand('copy')` 폴백, 성공 시 버튼 텍스트 "복사됨"으로 1.5초간 표시).
 - CSS는 기존 흑백 톤(`--ink`/`--hair`/`--ink-faint`)만 사용 — 새 색상 추가 금지.
 
 ## 5. (폐지됨 2026.11.13 — 포스팅 하단 광고 문의 카드는 제거했고 새로 넣지 않는다. 아래는 과거 기록) 광고 문의 → 입금 → 네임카드 업데이트 파이프라인
