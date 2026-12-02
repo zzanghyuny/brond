@@ -87,6 +87,10 @@ textarea{min-height:90px;resize:vertical}
 .opt em{font-style:normal;color:var(--faint);font-weight:400}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--soft);font-weight:400}
 .check input{width:18px;height:18px;margin-top:3px;accent-color:#111;flex:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:6px}
+.sopt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--hair);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:700;font-size:14.5px}
+.sopt em{display:block;font-style:normal;font-weight:400;font-size:12.5px;color:var(--soft)}
+.sopt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--hair);padding-top:14px}
 .total b{font-size:28px;white-space:nowrap}.total span{color:var(--soft);font-weight:700}
 .drop{display:grid;place-items:center;text-align:center;border:1.5px dashed #bdbdbd;border-radius:12px;min-height:150px;padding:16px;cursor:pointer;background:var(--soft-bg);font-weight:400}
@@ -115,7 +119,7 @@ footer p{margin:4px 0}
 <main>
 <div class="wrap hero">
   <h1>평면도 한 장이면,<br>이사 갈 집을 미리 걸어 봅니다</h1>
-  <p>평면도를 보내 주시면 입금 확인 후 24시간 안에, 폰과 PC에서 바로 열리는 3D 집을 링크로 보내 드립니다. 원하시면 인테리어 스타일 1가지를 입혀 드립니다.</p>
+  <p>평면도를 보내 주시면 입금 확인 후 24시간 안에, 폰과 PC에서 바로 열리는 3D 집을 링크로 보내 드립니다. 원하시면 인테리어 스타일을 원하는 만큼 입혀 드립니다.</p>
   <div class="cta"><a class="btn solid" href="#apply">바로 신청하기</a><a class="btn" href="#sample">예시 3D 둘러보기</a><a class="btn" href="#price">가격 보기</a></div>
 </div>
 
@@ -130,20 +134,20 @@ footer p{margin:4px 0}
   <div class="get">
     <div><b>위에서 보기</b><p>집 전체를 모형처럼 돌려 보며 방 배치와 크기를 한눈에 봅니다.</p></div>
     <div><b>걸어 보기</b><p>현관에서 거실, 안방까지 눈높이로 걸어 다니며 동선을 확인합니다. 오른쪽 위 작은 평면 지도에 지금 있는 곳과 보는 방향이 표시되고, 지도를 누르면 그 자리로 갑니다.</p></div>
-    <div><b>스타일 입혀 보기</b><p>빈 집과 고르신 스타일 1가지를 버튼으로 비교합니다. 화이트톤(흰 벽지·아이보리 마루), 브라운톤(흰 벽지·브라운 마루), 내추럴 우드(흰 벽지·우드톤 마루), 모던 그레이(그레이 벽·그레이 타일), 호텔식 중에서 고르실 수 있습니다.</p></div>
+    <div><b>스타일 입혀 보기</b><p>빈 집과 고르신 스타일들을 버튼으로 바꿔 가며 비교합니다. 화이트톤(흰 벽지·아이보리 마루), 브라운톤(흰 벽지·브라운 마루), 내추럴 우드(흰 벽지·우드톤 마루), 모던 그레이(그레이 벽·그레이 타일), 호텔식 중에서 고르실 수 있습니다.</p></div>
   </div>
 </section>
 
 <section class="wrap" id="price">
   <h2>가격</h2>
-  <p class="lead">한 집(평면 하나) 기준, 두 가지 중에서 고르시면 됩니다.</p>
+  <p class="lead">한 집(평면 하나) 기준입니다. 빈 집 3D에 보고 싶은 스타일을 원하는 만큼 더하세요. 많이 고를수록 한 가지당 값이 내려갑니다.</p>
   <div class="plans two-p">
     <div class="plan"><h3>빈 집 3D</h3><div class="price">4,900<small>원</small></div>
-      <ul><li>벽·문·창·바닥을 평면대로 세움</li><li>위에서 보기, 걸어 보기</li><li>방 이름·크기 표시</li></ul></div>
-    <div class="plan pick"><span class="tag">스타일까지</span><h3>빈 집 + 스타일 1가지</h3><div class="price">9,900<small>원</small></div>
-      <ul><li>빈 집 3D 전부</li><li>고르신 스타일 1가지의 마감과 기본 가구</li><li>빈 집과 스타일을 버튼으로 비교</li></ul></div>
+      <ul><li>벽·문·창·바닥을 평면대로 세움</li><li>위에서 보기, 걸어 보기(평면 지도로 위치·방향 표시)</li><li>방 이름·크기 표시</li></ul></div>
+    <div class="plan pick"><span class="tag">스타일 추가</span><h3>+ 스타일</h3><div class="price">+5,000<small>원부터</small></div>
+      <ul><li>1번째 스타일 +5,000원</li><li>2번째 +3,000원 · 3번째 +2,000원</li><li>4번째부터 +1,000원</li><li>다섯 가지 모두: 16,900원</li></ul></div>
   </div>
-
+  <p class="note" style="margin-top:12px">스타일: 화이트톤 · 브라운톤 · 내추럴 우드 · 모던 그레이 · 호텔식. 고르신 스타일과 빈 집을 버튼으로 바꿔 가며 비교합니다.</p>
 </section>
 
 <section class="wrap" id="how">
@@ -212,11 +216,18 @@ footer p{margin:4px 0}
     </div>
     <div class="row">
       <label class="f">전용면적(㎡) <small>예: 84.97</small><input type="text" name="area" inputmode="decimal" maxlength="10" required></label>
-      <label class="f">구성<select name="plan"><option value="1">빈 집 3D · 4,900원</option><option value="2" selected>빈 집 + 스타일 1가지 · 9,900원</option></select></label>
     </div>
-    <label class="f" id="styleRow">스타일<select name="style"><option>화이트톤</option><option>브라운톤</option><option>내추럴 우드</option><option>모던 그레이</option><option>호텔식</option></select></label>
+    <div class="f">스타일 <small>빈 집 3D는 기본 · 원하는 스타일을 모두 고르세요(안 골라도 됩니다)</small>
+      <div class="opts" id="styles">
+        <label class="sopt"><input type="checkbox" name="st" value="화이트톤" checked> <span>화이트톤<em>흰 벽지 · 아이보리 마루</em></span></label>
+        <label class="sopt"><input type="checkbox" name="st" value="브라운톤"> <span>브라운톤<em>흰 벽지 · 브라운 마루</em></span></label>
+        <label class="sopt"><input type="checkbox" name="st" value="내추럴 우드"> <span>내추럴 우드<em>흰 벽지 · 우드톤 마루</em></span></label>
+        <label class="sopt"><input type="checkbox" name="st" value="모던 그레이"> <span>모던 그레이<em>그레이 벽 · 그레이 타일</em></span></label>
+        <label class="sopt"><input type="checkbox" name="st" value="호텔식"> <span>호텔식<em>짙은 톤 · 호텔 침실 느낌</em></span></label>
+      </div>
+    </div>
     <label class="check"><input type="checkbox" name="agree"> <span>참고용 웹 3D이며 제작을 시작한 뒤에는 단순 변심 환불이 제한되는 점, 제작·발송을 위해 위 정보와 평면도를 받아 납품 90일 뒤 지우는 데 동의합니다.</span></label>
-    <div class="total"><span>입금 금액</span><b id="total">9,900원</b></div>
+    <div class="total"><span id="tlabel">입금 금액</span><b id="total">9,900원</b></div>
     <p class="msg" id="msg" aria-live="polite"></p>
     <button class="btn solid" type="submit" id="send" disabled>평면도와 함께 신청하기</button>
     <p class="note">평면도를 올려야 신청할 수 있습니다. 신청하면 입금 계좌가 바로 나옵니다.</p>
@@ -236,7 +247,9 @@ footer p{margin:4px 0}
 <script>
 {
   const CFG = { acct: '국민은행 59190101200577 (예금주 김혜인)', hours: 24, endpoint: '/api/order' };
-  const PRICE = { 1: 4900, 2: 9900 };
+  const BASE = 4900, ADD = [5000, 3000, 2000, 1000, 1000];
+  const priceOf = n => BASE + ADD.slice(0, n).reduce((a, b) => a + b, 0);
+  const picked = () => Array.from(f.querySelectorAll('input[name=st]:checked')).map(x => x.value);
   const $ = id => document.getElementById(id);
   const f = $('f'), msg = $('msg'), done = $('done');
   const won = n => n.toLocaleString('ko-KR') + '원';
@@ -266,13 +279,13 @@ footer p{margin:4px 0}
   $('drop').addEventListener('drop', e => { e.preventDefault(); pick(e.dataTransfer.files[0]); });
 
   function check() { $('send').disabled = !img; }
-  function refresh() { const p = +f.plan.value; $('styleRow').hidden = p !== 2; $('total').textContent = won(PRICE[p]); }
+  function refresh() { const n = picked().length; $('total').textContent = won(priceOf(n)); $('tlabel').textContent = '입금 금액 · 빈 집' + (n ? ' + 스타일 ' + n + '가지' : ' 3D'); }
   f.addEventListener('change', () => { refresh(); done.hidden = true; });
 
 
   f.addEventListener('submit', async e => {
     e.preventDefault(); msg.textContent = '';
-    const v = k => (f[k].value || '').trim(), p = +f.plan.value, area = parseFloat(v('area'));
+    const v = k => (f[k].value || '').trim(), area = parseFloat(v('area'));
     if (!img) { msg.textContent = '평면도 이미지를 먼저 올려 주세요.'; return; }
     if (!v('name')) { msg.textContent = '이름을 적어 주세요.'; return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) { msg.textContent = '결과물 받을 이메일을 확인해 주세요.'; return; }
@@ -281,7 +294,7 @@ footer p{margin:4px 0}
     const btn = $('send'); btn.disabled = true; btn.textContent = '접수하는 중…';
     try {
       const r = await fetch(CFG.endpoint, { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: v('name'), email: v('email'), area, plan: p, style: f.style.value, image: img.b64, mime: img.mime, agree: true }) });
+        body: JSON.stringify({ name: v('name'), email: v('email'), area, styles: picked(), image: img.b64, mime: img.mime, agree: true }) });
       let j = null; try { j = await r.json(); } catch (x) { /* 서버 없음 */ }
       if (!r.ok || !j || !j.id) throw new Error((j && j.error) || ([404, 405, 501, 503].includes(r.status) ? '접수 서버가 아직 연결되지 않았습니다(시제품). 사이트에 배포되면 이 버튼으로 바로 접수됩니다.' : '접수하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'));
       done.innerHTML = '<h3>접수됐습니다. 24시간 안에 입금해 주세요</h3><dl><dt>신청번호</dt><dd>' + esc(j.id) + '</dd><dt>입금 계좌</dt><dd>' + esc(CFG.acct) + '</dd><dt>입금 금액</dt><dd>' + esc(won(j.total)) + '</dd><dt>입금자명</dt><dd>' + esc(j.name) + '</dd><dt>입금 기한</dt><dd>신청 후 ' + CFG.hours + '시간 안</dd></dl><p style="margin:0;color:var(--soft)">입금이 확인되면 24시간 안에 결과물을 ' + esc(v('email')) + '로 보내 드립니다.</p>';

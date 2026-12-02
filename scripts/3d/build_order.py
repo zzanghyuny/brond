@@ -2,7 +2,7 @@
 """3D 집들이 주문 결과물 만들기 (2026.12.3).
 
 사용법:
-  python3 scripts/3d/build_order.py <plan.json> <신청번호> <구성: empty|white|brown|wood|grey|hotel> [--out 폴더]
+  python3 scripts/3d/build_order.py <plan.json> <신청번호> <스타일: empty 또는 white,brown,wood,grey,hotel 중 여러 개(쉼표), 한글 이름도 됨> [--token 기존토큰] [--out 폴더]
 
 결과:
   1) 3d/r/<토큰>/index.html  — 사이트에 올릴 비공개 링크(검색 제외, 목록·사이트맵에 넣지 않음)
@@ -28,16 +28,22 @@ def main():
     if '--out' in sys.argv:
         out = sys.argv[sys.argv.index('--out') + 1]
         args = [a for a in args if a != out]
+    token = None
+    if '--token' in sys.argv:  # 이미 보낸 링크를 같은 주소로 다시 만들 때
+        token = sys.argv[sys.argv.index('--token') + 1]
+        args = [a for a in args if a != token]
     if len(args) < 3:
         print(__doc__); sys.exit(1)
     plan_path, order_id, style = args[0], args[1], args[2]
-    style = KR2KEY.get(style, style)
-    if style != 'empty' and style not in STYLE_NAMES:
-        sys.exit('구성은 empty 또는 ' + '/'.join(STYLE_NAMES) + ' 중 하나')
+    keys = [] if style.strip() in ('', 'empty', '빈 집') else [KR2KEY.get(t.strip(), t.strip()) for t in style.split(',')]
+    bad = [k for k in keys if k not in STYLE_NAMES]
+    if bad:
+        sys.exit('모르는 스타일: ' + ', '.join(bad) + ' (가능: ' + '/'.join(STYLE_NAMES) + ')')
+    keys = [k for k in STYLE_NAMES if k in keys]
 
     plan = json.load(open(plan_path, encoding='utf-8'))
-    plan['lockStyles'] = ['empty'] if style == 'empty' else ['empty', style]
-    plan['defaultStyle'] = 'empty' if style == 'empty' else style
+    plan['lockStyles'] = ['empty'] + keys
+    plan['defaultStyle'] = keys[0] if keys else 'empty'
     plan.pop('preview', None)
     plan.setdefault('note', '보내 주신 평면도로 브동산이 만든 3D입니다. 치수는 평면도 기준 근사치입니다.')
 
@@ -53,7 +59,7 @@ def main():
         page = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex,nofollow">', page)
 
     # 1) 사이트용
-    token = secrets.token_urlsafe(9).replace('-', 'x').replace('_', 'y')
+    token = token or secrets.token_urlsafe(9).replace('-', 'x').replace('_', 'y')
     site_dir = os.path.join(ROOT, '3d', 'r', token)
     os.makedirs(site_dir, exist_ok=True)
     open(os.path.join(site_dir, 'index.html'), 'w', encoding='utf-8').write(page)
