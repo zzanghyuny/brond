@@ -87,14 +87,13 @@ def molit(out: Path):
 def overpass(out: Path):
     """시범 3곳(+주변) 범위에서 OSM에 그려진 '아직 안 연 역'(공사 중·계획)과 트램 정류장을 모두 본다 — 호재 목록 좌표용."""
     bb = "37.44,127.04,37.62,127.27"
-    q = ('[out:json][timeout:120];('
-         f'nwr["railway"~"^(construction|proposed)$"]["name"]({bb});'
-         f'nwr["construction:railway"]({bb});nwr["proposed:railway"]({bb});'
-         f'nwr["railway"="tram_stop"]({bb});nwr["station"="tram"]({bb});'
-         f'nwr["construction"~"station|subway|light_rail|tram"]({bb});'
-         f'nwr["public_transport"="station"]["name"~"^[0-9]+$"]({bb});'
-         f'nwr["railway"~"^(station|halt|stop)$"]["name"~"^[0-9]+$"]({bb});'
-         ');out center tags;')
+    q = ('[out:json][timeout:60];('
+         f'node["railway"~"^(construction|proposed|tram_stop)$"]({bb});'
+         f'node["construction:railway"~"^(station|halt|stop)$"]({bb});'
+         f'node["proposed:railway"~"^(station|halt|stop)$"]({bb});'
+         f'node["railway"~"^(station|halt|stop)$"]["name"~"^[0-9]+$"]({bb});'
+         f'node["public_transport"="stop_position"]["tram"="yes"]({bb});'
+         ');out tags;')
     raw = None
     for k, url in enumerate(["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
                              "https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]):
