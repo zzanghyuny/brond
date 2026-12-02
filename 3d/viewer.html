@@ -29,6 +29,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f3f2ef;color:var(--in
 .name{padding:8px 12px}
 .name b{display:block;font-size:14px;font-weight:800}
 .name small{display:block;font-size:11.5px;color:var(--soft);max-width:300px}
+.made{margin-top:6px;padding-top:6px;border-top:1px solid rgba(0,0,0,.08);display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;align-items:center;max-width:320px}
+.made span{color:var(--soft);width:100%}
+.made a{color:var(--ink);font-weight:800;text-decoration:none;border-bottom:1.5px solid var(--brass)}
 .seg{display:flex;padding:4px;gap:4px}
 button,select{white-space:nowrap;font:inherit;color:var(--ink);border:0;background:transparent;border-radius:9px;min-height:36px;padding:0 12px;cursor:pointer;font-weight:700;font-size:13.5px}
 button:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
@@ -56,14 +59,14 @@ body[data-preview] .seg,body[data-preview] #rooms,body[data-preview] #low,body[d
 .pv{display:none}body[data-preview] .pv{display:block;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:20px;white-space:nowrap}
 .mark{position:fixed;left:14px;bottom:76px;font-size:12px;color:var(--soft)}
 .mark b{color:var(--ink);font-weight:800}.mark span{font-weight:400}
-@media(max-width:600px){#mini{width:132px;top:110px;right:8px}#here{top:114px;left:12px;transform:none}.lab span{display:none}.lab{padding:2px 6px}.name small{display:none}.top{left:8px;right:8px;gap:6px}.tools{gap:4px}button,select{padding:0 9px;font-size:12.5px}#low{display:none}.hint{bottom:66px;font-size:11.5px}.mark{display:none}.pad{bottom:66px}}
+@media(max-width:600px){#mini{width:132px;top:110px;right:8px}#here{top:114px;left:12px;transform:none}body.has-made #mini{top:150px}body.has-made #here{top:154px}.made{font-size:11.5px;max-width:none}.made span{display:none}.lab span{display:none}.lab{padding:2px 6px}.name small{display:none}.top{left:8px;right:8px;gap:6px}.tools{gap:4px}button,select{padding:0 9px;font-size:12.5px}#low{display:none}.hint{bottom:66px;font-size:11.5px}.mark{display:none}.pad{bottom:66px}}
 </style>
 </head>
 <body data-mode="orbit">
 <div id="stage" aria-label="3D 집 모형"></div>
 <div id="labels"></div>
 <div class="bar top">
-  <div class="pill name"><b id="planTitle">3D 집들이</b><small id="planNote"></small></div>
+  <div class="pill name"><b id="planTitle">3D 집들이</b><small id="planNote"></small><div id="made" class="made" hidden><span>브동산 3D 집들이로 만들었어요</span><a href="https://www.brandongsan.com/3d/?utm_source=delivered&amp;utm_medium=share&amp;utm_campaign=3d_launch" target="_blank" rel="noopener">우리 집도 만들기 →</a><a href="https://www.brandongsan.com/realestate.html?utm_source=delivered&amp;utm_medium=share&amp;utm_campaign=3d_launch" target="_blank" rel="noopener">청약 단지 미리 둘러보기 →</a></div></div>
   <div class="tools">
     <select id="rooms" aria-label="방으로 이동"></select>
     <button id="low" class="orbit-only" type="button" aria-pressed="false">벽 낮추기</button>
