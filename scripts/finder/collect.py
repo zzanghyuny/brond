@@ -1,0 +1,330 @@
+"""맞춤단지(가족 맞춤 단지 찾기) 1단계 수집 — 단지 목록·기본정보·실거래·KB 시세.
+
+GitHub Actions `finder-collect`(.github/workflows/finder.yml)가 돌리고, 결과 JSON은 `finder-data` 브랜치에 쌓는다
+(vercel.json에서 이 브랜치는 배포하지 않는다). 이 단계는 **API 값을 그대로 모으기만** 한다.
+점수(덜 오름·회전율·학교·교통·생활)는 다음 단계 score.py가 이 JSON으로 계산한다.
+
+  python3 scripts/finder/collect.py --probe                 # API별 1건씩 원본 응답만 저장(명세·활용신청 확인용)
+  python3 scripts/finder/collect.py                         # 시범 지역(강동·송파·하남)
+  python3 scripts/finder/collect.py --regions "서울특별시 강동구,경기도 하남시"
+
+후보 단지 기준(기획서 2026.11.22·12.2): 200세대 이상, 사용승인 35년 이내, 전용 57~62㎡(59) 또는 82~85㎡(84) 보유.
+실거래는 2021년 1월부터(직전 고점 대비 회복률 계산용) 지금까지 모은다. 인증키는 Secrets `DATA_GO_KR_KEY`에만 둔다.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import importlib.util
+import json
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+KST = dt.timezone(dt.timedelta(hours=9))
+
+# 공매 수집기의 HTTP·법정동코드·실거래 함수를 그대로 쓴다(같은 키, 같은 오류 처리)
+_spec = importlib.util.spec_from_file_location("gongmae_collect", HERE.parent / "gongmae" / "collect.py")
+G = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(G)
+
+PILOT = ["서울특별시 강동구", "서울특별시 송파구", "경기도 하남시"]
+START_YM = "202101"          # 직전 고점(2021~2022) 비교용
+MIN_HH = 200
+MAX_AGE_YEARS = 35
+BANDS = {"59": (57.0, 62.0), "84": (82.0, 85.0)}
+
+# 공동주택 단지 목록·기본정보(국토교통부). 버전이 바뀌어 왔으므로 probe로 살아 있는 주소를 먼저 확인한다
+APT_LIST = "https://apis.data.go.kr/1613000/AptListService3/getSigunguAptList3"
+APT_BASIS = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV4/getAphusBassInfoV4"
+APT_DETAIL = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV4/getAphusDtlInfoV4"
+
+
+# ---------------------------------------------------------------- 응답 파싱(JSON·XML 모두)
+
+def items_any(raw: bytes, where: str) -> tuple[list[dict], int]:
+    txt = raw.decode("utf-8", "replace").strip()
+    if txt.startswith("{"):
+        return G._json_items(raw, where)
+    root = ET.fromstring(raw)
+    if root.find(".//cmmMsgHeader") is not None or root.findtext(".//returnReasonCode"):
+        raise G.ApiError(f"{where}: {root.findtext('.//errMsg')} {root.findtext('.//returnAuthMsg')}")
+    code = (root.findtext(".//resultCode") or "").strip()
+    if code and code not in ("00", "000"):
+        raise G.ApiError(f"{where}: resultCode={code} {root.findtext('.//resultMsg')}")
+    rows = [{c.tag: (c.text or "").strip() for c in it} for it in root.findall(".//item")]
+    return rows, int(root.findtext(".//totalCount") or len(rows))
+
+
+def one_item(raw: bytes, where: str) -> dict:
+    txt = raw.decode("utf-8", "replace").strip()
+    if txt.startswith("{"):
+        d = json.loads(txt).get("response", {})
+        body = d.get("body") or {}
+        it = body.get("item") or body.get("items") or {}
+        if isinstance(it, dict) and "item" in it:
+            it = it["item"]
+        return it[0] if isinstance(it, list) and it else (it if isinstance(it, dict) else {})
+    rows, _ = items_any(raw, where)
+    return rows[0] if rows else {}
+
+
+# ---------------------------------------------------------------- 단지 목록·기본정보
+
+def apt_list(sgg: str, key: str) -> list[dict]:
+    out: list[dict] = []
+    for page in range(1, 30):
+        raw = G._get(APT_LIST, {"sigunguCode": sgg, "pageNo": page, "numOfRows": 500}, key)
+        rows, total = items_any(raw, f"단지목록 {sgg}")
+        out.extend(rows)
+        if not rows or page * 500 >= total:
+            break
+    return out
+
+
+def basis(kapt: str, key: str, cache: Path) -> dict:
+    f = cache / f"basis-{kapt}.json"
+    if f.exists():
+        return json.loads(f.read_text("utf-8"))
+    b = one_item(G._get(APT_BASIS, {"kaptCode": kapt}, key), f"기본정보 {kapt}")
+    try:
+        d = one_item(G._get(APT_DETAIL, {"kaptCode": kapt}, key), f"상세정보 {kapt}")
+    except G.ApiError as e:
+        d = {"_error": str(e)[:200]}
+    rec = {"basis": b, "detail": d}
+    cache.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(rec, ensure_ascii=False), "utf-8")
+    return rec
+
+
+def emd_jibun(addr: str | None) -> tuple[str, str] | None:
+    """'서울특별시 강동구 고덕동 693 고덕그라시움' → ('고덕동', '693')"""
+    if not addr:
+        return None
+    m = re.search(r"(\S+?[동가리로])\s+(산?\d+(?:-\d+)?)", addr)
+    return (m.group(1), m.group(2).lstrip("산")) if m else None
+
+
+def used_date(b: dict) -> dt.date | None:
+    s = re.sub(r"\D", "", str(b.get("kaptUsedate") or ""))
+    try:
+        return dt.date(int(s[:4]), int(s[4:6] or 1), int(s[6:8] or 1)) if len(s) >= 6 else None
+    except ValueError:
+        return None
+
+
+# ---------------------------------------------------------------- 실거래
+
+def months_since(start: str, today: dt.date) -> list[str]:
+    y, m = int(start[:4]), int(start[4:])
+    out = []
+    while (y, m) <= (today.year, today.month):
+        out.append(f"{y}{m:02d}")
+        m += 1
+        if m == 13:
+            y, m = y + 1, 1
+    return out
+
+
+def band_of(area: float | None) -> str | None:
+    if area is None:
+        return None
+    for k, (lo, hi) in BANDS.items():
+        if lo <= area <= hi:
+            return k
+    return None
+
+
+def trade_key(emd: str, jibun: str) -> str:
+    return f"{G.norm_emd(emd)}|{str(jibun).lstrip('0') or '0'}"
+
+
+def region_trades(sgg: str, key: str, cache: Path, today: dt.date, log: list) -> dict[str, list[dict]]:
+    """법정동+지번별로 59·84 매매 거래를 모은다(해제 신고 건 제외)."""
+    by: dict[str, list[dict]] = {}
+    months = months_since(START_YM, today)
+    for i, ym in enumerate(months):
+        try:
+            rows = G.rtms_month("apt", sgg, ym, key, cache / "rtms", refresh=i >= len(months) - G.REFRESH_MONTHS)
+        except G.ApiError as e:
+            log.append({"api": "실거래", "sgg": sgg, "ym": ym, "error": str(e)[:200]})
+            continue
+        for r in rows:
+            if (r.get("cdealType") or "").strip():          # 해제된 거래
+                continue
+            area = G.num(r.get("excluUseAr"))
+            b = band_of(area)
+            amt = G.num(r.get("dealAmount"))
+            if not b or not amt:
+                continue
+            k = trade_key(r.get("umdNm", ""), r.get("jibun", ""))
+            by.setdefault(k, []).append({
+                "band": b, "area": area, "man": int(amt),
+                "date": f"{r.get('dealYear')}-{int(r.get('dealMonth') or 0):02d}-{int(r.get('dealDay') or 0):02d}",
+                "floor": r.get("floor"), "apt": r.get("aptNm")})
+    return by
+
+
+# ---------------------------------------------------------------- KB
+
+def kb_match(name: str, emd: str, jibun: str, log: list) -> dict | None:
+    try:
+        kb, kd = G._kb()
+        res = kb.search(name)
+    except Exception as e:  # noqa: BLE001
+        log.append({"api": "KB 검색", "name": name, "error": str(e)[:160]})
+        return None
+    want = trade_key(emd, jibun)
+    for no, nm, juso in res:
+        ej = emd_jibun(juso)
+        if ej and trade_key(*ej) == want:
+            try:
+                info = kd.info(no)
+                types = kd.types(no)
+            except Exception as e:  # noqa: BLE001
+                log.append({"api": "KB 상세", "no": no, "error": str(e)[:160]})
+                return {"kb_no": no, "kb_name": nm}
+            prices = {}
+            for seq, ex, sup, hh in types:
+                b = band_of(G.num(ex))
+                if not b:
+                    continue
+                try:
+                    s = kd.sise(no, seq)
+                except Exception as e:  # noqa: BLE001
+                    log.append({"api": "KB 시세", "no": no, "seq": seq, "error": str(e)[:120]})
+                    continue
+                if s and s[0][1]:
+                    prices.setdefault(b, []).append({"area": G.num(ex), "households": hh,
+                                                     "general_man": G.num(s[0][1]), "avg_man": G.num(s[0][2]),
+                                                     "as_of": s[0][3]})
+            return {"kb_no": no, "kb_name": nm, "lat": G.num(info.get("wgs84위도")), "lon": G.num(info.get("wgs84경도")),
+                    "parking_per_hh": info.get("세대당주차대수비율"), "builder": info.get("시공사명"), "prices": prices}
+    return None
+
+
+# ---------------------------------------------------------------- 지역 하나
+
+def build_region(region: str, key: str, cache: Path, today: dt.date) -> dict:
+    sido, sgg_name = region.split(maxsplit=1)
+    log: list[dict] = []
+    code = G.lawd_code(sido, sgg_name, key, cache)
+    if not code:
+        return {"region": region, "error": "법정동코드 없음"}
+    # 일반구가 있는 시(수원·성남 등)는 시 코드 아래 구 코드가 따로 있다 — 시범 지역에는 없음, 넓힐 때 추가
+    lst = apt_list(code, key)
+    trades = region_trades(code, key, cache, today, log)
+    cutoff = dt.date(today.year - MAX_AGE_YEARS, today.month, 1)
+    out, dropped = [], {"세대수 미달": 0, "35년 초과": 0, "59·84 거래·시세 없음": 0, "기본정보 오류": 0}
+    for row in lst:
+        kapt = row.get("kaptCode")
+        try:
+            rec = basis(kapt, key, cache / "basis")
+        except G.ApiError as e:
+            dropped["기본정보 오류"] += 1
+            log.append({"api": "기본정보", "kapt": kapt, "error": str(e)[:160]})
+            continue
+        b = rec["basis"]
+        hh = G.num(b.get("kaptdaCnt"))
+        ud = used_date(b)
+        if not hh or hh < MIN_HH:
+            dropped["세대수 미달"] += 1
+            continue
+        if ud and ud < cutoff:
+            dropped["35년 초과"] += 1
+            continue
+        ej = emd_jibun(b.get("kaptAddr"))
+        tr = trades.get(trade_key(*ej), []) if ej else []
+        kb = kb_match(b.get("kaptName") or row.get("kaptName"), *ej, log) if ej else None
+        if not tr and not (kb and kb.get("prices")):
+            dropped["59·84 거래·시세 없음"] += 1
+            continue
+        out.append({
+            "kapt": kapt, "name": b.get("kaptName"), "addr": b.get("kaptAddr"), "road": b.get("doroJuso"),
+            "households": int(hh), "used_date": ud.isoformat() if ud else None,
+            "builder": b.get("kaptBcompany"), "hall": b.get("codeHallNm"), "heat": b.get("codeHeatNm"),
+            "detail": {k: rec["detail"].get(k) for k in ("kaptdPcnt", "kaptdPcntu", "subwayLine", "subwayStation",
+                                                          "kaptdWtimesub", "convenientFacility", "educationFacility")},
+            "kb": kb, "trades": sorted(tr, key=lambda t: t["date"])})
+    return {"region": region, "lawd": code, "as_of": today.isoformat(), "listed": len(lst),
+            "candidates": len(out), "dropped": dropped, "complexes": out, "log": log[:200]}
+
+
+# ---------------------------------------------------------------- probe
+
+def probe(key: str, out: Path):
+    """API마다 원본 1건을 저장한다(주소 버전·필드 이름·활용신청 여부 확인용)."""
+    out.mkdir(parents=True, exist_ok=True)
+    tests = {
+        "aptlist-v3": (APT_LIST, {"sigunguCode": "11740", "pageNo": 1, "numOfRows": 3}),
+        "aptlist-v2": ("https://apis.data.go.kr/1613000/AptListService2/getSigunguAptList",
+                       {"sigunguCode": "11740", "pageNo": 1, "numOfRows": 3}),
+        "rtms-apt": (G.RTMS["apt"], {"LAWD_CD": "11740", "DEAL_YMD": "202510", "pageNo": 1, "numOfRows": 3}),
+    }
+    first = None
+    for name, (url, params) in tests.items():
+        try:
+            raw = G._get(url, params, key)
+            (out / f"probe-{name}.txt").write_bytes(raw[:20000])
+            print(f"{name}: {len(raw)} bytes · {raw[:200]!r}")
+            if name.startswith("aptlist") and first is None:
+                rows, _ = items_any(raw, name)
+                first = rows[0].get("kaptCode") if rows else None
+        except Exception as e:  # noqa: BLE001
+            print(f"{name}: 실패 {e}")
+    for name, url in (("basis-v4", APT_BASIS), ("detail-v4", APT_DETAIL),
+                      ("basis-v3", "https://apis.data.go.kr/1613000/AptBasisInfoServiceV3/getAphusBassInfoV3")):
+        try:
+            raw = G._get(url, {"kaptCode": first or "A13410002"}, key)
+            (out / f"probe-{name}.txt").write_bytes(raw[:20000])
+            print(f"{name}: {len(raw)} bytes · {raw[:200]!r}")
+        except Exception as e:  # noqa: BLE001
+            print(f"{name}: 실패 {e}")
+    try:
+        kb, kd = G._kb()
+        r = kb.search("고덕그라시움")
+        no = r[0][0] if r else None
+        dump = {"search": r[:3]}
+        if no:
+            dump["info"] = kd.info(no)
+            dump["types"] = kd.types(no)
+            dump["sise_raw"] = kb.get("land-price/price/BasePrcInfoNew", 단지기본일련번호=no,
+                                      면적일련번호=dump["types"][0][0])
+        (out / "probe-kb.json").write_text(json.dumps(dump, ensure_ascii=False, indent=1), "utf-8")
+        print("kb:", r[:2])
+    except Exception as e:  # noqa: BLE001
+        print("kb: 실패", e)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--regions", default=",".join(PILOT))
+    ap.add_argument("--out", default=str(HERE / "data"))
+    ap.add_argument("--probe", action="store_true")
+    a = ap.parse_args()
+    key = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    if not key:
+        sys.exit("DATA_GO_KR_KEY 환경변수가 없습니다.")
+    out = Path(a.out)
+    if a.probe:
+        probe(key, out / "probe")
+        return
+    today = dt.datetime.now(KST).date()
+    cache = out / "cache"
+    summary = []
+    for region in [r.strip() for r in a.regions.split(",") if r.strip()]:
+        res = build_region(region, key, cache, today)
+        f = out / "regions" / f"{res.get('lawd', region)}.json"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf-8")
+        summary.append({k: res.get(k) for k in ("region", "lawd", "listed", "candidates", "dropped", "error")})
+        print(json.dumps(summary[-1], ensure_ascii=False))
+    (out / "latest.json").write_text(json.dumps({"as_of": today.isoformat(), "regions": summary},
+                                                ensure_ascii=False, indent=1), "utf-8")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,65 @@
+# 브동산 맞춤단지(가족 맞춤 단지 찾기) 데이터 수집 — 1단계: 단지 목록·기본정보·실거래·KB 시세
+# 결과 JSON은 finder-data 브랜치에 쌓는다(vercel.json에서 이 브랜치는 배포하지 않는다 → 사이트 배포 횟수에 영향 없음).
+# 수동 실행: GitHub → Actions → finder-collect → Run workflow
+#   probe=true  : API 주소·활용신청 확인용 원본만 저장(처음 한 번)
+#   regions     : "서울특별시 강동구,서울특별시 송파구,경기도 하남시"처럼 쉼표로. 비우면 시범 지역
+# 정기 실행(주 1회 실거래·KB 갱신)은 시범 검수가 끝난 뒤 schedule을 연다.
+name: finder-collect
+
+on:
+  workflow_dispatch:
+    inputs:
+      regions:
+        description: "시·도 시·군·구를 쉼표로(비우면 시범 지역)"
+        required: false
+        default: ""
+      probe:
+        description: "API 응답 원본만 저장(true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: finder-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 데이터 브랜치 준비
+        run: |
+          git config user.name "brond-finder-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git fetch --depth 1 origin finder-data; then
+            git worktree add -B finder-data ../fdata origin/finder-data
+          else
+            git worktree add --orphan -b finder-data ../fdata
+          fi
+
+      - name: 수집
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: |
+          ARGS="--out ../fdata"
+          if [ "${{ github.event.inputs.probe }}" = "true" ]; then ARGS="$ARGS --probe"; fi
+          if [ -n "${{ github.event.inputs.regions }}" ]; then ARGS="$ARGS --regions \"${{ github.event.inputs.regions }}\""; fi
+          eval python3 scripts/finder/collect.py $ARGS
+
+      - name: 데이터 브랜치에 저장
+        if: always()
+        run: |
+          cd ../fdata
+          git add -A
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "finder: $(date -u +%Y-%m-%dT%H:%MZ) 수집"
+          git push origin finder-data
