@@ -33,6 +33,16 @@ const POSTS = [
     preview: `<p>매장 면적을 51%로 줄인 더현대 서울은 33개월 만에 연매출 1조원을 넘겼다. 프라다·애플·더현대 서울의 공간 실험과, 공간에 돈을 쓰고도 고전한 젠틀몬스터·b8ta까지 점포 분위기·S-O-R·경험 경제 이론으로 따져 봤다.</p>`
   },
   {
+    id: "singapore-city-structure",
+    category: "city",
+    tag: "도시이야기 No.009",
+    title: "싱가포르, 왜 10명 중 8명은 나라가 지은 아파트에 살까 — 나라가 집을 지어 주는 도시",
+    date: "2026-12-03",
+    dateLabel: "2026. 12. 3",
+    url: "posts/singapore-city-structure.html", thumb: "posts/images/singapore-city-structure/thumb.jpg",
+    preview: `<p>싱가포르는 10명 중 8명이 나라(HDB)가 지은 아파트에 살고, 열 집 중 아홉 집이 자기 집에 산다. 1961년 부킷호스위 화재, 1966년 토지수용법과 바다를 메운 땅, 1964년 주택 소유 제도와 1968년 CPF, 1989년 민족 비율 상한, 99년 뒤 나라로 돌아가는 집까지 질문을 따라 정리했다.</p>`
+  },
+  {
     id: "kowloon-walled-city-structure",
     category: "city",
     tag: "도시이야기 No.008",
