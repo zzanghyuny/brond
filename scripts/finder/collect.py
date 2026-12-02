@@ -154,9 +154,15 @@ def region_trades(sgg: str, key: str, cache: Path, today: dt.date, log: list,
         except G.ApiError as e:
             log.append({"api": "실거래", "sgg": sgg, "ym": ym, "error": str(e)[:200]})
             continue
+        recent = i >= len(months) - 6
         for r in rows:
             if (r.get("cdealType") or "").strip():          # 해제된 거래
                 continue
+            if recent:                                      # 회전율(최근 6개월, 모든 평형)
+                k0 = trade_key(r.get("umdNm", ""), r.get("jibun", ""))
+                m0 = meta.setdefault(k0, {"apt": r.get("aptNm"), "emd": r.get("umdNm"), "jibun": r.get("jibun"),
+                                          "build_year": r.get("buildYear")})
+                m0["all_deals_6m"] = m0.get("all_deals_6m", 0) + 1
             area = G.num(r.get("excluUseAr"))
             b = band_of(area)
             amt = G.num(r.get("dealAmount"))
@@ -174,11 +180,59 @@ def region_trades(sgg: str, key: str, cache: Path, today: dt.date, log: list,
 
 # ---------------------------------------------------------------- KB
 
+_KB = None
+
+
+def _kb():
+    """kb.py는 호출마다 캐시 파일 전체를 다시 쓴다(단지 수천 곳이면 점점 느려짐).
+    맞춤단지는 메모리 캐시로 받고 200건마다 한 번만 파일에 쓴다."""
+    global _KB
+    if _KB:
+        return _KB
+    import time
+    import urllib.parse
+    import urllib.request
+    kb, kd = G._kb()
+    cache, path, dirty = kb._cache, kb._C, [0]
+
+    def flush():
+        tmp = f"{path}.{os.getpid()}.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(cache, f, ensure_ascii=False)
+        os.replace(tmp, path)
+        dirty[0] = 0
+
+    def get(p, **params):
+        u = "https://api.kbland.kr/" + p + "?" + urllib.parse.urlencode(params)
+        if u in cache:
+            return cache[u]
+        last = None
+        for k in range(4):
+            try:
+                r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=25)
+                d = json.loads(r.read().decode())
+                cache[u] = d
+                dirty[0] += 1
+                if dirty[0] >= 200:
+                    flush()
+                return d
+            except Exception as e:  # noqa: BLE001
+                last = e
+                time.sleep(2 * (k + 1))
+        raise RuntimeError(f"kb fail {u} {last}")
+
+    kb.get = get
+    kd.get = get
+    kb.flush = flush
+    _KB = (kb, kd)
+    return _KB
+
+
 def kb_match(name: str, emd: str, jibun: str, log: list) -> dict | None:
     want = trade_key(emd, jibun)
     res: list = []
     try:
-        kb, kd = G._kb()
+        kb, kd = _kb()
         for q in (f"{emd} {jibun}", name):
             if not q:
                 continue
@@ -266,7 +320,10 @@ def build_region(region: str, key: str, cache: Path, today: dt.date) -> dict:
                         "builder": b.get("kaptBcompany"), "hall": b.get("codeHallNm"), "heat": b.get("codeHeatNm"),
                         "kb": kb, "trades": sorted(tr, key=lambda t: t["date"])})
     else:
-        for k, m in meta.items():
+        print(f"  {region}: 실거래 단지 {len(meta)}곳 → KB 대조 시작", flush=True)
+        for n, (k, m) in enumerate(meta.items(), 1):
+            if n % 100 == 0:
+                print(f"  {region}: {n}/{len(meta)}", flush=True)
             by = str(m.get("build_year") or "")
             if by.isdigit() and int(by) < cutoff_year:
                 dropped["35년 초과"] += 1
@@ -278,10 +335,15 @@ def build_region(region: str, key: str, cache: Path, today: dt.date) -> dict:
             if kb["households"] < MIN_HH:
                 dropped["세대수 미달"] += 1
                 continue
-            out.append({"kapt": None, "name": kb.get("kb_name") or m.get("apt"), "rtms_name": m.get("apt"),
+            if not trades.get(k) and not kb.get("prices"):
+                dropped["59·84 거래·시세 없음"] += 1
+                continue
+            out.append({"kapt": None, "all_deals_6m": m.get("all_deals_6m", 0), "name": kb.get("kb_name") or m.get("apt"), "rtms_name": m.get("apt"),
                         "addr": kb.get("kb_addr"), "households": int(kb["households"]),
                         "built_ym": kb.get("built_ym"), "build_year": by or None,
                         "kb": kb, "trades": sorted(trades.get(k, []), key=lambda t: t["date"])})
+    if _KB:
+        _KB[0].flush()
     return {"region": region, "lawd": code, "as_of": today.isoformat(), "source": source,
             "listed": len(lst) or len(meta), "candidates": len(out), "dropped": dropped,
             "complexes": out, "log": log[:200]}
@@ -363,6 +425,9 @@ def main():
         return
     today = dt.datetime.now(KST).date()
     cache = out / "cache"
+    # KB 응답은 주 단위로 데이터 브랜치에 남긴다(같은 주에 다시 돌리면 KB를 다시 부르지 않음)
+    os.environ.setdefault("KB_CACHE", str(cache / f"kb-{today.isocalendar().year}w{today.isocalendar().week:02d}.json"))
+    cache.mkdir(parents=True, exist_ok=True)
     summary = []
     for region in [r.strip() for r in a.regions.split(",") if r.strip()]:
         res = build_region(region, key, cache, today)
