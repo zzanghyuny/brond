@@ -1,14 +1,15 @@
-"""맞춤단지 가격 매력 계산 — collect.py가 모은 JSON(finder-data 브랜치 regions/*.json)으로 단지별 값을 만든다.
+"""맞춤단지 가격 매력 계산 — KB시세만 쓴다(2026.12.2 Paul: 실거래가는 쓰지 않음).
 
   python3 scripts/finder/score.py <regions 폴더> --out <결과 JSON>
 
-기획서 '무료판 확정(2026.12.2)':
-- 시세 = 최근 6개월 실거래 중간값과 KB 일반가를 섞는다. 거래가 많을수록 실거래 비중을 높인다(비중은 내부용, 공개하지 않음).
-- 덜 오름 = ① 최근 1년 상승률 ② 직전 고점(2021~2022) 대비 회복률을, 주변 비교단지(같은 평형·연식 ±7년·1.2km) 평균과 비교해 합친다.
-  고점 이후 입주한 단지(2021~2022 거래 없음)는 ①만 쓴다.
-- 회전율 = 최근 6개월 매매 건수 ÷ 세대수.
-- 덜 올랐는데 거래가 활발한 단지가 가장 높다.
-숫자는 JSON 값으로만 계산하고, 표본이 모자라면 값을 비워 둔다(지어내지 않는다).
+입력은 collect.py가 모은 KB 월별 시세(preSaleChart)다. 단지·평형(59·84)마다:
+- 시세 = 가장 최근 달의 KB 매매일반거래가(그 평형에서 세대수가 가장 많은 타입)
+- ① 1년 상승률 = 지금 KB시세 ÷ 12개월 전 같은 달 KB시세 − 1
+- ② 직전 고점 대비 회복률 = 지금 KB시세 ÷ 2021~2022년 KB시세 최고값
+- 덜 오름 = ①·②를 각각 주변 비교단지(같은 평형·연식 ±7년·1.2km, 3곳 미만이면 같은 시·군·구) 평균과 비교해 합친 값.
+  양수일수록 주변보다 덜 올랐다. 고점 이후 입주한 단지는 ①만 쓴다.
+- 회전율 = 최근 6개월(완료된 달) KB 거래량 합(모든 타입) ÷ 세대수. 같은 시·군·구 중간값 이상이면 '거래 활발'.
+값이 모자라면 비워 둔다(지어내지 않는다).
 """
 from __future__ import annotations
 
@@ -19,141 +20,83 @@ import math
 import statistics
 from pathlib import Path
 
-RECENT_M = 6            # 최근 시세 창(개월)
-YOY_GAP_M = 12          # 1년 전 비교 창은 최근 창보다 12개월 앞
-PEAK_FROM, PEAK_TO = "2021-01", "2022-12"
-MIN_DEALS = 2           # 창마다 최소 거래 수
-NEAR_KM, AGE_BAND = 1.2, 7
-MIN_PEERS = 3
-
-# 시세 섞는 비중(내부용): 최근 6개월 거래 수 → 실거래 비중
-def rtms_weight(n: int) -> float:
-    return 0.0 if n == 0 else 0.3 if n <= 2 else 0.5 if n <= 5 else 0.7
+PEAK_FROM, PEAK_TO = "202101", "202212"
+TURN_MONTHS = 6
+NEAR_KM, AGE_BAND, MIN_PEERS = 1.2, 7, 3
 
 
-def ym_shift(d: dt.date, months: int) -> str:
-    y, m = d.year, d.month - months
+def ym_add(ym: str, months: int) -> str:
+    y, m = int(ym[:4]), int(ym[4:]) + months
     while m <= 0:
         y, m = y - 1, m + 12
-    return f"{y}-{m:02d}"
-
-
-def window(trades: list[dict], band: str, start: str, end: str) -> list[int]:
-    """start·end는 'YYYY-MM'(포함)."""
-    return [t["man"] for t in trades if t["band"] == band and start <= t["date"][:7] <= end]
+    while m > 12:
+        y, m = y + 1, m - 12
+    return f"{y}{m:02d}"
 
 
 def km(a, b) -> float:
-    r = 6371.0
     p1, p2 = math.radians(a[0]), math.radians(b[0])
     dp, dl = p2 - p1, math.radians(b[1] - a[1])
     h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 2 * r * math.asin(math.sqrt(h))
+    return 12742 * math.asin(math.sqrt(h))
 
 
-def built_year(c: dict) -> int | None:
-    for v in (c.get("used_date"), c.get("built_ym"), c.get("build_year")):
-        s = str(v or "")[:4]
-        if s.isdigit():
-            return int(s)
-    return None
-
-
-def kb_price(c: dict, band: str) -> tuple[float | None, str | None]:
-    rows = ((c.get("kb") or {}).get("prices") or {}).get(band) or []
-    # 같은 평형대에 타입이 여럿이면 세대수가 가장 많은 타입의 일반가
-    rows = [r for r in rows if r.get("general_man")]
-    if not rows:
-        return None, None
-    r = max(rows, key=lambda r: float(r.get("households") or 0))
-    return float(r["general_man"]), r.get("as_of")
-
-
-def band_values(c: dict, band: str, today: dt.date) -> dict | None:
-    tr = c.get("trades") or []
-    now_end = ym_shift(today, 0)
-    now_start = ym_shift(today, RECENT_M - 1)
-    recent = window(tr, band, now_start, now_end)
-    kb, kb_asof = kb_price(c, band)
-    if not recent and kb is None:
+def band_row(c: dict, band: str) -> dict | None:
+    ts = [t for t in c["types"] if t.get("band") == band and any(p for _, p, _ in t.get("series") or [])]
+    if not ts:
         return None
-    med = statistics.median(recent) if recent else None
-    w = rtms_weight(len(recent)) if kb is not None else (1.0 if recent else 0.0)
-    price = (w * med if med else 0) + ((1 - w) * kb if kb is not None and w < 1 else 0)
-    # ① 1년 상승률: 최근 6개월 중간값 vs 12개월 앞 6개월 중간값(실거래끼리 비교)
-    prev = window(tr, band, ym_shift(today, YOY_GAP_M + RECENT_M - 1), ym_shift(today, YOY_GAP_M))
-    yoy = (statistics.median(recent) / statistics.median(prev) - 1) * 100 \
-        if len(recent) >= MIN_DEALS and len(prev) >= MIN_DEALS else None
-    # ② 직전 고점 대비 회복률: 2021~2022 분기별 중간값의 최고치 대비 지금 시세
-    q: dict[str, list[int]] = {}
-    for t in tr:
-        if t["band"] == band and PEAK_FROM <= t["date"][:7] <= PEAK_TO:
-            y, m = int(t["date"][:4]), int(t["date"][5:7])
-            q.setdefault(f"{y}Q{(m - 1) // 3 + 1}", []).append(t["man"])
-    qmed = {k: statistics.median(v) for k, v in q.items() if len(v) >= MIN_DEALS}
-    peak_q = max(qmed, key=qmed.get) if qmed else None
-    recovery = price / qmed[peak_q] * 100 if peak_q and price else None
-    return {"price_man": round(price), "rtms_median_man": med, "rtms_deals_6m": len(recent),
-            "kb_general_man": kb, "kb_as_of": kb_asof, "rtms_weight": w,
-            "yoy_pct": round(yoy, 1) if yoy is not None else None,
-            "peak_quarter": peak_q, "peak_man": qmed.get(peak_q) if peak_q else None,
-            "recovery_pct": round(recovery, 1) if recovery is not None else None}
+    t = max(ts, key=lambda t: t.get("hh") or 0)
+    s = {ym: p for ym, p, _ in t["series"] if p}
+    now_ym = max(s)
+    now = s[now_ym]
+    prev = s.get(ym_add(now_ym, -12))
+    yoy = (now / prev - 1) * 100 if prev else None
+    peak_items = [(ym, p) for ym, p in s.items() if PEAK_FROM <= ym <= PEAK_TO]
+    peak_ym, peak = max(peak_items, key=lambda x: x[1]) if peak_items else (None, None)
+    return {"type_excl": t.get("excl"), "type_hh": t.get("hh"), "kb_man": now, "kb_ym": now_ym,
+            "kb_man_1y_ago": prev, "yoy_pct": round(yoy, 1) if yoy is not None else None,
+            "peak_ym": peak_ym, "peak_man": peak,
+            "recovery_pct": round(now / peak * 100, 1) if peak else None}
 
 
 def score(regions_dir: Path, today: dt.date) -> dict:
-    complexes = []
+    last_done = ym_add(f"{today.year}{today.month:02d}", -1)          # 이번 달은 아직 집계 중
+    first = ym_add(last_done, -(TURN_MONTHS - 1))
+    rows, n_complex = [], 0
     for f in sorted(regions_dir.glob("*.json")):
         d = json.loads(f.read_text("utf-8"))
+        if d.get("source") != "KB부동산":
+            continue
         for c in d.get("complexes", []):
-            c["_region"] = d["region"]
-            complexes.append(c)
-    rows = []
-    for c in complexes:
-        kb = c.get("kb") or {}
-        pos = (kb.get("lat"), kb.get("lon")) if kb.get("lat") and kb.get("lon") else None
-        by = built_year(c)
-        tr6 = [t for t in c.get("trades") or [] if t["date"][:7] >= ym_shift(today, RECENT_M - 1)]
-        deals = c.get("all_deals_6m", len(tr6))          # 모든 평형 매매 건수(없으면 59·84만)
-        turnover = deals / c["households"] * 100 if c.get("households") else None
-        for band in ("59", "84"):
-            v = band_values(c, band, today)
-            if not v:
-                continue
-            rows.append({"region": c["_region"], "name": c.get("name"), "addr": c.get("addr"),
-                         "households": c.get("households"), "built_year": by, "pos": pos, "band": band,
-                         "turnover_6m_pct": round(turnover, 2) if turnover is not None else None,
-                         "deals_6m": deals, **v})
-    # 주변 비교단지 평균과의 차이(같은 평형·연식 ±7년·1.2km, 모자라면 같은 시·군·구)
+            n_complex += 1
+            deals = sum(q for t in c["types"] for ym, _, q in t.get("series") or [] if first <= ym <= last_done)
+            turnover = deals / c["households"] * 100 if c.get("households") else None
+            by = str(c.get("built") or "")[:4]
+            for band in ("59", "84"):
+                v = band_row(c, band)
+                if v:
+                    rows.append({"region": d["region"], "kb_no": c["kb_no"], "name": c["name"], "addr": c.get("addr"),
+                                 "households": c["households"], "built_year": int(by) if by.isdigit() else None,
+                                 "pos": (c["lat"], c["lon"]) if c.get("lat") and c.get("lon") else None,
+                                 "band": band, "deals_6m": deals,
+                                 "turnover_6m_pct": round(turnover, 2) if turnover is not None else None, **v})
     for r in rows:
-        def peers(scope):
-            out = []
-            for o in rows:
-                if o is r or o["band"] != r["band"]:
-                    continue
-                if r["built_year"] and o["built_year"] and abs(o["built_year"] - r["built_year"]) > AGE_BAND:
-                    continue
-                if scope == "near":
-                    if not (r["pos"] and o["pos"]) or km(r["pos"], o["pos"]) > NEAR_KM:
-                        continue
-                elif o["region"] != r["region"]:
-                    continue
-                out.append(o)
-            return out
+        ps, scope = [], "near"
         for scope in ("near", "region"):
-            ps = peers(scope)
+            ps = [o for o in rows if o is not r and o["band"] == r["band"]
+                  and not (r["built_year"] and o["built_year"] and abs(o["built_year"] - r["built_year"]) > AGE_BAND)
+                  and (o["region"] == r["region"] if scope == "region"
+                       else bool(r["pos"] and o["pos"] and km(r["pos"], o["pos"]) <= NEAR_KM))]
             if len(ps) >= MIN_PEERS:
                 break
         r["peer_scope"], r["peer_n"] = scope, len(ps)
         for k in ("yoy_pct", "recovery_pct"):
             vals = [p[k] for p in ps if p[k] is not None]
-            r[f"{k}_peer_avg"] = round(statistics.mean(vals), 1) if len(vals) >= MIN_PEERS else None
-            r[f"{k}_gap"] = round(r[f"{k}_peer_avg"] - r[k], 1) \
-                if r[k] is not None and r[f"{k}_peer_avg"] is not None else None
-    # 덜 오름(합친 값): 두 차이가 다 있으면 평균, 하나면 그 값. 양수 = 주변보다 덜 오름
-    for r in rows:
+            avg = round(statistics.mean(vals), 1) if len(vals) >= MIN_PEERS else None
+            r[f"{k}_peer_avg"] = avg
+            r[f"{k}_gap"] = round(avg - r[k], 1) if avg is not None and r[k] is not None else None
         gaps = [g for g in (r["yoy_pct_gap"], r["recovery_pct_gap"]) if g is not None]
         r["underrise"] = round(statistics.mean(gaps), 1) if gaps else None
-    # 회전율은 같은 시·군·구 안 중간값과 비교해 '활발/보통 이하'
     for reg in {r["region"] for r in rows}:
         ts = [r["turnover_6m_pct"] for r in rows if r["region"] == reg and r["turnover_6m_pct"] is not None]
         mid = statistics.median(ts) if ts else None
@@ -167,9 +110,9 @@ def score(regions_dir: Path, today: dt.date) -> dict:
             "덜 올랐고 거래 활발" if u > 0 and a else "덜 올랐고 거래 뜸" if u > 0 else
             "더 올랐고 거래 활발" if a else "더 올랐고 거래 뜸")
         r.pop("pos", None)
-    return {"as_of": today.isoformat(), "rows": rows,
-            "counts": {"complexes": len(complexes), "rows": len(rows),
-                       "with_underrise": sum(r["underrise"] is not None for r in rows)}}
+    return {"as_of": today.isoformat(), "source": "KB부동산 KB시세(월별)", "turnover_months": [first, last_done],
+            "rows": rows, "counts": {"complexes": n_complex, "rows": len(rows),
+                                     "with_underrise": sum(r["underrise"] is not None for r in rows)}}
 
 
 def main():
