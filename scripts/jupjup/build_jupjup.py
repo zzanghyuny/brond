@@ -439,7 +439,7 @@ def build_detail(s, same_region, plans):
   <h2>이 단지 분양 상담</h2>
   <p class="jj-adnote"><span class="jj-ad">AD</span> 아래 상담사 카드는 상담사가 직접 등록한 유료 광고입니다. 브동산은 상담 내용과 계약에 관여하지 않습니다.</p>
   <div class="jj-agent-list" data-agent-list>
-    {f'<a class="jj-slot" href="/jupjup/agent.html?site={e(s["key"])}"><b>상담사 카드 자리 <em data-free>{plans["slotsPerSite"]}칸 중 {plans["slotsPerSite"]}칸 비어 있음</em></b><span>이 단지를 상담하시나요? {e(plan0["label"])} {comma(plan0["price"])}원부터 연락처 카드를 올릴 수 있습니다. {'계좌이체 후 메일로 신청합니다.' if plans.get('payment') == 'transfer' else '카드결제 즉시 게재됩니다.'}</span></a>' if not closed else '<p class="jj-note">선착순 마감이 확인된 단지라 새 상담사 카드를 받지 않습니다.</p>'}
+    {f'<a class="jj-slot" href="/jupjup/agent.html?site={e(s["key"])}"><b>이 단지를 상담하시나요?</b><span>신청하면 연락처 카드를 올릴 수 있습니다.</span><em class="jj-slot-btn">신청하기 ›</em></a>' if not closed else '<p class="jj-note">선착순 마감이 확인된 단지라 새 상담사 카드를 받지 않습니다.</p>'}
   </div>
 </section>
 <section class="wrap jj-sec">
@@ -471,6 +471,7 @@ def build_agent_transfer(sites, regions):
 <div class="wrap jj-head">
   <h1>상담사 카드 신청</h1>
   <p class="jj-sub">단지 페이지 맨 아래 '이 단지 분양 상담' 칸에 연락처 카드를 올립니다. 단지당 {PLANS['slotsPerSite']}칸입니다.</p>
+  <div class="jj-price"><b>가격 안내</b>{' · '.join(e(p['label']) + ' ' + comma(p['price']) + '원' for p in PLANS['plans'])} <small>(단지당 {PLANS['slotsPerSite']}칸)</small></div>
   <ol class="jj-steps jj-howto">
     <li><b>1. 정보 입력</b> 아래 양식을 채우고 '메일로 신청 보내기'를 누르면 메일 앱이 열립니다. 그대로 보내 주세요. 사진은 그 메일에 첨부하면 됩니다(선택).</li>
     <li><b>2. 계좌이체</b> 신청 후 {T['depositHours']}시간 안에 아래 계좌로 입금해 주세요. 입금자명은 신청 뒤 화면에 나오는 이름으로 해 주세요.</li>
