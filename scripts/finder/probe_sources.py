@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import urllib.error
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -94,14 +95,19 @@ def overpass(out: Path):
          f'nwr["public_transport"="station"]["name"~"^[0-9]+$"]({bb});'
          f'nwr["railway"~"^(station|halt|stop)$"]["name"~"^[0-9]+$"]({bb});'
          ');out center tags;')
-    req = urllib.request.Request("https://overpass-api.de/api/interpreter",
-                                 data=urllib.parse.urlencode({"data": q}).encode(),
-                                 headers={"User-Agent": "brandongsan-finder/1.0 (https://www.brandongsan.com)"})
-    try:
-        with urllib.request.urlopen(req, timeout=150) as r:
-            raw = r.read()
-    except Exception as e:  # noqa: BLE001
-        print("overpass: 실패", e)
+    raw = None
+    for k, url in enumerate(["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+                             "https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]):
+        req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(),
+                                     headers={"User-Agent": "brandongsan-finder/1.0 (https://www.brandongsan.com)"})
+        try:
+            with urllib.request.urlopen(req, timeout=150) as r:
+                raw = r.read()
+            break
+        except Exception as e:  # noqa: BLE001
+            print("overpass: 실패", url, e)
+            time.sleep(15 * (k + 1))
+    if raw is None:
         return
     (out / "src-overpass-future.json").write_bytes(raw[:400000])
     res = json.loads(raw.decode())
