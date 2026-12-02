@@ -309,6 +309,11 @@ def osm_stations(bbox: list[float], log: list) -> list[dict]:
         if not name:
             continue
         name = re.sub(r"역$", "", name.strip())
+        if not re.search(r"[가-힣]", name):            # '940' 같은 공사 중 역 임시 번호는 뺀다
+            continue
+        if any(k.startswith("construction") or k.startswith("proposed") for k in t) or \
+                (t.get("opening_date") or t.get("start_date") or "0") > dt.date.today().isoformat():
+            continue                                      # 아직 열지 않은 역은 '현재 역'이 아니다(호재 목록에서 따로 다룬다)
         lat = el.get("lat") or (el.get("center") or {}).get("lat")
         lon = el.get("lon") or (el.get("center") or {}).get("lon")
         if lat is None or lon is None:
