@@ -64,6 +64,7 @@ jobs:
         run: |
           save() {
             ( cd ../fdata
+              echo "save[$1] pwd=$(pwd) status:"; git status --short | head -8; ls regions | head
               git add -A
               git reset -q -- latest.json score.json 2>/dev/null || true
               git checkout -q -- latest.json score.json 2>/dev/null || true
