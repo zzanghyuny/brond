@@ -10,6 +10,14 @@
   양수일수록 주변보다 덜 올랐다. 고점 이후 입주한 단지는 ①만 쓴다.
 - 회전율 = 최근 6개월(완료된 달) KB 거래량 합(모든 타입) ÷ 세대수. 같은 시·군·구 중간값 이상이면 '거래 활발'.
 값이 모자라면 비워 둔다(지어내지 않는다).
+
+KB 시세가 없거나 이력이 짧은 단지(2026.12.3 Paul 승인):
+- KB 시세 없음(입주 초기 신축·공공분양·임대 등) → 순위에서 빼고 `no_kb_price`에 이름·입주·세대수·사유만 남긴다
+  (예산 안인지 확인할 수 없으므로). 다음 주 갱신 때 시세가 생기면 자동으로 순위에 들어온다.
+- ①·② 중 하나만 있음 → 있는 값으로 계산하고 price_flag = "고점 이후 입주"(2021년 이후 준공, ①만)·
+  "2021~22 시세 기록 없음"(그 전 준공인데 그때 KB시세가 없음, ①만)·"1년 전 시세 없음"(②만).
+- ①·② 둘 다 없음(시세 이력 1년 미만) → 순위에는 넣고 덜 오름은 비운다. price_flag = "판단 이력 부족",
+  맞춤 점수는 가격 매력을 빼고 나머지 항목으로 비교한다.
 """
 from __future__ import annotations
 
@@ -62,11 +70,19 @@ def band_row(c: dict, band: str) -> dict | None:
 def score(regions_dir: Path, today: dt.date) -> dict:
     last_done = ym_add(f"{today.year}{today.month:02d}", -1)          # 이번 달은 아직 집계 중
     first = ym_add(last_done, -(TURN_MONTHS - 1))
-    rows, n_complex = [], 0
+    rows, n_complex, no_price = [], 0, []
     for f in sorted(regions_dir.glob("*.json")):
         d = json.loads(f.read_text("utf-8"))
         if d.get("source") != "KB부동산":
             continue
+        for g in d.get("dropped_list") or []:
+            if g.get("why") != "KB 시세 없음":
+                continue
+            yr = str(g.get("built") or "")[:4]
+            new = yr.isdigit() and int(yr) >= today.year - 2
+            no_price.append({"region": d["region"], "kb_no": g.get("kb_no"), "name": g.get("name"),
+                             "households": g.get("hh"), "built": g.get("built"),
+                             "reason": "입주 초기 신축 — KB시세 산정 전" if new else "KB시세 미제공(공공분양·임대 등)"})
         for c in d.get("complexes", []):
             n_complex += 1
             deals = sum(q for t in c["types"] for ym, _, q in t.get("series") or [] if first <= ym <= last_done)
@@ -97,6 +113,11 @@ def score(regions_dir: Path, today: dt.date) -> dict:
             r[f"{k}_gap"] = round(avg - r[k], 1) if avg is not None and r[k] is not None else None
         gaps = [g for g in (r["yoy_pct_gap"], r["recovery_pct_gap"]) if g is not None]
         r["underrise"] = round(statistics.mean(gaps), 1) if gaps else None
+        has_yoy, has_rec = r["yoy_pct"] is not None, r["recovery_pct"] is not None
+        after_peak = bool(r["built_year"] and r["built_year"] >= 2021)
+        r["price_flag"] = (None if has_yoy and has_rec
+                           else ("고점 이후 입주" if after_peak else "2021~22 시세 기록 없음") if has_yoy
+                           else "1년 전 시세 없음" if has_rec else "판단 이력 부족")
     for reg in {r["region"] for r in rows}:
         ts = [r["turnover_6m_pct"] for r in rows if r["region"] == reg and r["turnover_6m_pct"] is not None]
         mid = statistics.median(ts) if ts else None
@@ -111,7 +132,10 @@ def score(regions_dir: Path, today: dt.date) -> dict:
             "더 올랐고 거래 활발" if a else "더 올랐고 거래 뜸")
         r.pop("pos", None)
     return {"as_of": today.isoformat(), "source": "KB부동산 KB시세(월별)", "turnover_months": [first, last_done],
-            "rows": rows, "counts": {"complexes": n_complex, "rows": len(rows),
+            "rows": rows, "no_kb_price": no_price,
+            "counts": {"complexes": n_complex, "rows": len(rows), "no_kb_price": len(no_price),
+                       "price_flags": {k: sum(r["price_flag"] == k for r in rows)
+                                       for k in ("고점 이후 입주", "2021~22 시세 기록 없음", "1년 전 시세 없음", "판단 이력 부족")},
                                      "with_underrise": sum(r["underrise"] is not None for r in rows)}}
 
 
