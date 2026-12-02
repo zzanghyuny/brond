@@ -36,7 +36,7 @@ desc = f"""{EP['yt_title']}
 
 [화면 출처]
 · 영상: Pexels (Pexels License, 상업 이용 가능)
-""" + (f"· 위성·3D 화면: {EP['ge_attrib']} (화면에 상시 표기)\n" if EP.get('ge_attrib') else '') + ''.join(f"· 사진: {c}\n" for c in EP.get('photo_credits', [])) + f"""· 지도: © OpenStreetMap contributors (ODbL), Natural Earth — 브동산 자체 제작 개략도, 실제 경계·축척과 다를 수 있음
+""" + (f"· 위성·3D 화면: {EP['ge_attrib'].replace('위성 ', '', 1)} (화면에 상시 표기)\n" if EP.get('ge_attrib') else '') + ''.join(f"· 사진: {c}\n" for c in EP.get('photo_credits', [])) + f"""· 지도: © OpenStreetMap contributors (ODbL), Natural Earth — 브동산 자체 제작 개략도, 실제 경계·축척과 다를 수 있음
 · 음악: 브동산 자체 제작 · 내레이션: AI 음성({VN})
 
 ※ 공개 자료를 정리한 교육용 콘텐츠이며 특정 부동산의 분양·투자를 권유하지 않아요.
@@ -51,7 +51,7 @@ SHORTS = [k for k in ('S1', 'S2', 'S3') if k in EP['shorts_title']]   # 세계 �
 for w in SHORTS:
     t = EP['shorts_title'][w]; d = EP.get('shorts_desc', {}).get(w, '')
     open(O + f"{N[w]}-description.txt", 'w', encoding='utf-8').write(
-        f"[제목]\n{t}\n\n[설명]\n{d}\n\n본편: {EP['yt_title']}\n글로 보기: {site}\n영상 Pexels{' · 위성 ' + EP['ge_attrib'] if EP.get('ge_attrib') else ''} · 지도 © OpenStreetMap contributors · Natural Earth\n{tags} #shorts\n")
+        f"[제목]\n{t}\n\n[설명]\n{d}\n\n본편: {EP['yt_title']}\n글로 보기: {site}\n" + ''.join(f"사진: {c.removeprefix('사진 ')}\n" for c in dict.fromkeys(sc['attrib'] for sc in getattr(S, w) if sc.get('attrib', '').startswith(('사진', 'The Straits', '「')))) + f"영상 Pexels{' · ' + EP['ge_attrib'] if EP.get('ge_attrib') else ''} · 지도 © OpenStreetMap contributors · Natural Earth\n{tags} #shorts\n")
 rows = []; n = 0
 for w in ['LONG'] + SHORTS:
     tlw = tl['timeline'] if w == 'LONG' else json.load(open(W + f'out_{w}/timeline.json'))['timeline'] if os.path.exists(W + f'out_{w}/timeline.json') else None

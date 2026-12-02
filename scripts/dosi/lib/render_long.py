@@ -101,7 +101,7 @@ def title_img(path):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); band = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(band).rectangle((0, 300, W, 620), fill=(6, 6, 7, 150)); im.alpha_composite(band); d = ImageDraw.Draw(im)
     lab = f"세계 도시 이야기 No.{EP['no']:03d}" if EP.get('series_id') else f"도시이야기 {EP['no']}"   # 2026.12~ 세계 도시 이야기 — 도시의 비밀
-    d.text((W / 2, 352), f"{lab}  ·  {EP.get('country', '')} {EP['city']}".replace('  ', ' ').replace('·  ', '·  '), font=SERIF(30, 500), fill=(196, 184, 156), anchor='mm')
+    d.text((W / 2, 352), f"{lab}  ·  {EP.get('country', '') if EP.get('country') != EP['city'] else ''} {EP['city']}".replace('  ', ' ').replace('·  ', '·  '), font=SERIF(30, 500), fill=(196, 184, 156), anchor='mm')
     ts = 86   # 긴 제목은 글자를 줄여 화면 안에 넣는다(구룡성채 편, 2026.12)
     while ts > 56 and d.textlength(EP['title'], font=SERIF(ts, 700)) > W - 200: ts -= 2
     d.text((W / 2, 450), EP['title'], font=SERIF(ts, 700), fill=TXT, anchor='mm')

@@ -29,7 +29,7 @@ EP = dict(
            '답: 나라가 집을 지어 주는 도시는, 땅을 끝까지 나라가 쥔 도시 — 한국의 토지임대부 분양주택과 비교 → 다음 편은 바다를 메워 섬을 만든 두바이'],
     no=9, city='싱가포르', country='싱가포르', slug='singapore', key='sg', series_id='CITY-009-SINGAPORE',
     title='왜 싱가포르 사람 10명 중 8명은 나라가 지은 아파트에 살까', subtitle='나라가 집을 지어 주는 도시',
-    yt_title='왜 10명 중 8명은 나라가 지은 아파트에 살까 | 싱가포르(싱가포르) · 세계 도시 이야기',
+    yt_title='왜 10명 중 8명은 나라가 지은 아파트에 살까 | 싱가포르 · 세계 도시 이야기',
     title_options=['왜 10명 중 8명은 나라가 지은 아파트에 살까 (추천)', '나라가 집을 지어 주는 도시는 어떤 모양일까', '99년 뒤 나라로 돌아가는 내 집, 싱가포르 HDB',
                    '판잣집 9%에서 집주인 91%까지, 싱가포르는 어떻게 했을까', '아파트 한 동에 민족 비율 상한이 있는 나라'],
     shorts={'S1': ('10명 중 8명이', '나라가 지은 아파트에'), 'S2': ('이 아파트엔', '민족 비율 상한이 있다'), 'S3': ('99년 뒤', '나라로 돌아가는 내 집')},
@@ -46,7 +46,6 @@ EP = dict(
     credits_ge='위성 화면  © Mapbox © Maxar · 영상  Pexels · 사진  Wikimedia Commons(Don Christie · Seloloving · Littlemisshy · Someformofhuman · Zairon 외)', ge_attrib=MBA,
     site_url='https://www.brandongsan.com/posts/singapore-city-structure.html',
     photo_credits=['Pexels 영상(Pexels License)',
-                   '위성 사진 © Mapbox © Maxar',
                    '「The Straits Times」 1961년 5월 27일 1면(부킷호스위 화재) · Public domain · https://commons.wikimedia.org/wiki/File:ST27May1961.jpg',
                    'Don Christie(1964), 「Kampong in Singapore」 · CC BY-SA 4.0 · Wikimedia Commons',
                    'Don Christie(1963), 「Braddell Road, Singapore」 · CC BY-SA 4.0 · Wikimedia Commons',
@@ -225,7 +224,8 @@ S1 = [   # A: 10명 중 8명이 나라가 지은 아파트에 사는 나라
   dict(tag='싱가포르 HDB', attrib='사진 Someformofhuman · CC BY-SA 3.0', loc='pinnacle', shots=[('ge', FITS + 'c11_pinnacle.jpg', 1.0, 1.2, 0.0, 0.0)], lines=[
       ('싱가포르에선 10명 중 8명이, 나라가 지은 아파트에 살아요.', '싱가포르에선 열 명 중 여덟 명이, 나라가 지은 아파트에 살아요.', '10명 중 8명')]),
   dict(tag='1963년 · 판잣집 마을', attrib='사진 Don Christie · CC BY-SA 4.0', loc='singapore', shots=[('ge', FITS + 'c13_braddell.jpg', 1.0, 1.25, 0.0, 0.0)], lines=[
-      ('그런데 1959년엔, 9%뿐이었어요.', '그런데 천구백오십구년엔, 구 퍼센트뿐이었어요.', '9%')]),
+      ('그런데 1959년엔, 9%뿐이었어요.', '그런데 천구백오십구년엔, 구 퍼센트뿐이었어요.', '9%'),
+      ('많은 사람이 판잣집 마을이나 비좁은 셋집에 살았죠.', None, '판잣집')]),
   dict(tag='1961.5.25', attrib='The Straits Times 1961 · Public domain', loc='bhs', shots=[('ge', FITS + 'c01_st1961.jpg', 1.0, 1.15, 0.0, 0.0)],
        bubble=dict(line=0, t1='1만 6천 명', t2='하루아침에 집을 잃었다'), lines=[
       ('1961년 판잣집 마을에 불이 나, 1만 6천 명이 집을 잃자,', '천구백육십일년 판잣집 마을에 불이 나, 만 육천 명이 집을 잃자,', '1만 6천 명')]),
@@ -269,7 +269,8 @@ S3 = [   # C: 99년 뒤 나라로 돌아가는 내 집 — 반전·한국 비교
   dict(tag='나라 땅 약 90%', attrib=MBA, loc='marina', shots=[('ge', MB + 'm1_marina.jpg', 1.0, 1.3, 0.0, 0.0)], lines=[
       ('나라가 땅의 90%쯤을 가진 나라라서 가능한 일이에요.', '나라가 땅의 구십 퍼센트쯤을 가진 나라라서 가능한 일이에요.', '90%')]),
   dict(tag='한국은?', attrib=PEX, loc='singapore', shots=[('clip', '37231578', 3)], lines=[
-      ('한국에도 땅은 공공이 갖고 건물만 파는, 토지임대부 분양주택이 있어요.', None, '토지임대부')]),
+      ('한국에도 땅은 공공이 갖고 건물만 파는, 토지임대부 분양주택이 있어요.', None, '토지임대부'),
+      ('집은 내 것이지만, 땅은 공공의 것이죠.', None, '땅')]),
   dict(tag='싱가포르', loc='marina', end=True, shots=[('clip', '14372137', 2)], lines=[('99년 뒤 돌려줘야 하는 집, 여러분은 사시겠어요?', '구십구 년 뒤 돌려줘야 하는 집, 여러분은 사시겠어요?', '사시겠어요')]),
 ]
 
