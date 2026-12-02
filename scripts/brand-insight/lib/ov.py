@@ -139,5 +139,5 @@ def endcard(W, H, vertical=False):
     x = W / 2 - tw / 2; y = cy + 190
     d.text((x, y), '브', font=fb, fill=INK, anchor='lm'); d.text((x + d.textlength('브', font=fb) + 2, y), '동산', font=fr, fill=SOFT, anchor='lm')
     d.text((W / 2, y + 100), '전체 분석 · brandongsan.com', font=F('m', 32), fill=FAINT, anchor='mm')
-    d.text((W / 2, y + 150), 'A SUEN Company.', font=F('l', 26), fill=FAINT, anchor='mm')
+    d.text((W / 2, y + 150), 'A suenai Company.', font=F('l', 26), fill=FAINT, anchor='mm')
     return im
