@@ -54,6 +54,9 @@ jobs:
           if [ "${{ github.event.inputs.probe }}" = "true" ]; then ARGS="$ARGS --probe"; fi
           if [ -n "${{ github.event.inputs.regions }}" ]; then ARGS="$ARGS --regions \"${{ github.event.inputs.regions }}\""; fi
           eval python3 scripts/finder/collect.py $ARGS
+          if [ "${{ github.event.inputs.probe }}" != "true" ]; then
+            python3 scripts/finder/score.py ../fdata/regions --out ../fdata/score.json
+          fi
 
       - name: 데이터 브랜치에 저장
         if: always()
