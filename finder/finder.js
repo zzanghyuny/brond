@@ -404,7 +404,7 @@
   function init() {
     fillPri();
     $('go').addEventListener('click', run);
-    fetch('/finder/data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+    (window.FINDER_DATA ? Promise.resolve(window.FINDER_DATA) : fetch('/finder/data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })).then(function (d) {
       DATA = d;
       $('asof').textContent = 'KB시세 ' + ym(d.kb_ym) + ' 기준 · 거래량 ' + ym(d.turnover_months[0]) + '~' + ym(d.turnover_months[1]) +
         ' · ' + d.rows.length + '개 단지·평형';
