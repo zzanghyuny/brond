@@ -23,6 +23,16 @@
 
 const POSTS = [
   {
+    id: "brand-insight-02-store-as-museum",
+    category: "brand",
+    tag: "BRAND INSIGHT EP.02",
+    title: "브랜드는 왜 매장을 미술관처럼 만들까? 공간 브랜딩과 경험 마케팅 분석",
+    date: "2026-12-02",
+    dateLabel: "2026. 12. 2",
+    url: "posts/brand-insight-02-store-as-museum.html", thumb: "posts/images/brand-insight-02-store-as-museum/thumb.jpg",
+    preview: `<p>매장 면적을 51%로 줄인 더현대 서울은 33개월 만에 연매출 1조원을 넘겼다. 프라다·애플·더현대 서울의 공간 실험과, 공간에 돈을 쓰고도 고전한 젠틀몬스터·b8ta까지 점포 분위기·S-O-R·경험 경제 이론으로 따져 봤다.</p>`
+  },
+  {
     id: "kowloon-walled-city-structure",
     category: "city",
     tag: "도시이야기 No.008",
