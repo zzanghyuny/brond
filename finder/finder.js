@@ -132,12 +132,8 @@
     html += noPriceBox(q);
     html += report(q, res, top);
     out.innerHTML = html;
-    var more = $('fdMore');
-    if (more) more.addEventListener('click', function () {
-      $('fdReport').classList.remove('locked');
-      more.parentNode.removeChild(more);
-    });
     maps(top);
+    mountReport(q, res, top);
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -274,109 +270,357 @@
     });
   }
 
-  // ---------------------------------------------------------------- 약식 리포트(아래쪽은 흐리게, '전체 보기'로 펼침)
-  var SUB = {
-    station: ['역', function (f) { return f.station ? f.station.name + '역 ' + dist(f.station.m) : ''; }],
-    lines: ['노선', function (f) { return '1km 안 노선 ' + (f.lines_1km || []).length + '개'; }],
-    elem: ['초등학교', function (f) { return f.elem ? f.elem.name.replace(/^서울/, '') + ' ' + dist(f.elem.m) + (f.elem.by_zone ? '(학구 안)' : '') : ''; }],
-    'class': ['학급 규모', function (f) { return f.elem && f.elem.class_size ? '학급당 ' + Math.round(f.elem.class_size) + '명' : ''; }],
-    mid: ['중학교', function (f) { return f.mid ? f.mid.name.replace(/^서울/, '') + ' ' + dist(f.mid.m) : ''; }],
-    acad: ['학원가', function (f) { return f.academies_1km != null ? '1km 안 학원 ' + f.academies_1km + '곳' : ''; }],
-    hosp: ['종합병원', function (f) { return f.hospital_general ? f.hospital_general.name + ' ' + dist(f.hospital_general.m) : ''; }],
-    under: ['가격 흐름', function (f, r) { return r.underrise == null ? '' : '주변보다 ' + Math.abs(r.underrise).toFixed(1) + '%p ' + (r.underrise >= 0 ? '덜 오름' : '더 오름'); }],
-    turn: ['거래', function (f, r) { return r.turnover_6m_pct != null ? '6개월 회전율 ' + r.turnover_6m_pct.toFixed(1) + '%' : ''; }]
-  };
+  // ---------------------------------------------------------------- 맞춤 분석 리포트(앞부분만 보이고 흐려짐 → '전체 보기')
+  // 시각자료는 모두 이 브라우저에서 그린다. 색은 흑백 + 황동(1위), 지도 규칙(역 검정·초등 파랑)만 예외.
+  var BRASS = '#C8A45C', BRASS_D = '#7A5C22', INK = '#111', MUTE = '#8a8a8a', HAIR = '#E3E3E3', BLUE = '#2563EB';
   var ITEM_NAME = { price: '가격 매력', school: '학교·육아', transit: '교통·인프라', life: '생활' };
+  var ITEM_SHORT = { price: '가격', school: '학교', transit: '교통', life: '생활' };
   var KID_NAME = { none: '아이 없음·계획 중', pre: '미취학', elem: '초등학생', teen: '중·고등학생' };
+  var SERIES = null, SERIES_WAIT = [];
+  var CHARTS = [];        // [{el, draw(w)}] — 실제 폭에 맞춰 다시 그린다
 
+  function loadSeries(cb) {
+    if (SERIES) return cb();
+    SERIES_WAIT.push(cb);
+    if (SERIES_WAIT.length > 1) return;
+    (window.FINDER_SERIES ? Promise.resolve(window.FINDER_SERIES) : fetch('/finder/series.json').then(function (r) { return r.json(); }))
+      .then(function (d) { SERIES = d; }).catch(function () { SERIES = {}; })
+      .then(function () { var w = SERIES_WAIT; SERIES_WAIT = []; w.forEach(function (f) { f(); }); });
+  }
+  function chart(id, draw) { CHARTS.push({ id: id, draw: draw }); }
+  function drawCharts() {
+    CHARTS.forEach(function (c) {
+      var el = $(c.id); if (!el) return;
+      var w = el.clientWidth; if (!w) return;
+      if (el.getAttribute('data-w') == w) return;
+      el.setAttribute('data-w', w); el.innerHTML = c.draw(w);
+    });
+  }
+  var RO = ('ResizeObserver' in window) ? new ResizeObserver(function () { drawCharts(); }) : null;
+
+  function sv(w, h, body, label) {
+    return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '" style="display:block;overflow:visible">' + body + '</svg>';
+  }
+  function tx(x, y, s, o) {
+    o = o || {};
+    return '<text x="' + x + '" y="' + y + '" font-size="' + (o.size || 12) + '" fill="' + (o.fill || '#555') + '"' +
+      (o.halo ? ' paint-order="stroke" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"' : '') +
+      (o.anchor ? ' text-anchor="' + o.anchor + '"' : '') + (o.weight ? ' font-weight="' + o.weight + '"' : '') + '>' + esc(s) + '</text>';
+  }
+  function heat(v) {                       // 점수 → 황동 단색 농도(밝음→진함)
+    if (v == null) return '#f3f3f3';
+    var t = Math.max(0, Math.min(1, v / 100)), a = [251, 247, 236], b = [138, 104, 40];
+    return 'rgb(' + a.map(function (x, i) { return Math.round(x + (b[i] - x) * t); }).join(',') + ')';
+  }
+  function badge(n) { return '<span class="rp-n' + (n === 1 ? ' first' : '') + '">' + n + '</span>'; }
+
+  // ① 점수표(열지도)
+  function secScore(top) {
+    var cells = function (x) {
+      return ITEMS.map(function (it) {
+        var v = x.sc[it[0]];
+        return '<td class="hc" style="background:' + heat(v) + ';color:' + (v != null && v >= 68 ? '#fff' : '#111') + '">' + (v == null ? '—' : Math.round(v)) + '</td>';
+      }).join('');
+    };
+    return '<section class="rp-sec"><h3>① 한눈에 보기 — 항목별 점수</h3>' +
+      '<p class="rp-lede">진할수록 점수가 높습니다(100점 만점). 맞춤 점수는 고르신 우선순위 비중으로 합친 값입니다.</p>' +
+      '<table class="rp-heat"><thead><tr><th>단지</th><th>맞춤</th>' + ITEMS.map(function (it) { return '<th>' + ITEM_SHORT[it[0]] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      top.map(function (x, i) {
+        return '<tr><td class="nm">' + badge(i + 1) + esc(x.r.name) + '<small>KB ' + eok(x.r.kb_man) + '</small></td><td class="tot">' + Math.round(x.t) + '</td>' + cells(x) + '</tr>';
+      }).join('') + '</tbody></table></section>';
+  }
+
+  // ② 다섯 곳 지도
+  function secMap(top) {
+    return '<section class="rp-sec"><h3>② 다섯 곳은 어디에 있나</h3><div class="fd-map rp-map" id="fdMapAll"></div>' +
+      '<p class="rp-cap">숫자는 순위입니다. 검정 네모는 각 단지에서 가장 가까운 역.</p></section>';
+  }
+  function drawOverview(top) {
+    var el = $('fdMapAll'); if (!el || el.getAttribute('data-done')) return;
+    el.setAttribute('data-done', '1');
+    loadML(function () {
+      var pts = top.filter(function (x) { return x.r.pos; });
+      if (!pts.length) return;
+      var map = new maplibregl.Map({ container: el, style: MAP_STYLE, center: [pts[0].r.pos[1], pts[0].r.pos[0]], zoom: 13,
+        attributionControl: { compact: true }, cooperativeGestures: true, dragRotate: false,
+        localIdeographFontFamily: "'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif",
+        locale: { 'CooperativeGesturesHandler.WindowsHelpText': 'Ctrl 키를 누른 채 스크롤하면 확대돼요', 'CooperativeGesturesHandler.MacHelpText': '⌘ 키를 누른 채 스크롤하면 확대돼요', 'CooperativeGesturesHandler.MobileHelpText': '두 손가락으로 움직여 주세요' } });
+      var b = new maplibregl.LngLatBounds();
+      var seen = {};
+      pts.forEach(function (x, i) {
+        var st = (x.r.features || {}).station;
+        if (st && st.ll && !seen[st.name]) {
+          seen[st.name] = 1;
+          var s = document.createElement('div'); s.className = 'fd-mk t'; s.innerHTML = '<i class="pin t"></i><span>' + esc(st.name) + '역</span>';
+          new maplibregl.Marker({ element: s, anchor: 'left', offset: [-7, 0] }).setLngLat([st.ll[1], st.ll[0]]).addTo(map);
+        }
+      });
+      pts.slice().reverse().forEach(function (x) {
+        var n = top.indexOf(x) + 1, d = document.createElement('div');
+        d.className = 'rp-mk' + (n === 1 ? ' first' : ''); d.textContent = n; d.title = x.r.name;
+        new maplibregl.Marker({ element: d }).setLngLat([x.r.pos[1], x.r.pos[0]]).addTo(map);
+        b.extend([x.r.pos[1], x.r.pos[0]]);
+      });
+      map.fitBounds(b, { padding: 50, maxZoom: 15, duration: 0 });
+      map.on('load', function () {
+        var at = el.querySelector('.maplibregl-ctrl-attrib'); if (at) at.classList.remove('maplibregl-compact-show');
+        (map.getStyle().layers || []).forEach(function (l) {
+          if (l.type === 'symbol' && l.layout && l.layout['text-field']) { try { map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:ko'], ['get', 'name']]); } catch (e) { /* 그대로 */ } }
+        });
+      });
+    });
+  }
+
+  // ③ 가격: 예산 대비 막대 · 5년 시세 · 덜 오름×거래 사분면
+  function secPrice(q, res, top) {
+    var cap = q.budget * 10000;
+    chart('rpBudget', function (W) {
+      var lw = Math.min(150, W * 0.38), rw = 54, bw = W - lw - rw, rh = 30, H = top.length * rh + 30;
+      var mx = Math.max(cap, Math.max.apply(null, top.map(function (x) { return x.r.kb_man; }))) * 1.04;
+      var X = function (v) { return lw + bw * v / mx; };
+      var g = top.map(function (x, i) {
+        var y = 8 + i * rh;
+        return tx(lw - 8, y + 15, (i + 1) + '. ' + x.r.name, { anchor: 'end', fill: '#111', size: 12.5 }) +
+          '<rect x="' + lw + '" y="' + (y + 4) + '" width="' + Math.max(2, X(x.r.kb_man) - lw) + '" height="16" rx="4" fill="' + (i === 0 ? BRASS : INK) + '"><title>' + esc(x.r.name) + ' KB시세 ' + eok(x.r.kb_man) + '</title></rect>' +
+          tx(X(x.r.kb_man) + 6, y + 16, eok(x.r.kb_man), { fill: '#111', size: 12, weight: 700, halo: 1 });
+      }).join('');
+      var bx = X(cap);
+      g = '<line x1="' + bx + '" x2="' + bx + '" y1="2" y2="' + (H - 18) + '" stroke="' + BRASS_D + '" stroke-dasharray="4 3" stroke-width="1.5"/>' +
+        tx(bx, H - 4, '예산 ' + q.budget + '억', { anchor: 'middle', fill: BRASS_D, size: 12, weight: 700 }) + g;
+      return sv(W, H, g, '단지별 KB시세와 예산');
+    });
+    chart('rpQuad', function (W) {
+      var H = Math.min(340, Math.max(270, W * 0.62)), L = 34, R = 16, T = 12, B = 36;
+      var ratio = function (r) { return r.turnover_region_median ? r.turnover_6m_pct / r.turnover_region_median : null; };
+      var ux = [], uy = [];
+      res.list.forEach(function (x) { if (x.r.underrise != null) ux.push(Math.abs(x.r.underrise)); var rt = ratio(x.r); if (rt != null) uy.push(rt); });
+      var XR = Math.min(40, Math.max(10, Math.ceil((Math.max.apply(null, ux.concat([10])) + 2) / 5) * 5));
+      var YM = Math.min(4, Math.max(2, Math.ceil(Math.max.apply(null, uy.concat([2])) * 2) / 2));
+      var pw = W - L - R, ph = H - T - B, pad = 12;
+      var X = function (v) { return L + pad + (pw - 2 * pad) * (Math.max(-XR, Math.min(XR, v)) + XR) / (2 * XR); };
+      var Y = function (v) { return T + pad + (ph - 2 * pad) * (1 - Math.max(0, Math.min(YM, v)) / YM); };
+      var g = '<rect x="' + X(0) + '" y="' + T + '" width="' + (L + pw - X(0)) + '" height="' + (Y(1) - T) + '" fill="#FBF7EC"/>' +
+        '<line x1="' + X(0) + '" x2="' + X(0) + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="#bbb"/>' +
+        '<line x1="' + L + '" x2="' + (L + pw) + '" y1="' + Y(1) + '" y2="' + Y(1) + '" stroke="#bbb"/>' +
+        '<rect x="' + L + '" y="' + T + '" width="' + pw + '" height="' + ph + '" fill="none" stroke="' + HAIR + '"/>' +
+        tx(L + pw - 6, T + 16, '덜 올랐고 거래 활발', { anchor: 'end', fill: BRASS_D, size: 12, weight: 700 }) +
+        tx(L + 6, T + 16, '더 올랐고 거래 활발', { fill: MUTE, size: 11.5 }) +
+        tx(L + pw - 6, Y(1) + 16, '덜 올랐고 거래 뜸', { anchor: 'end', fill: MUTE, size: 11.5 }) +
+        tx(L + 6, Y(1) + 16, '더 올랐고 거래 뜸', { fill: MUTE, size: 11.5 }) +
+        tx(L + pw / 2, H - 6, '← 주변보다 더 오름 · 주변보다 덜 오름 →', { anchor: 'middle', fill: '#555', size: 11.5 }) +
+        '<text transform="translate(12 ' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle" font-size="11.5" fill="#555">거래 회전율(구·시 중간=1)</text>' +
+        tx(L, T + ph + 14, '−' + XR + '%p', { anchor: 'start', fill: MUTE, size: 10.5 }) + tx(L + pw, T + ph + 14, '+' + XR + '%p', { anchor: 'end', fill: MUTE, size: 10.5 });
+      var names = top.map(function (x) { return x.r; });
+      res.list.forEach(function (x) {
+        var r = x.r, rt = ratio(r);
+        if (r.underrise == null || rt == null || names.indexOf(r) >= 0) return;
+        g += '<circle cx="' + X(r.underrise) + '" cy="' + Y(rt) + '" r="3.5" fill="#c9c9c9"><title>' + esc(r.name) + ' · ' + (r.underrise > 0 ? '덜' : '더') + ' 오름 ' + Math.abs(r.underrise).toFixed(1) + '%p</title></circle>';
+      });
+      top.slice().reverse().forEach(function (x) {
+        var r = x.r, rt = ratio(r), n = top.indexOf(x) + 1;
+        if (r.underrise == null || rt == null) return;
+        g += '<g><title>' + esc(r.name) + ' · 주변보다 ' + Math.abs(r.underrise).toFixed(1) + '%p ' + (r.underrise >= 0 ? '덜' : '더') + ' 오름 · 회전율 ' + r.turnover_6m_pct.toFixed(1) + '%</title>' +
+          '<circle cx="' + X(r.underrise) + '" cy="' + Y(rt) + '" r="10" fill="' + (n === 1 ? BRASS : INK) + '" stroke="#fff" stroke-width="2"/>' +
+          tx(X(r.underrise), Y(rt) + 4, String(n), { anchor: 'middle', fill: '#fff', size: 11.5, weight: 800 }) + '</g>';
+      });
+      return sv(W, H, g, '가격 흐름과 거래 사분면');
+    });
+    var trends = top.map(function (x, i) {
+      return '<div class="rp-sm"><div class="rp-sm-h">' + badge(i + 1) + esc(x.r.name) + '</div><div class="rp-fig" id="rpTrend' + i + '"></div>' +
+        '<div class="rp-sm-f">' + (x.r.yoy_pct != null ? '1년 ' + pct(x.r.yoy_pct, true) : '') + (x.r.recovery_pct != null ? ' · 고점의 ' + x.r.recovery_pct.toFixed(0) + '%' : '') + '</div></div>';
+    }).join('');
+    return '<section class="rp-sec"><h3>③ 가격 — 예산 안에서 얼마나 여유 있나</h3><div class="rp-fig" id="rpBudget"></div>' +
+      '<h4>최근 KB시세 흐름 (2020년~)</h4><p class="rp-lede">회색 띠가 2021~22년 고점 시기, 점선이 예산입니다. 다섯 단지의 세로 눈금은 같습니다.</p>' +
+      '<div class="rp-grid">' + trends + '</div>' +
+      '<h4>덜 올랐나, 거래는 활발한가</h4><p class="rp-lede">오른쪽일수록 주변 비슷한 단지보다 덜 올랐고, 위쪽일수록 세대수 대비 거래가 많습니다. 회색 점은 예산 안 다른 후보 ' + Math.max(0, res.list.length - top.length) + '곳.</p>' +
+      '<div class="rp-fig" id="rpQuad"></div></section>';
+  }
+  function trendCharts(top, q) {
+    var all = [], key = function (r) { return r.kb_no + '-' + r.band; };
+    top.forEach(function (x) { var s = SERIES[key(x.r)]; if (s) s[1].forEach(function (v) { if (v != null) all.push(v); }); });
+    if (!all.length) return;
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all.concat([q.budget * 10000]));
+    lo = Math.floor(lo * 0.92 / 10000) * 10000; hi = Math.ceil(hi * 1.03 / 10000) * 10000;
+    top.forEach(function (x, i) {
+      chart('rpTrend' + i, function (W) {
+        var s = SERIES[key(x.r)]; if (!s) return '<p class="rp-cap">시세 이력 없음</p>';
+        var H = 118, L = 4, R = 46, T = 8, B = 18, pw = W - L - R, ph = H - T - B, n = s[1].length;
+        var start = s[0], idx = function (ymv) { return (+ymv.slice(0, 4) - +start.slice(0, 4)) * 12 + (+ymv.slice(4) - +start.slice(4)); };
+        var X = function (k) { return L + pw * k / Math.max(1, n - 1); }, Y = function (v) { return T + ph * (1 - (v - lo) / (hi - lo)); };
+        var a = Math.max(0, idx('202101')), b2 = Math.min(n - 1, idx('202212'));
+        var g = b2 > a ? '<rect x="' + X(a) + '" y="' + T + '" width="' + (X(b2) - X(a)) + '" height="' + ph + '" fill="#f1f1f1"/>' : '';
+        var by = Y(q.budget * 10000);
+        if (by >= T && by <= T + ph) g += '<line x1="' + L + '" x2="' + (L + pw) + '" y1="' + by + '" y2="' + by + '" stroke="' + BRASS_D + '" stroke-dasharray="3 3"/>';
+        var d = '', last = null, lastK = 0;
+        s[1].forEach(function (v, k) { if (v == null) return; d += (d ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(v).toFixed(1); last = v; lastK = k; });
+        g += '<path d="' + d + '" fill="none" stroke="' + (i === 0 ? BRASS : INK) + '" stroke-width="2" stroke-linejoin="round"/>';
+        if (last != null) g += '<circle cx="' + X(lastK) + '" cy="' + Y(last) + '" r="3.5" fill="' + (i === 0 ? BRASS : INK) + '"/>' + tx(X(lastK) + 6, Y(last) + 4, eok(last), { fill: '#111', size: 11.5, weight: 700 });
+        var y0 = +start.slice(0, 4), y1 = y0 + Math.floor((n - 1 + +start.slice(4) - 1) / 12);
+        for (var yr = y0; yr <= y1; yr += 2) { var k2 = idx(yr + '01'); if (k2 >= 0 && k2 < n) g += tx(X(k2), H - 4, "'" + String(yr).slice(2), { anchor: k2 === 0 ? 'start' : 'middle', fill: MUTE, size: 10.5 }); }
+        return sv(W, H, g, x.r.name + ' KB시세 흐름');
+      });
+    });
+    drawCharts();
+  }
+
+  // ④ 학교·교통 거리
+  function secPlace(q, top) {
+    chart('rpDist', function (W) {
+      var lw = Math.min(130, W * 0.34), R = 14, rh = 30, H = top.length * rh + 44, pw = W - lw - R, MX = 2000;
+      var X = function (m) { return lw + pw * Math.min(MX, m) / MX; };
+      var g = [0, 500, 1000, 1500, 2000].map(function (m) {
+        return '<line x1="' + X(m) + '" x2="' + X(m) + '" y1="18" y2="' + (H - 22) + '" stroke="' + HAIR + '"/>' + tx(X(m), H - 8, m === 0 ? '0' : (m / 1000) + 'km', { anchor: 'middle', fill: MUTE, size: 10.5 });
+      }).join('');
+      top.forEach(function (x, i) {
+        var f = x.r.features || {}, y = 30 + i * rh;
+        g += tx(lw - 8, y + 4, (i + 1) + '. ' + x.r.name, { anchor: 'end', fill: '#111', size: 12 }) +
+          '<line x1="' + lw + '" x2="' + (lw + pw) + '" y1="' + y + '" y2="' + y + '" stroke="#f0f0f0"/>';
+        if (f.mid) g += '<circle cx="' + X(f.mid.m) + '" cy="' + y + '" r="5.5" fill="#fff" stroke="#777" stroke-width="2"><title>중학교 ' + esc(f.mid.name) + ' ' + dist(f.mid.m) + '</title></circle>';
+        if (f.station) g += '<rect x="' + (X(f.station.m) - 5.5) + '" y="' + (y - 5.5) + '" width="11" height="11" rx="2" fill="' + INK + '" stroke="#fff" stroke-width="1.5"><title>' + esc(f.station.name) + '역 ' + dist(f.station.m) + '</title></rect>';
+        if (f.elem) g += '<circle cx="' + X(f.elem.m) + '" cy="' + y + '" r="6" fill="' + BLUE + '" stroke="#fff" stroke-width="1.5"><title>' + esc(f.elem.name) + ' ' + dist(f.elem.m) + '</title></circle>';
+      });
+      g += '<g font-size="11.5" fill="#555"><circle cx="' + (lw + 6) + '" cy="8" r="5" fill="' + BLUE + '"/><text x="' + (lw + 15) + '" y="12">초등학교</text>' +
+        '<rect x="' + (lw + 80) + '" y="3" width="10" height="10" rx="2" fill="' + INK + '"/><text x="' + (lw + 95) + '" y="12">역</text>' +
+        '<circle cx="' + (lw + 128) + '" cy="8" r="4.5" fill="#fff" stroke="#777" stroke-width="2"/><text x="' + (lw + 137) + '" y="12">중학교</text></g>';
+      return sv(W, H, g, '단지별 학교·역까지 직선거리');
+    });
+    var mxA = Math.max.apply(null, top.map(function (x) { return (x.r.features || {}).academies_1km || 0; })) || 1;
+    var hb = function (label, v, max, txt, first) {
+      return '<div class="rp-hb"><span class="l">' + label + '</span><span class="t"><i style="width:' + (v == null ? 0 : Math.max(2, 100 * v / max)) + '%;background:' + (first ? BRASS : INK) + '"></i></span><span class="v">' + txt + '</span></div>';
+    };
+    return '<section class="rp-sec"><h3>④ 아이 키우기와 출퇴근 — 걸어서 닿는 곳</h3>' +
+      '<p class="rp-lede">단지 중심에서 잰 직선거리입니다(실제 걷는 길은 1.2~1.4배). ' + KID_NAME[q.kid] + ' 기준으로 학교·육아 점수를 냈습니다.</p>' +
+      '<div class="rp-fig" id="rpDist"></div>' +
+      '<div class="rp-two"><div><h4>1km 안 학원 수</h4>' + top.map(function (x, i) { var a = (x.r.features || {}).academies_1km; return hb((i + 1) + '. ' + esc(x.r.name), a, mxA, a == null ? '—' : a + '곳', i === 0); }).join('') + '</div>' +
+      '<div><h4>배정 추정 초등학교 학급당 학생 수</h4>' + top.map(function (x, i) { var e = (x.r.features || {}).elem, c = e && e.class_size; return hb((i + 1) + '. ' + esc(x.r.name), c, 32, c ? Math.round(c) + '명' : '—', i === 0); }).join('') +
+      '<p class="rp-cap">학급당 학생 수는 적을수록 여유 있다는 뜻입니다.</p></div></div></section>';
+  }
+
+  // ⑤ 1위는 왜 1위인가 — 2위와 항목별 차이(우선순위 비중 반영)
+  function secWhy(q, res, top) {
+    if (top.length < 2) return '';
+    var a = top[0], b = top[1], w = res.w, tw = 0;
+    ITEMS.forEach(function (it) { if (a.sc[it[0]] != null && b.sc[it[0]] != null) tw += w[it[0]]; });
+    var rows = ITEMS.map(function (it) {
+      var k = it[0];
+      if (a.sc[k] == null || b.sc[k] == null) return null;
+      return { k: k, d: a.sc[k] - b.sc[k], c: w[k] * (a.sc[k] - b.sc[k]) / (tw || 1), wa: Math.round(w[k] * 100) };
+    }).filter(Boolean);
+    chart('rpWhy', function (W) {
+      var lw = 96, rh = 30, H = rows.length * rh + 26, pw = W - lw - 10, mid = lw + pw / 2;
+      var mx = Math.max(5, Math.max.apply(null, rows.map(function (r) { return Math.abs(r.c); })));
+      var g = '<line x1="' + mid + '" x2="' + mid + '" y1="0" y2="' + (H - 20) + '" stroke="#bbb"/>' +
+        tx(mid + 6, H - 4, a.r.name + ' 우세 →', { fill: BRASS_D, size: 11, weight: 700 }) + tx(mid - 6, H - 4, '← ' + b.r.name + ' 우세', { anchor: 'end', fill: '#555', size: 11 });
+      rows.forEach(function (r, i) {
+        var y = 4 + i * rh, len = (pw / 2 - 40) * Math.abs(r.c) / mx, x0 = r.c >= 0 ? mid : mid - len;
+        g += tx(lw - 8, y + 15, ITEM_NAME[r.k] + ' ' + r.wa + '%', { anchor: 'end', fill: '#111', size: 12 }) +
+          '<rect x="' + x0 + '" y="' + (y + 5) + '" width="' + Math.max(1.5, len) + '" height="14" rx="4" fill="' + (r.c >= 0 ? BRASS : '#9a9a9a') + '"/>' +
+          tx(r.c >= 0 ? mid + len + 5 : mid - len - 5, y + 16, (r.c >= 0 ? '+' : '−') + Math.abs(r.c).toFixed(1) + '점', { anchor: r.c >= 0 ? 'start' : 'end', fill: '#111', size: 11.5, weight: 700 });
+      });
+      return sv(W, H, g, '1위와 2위의 항목별 점수 차');
+    });
+    var win = rows.slice().sort(function (x, y) { return y.c - x.c; })[0], lose = rows.slice().sort(function (x, y) { return x.c - y.c; })[0];
+    return '<section class="rp-sec"><h3>⑤ 1위는 왜 1위인가</h3>' +
+      '<p class="rp-lede"><b>' + esc(a.r.name) + '</b>(' + Math.round(a.t) + '점)와 <b>' + esc(b.r.name) + '</b>(' + Math.round(b.t) + '점)의 맞춤 점수 차 ' + (a.t - b.t).toFixed(1) + '점을 항목별로 나눴습니다. ' +
+      (win && win.c > 0 ? '가장 크게 벌린 항목은 <b>' + ITEM_NAME[win.k] + '</b>입니다. ' : '') +
+      (lose && lose.c < 0 ? ITEM_NAME[lose.k] + '은 ' + esc(b.r.name) + '가 앞섭니다.' : '') + '</p>' +
+      '<div class="rp-fig" id="rpWhy"></div></section>';
+  }
+
+  // ⑥ 단지별 한 장 요약 — 마름모 점수판 + 강점·아쉬운 점
+  var SUB = {
+    station: function (f) { return f.station ? f.station.name + '역 ' + dist(f.station.m) : ''; },
+    lines: function (f) { return '1km 안 노선 ' + (f.lines_1km || []).length + '개'; },
+    elem: function (f) { return f.elem ? f.elem.name.replace(/^서울/, '') + ' ' + dist(f.elem.m) + (f.elem.by_zone ? '(학구 안)' : '') : ''; },
+    'class': function (f) { return f.elem && f.elem.class_size ? '학급당 ' + Math.round(f.elem.class_size) + '명' : ''; },
+    mid: function (f) { return f.mid ? f.mid.name.replace(/^서울/, '') + ' ' + dist(f.mid.m) : ''; },
+    acad: function (f) { return f.academies_1km != null ? '1km 안 학원 ' + f.academies_1km + '곳' : ''; },
+    hosp: function (f) { return f.hospital_general ? '종합병원 ' + dist(f.hospital_general.m) : ''; },
+    under: function (f, r) { return r.underrise == null ? '' : '주변보다 ' + Math.abs(r.underrise).toFixed(1) + '%p ' + (r.underrise >= 0 ? '덜 오름' : '더 오름'); },
+    turn: function (f, r) { return r.turnover_6m_pct != null ? '6개월 회전율 ' + r.turnover_6m_pct.toFixed(1) + '%' : ''; }
+  };
   function pros(r) {
     var u = r.sub || {}, f = r.features || {};
-    var arr = Object.keys(SUB).filter(function (k) { return u[k] != null; })
-      .map(function (k) { return { k: k, v: u[k], txt: SUB[k][1](f, r) }; })
-      .filter(function (o) { return o.txt; });
+    var arr = Object.keys(SUB).filter(function (k) { return u[k] != null; }).map(function (k) { return { v: u[k], txt: SUB[k](f, r) }; }).filter(function (o) { return o.txt; });
     arr.sort(function (a, b) { return b.v - a.v; });
-    var good = arr.filter(function (o) { return o.v >= 70; }).slice(0, 2);
-    var bad = arr.filter(function (o) { return o.v <= 45; }).slice(-1);
-    return { good: good, bad: bad };
+    return { good: arr.filter(function (o) { return o.v >= 70; }).slice(0, 3), bad: arr.filter(function (o) { return o.v <= 45; }).slice(-2) };
+  }
+  function diamond(sc, first) {
+    var SW = 230, S = 150, cx = SW / 2, c = S / 2, R = 52, keys = ['price', 'school', 'transit', 'life'];
+    var ang = [-90, 0, 90, 180].map(function (d) { return d * Math.PI / 180; });
+    var pt = function (k, v) { return [cx + R * v / 100 * Math.cos(ang[k]), c + R * v / 100 * Math.sin(ang[k])]; };
+    var g = [25, 50, 75, 100].map(function (lv) { return '<polygon points="' + keys.map(function (_, k) { return pt(k, lv).join(','); }).join(' ') + '" fill="none" stroke="' + (lv === 100 ? '#ccc' : '#eee') + '"/>'; }).join('');
+    g += '<polygon points="' + keys.map(function (k, i) { return pt(i, sc[k] == null ? 0 : sc[k]).join(','); }).join(' ') + '" fill="' + (first ? 'rgba(200,164,92,.35)' : 'rgba(17,17,17,.12)') + '" stroke="' + (first ? BRASS : INK) + '" stroke-width="2"/>';
+    var lab = [[cx, 12, 'middle'], [cx + R + 8, c + 4, 'start'], [cx, S - 3, 'middle'], [cx - R - 8, c + 4, 'end']];
+    keys.forEach(function (k, i) { g += tx(lab[i][0], lab[i][1], ITEM_SHORT[k] + ' ' + (sc[k] == null ? '—' : Math.round(sc[k])), { anchor: lab[i][2], fill: '#333', size: 11.5, weight: 700 }); });
+    return sv(SW, S, g, '항목별 점수');
+  }
+  function secEach(top) {
+    return '<section class="rp-sec"><h3>⑥ 단지별 한 장 요약</h3><div class="rp-cards">' + top.map(function (x, i) {
+      var r = x.r, p = pros(r);
+      return '<div class="rp-card' + (i === 0 ? ' first' : '') + '"><div class="rp-card-h">' + badge(i + 1) + '<b>' + esc(r.name) + '</b><span>' + Math.round(x.t) + '점</span></div>' +
+        '<div class="rp-card-b"><div class="rp-dia">' + diamond(x.sc, i === 0) + '</div><div class="rp-card-t">' +
+        '<p class="rp-k">KB ' + eok(r.kb_man) + ' · ' + (r.built_year || '') + '년 · ' + (r.households ? r.households.toLocaleString() + '세대' : '') + '</p>' +
+        (p.good.length ? '<p><span class="tag g">강점</span>' + p.good.map(function (o) { return esc(o.txt); }).join(' · ') + '</p>' : '') +
+        (p.bad.length ? '<p><span class="tag b">아쉬운 점</span>' + p.bad.map(function (o) { return esc(o.txt); }).join(' · ') + '</p>' : '<p><span class="tag b">아쉬운 점</span>크게 처지는 항목 없음</p>') +
+        (r.price_flag ? '<p class="rp-cap">' + esc(r.price_flag) + '</p>' : '') +
+        '</div></div></div>';
+    }).join('') + '</div></section>';
+  }
+
+  // ⑦ 예산을 1억 바꾸면 · ⑧ 확인할 것 · 방법
+  function secBudget(q, top) {
+    var key = function (x) { return x.r.kb_no + x.r.band; }, now = top.map(key);
+    var up = rank(q, (q.budget + 1) * 10000), down = rank(q, Math.max(0, q.budget - 1) * 10000);
+    var newIn = up.list.slice(0, 5).filter(function (x) { return now.indexOf(key(x)) < 0; });
+    var stay = down.list.slice(0, 5).filter(function (x) { return now.indexOf(key(x)) >= 0; });
+    var chip = function (x, n) { return '<span class="rp-chip">' + (n ? badge(n) : '') + esc(x.r.name) + ' <small>' + Math.round(x.t) + '점 · ' + eok(x.r.kb_man) + '</small></span>'; };
+    return '<section class="rp-sec"><h3>⑦ 예산을 1억 바꾸면</h3><div class="rp-two">' +
+      '<div class="rp-box"><h4>−1억 · ' + Math.max(0, q.budget - 1) + '억 이하</h4><p class="rp-big">' + down.list.length + '곳</p><p class="rp-cap">후보 수. 지금 상위 5곳 중 남는 단지</p>' +
+      (stay.length ? stay.map(function (x) { return chip(x, now.indexOf(key(x)) + 1); }).join('') : '<p>없음</p>') + '</div>' +
+      '<div class="rp-box"><h4>+1억 · ' + (q.budget + 1) + '억 이하</h4><p class="rp-big">' + up.list.length + '곳</p><p class="rp-cap">후보 수. 상위 5곳에 새로 들어오는 단지</p>' +
+      (newIn.length ? newIn.map(function (x) { return chip(x); }).join('') : '<p>상위 5곳은 그대로</p>') + '</div></div></section>';
+  }
+  function secCheck() {
+    var li = ['로드뷰와 지도로 역·학교까지 실제로 걸을 길을 따라가 보세요. 큰길·육교·언덕이 있으면 체감 거리가 달라집니다.',
+      '초등학교 배정은 관할 교육지원청 \'학구도 안내\'에서 주소로 확인하세요(이 리포트는 KB 학구도 기준 추정).',
+      'KB시세는 ' + ym(DATA.kb_ym) + ' 기준 일반거래가입니다. 같은 단지도 동·층·향·수리 상태에 따라 수천만 원씩 다릅니다.',
+      '최근 6개월 거래가 적은 단지는 사고팔 때 시간이 걸릴 수 있습니다(⑤의 아래쪽 단지).',
+      '준공 30년 안팎 단지는 재건축 추진 단계·분담금 이야기가 가격에 섞여 있을 수 있습니다. 조합·추진위 공지를 확인하세요.'];
+    return '<section class="rp-sec"><h3>⑧ 계약 전에 꼭 확인하세요</h3><ol class="rp-check">' + li.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
+      '<p class="rp-cap">점수는 브동산 기준으로 낸 참고값이며 투자 권유가 아닙니다. 자료: KB부동산(시세·단지·학교·학원·병원·역), 지도 © OpenStreetMap contributors · OpenMapTiles · OpenFreeMap.</p></section>';
   }
 
   function report(q, res, top) {
     if (!top.length) return '';
-    var w = res.w, h = '';
-    var pri = q.pri.filter(Boolean).map(function (k, i) { return (i + 1) + '순위 ' + ITEM_NAME[k] + ' ' + Math.round(w[k] * 100) + '%'; });
-    h += '<div class="fd-report locked" id="fdReport"><div class="rp-head"><span class="rp-k">맞춤 분석 리포트 · 약식</span>' +
-      '<h2>' + q.regions.map(shortRegion).join('·') + ' <span class="nw">전용 ' + q.band + '㎡,</span> <span class="nw">' + q.budget + '억 이하</span>에서 고른 ' + top.length + '곳</h2>' +
-      '<p class="fd-mute">' + KID_NAME[q.kid] + ' 가족 기준 · KB시세 ' + ym(DATA.kb_ym) + ' · 만든 날 ' + DATA.as_of + '</p></div>';
-
-    // 1. 한눈에
-    h += '<h3>1. 한눈에 보기</h3><div class="rp-tbl"><table class="tbl"><thead><tr><th>순위·단지</th><th class="n">맞춤</th>' +
-      '<th class="n">가격</th><th class="n">학교</th><th class="n">교통</th><th class="n">생활</th></tr></thead><tbody>' +
-      top.map(function (x, i) {
-        var s = x.sc, c = function (v) { return '<td class="n">' + (v == null ? '—' : Math.round(v)) + '</td>'; };
-        return '<tr><td>' + (i + 1) + '. ' + esc(x.r.name) + '<br><span class="fd-mute">KB ' + eok(x.r.kb_man) + '</span></td><td class="n"><b>' + Math.round(x.t) + '</b></td>' +
-          c(s.price) + c(s.school) + c(s.transit) + c(s.life) + '</tr>';
-      }).join('') + '</tbody></table></div>';
-
-    // 2. 이렇게 골랐어요
-    h += '<h3>2. 이렇게 골랐어요</h3><p>' + res.pool.length + '개 단지·평형 가운데 KB시세가 예산 안인 ' + res.list.length + '곳을 비교했습니다. ' +
-      '점수 비중은 ' + (pri.length ? pri.join(', ') : '네 항목 같은 비중') + ', 고르지 않은 항목은 각 10%입니다. ' +
-      '학교·육아 점수는 ' + KID_NAME[q.kid] + ' 기준으로 ' +
-      ({ none: '초등학교·중학교·학원을 고르게', pre: '집 가까운 초등학교와 학급 규모를 무겁게', elem: '초등학교 거리와 학원가를 무겁게', teen: '중학교 거리와 학원가를 무겁게' })[q.kid] +
-      ' 봤습니다.</p>';
-
-    // 3. 1위는 왜 1위인가
-    if (top.length > 1) {
-      var a = top[0], b2 = top[1], diffs = [];
-      ITEMS.forEach(function (it) {
-        var k = it[0];
-        if (a.sc[k] != null && b2.sc[k] != null) diffs.push({ k: k, d: a.sc[k] - b2.sc[k], c: w[k] * (a.sc[k] - b2.sc[k]) });
-      });
-      diffs.sort(function (x, y) { return y.c - x.c; });
-      var win = diffs[0], lose = diffs.slice().sort(function (x, y) { return x.d - y.d; })[0];
-      h += '<h3>3. 1위는 왜 1위인가</h3><p><b>' + esc(a.r.name) + '</b>(' + Math.round(a.t) + '점)는 <b>' + esc(b2.r.name) + '</b>(' + Math.round(b2.t) + '점)보다 ' +
-        (win && win.d > 0 ? '<b>' + ITEM_NAME[win.k] + '</b>에서 ' + Math.round(a.sc[win.k]) + '점 대 ' + Math.round(b2.sc[win.k]) + '점으로 앞섰습니다. ' : '여러 항목에서 조금씩 앞섰습니다. ') +
-        (lose && lose.d < 0 ? ITEM_NAME[lose.k] + '은 ' + esc(b2.r.name) + '가 ' + Math.round(b2.sc[lose.k]) + '점으로 더 높지만, 우선순위 비중이 ' + Math.round(w[lose.k] * 100) + '%라 순위를 바꾸지는 못했습니다.' : '') +
-        '</p>';
-    }
-
-    // 4. 단지별 한 줄 평
-    h += '<h3>4. 단지별 강점과 아쉬운 점</h3><ul class="rp-list">' + top.map(function (x, i) {
-      var p = pros(x.r);
-      return '<li><b>' + (i + 1) + '. ' + esc(x.r.name) + '</b> — ' +
-        (p.good.length ? '강점: ' + p.good.map(function (o) { return o.txt; }).join(', ') : '뚜렷하게 앞서는 항목은 없음') +
-        (p.bad.length ? ' / 아쉬운 점: ' + p.bad.map(function (o) { return o.txt; }).join(', ') : ' / 크게 아쉬운 항목 없음') + '</li>';
-    }).join('') + '</ul>';
-
-    // 5. 가격 흐름
-    h += '<h3>5. 가격 흐름 — 주변 비슷한 단지와 비교</h3><div class="rp-tbl"><table class="tbl"><thead><tr><th>단지</th><th class="n">1년</th><th class="n">주변 1년</th>' +
-      '<th class="n">고점 대비</th><th class="n">회전율</th></tr></thead><tbody>' +
-      top.map(function (x) {
-        var r = x.r;
-        return '<tr><td>' + esc(r.name) + (r.price_flag ? ' <span class="fd-flag">' + esc(r.price_flag) + '</span>' : '') + '</td>' +
-          '<td class="n">' + pct(r.yoy_pct, true) + '</td><td class="n">' + pct(r.yoy_pct_peer_avg, true) + '</td>' +
-          '<td class="n">' + (r.recovery_pct != null ? r.recovery_pct.toFixed(0) + '%' : '—') + '</td>' +
-          '<td class="n">' + (r.turnover_6m_pct != null ? r.turnover_6m_pct.toFixed(1) + '%' : '—') + '</td></tr>';
-      }).join('') + '</tbody></table></div>' +
-      '<p class="fd-mute">1년은 KB시세 1년 상승률, 고점 대비는 2021~22년 최고 KB시세 대비 지금 시세입니다. 주변은 같은 평형·연식 ±7년·1.2km 안 단지(3곳이 안 되면 같은 구·시) 평균, 회전율은 최근 6개월 거래량 ÷ 세대수입니다.</p>';
-
-    // 6. 예산을 1억 바꾸면
-    var up = rank(q, (q.budget + 1) * 10000).list.slice(0, 5), down = rank(q, Math.max(0, q.budget - 1) * 10000).list.slice(0, 5);
-    var names = top.map(function (x) { return x.r.kb_no + x.r.band; });
-    var newIn = up.filter(function (x) { return names.indexOf(x.r.kb_no + x.r.band) < 0; });
-    var stay = down.filter(function (x) { return names.indexOf(x.r.kb_no + x.r.band) >= 0; });
-    h += '<h3>6. 예산을 1억 바꾸면</h3><ul class="rp-list">' +
-      '<li><b>' + (q.budget + 1) + '억</b>으로 늘리면 ' + (newIn.length ? '새로 들어오는 단지: ' + newIn.map(function (x) { return esc(x.r.name) + '(' + Math.round(x.t) + '점, ' + eok(x.r.kb_man) + ')'; }).join(', ') : '상위 5곳은 그대로입니다.') + '</li>' +
-      '<li><b>' + Math.max(0, q.budget - 1) + '억</b>으로 줄여도 남는 단지: ' + (stay.length ? stay.map(function (x) { return esc(x.r.name); }).join(', ') : '없습니다.') + '</li></ul>';
-
-    // 7. 확인하세요
-    h += '<h3>7. 계약 전에 꼭 확인하세요</h3><ul class="rp-list">' +
-      '<li>거리는 직선거리라 실제 걷는 길은 1.2~1.4배쯤 깁니다. 지도와 로드뷰로 길을 한 번 따라가 보세요.</li>' +
-      '<li>초등학교는 학구도 기준 추정입니다. 실제 배정은 관할 교육지원청에 확인하세요.</li>' +
-      '<li>KB시세는 ' + ym(DATA.kb_ym) + ' 기준 일반거래가입니다. 층·향·동에 따라 실제 가격은 다릅니다.</li>' +
-      '<li>점수는 브동산 기준으로 낸 참고값이며 투자 권유가 아닙니다.</li></ul>';
-    h += '</div><button type="button" class="fd-more" id="fdMore">리포트 전체 보기</button>';
-    return h;
+    CHARTS = [];
+    var pri = q.pri.filter(Boolean).map(function (k, i) { return (i + 1) + '순위 ' + ITEM_SHORT[k]; }).join(' · ');
+    return '<div class="fd-report locked" id="fdReport">' +
+      '<div class="rp-cover"><span class="rp-k">브동산 맞춤 분석 리포트</span><h2>' + q.regions.map(shortRegion).join('·') + ' <span class="nw">전용 ' + q.band + '㎡</span> <span class="nw">' + q.budget + '억 이하</span>, 우리 가족 맞춤 ' + top.length + '곳</h2>' +
+      '<div class="rp-chips"><span>' + KID_NAME[q.kid] + '</span>' + (pri ? '<span>' + pri + '</span>' : '') + (q.age < 99 ? '<span>준공 ' + q.age + '년 이내</span>' : '') +
+      '<span>후보 ' + res.list.length + '곳 비교</span><span>KB시세 ' + ym(DATA.kb_ym) + '</span></div></div>' +
+      secScore(top) + secMap(top) + secPrice(q, res, top) + secPlace(q, top) + secWhy(q, res, top) + secEach(top) + secBudget(q, top) + secCheck() +
+      '</div><button type="button" class="fd-more" id="fdMore">리포트 전체 보기<small>지금은 무료 · 곧 유료로 바뀝니다</small></button>';
   }
+  function mountReport(q, res, top) {
+    var rep = $('fdReport'); if (!rep) return;
+    drawCharts();
+    if (RO) RO.observe(rep);
+    loadSeries(function () { trendCharts(top, q); });
+    var more = $('fdMore');
+    if (more) more.addEventListener('click', function () {
+      rep.classList.remove('locked');
+      more.parentNode.removeChild(more);
+      try { if (window.gtag) gtag('event', 'finder_report_open', { regions: q.regions.length, band: q.band, budget: q.budget }); } catch (e) { /* 없음 */ }
+      drawOverview(top);
+      setTimeout(drawCharts, 50);
+    });
+    if ('IntersectionObserver' in window) {
+      var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { drawOverview(top); io2.disconnect(); } }); });
+      var m = $('fdMapAll'); if (m) io2.observe(m);
+    }
+  }
+
 
   function noPriceBox(q) {
     var list = (DATA.no_kb_price || []).filter(function (g) { return q.regions.indexOf(g.region) >= 0; });

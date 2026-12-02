@@ -29,6 +29,7 @@ import statistics
 from pathlib import Path
 
 PEAK_FROM, PEAK_TO = "202101", "202212"
+SERIES_FROM_WEB = "202001"          # 리포트의 5년 시세 그래프용
 TURN_MONTHS = 6
 NEAR_KM, AGE_BAND, MIN_PEERS = 1.2, 7, 3
 
@@ -162,7 +163,9 @@ def band_row(c: dict, band: str) -> dict | None:
     yoy = (now / prev - 1) * 100 if prev else None
     peak_items = [(ym, p) for ym, p in s.items() if PEAK_FROM <= ym <= PEAK_TO]
     peak_ym, peak = max(peak_items, key=lambda x: x[1]) if peak_items else (None, None)
-    return {"type_excl": t.get("excl"), "type_hh": t.get("hh"), "kb_man": now, "kb_ym": now_ym,
+    sers = sorted((ym, p) for ym, p in s.items() if ym >= SERIES_FROM_WEB)
+    return {"_series": sers,
+            "type_excl": t.get("excl"), "type_hh": t.get("hh"), "kb_man": now, "kb_ym": now_ym,
             "kb_man_1y_ago": prev, "yoy_pct": round(yoy, 1) if yoy is not None else None,
             "peak_ym": peak_ym, "peak_man": peak,
             "recovery_pct": round(now / peak * 100, 1) if peak else None}
@@ -252,6 +255,23 @@ WEB_KEYS = ("region", "kb_no", "name", "addr", "dong", "households", "built_year
             "quadrant", "price_flag", "peer_scope", "peer_n", "features", "sub", "pos")
 
 
+def series_web(res: dict) -> dict:
+    """리포트 시세 그래프용 — {kb_no-평형: [시작 연월, [월별 KB시세(만원) …]]}. 빈 달은 null."""
+    out = {}
+    for r in res["rows"]:
+        ser = r.get("_series") or []
+        if not ser:
+            continue
+        start, end = ser[0][0], ser[-1][0]
+        d = dict(ser)
+        vals, ym = [], start
+        while ym <= end:
+            vals.append(d.get(ym))
+            ym = ym_add(ym, 1)
+        out[f'{r["kb_no"]}-{r["band"]}'] = [start, vals]
+    return out
+
+
 def web(res: dict) -> dict:
     """/finder 페이지가 읽는 작은 파일(브라우저에서 점수만 합친다)."""
     return {"as_of": res["as_of"], "source": res["source"], "turnover_months": res["turnover_months"],
@@ -269,10 +289,13 @@ def main():
     a = ap.parse_args()
     today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
     res = score(Path(a.regions_dir), today)
-    Path(a.out).write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf-8")
     if a.web:
         Path(a.web).parent.mkdir(parents=True, exist_ok=True)
         Path(a.web).write_text(json.dumps(web(res), ensure_ascii=False, separators=(",", ":")), "utf-8")
+        Path(a.web).with_name("series.json").write_text(json.dumps(series_web(res), separators=(",", ":")), "utf-8")
+    for r in res["rows"]:
+        r.pop("_series", None)
+    Path(a.out).write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf-8")
     print(json.dumps(res["counts"], ensure_ascii=False))
 
 
