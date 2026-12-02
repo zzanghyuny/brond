@@ -27,8 +27,9 @@ def mix(c1, c2, k): return tuple(int(lerp(a, b, k)) for a, b in zip(c1, c2))
 
 GAP = dict(adj=2.2, avg=2.8, disc=3.0, price=2.6, prem=2.0)   # 단계 사이 최소 간격(초) — 다 읽고 넘어가도록
 
-def phase_times(spec, t0, length):
-    """length 초 안에 단계를 배분(spec['phase'] 비율로 조정). 단계 사이는 GAP 초 이상 벌린다 — 나레이션보다 화면이 길어질 수 있다."""
+def phase_times(spec, t0, length, gap_scale=1.0, hold=3.2):
+    """length 초 안에 단계를 배분(spec['phase'] 비율로 조정). 단계 사이는 GAP×gap_scale 초 이상 벌린다 — 나레이션보다 화면이 길어질 수 있다.
+    hold = 예상 프리미엄을 보여 주고 머무는 시간. 가격 맞히기 퀴즈는 빠르게(gap_scale 0.6, hold 1.8 — 2026.12.02 Paul '전개가 느려 지루하다')."""
     fr = dict(kb=0.0, adj=0.16, avg=0.40, disc=0.56, price=0.70, prem=0.82)
     if not spec.get('disc'): fr.update(price=0.60, prem=0.75)
     fr.update(spec.get('phase', {}))
@@ -36,10 +37,10 @@ def phase_times(spec, t0, length):
     T = {}; prev = None
     for k in keys:
         v = t0 + fr[k] * length
-        if prev is not None: v = max(v, T[prev] + GAP[k])
+        if prev is not None: v = max(v, T[prev] + GAP[k] * gap_scale)
         T[k] = v; prev = k
     T.setdefault('disc', T['avg'])
-    T['end'] = T['prem'] + 3.2           # 예상 프리미엄을 보여 주고 머무는 시간
+    T['end'] = T['prem'] + hold          # 예상 프리미엄을 보여 주고 머무는 시간
     return T
 
 class Bridge:

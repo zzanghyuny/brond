@@ -5,7 +5,7 @@
 > - 두 편 모두 적정가는 `bridge_anim.py`로 보여 준다: 비교단지 KB 막대(회색) → 평점·연령 보정으로 늘거나 줄며 황동으로 바뀜(KB 위치에 흰 눈금, `보정 ×1.133` 칩) → 두 막대 끝이 한 점으로 모여 평균 → (오피스텔이면 ×0.9 감액) → 브동산 적정가 → 분양가 막대와의 차이를 판정색으로 칠하고 `+1.45억 (저평가)`.
 >   단계 사이 최소 간격 `GAP`(2.0~3.0초)와 마지막 3.2초 머무름을 지키도록 장면 길이가 자동으로 늘어난다.
 > - `make_gen.py`: CFG에 `slow=True`와 `bridge=dict(...)`를 넣고 장면 목록에서 `comps`·`gap` 대신 `('bridge', 15.0)`. slow에서는 애니메이션을 늘리지 않고 원래 속도로 그린 뒤 남는 시간은 머문다(사진 줌만 장면 전체에 걸쳐 천천히). 장면 길이 기준: title 3.4 · aerial 5.2 · price 4.8 · bridge 15+ · 사진 4.8 · info 5.6 · end 4.2 (약 50초).
-> - `make_quiz.py`: JSON에 `bridge`를 넣으면 s6·s7 대신 `bridge` 장면 하나가 들어가고 `slow`(장면 뒤 머무름 TAIL)가 자동으로 켜진다(약 60초).
+> - `make_quiz.py`: JSON에 `bridge`를 넣으면 s6·s7 대신 `bridge` 장면 하나가 들어간다. **2026.12.02 Paul('전개가 너무 느려 지루하다')부터 기본은 빠른 전개**(장면 뒤 머무름 짧게, 브릿지 단계 간격 0.6배·최소 6초·여운 1.8초, 약 45초). 예전처럼 느리게 하려면 JSON에 `"slow": true`.
 > - bridge 스펙(두 파일 공통): `title, sub, vmax, comps=[{name, meta, kb, mult, adj}], avg, avg_label, disc={label, mult}(오피스텔만), fair, fair_label, price, price_label, prem, judge, kind('plus'|'minus'), phase(선택)`. 숫자는 포스팅의 평점표·보정값을 그대로 옮기고 새로 계산하지 않는다. 기준 예: `make_gen.py`의 `firstworld`, `quiz/firstworld.json`.
 
 단지 하나당 9:16(1080×1920) 30~33초 시네마틱 영상을 코드로 렌더링한다. 외부 AI 서비스 없음.
@@ -32,7 +32,7 @@ SHORTS_OUT=/tmp/shorts-out/ python3 scripts/shorts/make_gen.py <키> 4.5 17  # �
 - `make_quiz.py` — 렌더러. **단지마다 `quiz/<단지>.json` 하나만 쓰면 된다**(예: `quiz/sangok.json`). 장면 s1~s8:
   s1 훅(조감도 + 질문 2줄 + **단지명·지역**) → s2 **입지 개략도**(`chart-map-naver.png`를 어두운 테마로 바꿔 SITE에 황동 고리, 아래 힌트 3줄) → s3 A·B·C + 3초 카운트다운 → s4 정답 → s5 첫 반전(막대) → s6 비교단지 시세 → 적정가 → s7 판정 배지(plus·minus·even) → s8 조건·일정 → 첫 화면으로 루프.
   장면 길이는 나레이션 길이로 자동 결정. 나눔고딕, dark 테마, 음악 `audio_orig.py` + 효과음 `sfx.py` + 나레이션 덕킹.
-- 채널 보이스 `ko-KR-InJoonNeural`, 속도 `+16%`, 피치 `-3Hz`(edge-tts). `tts` 명령이 JSON의 `narration`으로 s1~s8.wav를 만든다.
+- 채널 보이스 `ko-KR-InJoonNeural`, 속도 `+39%`(2026.12.02 Paul: 이전 `+16%`의 1.2배), 피치 `-3Hz`(edge-tts). `tts` 명령이 JSON의 `narration`으로 s1~s8.wav를 만든다.
 - `quiz/bucheon-daejang.txt` — 첫 편(2026.11.21, 개정 전 구성) 원고 기록.
 
 ```
