@@ -68,9 +68,12 @@ jobs:
               git reset -q -- latest.json score.json 2>/dev/null || true
               git checkout -q -- latest.json score.json 2>/dev/null || true
               if ! git diff --cached --quiet; then
-                git commit -q -m "finder: $(date -u +%Y-%m-%dT%H:%MZ) 수집 $1"
-                for k in 1 2 3 4; do git pull -q --rebase origin finder-data && git push -q origin finder-data && break; sleep 4; done
-              fi )
+                git commit -q -m "finder: $(date -u +%Y-%m-%dT%H:%MZ) 수집 $1" || echo "::warning::commit 실패"
+                for k in 1 2 3 4 5; do
+                  git push origin HEAD:finder-data && break
+                  echo "push 재시도 $k"; git fetch origin finder-data && git rebase origin/finder-data || git rebase --abort; sleep 5
+                done
+              fi ) || echo "::warning::save 실패"
           }
           if [ "$IN_PROBE" = "true" ]; then
             python3 scripts/finder/collect.py --out ../fdata --probe
