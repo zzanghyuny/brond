@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-03",
+ "as_of": "2026-12-02",
  "source": "KB부동산 KB시세(월별)",
  "turnover_months": [
   "202606",
@@ -16,6 +16,32 @@
    "band": "84",
    "deals_6m": 63,
    "turnover_6m_pct": 3.77,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "거여",
+     "line": "서울-5호선",
+     "m": 2176
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "위례초등학교",
+     "m": 356,
+     "by_zone": true,
+     "class_size": 26.0,
+     "students": 1590.0
+    },
+    "mid": {
+     "name": "위례중학교",
+     "m": 436,
+     "class_size": 30.0
+    },
+    "academies_1km": 132,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 6146
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 699.0,
    "kb_man": 170000,
@@ -47,6 +73,34 @@
    "band": "59",
    "deals_6m": 17,
    "turnover_6m_pct": 2.89,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 907
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "감일초등학교",
+     "m": 162,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 924.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 305,
+     "class_size": 28.0
+    },
+    "academies_1km": 19,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 3758
+    }
+   },
    "type_excl": 59.92,
    "type_hh": 135.0,
    "kb_man": 114500,
@@ -78,6 +132,34 @@
    "band": "84",
    "deals_6m": 17,
    "turnover_6m_pct": 2.89,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 907
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "감일초등학교",
+     "m": 162,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 924.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 305,
+     "class_size": 28.0
+    },
+    "academies_1km": 19,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 3758
+    }
+   },
    "type_excl": 84.75,
    "type_hh": 156.0,
    "kb_man": 130500,
@@ -109,6 +191,32 @@
    "band": "84",
    "deals_6m": 10,
    "turnover_6m_pct": 1.73,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 1713
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "신우초등학교",
+     "m": 264,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1484.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 1011,
+     "class_size": 28.0
+    },
+    "academies_1km": 13,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 2477
+    }
+   },
    "type_excl": 84.88,
    "type_hh": 187.0,
    "kb_man": 150000,
@@ -140,6 +248,32 @@
    "band": "84",
    "deals_6m": 6,
    "turnover_6m_pct": 1.01,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 1473
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "단샘초등학교",
+     "m": 156,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1276.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 874,
+     "class_size": 28.0
+    },
+    "academies_1km": 13,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 2635
+    }
+   },
    "type_excl": 84.88,
    "type_hh": 254.0,
    "kb_man": 150000,
@@ -171,6 +305,32 @@
    "band": "84",
    "deals_6m": 7,
    "turnover_6m_pct": 0.81,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 1060
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "단샘초등학교",
+     "m": 591,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1276.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 925,
+     "class_size": 28.0
+    },
+    "academies_1km": 23,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 2901
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 531.0,
    "kb_man": 150000,
@@ -202,6 +362,32 @@
    "band": "84",
    "deals_6m": 21,
    "turnover_6m_pct": 2.25,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 1158
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "감일초등학교",
+     "m": 281,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 924.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 146,
+     "class_size": 28.0
+    },
+    "academies_1km": 21,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 3341
+    }
+   },
    "type_excl": 84.87,
    "type_hh": 592.0,
    "kb_man": 145000,
@@ -233,6 +419,32 @@
    "band": "84",
    "deals_6m": 8,
    "turnover_6m_pct": 0.86,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 1456
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "단샘초등학교",
+     "m": 193,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1276.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 609,
+     "class_size": 28.0
+    },
+    "academies_1km": 13,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 2884
+    }
+   },
    "type_excl": 84.42,
    "type_hh": 462.0,
    "kb_man": 160000,
@@ -264,6 +476,32 @@
    "band": "84",
    "deals_6m": 10,
    "turnover_6m_pct": 1.95,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 1724
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "신우초등학교",
+     "m": 384,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1484.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 1116,
+     "class_size": 28.0
+    },
+    "academies_1km": 13,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 2377
+    }
+   },
    "type_excl": 84.64,
    "type_hh": 512.0,
    "kb_man": 155000,
@@ -295,6 +533,32 @@
    "band": "84",
    "deals_6m": 6,
    "turnover_6m_pct": 1.21,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 1717
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "신우초등학교",
+     "m": 531,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1484.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 1207,
+     "class_size": 28.0
+    },
+    "academies_1km": 13,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 2313
+    }
+   },
    "type_excl": 84.89,
    "type_hh": 203.0,
    "kb_man": 143000,
@@ -326,6 +590,32 @@
    "band": "84",
    "deals_6m": 3,
    "turnover_6m_pct": 0.44,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 1977
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "신우초등학교",
+     "m": 325,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1484.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 1304,
+     "class_size": 28.0
+    },
+    "academies_1km": 12,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 2187
+    }
+   },
    "type_excl": 84.91,
    "type_hh": 136.0,
    "kb_man": 131000,
@@ -357,6 +647,32 @@
    "band": "59",
    "deals_6m": 10,
    "turnover_6m_pct": 1.71,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 1161
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "동부초등학교",
+     "m": 530,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 495.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 1309,
+     "class_size": 26.0
+    },
+    "academies_1km": 25,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4319
+    }
+   },
    "type_excl": 59.8,
    "type_hh": 168.0,
    "kb_man": 58000,
@@ -388,6 +704,32 @@
    "band": "84",
    "deals_6m": 10,
    "turnover_6m_pct": 1.71,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 1161
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "동부초등학교",
+     "m": 530,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 495.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 1309,
+     "class_size": 26.0
+    },
+    "academies_1km": 25,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4319
+    }
+   },
    "type_excl": 84.97,
    "type_hh": 207.0,
    "kb_man": 67500,
@@ -419,6 +761,32 @@
    "band": "84",
    "deals_6m": 23,
    "turnover_6m_pct": 3.08,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 1269
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "동부초등학교",
+     "m": 647,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 495.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 1412,
+     "class_size": 26.0
+    },
+    "academies_1km": 22,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4054
+    }
+   },
    "type_excl": 84.8,
    "type_hh": 747.0,
    "kb_man": 69500,
@@ -450,6 +818,32 @@
    "band": "59",
    "deals_6m": 7,
    "turnover_6m_pct": 2.47,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 1100
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "동부초등학교",
+     "m": 550,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 495.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 1231,
+     "class_size": 26.0
+    },
+    "academies_1km": 28,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3873
+    }
+   },
    "type_excl": 59.99,
    "type_hh": 20.0,
    "kb_man": 58500,
@@ -481,6 +875,32 @@
    "band": "84",
    "deals_6m": 7,
    "turnover_6m_pct": 2.47,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 1100
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "동부초등학교",
+     "m": 550,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 495.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 1231,
+     "class_size": 26.0
+    },
+    "academies_1km": 28,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3873
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 236.0,
    "kb_man": 71000,
@@ -512,6 +932,32 @@
    "band": "59",
    "deals_6m": 3,
    "turnover_6m_pct": 1.12,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 1166
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "동부초등학교",
+     "m": 536,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 495.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 1311,
+     "class_size": 26.0
+    },
+    "academies_1km": 24,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4149
+    }
+   },
    "type_excl": 59.99,
    "type_hh": 40.0,
    "kb_man": 61000,
@@ -543,6 +989,32 @@
    "band": "84",
    "deals_6m": 3,
    "turnover_6m_pct": 1.12,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 1166
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "동부초등학교",
+     "m": 536,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 495.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 1311,
+     "class_size": 26.0
+    },
+    "academies_1km": 24,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4149
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 210.0,
    "kb_man": 72000,
@@ -574,6 +1046,34 @@
    "band": "59",
    "deals_6m": 9,
    "turnover_6m_pct": 2.35,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 848
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "덕풍초등학교",
+     "m": 245,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 486.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 967,
+     "class_size": 26.0
+    },
+    "academies_1km": 38,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3875
+    }
+   },
    "type_excl": 59.96,
    "type_hh": 344.0,
    "kb_man": 70000,
@@ -605,6 +1105,32 @@
    "band": "59",
    "deals_6m": 8,
    "turnover_6m_pct": 1.44,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 1075
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "동부초등학교",
+     "m": 469,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 495.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 1223,
+     "class_size": 26.0
+    },
+    "academies_1km": 27,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4453
+    }
+   },
    "type_excl": 59.91,
    "type_hh": 202.0,
    "kb_man": 58500,
@@ -636,6 +1162,32 @@
    "band": "84",
    "deals_6m": 8,
    "turnover_6m_pct": 1.44,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 1075
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "동부초등학교",
+     "m": 469,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 495.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 1223,
+     "class_size": 26.0
+    },
+    "academies_1km": 27,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4453
+    }
+   },
    "type_excl": 84.81,
    "type_hh": 353.0,
    "kb_man": 63000,
@@ -667,6 +1219,34 @@
    "band": "59",
    "deals_6m": 6,
    "turnover_6m_pct": 2.56,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 464
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "신장초등학교",
+     "m": 531,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 938.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 599,
+     "class_size": 26.0
+    },
+    "academies_1km": 67,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4652
+    }
+   },
    "type_excl": 59.28,
    "type_hh": 43.0,
    "kb_man": 37000,
@@ -698,6 +1278,34 @@
    "band": "59",
    "deals_6m": 15,
    "turnover_6m_pct": 2.16,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 590
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "동부초등학교",
+     "m": 243,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 495.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 735,
+     "class_size": 26.0
+    },
+    "academies_1km": 66,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4557
+    }
+   },
    "type_excl": 59.91,
    "type_hh": 232.0,
    "kb_man": 83000,
@@ -729,6 +1337,34 @@
    "band": "84",
    "deals_6m": 15,
    "turnover_6m_pct": 2.16,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 590
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "동부초등학교",
+     "m": 243,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 495.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 735,
+     "class_size": 26.0
+    },
+    "academies_1km": 66,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4557
+    }
+   },
    "type_excl": 84.96,
    "type_hh": 464.0,
    "kb_man": 88500,
@@ -760,6 +1396,34 @@
    "band": "84",
    "deals_6m": 27,
    "turnover_6m_pct": 1.58,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남검단산",
+     "line": "서울-5호선",
+     "m": 404
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "하남초등학교",
+     "m": 287,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 394.0
+    },
+    "mid": {
+     "name": "하남중학교",
+     "m": 224,
+     "class_size": 27.0
+    },
+    "academies_1km": 31,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 6271
+    }
+   },
    "type_excl": 84.96,
    "type_hh": 1206.0,
    "kb_man": 90000,
@@ -791,6 +1455,34 @@
    "band": "59",
    "deals_6m": 7,
    "turnover_6m_pct": 1.99,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 675
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "덕풍초등학교",
+     "m": 435,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 486.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 690,
+     "class_size": 26.0
+    },
+    "academies_1km": 44,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3839
+    }
+   },
    "type_excl": 59.4,
    "type_hh": 176.0,
    "kb_man": 57000,
@@ -822,6 +1514,34 @@
    "band": "84",
    "deals_6m": 7,
    "turnover_6m_pct": 1.99,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 675
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "덕풍초등학교",
+     "m": 435,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 486.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 690,
+     "class_size": 26.0
+    },
+    "academies_1km": 44,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3839
+    }
+   },
    "type_excl": 84.69,
    "type_hh": 176.0,
    "kb_man": 68500,
@@ -853,6 +1573,34 @@
    "band": "59",
    "deals_6m": 8,
    "turnover_6m_pct": 1.89,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 819
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "덕풍초등학교",
+     "m": 218,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 486.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 877,
+     "class_size": 26.0
+    },
+    "academies_1km": 34,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3686
+    }
+   },
    "type_excl": 59.04,
    "type_hh": 213.0,
    "kb_man": 51500,
@@ -884,6 +1632,34 @@
    "band": "84",
    "deals_6m": 8,
    "turnover_6m_pct": 1.89,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 819
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "덕풍초등학교",
+     "m": 218,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 486.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 877,
+     "class_size": 26.0
+    },
+    "academies_1km": 34,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3686
+    }
+   },
    "type_excl": 84.93,
    "type_hh": 174.0,
    "kb_man": 63000,
@@ -915,6 +1691,34 @@
    "band": "59",
    "deals_6m": 20,
    "turnover_6m_pct": 2.29,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 886
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "덕풍초등학교",
+     "m": 142,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 486.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 987,
+     "class_size": 26.0
+    },
+    "academies_1km": 33,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3742
+    }
+   },
    "type_excl": 59.99,
    "type_hh": 104.0,
    "kb_man": 63000,
@@ -946,6 +1750,34 @@
    "band": "84",
    "deals_6m": 20,
    "turnover_6m_pct": 2.29,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 886
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "덕풍초등학교",
+     "m": 142,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 486.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 987,
+     "class_size": 26.0
+    },
+    "academies_1km": 33,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3742
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 593.0,
    "kb_man": 78000,
@@ -977,6 +1809,34 @@
    "band": "84",
    "deals_6m": 18,
    "turnover_6m_pct": 7.38,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 817
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "덕풍초등학교",
+     "m": 127,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 486.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 890,
+     "class_size": 26.0
+    },
+    "academies_1km": 35,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3709
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 213.0,
    "kb_man": 69500,
@@ -1008,6 +1868,32 @@
    "band": "59",
    "deals_6m": 14,
    "turnover_6m_pct": 3.07,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 1036
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "덕풍초등학교",
+     "m": 377,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 486.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 1087,
+     "class_size": 26.0
+    },
+    "academies_1km": 16,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3466
+    }
+   },
    "type_excl": 59.71,
    "type_hh": 133.0,
    "kb_man": 85000,
@@ -1039,6 +1925,32 @@
    "band": "84",
    "deals_6m": 14,
    "turnover_6m_pct": 3.07,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 1036
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "덕풍초등학교",
+     "m": 377,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 486.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 1087,
+     "class_size": 26.0
+    },
+    "academies_1km": 16,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3466
+    }
+   },
    "type_excl": 84.82,
    "type_hh": 215.0,
    "kb_man": 101500,
@@ -1070,6 +1982,32 @@
    "band": "59",
    "deals_6m": 18,
    "turnover_6m_pct": 4.46,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 1207
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "덕풍초등학교",
+     "m": 510,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 486.0
+    },
+    "mid": {
+     "name": "한홀중학교",
+     "m": 1208,
+     "class_size": null
+    },
+    "academies_1km": 10,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3300
+    }
+   },
    "type_excl": 59.84,
    "type_hh": 183.0,
    "kb_man": 84500,
@@ -1101,6 +2039,34 @@
    "band": "59",
    "deals_6m": 6,
    "turnover_6m_pct": 1.55,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 69
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "신장초등학교",
+     "m": 205,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 938.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 215,
+     "class_size": 26.0
+    },
+    "academies_1km": 68,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4462
+    }
+   },
    "type_excl": 59.8,
    "type_hh": 21.0,
    "kb_man": 74000,
@@ -1132,6 +2098,34 @@
    "band": "84",
    "deals_6m": 6,
    "turnover_6m_pct": 1.55,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 69
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "신장초등학교",
+     "m": 205,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 938.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 215,
+     "class_size": 26.0
+    },
+    "academies_1km": 68,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4462
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 308.0,
    "kb_man": 80000,
@@ -1163,6 +2157,34 @@
    "band": "59",
    "deals_6m": 14,
    "turnover_6m_pct": 2.67,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 327
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "신평초등학교",
+     "m": 589,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 779.0
+    },
+    "mid": {
+     "name": "남한중학교",
+     "m": 222,
+     "class_size": 28.0
+    },
+    "academies_1km": 77,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4823
+    }
+   },
    "type_excl": 57.41,
    "type_hh": 397.0,
    "kb_man": 91000,
@@ -1194,6 +2216,34 @@
    "band": "84",
    "deals_6m": 9,
    "turnover_6m_pct": 1.46,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 478
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "신장초등학교",
+     "m": 589,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 938.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 520,
+     "class_size": 26.0
+    },
+    "academies_1km": 67,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4020
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 597.0,
    "kb_man": 92500,
@@ -1225,6 +2275,34 @@
    "band": "84",
    "deals_6m": 17,
    "turnover_6m_pct": 2.48,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 513
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "나룰초등학교",
+     "m": 261,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 464.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 366,
+     "class_size": 26.0
+    },
+    "academies_1km": 63,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4574
+    }
+   },
    "type_excl": 84.96,
    "type_hh": 180.0,
    "kb_man": 107500,
@@ -1256,6 +2334,34 @@
    "band": "84",
    "deals_6m": 14,
    "turnover_6m_pct": 2.08,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 411
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "신장초등학교",
+     "m": 464,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 938.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 370,
+     "class_size": 26.0
+    },
+    "academies_1km": 75,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4180
+    }
+   },
    "type_excl": 84.94,
    "type_hh": 415.0,
    "kb_man": 116000,
@@ -1287,6 +2393,34 @@
    "band": "59",
    "deals_6m": 18,
    "turnover_6m_pct": 1.84,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 233
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "신장초등학교",
+     "m": 251,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 938.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 154,
+     "class_size": 26.0
+    },
+    "academies_1km": 78,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4389
+    }
+   },
    "type_excl": 59.98,
    "type_hh": 408.0,
    "kb_man": 126000,
@@ -1318,6 +2452,34 @@
    "band": "84",
    "deals_6m": 18,
    "turnover_6m_pct": 1.84,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 233
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "신장초등학교",
+     "m": 251,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 938.0
+    },
+    "mid": {
+     "name": "동부중학교",
+     "m": 154,
+     "class_size": 26.0
+    },
+    "academies_1km": 78,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4389
+    }
+   },
    "type_excl": 84.87,
    "type_hh": 241.0,
    "kb_man": 150000,
@@ -1349,6 +2511,34 @@
    "band": "59",
    "deals_6m": 12,
    "turnover_6m_pct": 2.74,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남검단산",
+     "line": "서울-5호선",
+     "m": 342
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "창우초등학교",
+     "m": 351,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 406.0
+    },
+    "mid": {
+     "name": "신장중학교",
+     "m": 217,
+     "class_size": 25.0
+    },
+    "academies_1km": 61,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 5649
+    }
+   },
    "type_excl": 60.0,
    "type_hh": 80.0,
    "kb_man": 74500,
@@ -1380,6 +2570,34 @@
    "band": "84",
    "deals_6m": 12,
    "turnover_6m_pct": 2.74,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남검단산",
+     "line": "서울-5호선",
+     "m": 342
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "창우초등학교",
+     "m": 351,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 406.0
+    },
+    "mid": {
+     "name": "신장중학교",
+     "m": 217,
+     "class_size": 25.0
+    },
+    "academies_1km": 61,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 5649
+    }
+   },
    "type_excl": 84.87,
    "type_hh": 147.0,
    "kb_man": 84000,
@@ -1411,6 +2629,34 @@
    "band": "59",
    "deals_6m": 21,
    "turnover_6m_pct": 2.48,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남검단산",
+     "line": "서울-5호선",
+     "m": 563
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "신평초등학교",
+     "m": 285,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 779.0
+    },
+    "mid": {
+     "name": "신장중학교",
+     "m": 136,
+     "class_size": 25.0
+    },
+    "academies_1km": 74,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 5436
+    }
+   },
    "type_excl": 59.91,
    "type_hh": 720.0,
    "kb_man": 76000,
@@ -1442,6 +2688,34 @@
    "band": "84",
    "deals_6m": 7,
    "turnover_6m_pct": 1.43,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 400
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "신평초등학교",
+     "m": 419,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 779.0
+    },
+    "mid": {
+     "name": "남한중학교",
+     "m": 146,
+     "class_size": 28.0
+    },
+    "academies_1km": 79,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4850
+    }
+   },
    "type_excl": 83.67,
    "type_hh": 360.0,
    "kb_man": 98500,
@@ -1473,6 +2747,34 @@
    "band": "84",
    "deals_6m": 26,
    "turnover_6m_pct": 3.45,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남검단산",
+     "line": "서울-5호선",
+     "m": 659
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "신평초등학교",
+     "m": 314,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 779.0
+    },
+    "mid": {
+     "name": "신장중학교",
+     "m": 154,
+     "class_size": 25.0
+    },
+    "academies_1km": 65,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 5482
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 189.0,
    "kb_man": 116000,
@@ -1504,6 +2806,34 @@
    "band": "59",
    "deals_6m": 22,
    "turnover_6m_pct": 2.2,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남시청",
+     "line": "서울-5호선",
+     "m": 586
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "나룰초등학교",
+     "m": 365,
+     "by_zone": false,
+     "class_size": 23.0,
+     "students": 464.0
+    },
+    "mid": {
+     "name": "신평중학교",
+     "m": 295,
+     "class_size": 29.0
+    },
+    "academies_1km": 75,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4803
+    }
+   },
    "type_excl": 59.85,
    "type_hh": 335.0,
    "kb_man": 110000,
@@ -1535,6 +2865,34 @@
    "band": "59",
    "deals_6m": 57,
    "turnover_6m_pct": 2.77,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남검단산",
+     "line": "서울-5호선",
+     "m": 244
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "창우초등학교",
+     "m": 164,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 406.0
+    },
+    "mid": {
+     "name": "하남중학교",
+     "m": 543,
+     "class_size": 27.0
+    },
+    "academies_1km": 31,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 6132
+    }
+   },
    "type_excl": 59.97,
    "type_hh": 915.0,
    "kb_man": 84000,
@@ -1566,6 +2924,34 @@
    "band": "84",
    "deals_6m": 23,
    "turnover_6m_pct": 1.68,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남검단산",
+     "line": "서울-5호선",
+     "m": 252
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "창우초등학교",
+     "m": 218,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 406.0
+    },
+    "mid": {
+     "name": "신장중학교",
+     "m": 305,
+     "class_size": 25.0
+    },
+    "academies_1km": 47,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 5806
+    }
+   },
    "type_excl": 84.83,
    "type_hh": 1227.0,
    "kb_man": 98000,
@@ -1597,6 +2983,34 @@
    "band": "84",
    "deals_6m": 29,
    "turnover_6m_pct": 3.59,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 704
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "한홀초등학교",
+     "m": 288,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1228.0
+    },
+    "mid": {
+     "name": "강명중학교",
+     "m": 708,
+     "class_size": 26.0
+    },
+    "academies_1km": 82,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2218
+    }
+   },
    "type_excl": 84.38,
    "type_hh": 599.0,
    "kb_man": 124000,
@@ -1628,6 +3042,34 @@
    "band": "84",
    "deals_6m": 13,
    "turnover_6m_pct": 2.67,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 857
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "한홀초등학교",
+     "m": 132,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1228.0
+    },
+    "mid": {
+     "name": "한홀중학교",
+     "m": 566,
+     "class_size": null
+    },
+    "academies_1km": 86,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2417
+    }
+   },
    "type_excl": 84.03,
    "type_hh": 128.0,
    "kb_man": 130500,
@@ -1659,6 +3101,34 @@
    "band": "59",
    "deals_6m": 37,
    "turnover_6m_pct": 5.65,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 628
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "한홀초등학교",
+     "m": 283,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1228.0
+    },
+    "mid": {
+     "name": "윤슬중학교",
+     "m": 601,
+     "class_size": 32.0
+    },
+    "academies_1km": 96,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2270
+    }
+   },
    "type_excl": 59.93,
    "type_hh": 260.0,
    "kb_man": 113000,
@@ -1690,6 +3160,34 @@
    "band": "84",
    "deals_6m": 37,
    "turnover_6m_pct": 5.65,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 628
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "한홀초등학교",
+     "m": 283,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1228.0
+    },
+    "mid": {
+     "name": "윤슬중학교",
+     "m": 601,
+     "class_size": 32.0
+    },
+    "academies_1km": 96,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2270
+    }
+   },
    "type_excl": 84.96,
    "type_hh": 176.0,
    "kb_man": 122750,
@@ -1721,6 +3219,34 @@
    "band": "84",
    "deals_6m": 11,
    "turnover_6m_pct": 1.52,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 657
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "한홀초등학교",
+     "m": 181,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1228.0
+    },
+    "mid": {
+     "name": "강명중학교",
+     "m": 737,
+     "class_size": 26.0
+    },
+    "academies_1km": 89,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2272
+    }
+   },
    "type_excl": 84.94,
    "type_hh": 388.0,
    "kb_man": 141000,
@@ -1752,6 +3278,34 @@
    "band": "84",
    "deals_6m": 16,
    "turnover_6m_pct": 2.45,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 897
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "청아초등학교",
+     "m": 432,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1463.0
+    },
+    "mid": {
+     "name": "한홀중학교",
+     "m": 234,
+     "class_size": null
+    },
+    "academies_1km": 106,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3204
+    }
+   },
    "type_excl": 84.94,
    "type_hh": 507.0,
    "kb_man": 123500,
@@ -1783,6 +3337,34 @@
    "band": "84",
    "deals_6m": 20,
    "turnover_6m_pct": 2.72,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 766
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "청아초등학교",
+     "m": 298,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1463.0
+    },
+    "mid": {
+     "name": "덕풍중학교",
+     "m": 442,
+     "class_size": 28.0
+    },
+    "academies_1km": 108,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3380
+    }
+   },
    "type_excl": 84.32,
    "type_hh": 390.0,
    "kb_man": 132500,
@@ -1814,6 +3396,34 @@
    "band": "59",
    "deals_6m": 30,
    "turnover_6m_pct": 2.72,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 768
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "미사중앙초등학교",
+     "m": 198,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1420.0
+    },
+    "mid": {
+     "name": "덕풍중학교",
+     "m": 447,
+     "class_size": 28.0
+    },
+    "academies_1km": 96,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3582
+    }
+   },
    "type_excl": 60.89,
    "type_hh": 196.0,
    "kb_man": 111500,
@@ -1845,6 +3455,34 @@
    "band": "84",
    "deals_6m": 30,
    "turnover_6m_pct": 2.72,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 768
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "미사중앙초등학교",
+     "m": 198,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1420.0
+    },
+    "mid": {
+     "name": "덕풍중학교",
+     "m": 447,
+     "class_size": 28.0
+    },
+    "academies_1km": 96,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3582
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 452.0,
    "kb_man": 123500,
@@ -1876,6 +3514,34 @@
    "band": "84",
    "deals_6m": 9,
    "turnover_6m_pct": 2.47,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남풍산",
+     "line": "서울-5호선",
+     "m": 118
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "하남풍산초등학교",
+     "m": 201,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 460.0
+    },
+    "mid": {
+     "name": "덕풍중학교",
+     "m": 359,
+     "class_size": 28.0
+    },
+    "academies_1km": 27,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4017
+    }
+   },
    "type_excl": 84.96,
    "type_hh": 131.0,
    "kb_man": 112000,
@@ -1907,6 +3573,34 @@
    "band": "84",
    "deals_6m": 8,
    "turnover_6m_pct": 3.69,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "하남풍산",
+     "line": "서울-5호선",
+     "m": 635
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "나룰초등학교",
+     "m": 257,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 464.0
+    },
+    "mid": {
+     "name": "신평중학교",
+     "m": 732,
+     "class_size": 29.0
+    },
+    "academies_1km": 29,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 4709
+    }
+   },
    "type_excl": 84.96,
    "type_hh": 217.0,
    "kb_man": 94000,
@@ -1938,6 +3632,32 @@
    "band": "59",
    "deals_6m": 52,
    "turnover_6m_pct": 4.47,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 1184
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "망월초등학교",
+     "m": 297,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1401.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 309,
+     "class_size": 26.0
+    },
+    "academies_1km": 110,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2606
+    }
+   },
    "type_excl": 59.88,
    "type_hh": 261.0,
    "kb_man": 114000,
@@ -1969,6 +3689,32 @@
    "band": "84",
    "deals_6m": 52,
    "turnover_6m_pct": 4.47,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 1184
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "망월초등학교",
+     "m": 297,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1401.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 309,
+     "class_size": 26.0
+    },
+    "academies_1km": 110,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2606
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 331.0,
    "kb_man": 130000,
@@ -2000,6 +3746,34 @@
    "band": "84",
    "deals_6m": 55,
    "turnover_6m_pct": 3.78,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 770
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "윤슬초등학교",
+     "m": 245,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1210.0
+    },
+    "mid": {
+     "name": "윤슬중학교",
+     "m": 215,
+     "class_size": 32.0
+    },
+    "academies_1km": 186,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2373
+    }
+   },
    "type_excl": 84.67,
    "type_hh": 502.0,
    "kb_man": 127000,
@@ -2031,6 +3805,34 @@
    "band": "84",
    "deals_6m": 29,
    "turnover_6m_pct": 3.53,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 664
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "윤슬초등학교",
+     "m": 298,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1210.0
+    },
+    "mid": {
+     "name": "윤슬중학교",
+     "m": 343,
+     "class_size": 32.0
+    },
+    "academies_1km": 175,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2599
+    }
+   },
    "type_excl": 84.96,
    "type_hh": 198.0,
    "kb_man": 126500,
@@ -2062,6 +3864,34 @@
    "band": "84",
    "deals_6m": 20,
    "turnover_6m_pct": 1.68,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 783
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "윤슬초등학교",
+     "m": 211,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1210.0
+    },
+    "mid": {
+     "name": "윤슬중학교",
+     "m": 306,
+     "class_size": 32.0
+    },
+    "academies_1km": 149,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2675
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 592.0,
    "kb_man": 147000,
@@ -2093,6 +3923,34 @@
    "band": "59",
    "deals_6m": 21,
    "turnover_6m_pct": 2.15,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 666
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "미사초등학교",
+     "m": 290,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 830.0
+    },
+    "mid": {
+     "name": "윤슬중학교",
+     "m": 1084,
+     "class_size": 32.0
+    },
+    "academies_1km": 96,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3457
+    }
+   },
    "type_excl": 59.91,
    "type_hh": 150.0,
    "kb_man": 110000,
@@ -2124,6 +3982,34 @@
    "band": "84",
    "deals_6m": 21,
    "turnover_6m_pct": 2.15,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 666
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "미사초등학교",
+     "m": 290,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 830.0
+    },
+    "mid": {
+     "name": "윤슬중학교",
+     "m": 1084,
+     "class_size": 32.0
+    },
+    "academies_1km": 96,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3457
+    }
+   },
    "type_excl": 84.95,
    "type_hh": 208.0,
    "kb_man": 130000,
@@ -2155,6 +4041,34 @@
    "band": "59",
    "deals_6m": 42,
    "turnover_6m_pct": 2.73,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 386
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "미사중앙초등학교",
+     "m": 311,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1420.0
+    },
+    "mid": {
+     "name": "한홀중학교",
+     "m": 816,
+     "class_size": null
+    },
+    "academies_1km": 105,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3478
+    }
+   },
    "type_excl": 59.96,
    "type_hh": 438.0,
    "kb_man": 120000,
@@ -2186,6 +4100,34 @@
    "band": "84",
    "deals_6m": 42,
    "turnover_6m_pct": 2.73,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 386
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "미사중앙초등학교",
+     "m": 311,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1420.0
+    },
+    "mid": {
+     "name": "한홀중학교",
+     "m": 816,
+     "class_size": null
+    },
+    "academies_1km": 105,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3478
+    }
+   },
    "type_excl": 84.62,
    "type_hh": 149.0,
    "kb_man": 137500,
@@ -2217,6 +4159,32 @@
    "band": "84",
    "deals_6m": 12,
    "turnover_6m_pct": 1.95,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 1618
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "망월초등학교",
+     "m": 262,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1401.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 329,
+     "class_size": 26.0
+    },
+    "academies_1km": 107,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2809
+    }
+   },
    "type_excl": 84.86,
    "type_hh": 366.0,
    "kb_man": 118000,
@@ -2248,6 +4216,32 @@
    "band": "84",
    "deals_6m": 25,
    "turnover_6m_pct": 3.51,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 1558
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "미사강변초등학교",
+     "m": 135,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1212.0
+    },
+    "mid": {
+     "name": "미사강변중학교",
+     "m": 227,
+     "class_size": 32.0
+    },
+    "academies_1km": 76,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3647
+    }
+   },
    "type_excl": 84.97,
    "type_hh": 238.0,
    "kb_man": 125000,
@@ -2279,6 +4273,32 @@
    "band": "59",
    "deals_6m": 15,
    "turnover_6m_pct": 1.31,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 1429
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "미사강변초등학교",
+     "m": 328,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1212.0
+    },
+    "mid": {
+     "name": "미사강변중학교",
+     "m": 507,
+     "class_size": 32.0
+    },
+    "academies_1km": 88,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3190
+    }
+   },
    "type_excl": 59.91,
    "type_hh": 196.0,
    "kb_man": 119500,
@@ -2310,6 +4330,32 @@
    "band": "84",
    "deals_6m": 15,
    "turnover_6m_pct": 1.31,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 1429
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "미사강변초등학교",
+     "m": 328,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1212.0
+    },
+    "mid": {
+     "name": "미사강변중학교",
+     "m": 507,
+     "class_size": 32.0
+    },
+    "academies_1km": 88,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3190
+    }
+   },
    "type_excl": 84.89,
    "type_hh": 206.0,
    "kb_man": 135500,
@@ -2341,6 +4387,32 @@
    "band": "59",
    "deals_6m": 32,
    "turnover_6m_pct": 2.3,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 1169
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "망월초등학교",
+     "m": 380,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1401.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 661,
+     "class_size": 26.0
+    },
+    "academies_1km": 90,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3131
+    }
+   },
    "type_excl": 59.79,
    "type_hh": 193.0,
    "kb_man": 122500,
@@ -2372,6 +4444,32 @@
    "band": "84",
    "deals_6m": 32,
    "turnover_6m_pct": 2.3,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 1169
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "망월초등학교",
+     "m": 380,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 1401.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 661,
+     "class_size": 26.0
+    },
+    "academies_1km": 90,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3131
+    }
+   },
    "type_excl": 84.89,
    "type_hh": 358.0,
    "kb_man": 137500,
@@ -2403,6 +4501,34 @@
    "band": "84",
    "deals_6m": 16,
    "turnover_6m_pct": 2.41,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 979
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "미사초등학교",
+     "m": 411,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 830.0
+    },
+    "mid": {
+     "name": "미사강변중학교",
+     "m": 788,
+     "class_size": 32.0
+    },
+    "academies_1km": 77,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3329
+    }
+   },
    "type_excl": 84.92,
    "type_hh": 265.0,
    "kb_man": 124000,
@@ -2434,6 +4560,32 @@
    "band": "84",
    "deals_6m": 34,
    "turnover_6m_pct": 4.46,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 1266
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "미사초등학교",
+     "m": 342,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 830.0
+    },
+    "mid": {
+     "name": "미사강변중학교",
+     "m": 681,
+     "class_size": 32.0
+    },
+    "academies_1km": 77,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3806
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 192.0,
    "kb_man": 109500,
@@ -2465,6 +4617,32 @@
    "band": "59",
    "deals_6m": 42,
    "turnover_6m_pct": 6.77,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "미사",
+     "line": "서울-5호선",
+     "m": 1054
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "미사초등학교",
+     "m": 128,
+     "by_zone": true,
+     "class_size": 25.0,
+     "students": 830.0
+    },
+    "mid": {
+     "name": "미사강변중학교",
+     "m": 850,
+     "class_size": 32.0
+    },
+    "academies_1km": 78,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 3718
+    }
+   },
    "type_excl": 59.67,
    "type_hh": 155.0,
    "kb_man": 104500,
@@ -2496,6 +4674,34 @@
    "band": "59",
    "deals_6m": 5,
    "turnover_6m_pct": 2.25,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "둔촌동",
+     "line": "서울-5호선",
+     "m": 338
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울성일초등학교",
+     "m": 425,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 864.0
+    },
+    "mid": {
+     "name": "성내중학교",
+     "m": 304,
+     "class_size": 27.0
+    },
+    "academies_1km": 126,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 753
+    }
+   },
    "type_excl": 59.87,
    "type_hh": 89.0,
    "kb_man": 110000,
@@ -2527,6 +4733,34 @@
    "band": "84",
    "deals_6m": 5,
    "turnover_6m_pct": 2.25,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "둔촌동",
+     "line": "서울-5호선",
+     "m": 338
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울성일초등학교",
+     "m": 425,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 864.0
+    },
+    "mid": {
+     "name": "성내중학교",
+     "m": 304,
+     "class_size": 27.0
+    },
+    "academies_1km": 126,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 753
+    }
+   },
    "type_excl": 84.94,
    "type_hh": 86.0,
    "kb_man": 122500,
@@ -2558,6 +4792,35 @@
    "band": "59",
    "deals_6m": 5,
    "turnover_6m_pct": 1.04,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "둔촌동",
+     "line": "서울-5호선",
+     "m": 701
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울성일초등학교",
+     "m": 261,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 864.0
+    },
+    "mid": {
+     "name": "성내중학교",
+     "m": 273,
+     "class_size": 27.0
+    },
+    "academies_1km": 110,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 1195
+    }
+   },
    "type_excl": 59.55,
    "type_hh": 147.0,
    "kb_man": 150000,
@@ -2589,6 +4852,35 @@
    "band": "84",
    "deals_6m": 5,
    "turnover_6m_pct": 1.04,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "둔촌동",
+     "line": "서울-5호선",
+     "m": 701
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울성일초등학교",
+     "m": 261,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 864.0
+    },
+    "mid": {
+     "name": "성내중학교",
+     "m": 273,
+     "class_size": 27.0
+    },
+    "academies_1km": 110,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 1195
+    }
+   },
    "type_excl": 84.88,
    "type_hh": 124.0,
    "kb_man": 180000,
@@ -2620,6 +4912,35 @@
    "band": "59",
    "deals_6m": 3,
    "turnover_6m_pct": 1.29,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "중앙보훈병원",
+     "line": "서울-9호선",
+     "m": 542
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울한산초등학교",
+     "m": 179,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 588.0
+    },
+    "mid": {
+     "name": "한산중학교",
+     "m": 207,
+     "class_size": 26.0
+    },
+    "academies_1km": 105,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 488
+    }
+   },
    "type_excl": 59.79,
    "type_hh": 117.0,
    "kb_man": 120000,
@@ -2651,6 +4972,35 @@
    "band": "84",
    "deals_6m": 3,
    "turnover_6m_pct": 1.29,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "중앙보훈병원",
+     "line": "서울-9호선",
+     "m": 542
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울한산초등학교",
+     "m": 179,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 588.0
+    },
+    "mid": {
+     "name": "한산중학교",
+     "m": 207,
+     "class_size": 26.0
+    },
+    "academies_1km": 105,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 488
+    }
+   },
    "type_excl": 84.54,
    "type_hh": 62.0,
    "kb_man": 137500,
@@ -2682,6 +5032,35 @@
    "band": "59",
    "deals_6m": 11,
    "turnover_6m_pct": 2.39,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "중앙보훈병원",
+     "line": "서울-9호선",
+     "m": 510
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울한산초등학교",
+     "m": 123,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 588.0
+    },
+    "mid": {
+     "name": "한산중학교",
+     "m": 249,
+     "class_size": 26.0
+    },
+    "academies_1km": 96,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 522
+    }
+   },
    "type_excl": 59.78,
    "type_hh": 233.0,
    "kb_man": 135000,
@@ -2713,6 +5092,35 @@
    "band": "84",
    "deals_6m": 11,
    "turnover_6m_pct": 2.39,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "중앙보훈병원",
+     "line": "서울-9호선",
+     "m": 510
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울한산초등학교",
+     "m": 123,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 588.0
+    },
+    "mid": {
+     "name": "한산중학교",
+     "m": 249,
+     "class_size": 26.0
+    },
+    "academies_1km": 96,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 522
+    }
+   },
    "type_excl": 84.86,
    "type_hh": 156.0,
    "kb_man": 150000,
@@ -2744,6 +5152,35 @@
    "band": "59",
    "deals_6m": 5,
    "turnover_6m_pct": 1.8,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "중앙보훈병원",
+     "line": "서울-9호선",
+     "m": 459
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울한산초등학교",
+     "m": 215,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 588.0
+    },
+    "mid": {
+     "name": "한산중학교",
+     "m": 344,
+     "class_size": 26.0
+    },
+    "academies_1km": 88,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 504
+    }
+   },
    "type_excl": 59.88,
    "type_hh": 72.0,
    "kb_man": 135000,
@@ -2775,6 +5212,35 @@
    "band": "84",
    "deals_6m": 5,
    "turnover_6m_pct": 1.8,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "중앙보훈병원",
+     "line": "서울-9호선",
+     "m": 459
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울한산초등학교",
+     "m": 215,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 588.0
+    },
+    "mid": {
+     "name": "한산중학교",
+     "m": 344,
+     "class_size": 26.0
+    },
+    "academies_1km": 88,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 504
+    }
+   },
    "type_excl": 84.78,
    "type_hh": 146.0,
    "kb_man": 150000,
@@ -2806,6 +5272,35 @@
    "band": "59",
    "deals_6m": 13,
    "turnover_6m_pct": 3.64,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "둔촌동",
+     "line": "서울-5호선",
+     "m": 538
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울한산초등학교",
+     "m": 143,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 588.0
+    },
+    "mid": {
+     "name": "한산중학교",
+     "m": 162,
+     "class_size": 26.0
+    },
+    "academies_1km": 110,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 532
+    }
+   },
    "type_excl": 59.4,
    "type_hh": 111.0,
    "kb_man": 134500,
@@ -2837,6 +5332,35 @@
    "band": "84",
    "deals_6m": 13,
    "turnover_6m_pct": 3.64,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "둔촌동",
+     "line": "서울-5호선",
+     "m": 538
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울한산초등학교",
+     "m": 143,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 588.0
+    },
+    "mid": {
+     "name": "한산중학교",
+     "m": 162,
+     "class_size": 26.0
+    },
+    "academies_1km": 110,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 532
+    }
+   },
    "type_excl": 84.93,
    "type_hh": 52.0,
    "kb_man": 147500,
@@ -2868,6 +5392,35 @@
    "band": "59",
    "deals_6m": 112,
    "turnover_6m_pct": 0.93,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "둔촌동",
+     "line": "서울-5호선",
+     "m": 479
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울한산초등학교",
+     "m": 528,
+     "by_zone": false,
+     "class_size": 19.0,
+     "students": 588.0
+    },
+    "mid": {
+     "name": "보성중학교",
+     "m": 503,
+     "class_size": 19.0
+    },
+    "academies_1km": 85,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 1077
+    }
+   },
    "type_excl": 59.99,
    "type_hh": 1086.0,
    "kb_man": 252500,
@@ -2899,6 +5452,35 @@
    "band": "84",
    "deals_6m": 112,
    "turnover_6m_pct": 0.93,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "둔촌동",
+     "line": "서울-5호선",
+     "m": 479
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울한산초등학교",
+     "m": 528,
+     "by_zone": false,
+     "class_size": 19.0,
+     "students": 588.0
+    },
+    "mid": {
+     "name": "보성중학교",
+     "m": 503,
+     "class_size": 19.0
+    },
+    "academies_1km": 85,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 1077
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 1780.0,
    "kb_man": 290000,
@@ -2930,6 +5512,35 @@
    "band": "59",
    "deals_6m": 1,
    "turnover_6m_pct": 0.29,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동구청",
+     "line": "서울-8호선",
+     "m": 377
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울성내초등학교",
+     "m": 201,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 737.0
+    },
+    "mid": {
+     "name": "영파여자중학교",
+     "m": 421,
+     "class_size": 15.0
+    },
+    "academies_1km": 89,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 1066
+    }
+   },
    "type_excl": 59.93,
    "type_hh": 164.0,
    "kb_man": 112500,
@@ -2961,6 +5572,35 @@
    "band": "84",
    "deals_6m": 1,
    "turnover_6m_pct": 0.29,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동구청",
+     "line": "서울-8호선",
+     "m": 377
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울성내초등학교",
+     "m": 201,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 737.0
+    },
+    "mid": {
+     "name": "영파여자중학교",
+     "m": 421,
+     "class_size": 15.0
+    },
+    "academies_1km": 89,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 1066
+    }
+   },
    "type_excl": 84.96,
    "type_hh": 169.0,
    "kb_man": 125000,
@@ -2992,6 +5632,35 @@
    "band": "59",
    "deals_6m": 9,
    "turnover_6m_pct": 1.39,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동",
+     "line": "서울-5호선",
+     "m": 345
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울천동초등학교",
+     "m": 713,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 664.0
+    },
+    "mid": {
+     "name": "동신중학교",
+     "m": 433,
+     "class_size": 20.0
+    },
+    "academies_1km": 72,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 552
+    }
+   },
    "type_excl": 59.63,
    "type_hh": 80.0,
    "kb_man": 112500,
@@ -3023,6 +5692,35 @@
    "band": "84",
    "deals_6m": 9,
    "turnover_6m_pct": 1.39,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동",
+     "line": "서울-5호선",
+     "m": 345
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울천동초등학교",
+     "m": 713,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 664.0
+    },
+    "mid": {
+     "name": "동신중학교",
+     "m": 433,
+     "class_size": 20.0
+    },
+    "academies_1km": 72,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 552
+    }
+   },
    "type_excl": 84.88,
    "type_hh": 137.0,
    "kb_man": 140000,
@@ -3054,6 +5752,35 @@
    "band": "59",
    "deals_6m": 3,
    "turnover_6m_pct": 1.17,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동",
+     "line": "서울-5호선",
+     "m": 170
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울성일초등학교",
+     "m": 690,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 864.0
+    },
+    "mid": {
+     "name": "동신중학교",
+     "m": 310,
+     "class_size": 20.0
+    },
+    "academies_1km": 94,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 311
+    }
+   },
    "type_excl": 59.96,
    "type_hh": 111.0,
    "kb_man": 115000,
@@ -3085,6 +5812,35 @@
    "band": "84",
    "deals_6m": 3,
    "turnover_6m_pct": 1.17,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동",
+     "line": "서울-5호선",
+     "m": 170
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울성일초등학교",
+     "m": 690,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 864.0
+    },
+    "mid": {
+     "name": "동신중학교",
+     "m": 310,
+     "class_size": 20.0
+    },
+    "academies_1km": 94,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 311
+    }
+   },
    "type_excl": 84.69,
    "type_hh": 75.0,
    "kb_man": 130000,
@@ -3116,6 +5872,35 @@
    "band": "84",
    "deals_6m": 0,
    "turnover_6m_pct": 0.0,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동",
+     "line": "서울-5호선",
+     "m": 321
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울성일초등학교",
+     "m": 516,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 864.0
+    },
+    "mid": {
+     "name": "성내중학교",
+     "m": 482,
+     "class_size": 27.0
+    },
+    "academies_1km": 109,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 479
+    }
+   },
    "type_excl": 84.49,
    "type_hh": 72.0,
    "kb_man": 103500,
@@ -3147,6 +5932,35 @@
    "band": "59",
    "deals_6m": 16,
    "turnover_6m_pct": 1.6,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동",
+     "line": "서울-5호선",
+     "m": 168
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울천동초등학교",
+     "m": 605,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 664.0
+    },
+    "mid": {
+     "name": "동신중학교",
+     "m": 221,
+     "class_size": 20.0
+    },
+    "academies_1km": 85,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 338
+    }
+   },
    "type_excl": 59.98,
    "type_hh": 231.0,
    "kb_man": 158000,
@@ -3178,6 +5992,35 @@
    "band": "84",
    "deals_6m": 16,
    "turnover_6m_pct": 1.6,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동",
+     "line": "서울-5호선",
+     "m": 168
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울천동초등학교",
+     "m": 605,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 664.0
+    },
+    "mid": {
+     "name": "동신중학교",
+     "m": 221,
+     "class_size": 20.0
+    },
+    "academies_1km": 85,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 338
+    }
+   },
    "type_excl": 84.97,
    "type_hh": 756.0,
    "kb_man": 185000,
@@ -3209,6 +6052,35 @@
    "band": "59",
    "deals_6m": 1,
    "turnover_6m_pct": 0.15,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동",
+     "line": "서울-5호선",
+     "m": 461
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울천일초등학교",
+     "m": 649,
+     "by_zone": true,
+     "class_size": 16.0,
+     "students": 297.0
+    },
+    "mid": {
+     "name": "동신중학교",
+     "m": 549,
+     "class_size": 20.0
+    },
+    "academies_1km": 64,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 669
+    }
+   },
    "type_excl": 59.99,
    "type_hh": 142.0,
    "kb_man": 154500,
@@ -3240,6 +6112,35 @@
    "band": "84",
    "deals_6m": 1,
    "turnover_6m_pct": 0.15,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동",
+     "line": "서울-5호선",
+     "m": 461
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울천일초등학교",
+     "m": 649,
+     "by_zone": true,
+     "class_size": 16.0,
+     "students": 297.0
+    },
+    "mid": {
+     "name": "동신중학교",
+     "m": 549,
+     "class_size": 20.0
+    },
+    "academies_1km": 64,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 669
+    }
+   },
    "type_excl": 84.94,
    "type_hh": 133.0,
    "kb_man": 167500,
@@ -3271,6 +6172,35 @@
    "band": "59",
    "deals_6m": 1,
    "turnover_6m_pct": 0.25,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동",
+     "line": "서울-5호선",
+     "m": 373
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울성내초등학교",
+     "m": 761,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 737.0
+    },
+    "mid": {
+     "name": "동신중학교",
+     "m": 562,
+     "class_size": 20.0
+    },
+    "academies_1km": 71,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 652
+    }
+   },
    "type_excl": 59.97,
    "type_hh": 68.0,
    "kb_man": 155000,
@@ -3302,6 +6232,34 @@
    "band": "59",
    "deals_6m": 23,
    "turnover_6m_pct": 2.84,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "길동",
+     "line": "서울-5호선",
+     "m": 336
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울길동초등학교",
+     "m": 150,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 559.0
+    },
+    "mid": {
+     "name": "신명중학교",
+     "m": 724,
+     "class_size": 25.0
+    },
+    "academies_1km": 98,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 744
+    }
+   },
    "type_excl": 57.1,
    "type_hh": 198.0,
    "kb_man": 105000,
@@ -3333,6 +6291,34 @@
    "band": "84",
    "deals_6m": 23,
    "turnover_6m_pct": 2.84,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "길동",
+     "line": "서울-5호선",
+     "m": 336
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울길동초등학교",
+     "m": 150,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 559.0
+    },
+    "mid": {
+     "name": "신명중학교",
+     "m": 724,
+     "class_size": 25.0
+    },
+    "academies_1km": 98,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 744
+    }
+   },
    "type_excl": 84.75,
    "type_hh": 324.0,
    "kb_man": 135000,
@@ -3364,6 +6350,34 @@
    "band": "59",
    "deals_6m": 3,
    "turnover_6m_pct": 0.47,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동",
+     "line": "서울-5호선",
+     "m": 412
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울천동초등학교",
+     "m": 291,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 664.0
+    },
+    "mid": {
+     "name": "동신중학교",
+     "m": 232,
+     "class_size": 20.0
+    },
+    "academies_1km": 80,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 303
+    }
+   },
    "type_excl": 59.86,
    "type_hh": 140.0,
    "kb_man": 107000,
@@ -3395,6 +6409,34 @@
    "band": "84",
    "deals_6m": 3,
    "turnover_6m_pct": 0.47,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동",
+     "line": "서울-5호선",
+     "m": 412
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울천동초등학교",
+     "m": 291,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 664.0
+    },
+    "mid": {
+     "name": "동신중학교",
+     "m": 232,
+     "class_size": 20.0
+    },
+    "academies_1km": 80,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 303
+    }
+   },
    "type_excl": 84.97,
    "type_hh": 138.0,
    "kb_man": 120000,
@@ -3426,6 +6468,35 @@
    "band": "59",
    "deals_6m": 4,
    "turnover_6m_pct": 1.7,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "중앙보훈병원",
+     "line": "서울-9호선",
+     "m": 405
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울선린초등학교",
+     "m": 176,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 435.0
+    },
+    "mid": {
+     "name": "둔촌중학교",
+     "m": 192,
+     "class_size": 15.0
+    },
+    "academies_1km": 85,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 328
+    }
+   },
    "type_excl": 59.49,
    "type_hh": 32.0,
    "kb_man": 110000,
@@ -3457,6 +6528,35 @@
    "band": "84",
    "deals_6m": 4,
    "turnover_6m_pct": 1.7,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "중앙보훈병원",
+     "line": "서울-9호선",
+     "m": 405
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울선린초등학교",
+     "m": 176,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 435.0
+    },
+    "mid": {
+     "name": "둔촌중학교",
+     "m": 192,
+     "class_size": 15.0
+    },
+    "academies_1km": 85,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 328
+    }
+   },
    "type_excl": 84.94,
    "type_hh": 113.0,
    "kb_man": 130000,
@@ -3488,6 +6588,35 @@
    "band": "59",
    "deals_6m": 1,
    "turnover_6m_pct": 0.38,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "길동",
+     "line": "서울-5호선",
+     "m": 662
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울길동초등학교",
+     "m": 314,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 559.0
+    },
+    "mid": {
+     "name": "신명중학교",
+     "m": 603,
+     "class_size": 25.0
+    },
+    "academies_1km": 78,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 700
+    }
+   },
    "type_excl": 59.88,
    "type_hh": 28.0,
    "kb_man": 107500,
@@ -3519,6 +6648,35 @@
    "band": "84",
    "deals_6m": 1,
    "turnover_6m_pct": 0.38,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "길동",
+     "line": "서울-5호선",
+     "m": 662
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울길동초등학교",
+     "m": 314,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 559.0
+    },
+    "mid": {
+     "name": "신명중학교",
+     "m": 603,
+     "class_size": 25.0
+    },
+    "academies_1km": 78,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 700
+    }
+   },
    "type_excl": 84.87,
    "type_hh": 126.0,
    "kb_man": 115000,
@@ -3550,6 +6708,35 @@
    "band": "84",
    "deals_6m": 6,
    "turnover_6m_pct": 1.01,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "길동",
+     "line": "서울-5호선",
+     "m": 760
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울길동초등학교",
+     "m": 376,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 559.0
+    },
+    "mid": {
+     "name": "신명중학교",
+     "m": 485,
+     "class_size": 25.0
+    },
+    "academies_1km": 66,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 798
+    }
+   },
    "type_excl": 84.88,
    "type_hh": 262.0,
    "kb_man": 155000,
@@ -3581,6 +6768,35 @@
    "band": "59",
    "deals_6m": 26,
    "turnover_6m_pct": 3.25,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "중앙보훈병원",
+     "line": "서울-9호선",
+     "m": 637
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울선린초등학교",
+     "m": 569,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 435.0
+    },
+    "mid": {
+     "name": "둔촌중학교",
+     "m": 388,
+     "class_size": 15.0
+    },
+    "academies_1km": 79,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 456
+    }
+   },
    "type_excl": 59.98,
    "type_hh": 179.0,
    "kb_man": 149500,
@@ -3612,6 +6828,35 @@
    "band": "84",
    "deals_6m": 26,
    "turnover_6m_pct": 3.25,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "중앙보훈병원",
+     "line": "서울-9호선",
+     "m": 637
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울선린초등학교",
+     "m": 569,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 435.0
+    },
+    "mid": {
+     "name": "둔촌중학교",
+     "m": 388,
+     "class_size": 15.0
+    },
+    "academies_1km": 79,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 456
+    }
+   },
    "type_excl": 84.9,
    "type_hh": 255.0,
    "kb_man": 167500,
@@ -3643,6 +6888,34 @@
    "band": "59",
    "deals_6m": 10,
    "turnover_6m_pct": 0.77,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "길동",
+     "line": "서울-5호선",
+     "m": 853
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울신명초등학교",
+     "m": 147,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 482.0
+    },
+    "mid": {
+     "name": "신명중학교",
+     "m": 233,
+     "class_size": 25.0
+    },
+    "academies_1km": 78,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 1053
+    }
+   },
    "type_excl": 59.98,
    "type_hh": 455.0,
    "kb_man": 162500,
@@ -3674,6 +6947,34 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.89,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사",
+     "line": "서울-8호선",
+     "m": 458
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울신암초등학교",
+     "m": 183,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 620.0
+    },
+    "mid": {
+     "name": "천일중학교",
+     "m": 446,
+     "class_size": 25.0
+    },
+    "academies_1km": 61,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 1701
+    }
+   },
    "type_excl": 84.97,
    "type_hh": 83.0,
    "kb_man": 145000,
@@ -3705,6 +7006,35 @@
    "band": "59",
    "deals_6m": 3,
    "turnover_6m_pct": 1.34,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "굽은다리",
+     "line": "서울-5호선",
+     "m": 715
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울천일초등학교",
+     "m": 255,
+     "by_zone": true,
+     "class_size": 16.0,
+     "students": 297.0
+    },
+    "mid": {
+     "name": "천호중학교",
+     "m": 406,
+     "class_size": 25.0
+    },
+    "academies_1km": 99,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 1094
+    }
+   },
    "type_excl": 57.84,
    "type_hh": 46.0,
    "kb_man": 70250,
@@ -3736,6 +7066,35 @@
    "band": "84",
    "deals_6m": 3,
    "turnover_6m_pct": 1.34,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "굽은다리",
+     "line": "서울-5호선",
+     "m": 715
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울천일초등학교",
+     "m": 255,
+     "by_zone": true,
+     "class_size": 16.0,
+     "students": 297.0
+    },
+    "mid": {
+     "name": "천호중학교",
+     "m": 406,
+     "class_size": 25.0
+    },
+    "academies_1km": 99,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 1094
+    }
+   },
    "type_excl": 82.08,
    "type_hh": 58.0,
    "kb_man": 85000,
@@ -3767,6 +7126,35 @@
    "band": "59",
    "deals_6m": 7,
    "turnover_6m_pct": 1.33,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "굽은다리",
+     "line": "서울-5호선",
+     "m": 769
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울천일초등학교",
+     "m": 137,
+     "by_zone": true,
+     "class_size": 16.0,
+     "students": 297.0
+    },
+    "mid": {
+     "name": "천호중학교",
+     "m": 484,
+     "class_size": 25.0
+    },
+    "academies_1km": 87,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 982
+    }
+   },
    "type_excl": 59.98,
    "type_hh": 194.0,
    "kb_man": 87250,
@@ -3798,6 +7186,35 @@
    "band": "84",
    "deals_6m": 7,
    "turnover_6m_pct": 1.33,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "굽은다리",
+     "line": "서울-5호선",
+     "m": 769
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울천일초등학교",
+     "m": 137,
+     "by_zone": true,
+     "class_size": 16.0,
+     "students": 297.0
+    },
+    "mid": {
+     "name": "천호중학교",
+     "m": 484,
+     "class_size": 25.0
+    },
+    "academies_1km": 87,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 982
+    }
+   },
    "type_excl": 84.97,
    "type_hh": 295.0,
    "kb_man": 109500,
@@ -3829,6 +7246,34 @@
    "band": "59",
    "deals_6m": 2,
    "turnover_6m_pct": 0.88,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사",
+     "line": "서울-8호선",
+     "m": 384
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울강동초등학교",
+     "m": 153,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 480.0
+    },
+    "mid": {
+     "name": "천일중학교",
+     "m": 258,
+     "class_size": 25.0
+    },
+    "academies_1km": 82,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 1344
+    }
+   },
    "type_excl": 59.85,
    "type_hh": 117.0,
    "kb_man": 80000,
@@ -3860,6 +7305,34 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.88,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사",
+     "line": "서울-8호선",
+     "m": 384
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울강동초등학교",
+     "m": 153,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 480.0
+    },
+    "mid": {
+     "name": "천일중학교",
+     "m": 258,
+     "class_size": 25.0
+    },
+    "academies_1km": 82,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 1344
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 82.0,
    "kb_man": 89000,
@@ -3891,6 +7364,34 @@
    "band": "59",
    "deals_6m": 2,
    "turnover_6m_pct": 0.43,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사",
+     "line": "서울-8호선",
+     "m": 217
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울신암초등학교",
+     "m": 101,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 620.0
+    },
+    "mid": {
+     "name": "천일중학교",
+     "m": 408,
+     "class_size": 25.0
+    },
+    "academies_1km": 69,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 1703
+    }
+   },
    "type_excl": 59.89,
    "type_hh": 12.0,
    "kb_man": 140000,
@@ -3922,6 +7423,34 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.43,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사",
+     "line": "서울-8호선",
+     "m": 217
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울신암초등학교",
+     "m": 101,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 620.0
+    },
+    "mid": {
+     "name": "천일중학교",
+     "m": 408,
+     "class_size": 25.0
+    },
+    "academies_1km": 69,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 1703
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 162.0,
    "kb_man": 171500,
@@ -3953,6 +7482,34 @@
    "band": "59",
    "deals_6m": 13,
    "turnover_6m_pct": 1.68,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "명일",
+     "line": "서울-5호선",
+     "m": 308
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고명초등학교",
+     "m": 402,
+     "by_zone": false,
+     "class_size": 23.0,
+     "students": 803.0
+    },
+    "mid": {
+     "name": "성덕여자중학교",
+     "m": 399,
+     "class_size": 22.0
+    },
+    "academies_1km": 314,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1135
+    }
+   },
    "type_excl": 59.79,
    "type_hh": 271.0,
    "kb_man": 121000,
@@ -3984,6 +7541,34 @@
    "band": "84",
    "deals_6m": 13,
    "turnover_6m_pct": 1.68,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "명일",
+     "line": "서울-5호선",
+     "m": 308
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고명초등학교",
+     "m": 402,
+     "by_zone": false,
+     "class_size": 23.0,
+     "students": 803.0
+    },
+    "mid": {
+     "name": "성덕여자중학교",
+     "m": 399,
+     "class_size": 22.0
+    },
+    "academies_1km": 314,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1135
+    }
+   },
    "type_excl": 84.9,
    "type_hh": 361.0,
    "kb_man": 145000,
@@ -4015,6 +7600,34 @@
    "band": "59",
    "deals_6m": 1,
    "turnover_6m_pct": 0.27,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "굽은다리",
+     "line": "서울-5호선",
+     "m": 663
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울신명초등학교",
+     "m": 155,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 482.0
+    },
+    "mid": {
+     "name": "신명중학교",
+     "m": 107,
+     "class_size": 25.0
+    },
+    "academies_1km": 135,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 1224
+    }
+   },
    "type_excl": 59.97,
    "type_hh": 127.0,
    "kb_man": 146500,
@@ -4046,6 +7659,34 @@
    "band": "84",
    "deals_6m": 1,
    "turnover_6m_pct": 0.27,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "굽은다리",
+     "line": "서울-5호선",
+     "m": 663
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울신명초등학교",
+     "m": 155,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 482.0
+    },
+    "mid": {
+     "name": "신명중학교",
+     "m": 107,
+     "class_size": 25.0
+    },
+    "academies_1km": 135,
+    "hospital_general": {
+     "name": "한국보훈복지의료공단 중앙보훈병원",
+     "m": 1224
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 76.0,
    "kb_man": 156500,
@@ -4077,6 +7718,34 @@
    "band": "59",
    "deals_6m": 21,
    "turnover_6m_pct": 1.13,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 829
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고일초등학교",
+     "m": 334,
+     "by_zone": true,
+     "class_size": 27.0,
+     "students": 1856.0
+    },
+    "mid": {
+     "name": "상일여자중학교",
+     "m": 272,
+     "class_size": 30.0
+    },
+    "academies_1km": 32,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 974
+    }
+   },
    "type_excl": 59.98,
    "type_hh": 355.0,
    "kb_man": 164000,
@@ -4108,6 +7777,34 @@
    "band": "84",
    "deals_6m": 21,
    "turnover_6m_pct": 1.13,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 829
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고일초등학교",
+     "m": 334,
+     "by_zone": true,
+     "class_size": 27.0,
+     "students": 1856.0
+    },
+    "mid": {
+     "name": "상일여자중학교",
+     "m": 272,
+     "class_size": 30.0
+    },
+    "academies_1km": 32,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 974
+    }
+   },
    "type_excl": 84.92,
    "type_hh": 918.0,
    "kb_man": 190000,
@@ -4139,6 +7836,34 @@
    "band": "59",
    "deals_6m": 26,
    "turnover_6m_pct": 0.88,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사",
+     "line": "서울-8호선",
+     "m": 294
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울선사초등학교",
+     "m": 473,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 442.0
+    },
+    "mid": {
+     "name": "천일중학교",
+     "m": 744,
+     "class_size": 25.0
+    },
+    "academies_1km": 64,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 2012
+    }
+   },
    "type_excl": 59.64,
    "type_hh": 1139.0,
    "kb_man": 150000,
@@ -4170,6 +7895,34 @@
    "band": "84",
    "deals_6m": 26,
    "turnover_6m_pct": 0.88,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사",
+     "line": "서울-8호선",
+     "m": 294
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울선사초등학교",
+     "m": 473,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 442.0
+    },
+    "mid": {
+     "name": "천일중학교",
+     "m": 744,
+     "class_size": 25.0
+    },
+    "academies_1km": 64,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 2012
+    }
+   },
    "type_excl": 82.94,
    "type_hh": 434.0,
    "kb_man": 183500,
@@ -4201,6 +7954,34 @@
    "band": "59",
    "deals_6m": 9,
    "turnover_6m_pct": 1.84,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사",
+     "line": "서울-8호선",
+     "m": 468
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울선사초등학교",
+     "m": 247,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 442.0
+    },
+    "mid": {
+     "name": "신암중학교",
+     "m": 569,
+     "class_size": 26.0
+    },
+    "academies_1km": 70,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 2171
+    }
+   },
    "type_excl": 59.69,
    "type_hh": 112.0,
    "kb_man": 145000,
@@ -4232,6 +8013,34 @@
    "band": "84",
    "deals_6m": 9,
    "turnover_6m_pct": 1.84,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사",
+     "line": "서울-8호선",
+     "m": 468
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울선사초등학교",
+     "m": 247,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 442.0
+    },
+    "mid": {
+     "name": "신암중학교",
+     "m": 569,
+     "class_size": 26.0
+    },
+    "academies_1km": 70,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 2171
+    }
+   },
    "type_excl": 84.79,
    "type_hh": 157.0,
    "kb_man": 153500,
@@ -4263,6 +8072,34 @@
    "band": "59",
    "deals_6m": 2,
    "turnover_6m_pct": 0.48,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사역사공원",
+     "line": "서울-8호선",
+     "m": 566
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울선사초등학교",
+     "m": 252,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 442.0
+    },
+    "mid": {
+     "name": "신암중학교",
+     "m": 138,
+     "class_size": 26.0
+    },
+    "academies_1km": 112,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 2207
+    }
+   },
    "type_excl": 59.94,
    "type_hh": 168.0,
    "kb_man": 125000,
@@ -4294,6 +8131,34 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.48,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사역사공원",
+     "line": "서울-8호선",
+     "m": 566
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울선사초등학교",
+     "m": 252,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 442.0
+    },
+    "mid": {
+     "name": "신암중학교",
+     "m": 138,
+     "class_size": 26.0
+    },
+    "academies_1km": 112,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 2207
+    }
+   },
    "type_excl": 84.93,
    "type_hh": 108.0,
    "kb_man": 149000,
@@ -4325,6 +8190,35 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.99,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "명일",
+     "line": "서울-5호선",
+     "m": 306
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울명일초등학교",
+     "m": 230,
+     "by_zone": false,
+     "class_size": 20.0,
+     "students": 810.0
+    },
+    "mid": {
+     "name": "성덕여자중학교",
+     "m": 304,
+     "class_size": 22.0
+    },
+    "academies_1km": 156,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1504
+    }
+   },
    "type_excl": 84.73,
    "type_hh": 165.0,
    "kb_man": 132500,
@@ -4356,6 +8250,35 @@
    "band": "59",
    "deals_6m": 9,
    "turnover_6m_pct": 1.58,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사역사공원",
+     "line": "서울-8호선",
+     "m": 88
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울명덕초등학교",
+     "m": 681,
+     "by_zone": true,
+     "class_size": 28.0,
+     "students": 1637.0
+    },
+    "mid": {
+     "name": "강일중학교",
+     "m": 141,
+     "class_size": 30.0
+    },
+    "academies_1km": 134,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1740
+    }
+   },
    "type_excl": 59.97,
    "type_hh": 122.0,
    "kb_man": 152500,
@@ -4387,6 +8310,35 @@
    "band": "84",
    "deals_6m": 9,
    "turnover_6m_pct": 1.58,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사역사공원",
+     "line": "서울-8호선",
+     "m": 88
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울명덕초등학교",
+     "m": 681,
+     "by_zone": true,
+     "class_size": 28.0,
+     "students": 1637.0
+    },
+    "mid": {
+     "name": "강일중학교",
+     "m": 141,
+     "class_size": 30.0
+    },
+    "academies_1km": 134,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1740
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 346.0,
    "kb_man": 167500,
@@ -4418,6 +8370,35 @@
    "band": "59",
    "deals_6m": 26,
    "turnover_6m_pct": 1.6,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사역사공원",
+     "line": "서울-8호선",
+     "m": 446
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울명일초등학교",
+     "m": 197,
+     "by_zone": false,
+     "class_size": 20.0,
+     "students": 810.0
+    },
+    "mid": {
+     "name": "강일중학교",
+     "m": 237,
+     "class_size": 30.0
+    },
+    "academies_1km": 149,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1577
+    }
+   },
    "type_excl": 59.98,
    "type_hh": 328.0,
    "kb_man": 159000,
@@ -4449,6 +8430,35 @@
    "band": "84",
    "deals_6m": 26,
    "turnover_6m_pct": 1.6,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사역사공원",
+     "line": "서울-8호선",
+     "m": 446
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울명일초등학교",
+     "m": 197,
+     "by_zone": false,
+     "class_size": 20.0,
+     "students": 810.0
+    },
+    "mid": {
+     "name": "강일중학교",
+     "m": 237,
+     "class_size": 30.0
+    },
+    "academies_1km": 149,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1577
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 462.0,
    "kb_man": 172500,
@@ -4480,6 +8490,35 @@
    "band": "59",
    "deals_6m": 54,
    "turnover_6m_pct": 1.67,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사역사공원",
+     "line": "서울-8호선",
+     "m": 289
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울명덕초등학교",
+     "m": 462,
+     "by_zone": true,
+     "class_size": 28.0,
+     "students": 1637.0
+    },
+    "mid": {
+     "name": "강일중학교",
+     "m": 256,
+     "class_size": 30.0
+    },
+    "academies_1km": 136,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1522
+    }
+   },
    "type_excl": 59.99,
    "type_hh": 442.0,
    "kb_man": 170333,
@@ -4511,6 +8550,35 @@
    "band": "84",
    "deals_6m": 54,
    "turnover_6m_pct": 1.67,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "암사역사공원",
+     "line": "서울-8호선",
+     "m": 289
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울명덕초등학교",
+     "m": 462,
+     "by_zone": true,
+     "class_size": 28.0,
+     "students": 1637.0
+    },
+    "mid": {
+     "name": "강일중학교",
+     "m": 256,
+     "class_size": 30.0
+    },
+    "academies_1km": 136,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1522
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 422.0,
    "kb_man": 188333,
@@ -4542,6 +8610,34 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.65,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "고덕",
+     "line": "서울-5호선",
+     "m": 146
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울명원초등학교",
+     "m": 433,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 666.0
+    },
+    "mid": {
+     "name": "배재중학교",
+     "m": 415,
+     "class_size": 32.0
+    },
+    "academies_1km": 250,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 342
+    }
+   },
    "type_excl": 84.92,
    "type_hh": 217.0,
    "kb_man": 177500,
@@ -4573,6 +8669,35 @@
    "band": "84",
    "deals_6m": 29,
    "turnover_6m_pct": 3.59,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "고덕",
+     "line": "서울-5호선",
+     "m": 723
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울명덕초등학교",
+     "m": 135,
+     "by_zone": true,
+     "class_size": 28.0,
+     "students": 1637.0
+    },
+    "mid": {
+     "name": "명일중학교",
+     "m": 149,
+     "class_size": 30.0
+    },
+    "academies_1km": 250,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1078
+    }
+   },
    "type_excl": 84.91,
    "type_hh": 556.0,
    "kb_man": 150000,
@@ -4604,6 +8729,34 @@
    "band": "59",
    "deals_6m": 6,
    "turnover_6m_pct": 1.34,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "고덕",
+     "line": "서울-5호선",
+     "m": 243
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울묘곡초등학교",
+     "m": 202,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 1336.0
+    },
+    "mid": {
+     "name": "배재중학교",
+     "m": 235,
+     "class_size": 32.0
+    },
+    "academies_1km": 243,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 592
+    }
+   },
    "type_excl": 59.94,
    "type_hh": 230.0,
    "kb_man": 145000,
@@ -4635,6 +8788,34 @@
    "band": "84",
    "deals_6m": 6,
    "turnover_6m_pct": 1.34,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "고덕",
+     "line": "서울-5호선",
+     "m": 243
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울묘곡초등학교",
+     "m": 202,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 1336.0
+    },
+    "mid": {
+     "name": "배재중학교",
+     "m": 235,
+     "class_size": 32.0
+    },
+    "academies_1km": 243,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 592
+    }
+   },
    "type_excl": 84.9,
    "type_hh": 218.0,
    "kb_man": 167500,
@@ -4666,6 +8847,34 @@
    "band": "59",
    "deals_6m": 28,
    "turnover_6m_pct": 0.77,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "고덕",
+     "line": "서울-5호선",
+     "m": 644
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울묘곡초등학교",
+     "m": 396,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 1336.0
+    },
+    "mid": {
+     "name": "명일중학교",
+     "m": 235,
+     "class_size": 30.0
+    },
+    "academies_1km": 225,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 991
+    }
+   },
    "type_excl": 59.35,
    "type_hh": 480.0,
    "kb_man": 180000,
@@ -4697,6 +8906,34 @@
    "band": "84",
    "deals_6m": 28,
    "turnover_6m_pct": 0.77,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "고덕",
+     "line": "서울-5호선",
+     "m": 644
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울묘곡초등학교",
+     "m": 396,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 1336.0
+    },
+    "mid": {
+     "name": "명일중학교",
+     "m": 235,
+     "class_size": 30.0
+    },
+    "academies_1km": 225,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 991
+    }
+   },
    "type_excl": 84.88,
    "type_hh": 490.0,
    "kb_man": 210000,
@@ -4728,6 +8965,35 @@
    "band": "59",
    "deals_6m": 25,
    "turnover_6m_pct": 1.32,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "명일",
+     "line": "서울-5호선",
+     "m": 196
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울고명초등학교",
+     "m": 149,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 803.0
+    },
+    "mid": {
+     "name": "성덕여자중학교",
+     "m": 490,
+     "class_size": 22.0
+    },
+    "academies_1km": 327,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1102
+    }
+   },
    "type_excl": 59.11,
    "type_hh": 546.0,
    "kb_man": 185667,
@@ -4759,6 +9025,35 @@
    "band": "84",
    "deals_6m": 25,
    "turnover_6m_pct": 1.32,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "명일",
+     "line": "서울-5호선",
+     "m": 196
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울고명초등학교",
+     "m": 149,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 803.0
+    },
+    "mid": {
+     "name": "성덕여자중학교",
+     "m": 490,
+     "class_size": 22.0
+    },
+    "academies_1km": 327,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1102
+    }
+   },
    "type_excl": 84.63,
    "type_hh": 103.0,
    "kb_man": 214333,
@@ -4790,6 +9085,34 @@
    "band": "59",
    "deals_6m": 4,
    "turnover_6m_pct": 0.98,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "고덕",
+     "line": "서울-5호선",
+     "m": 669
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울대명초등학교",
+     "m": 696,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 713.0
+    },
+    "mid": {
+     "name": "한영중학교",
+     "m": 278,
+     "class_size": 31.0
+    },
+    "academies_1km": 197,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 339
+    }
+   },
    "type_excl": 59.94,
    "type_hh": 130.0,
    "kb_man": 117500,
@@ -4821,6 +9144,34 @@
    "band": "84",
    "deals_6m": 4,
    "turnover_6m_pct": 0.98,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "고덕",
+     "line": "서울-5호선",
+     "m": 669
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울대명초등학교",
+     "m": 696,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 713.0
+    },
+    "mid": {
+     "name": "한영중학교",
+     "m": 278,
+     "class_size": 31.0
+    },
+    "academies_1km": 197,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 339
+    }
+   },
    "type_excl": 84.23,
    "type_hh": 254.0,
    "kb_man": 137500,
@@ -4852,6 +9203,34 @@
    "band": "59",
    "deals_6m": 20,
    "turnover_6m_pct": 1.75,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "고덕",
+     "line": "서울-5호선",
+     "m": 449
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울묘곡초등학교",
+     "m": 226,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 1336.0
+    },
+    "mid": {
+     "name": "고덕중학교",
+     "m": 469,
+     "class_size": 30.0
+    },
+    "academies_1km": 175,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 623
+    }
+   },
    "type_excl": 59.99,
    "type_hh": 136.0,
    "kb_man": 164500,
@@ -4883,6 +9262,34 @@
    "band": "84",
    "deals_6m": 20,
    "turnover_6m_pct": 1.75,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "고덕",
+     "line": "서울-5호선",
+     "m": 449
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울묘곡초등학교",
+     "m": 226,
+     "by_zone": true,
+     "class_size": 23.0,
+     "students": 1336.0
+    },
+    "mid": {
+     "name": "고덕중학교",
+     "m": 469,
+     "class_size": 30.0
+    },
+    "academies_1km": 175,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 623
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 186.0,
    "kb_man": 210000,
@@ -4914,6 +9321,34 @@
    "band": "59",
    "deals_6m": 4,
    "turnover_6m_pct": 0.58,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 664
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고현초등학교",
+     "m": 455,
+     "by_zone": false,
+     "class_size": 26.0,
+     "students": 1289.0
+    },
+    "mid": {
+     "name": "한영중학교",
+     "m": 490,
+     "class_size": 31.0
+    },
+    "academies_1km": 201,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 483
+    }
+   },
    "type_excl": 59.97,
    "type_hh": 200.0,
    "kb_man": 157500,
@@ -4945,6 +9380,34 @@
    "band": "84",
    "deals_6m": 4,
    "turnover_6m_pct": 0.58,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 664
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고현초등학교",
+     "m": 455,
+     "by_zone": false,
+     "class_size": 26.0,
+     "students": 1289.0
+    },
+    "mid": {
+     "name": "한영중학교",
+     "m": 490,
+     "class_size": 31.0
+    },
+    "academies_1km": 201,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 483
+    }
+   },
    "type_excl": 84.85,
    "type_hh": 317.0,
    "kb_man": 177500,
@@ -4976,6 +9439,34 @@
    "band": "59",
    "deals_6m": 30,
    "turnover_6m_pct": 0.61,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 210
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강덕초등학교",
+     "m": 279,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1154.0
+    },
+    "mid": {
+     "name": "고덕중학교",
+     "m": 356,
+     "class_size": 30.0
+    },
+    "academies_1km": 156,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 676
+    }
+   },
    "type_excl": 59.78,
    "type_hh": 1331.0,
    "kb_man": 197500,
@@ -5007,6 +9498,34 @@
    "band": "84",
    "deals_6m": 30,
    "turnover_6m_pct": 0.61,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 210
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강덕초등학교",
+     "m": 279,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1154.0
+    },
+    "mid": {
+     "name": "고덕중학교",
+     "m": 356,
+     "class_size": 30.0
+    },
+    "academies_1km": 156,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 676
+    }
+   },
    "type_excl": 84.24,
    "type_hh": 955.0,
    "kb_man": 247000,
@@ -5038,6 +9557,34 @@
    "band": "59",
    "deals_6m": 5,
    "turnover_6m_pct": 0.79,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 352
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강명초등학교",
+     "m": 558,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 474.0
+    },
+    "mid": {
+     "name": "강명중학교",
+     "m": 491,
+     "class_size": 26.0
+    },
+    "academies_1km": 50,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1528
+    }
+   },
    "type_excl": 59.72,
    "type_hh": 24.0,
    "kb_man": 125000,
@@ -5069,6 +9616,34 @@
    "band": "84",
    "deals_6m": 5,
    "turnover_6m_pct": 0.79,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 352
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강명초등학교",
+     "m": 558,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 474.0
+    },
+    "mid": {
+     "name": "강명중학교",
+     "m": 491,
+     "class_size": 26.0
+    },
+    "academies_1km": 50,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1528
+    }
+   },
    "type_excl": 84.87,
    "type_hh": 38.0,
    "kb_man": 137500,
@@ -5100,6 +9675,34 @@
    "band": "59",
    "deals_6m": 8,
    "turnover_6m_pct": 1.22,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 435
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고덕초등학교",
+     "m": 463,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 660.0
+    },
+    "mid": {
+     "name": "강명중학교",
+     "m": 479,
+     "class_size": 26.0
+    },
+    "academies_1km": 60,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1197
+    }
+   },
    "type_excl": 59.14,
    "type_hh": 280.0,
    "kb_man": 160500,
@@ -5131,6 +9734,34 @@
    "band": "59",
    "deals_6m": 16,
    "turnover_6m_pct": 0.92,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 482
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고일초등학교",
+     "m": 194,
+     "by_zone": true,
+     "class_size": 27.0,
+     "students": 1856.0
+    },
+    "mid": {
+     "name": "상일여자중학교",
+     "m": 443,
+     "class_size": 30.0
+    },
+    "academies_1km": 76,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 807
+    }
+   },
    "type_excl": 59.97,
    "type_hh": 361.0,
    "kb_man": 177500,
@@ -5162,6 +9793,34 @@
    "band": "84",
    "deals_6m": 16,
    "turnover_6m_pct": 0.92,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 482
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고일초등학교",
+     "m": 194,
+     "by_zone": true,
+     "class_size": 27.0,
+     "students": 1856.0
+    },
+    "mid": {
+     "name": "상일여자중학교",
+     "m": 443,
+     "class_size": 30.0
+    },
+    "academies_1km": 76,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 807
+    }
+   },
    "type_excl": 84.91,
    "type_hh": 535.0,
    "kb_man": 202500,
@@ -5193,6 +9852,34 @@
    "band": "59",
    "deals_6m": 22,
    "turnover_6m_pct": 0.54,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 311
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고현초등학교",
+     "m": 249,
+     "by_zone": true,
+     "class_size": 26.0,
+     "students": 1289.0
+    },
+    "mid": {
+     "name": "강명중학교",
+     "m": 577,
+     "class_size": 26.0
+    },
+    "academies_1km": 45,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 960
+    }
+   },
    "type_excl": 59.98,
    "type_hh": 944.0,
    "kb_man": 187500,
@@ -5224,6 +9911,34 @@
    "band": "84",
    "deals_6m": 22,
    "turnover_6m_pct": 0.54,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 311
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고현초등학교",
+     "m": 249,
+     "by_zone": true,
+     "class_size": 26.0,
+     "students": 1289.0
+    },
+    "mid": {
+     "name": "강명중학교",
+     "m": 577,
+     "class_size": 26.0
+    },
+    "academies_1km": 45,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 960
+    }
+   },
    "type_excl": 84.97,
    "type_hh": 1591.0,
    "kb_man": 232500,
@@ -5255,6 +9970,34 @@
    "band": "59",
    "deals_6m": 10,
    "turnover_6m_pct": 0.55,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 672
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고일초등학교",
+     "m": 182,
+     "by_zone": true,
+     "class_size": 27.0,
+     "students": 1856.0
+    },
+    "mid": {
+     "name": "상일여자중학교",
+     "m": 303,
+     "class_size": 30.0
+    },
+    "academies_1km": 39,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1173
+    }
+   },
    "type_excl": 59.93,
    "type_hh": 301.0,
    "kb_man": 175000,
@@ -5286,6 +10029,34 @@
    "band": "84",
    "deals_6m": 10,
    "turnover_6m_pct": 0.55,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 672
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고일초등학교",
+     "m": 182,
+     "by_zone": true,
+     "class_size": 27.0,
+     "students": 1856.0
+    },
+    "mid": {
+     "name": "상일여자중학교",
+     "m": 303,
+     "class_size": 30.0
+    },
+    "academies_1km": 39,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1173
+    }
+   },
    "type_excl": 84.44,
    "type_hh": 424.0,
    "kb_man": 200000,
@@ -5317,6 +10088,34 @@
    "band": "59",
    "deals_6m": 6,
    "turnover_6m_pct": 0.26,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 397
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강명초등학교",
+     "m": 190,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 474.0
+    },
+    "mid": {
+     "name": "강명중학교",
+     "m": 197,
+     "class_size": 26.0
+    },
+    "academies_1km": 32,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1539
+    }
+   },
    "type_excl": 59.72,
    "type_hh": 39.0,
    "kb_man": 125000,
@@ -5348,6 +10147,34 @@
    "band": "84",
    "deals_6m": 6,
    "turnover_6m_pct": 0.26,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 397
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강명초등학교",
+     "m": 190,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 474.0
+    },
+    "mid": {
+     "name": "강명중학교",
+     "m": 197,
+     "class_size": 26.0
+    },
+    "academies_1km": 32,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1539
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 108.0,
    "kb_man": 137500,
@@ -5379,6 +10206,34 @@
    "band": "59",
    "deals_6m": 11,
    "turnover_6m_pct": 1.17,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 867
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "한홀초등학교",
+     "m": 690,
+     "by_zone": false,
+     "class_size": 25.0,
+     "students": 1228.0
+    },
+    "mid": {
+     "name": "강명중학교",
+     "m": 763,
+     "class_size": 26.0
+    },
+    "academies_1km": 74,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2099
+    }
+   },
    "type_excl": 59.94,
    "type_hh": 198.0,
    "kb_man": 108000,
@@ -5410,6 +10265,32 @@
    "band": "59",
    "deals_6m": 3,
    "turnover_6m_pct": 1.06,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 1191
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울강일초등학교",
+     "m": 521,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 550.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 543,
+     "class_size": 26.0
+    },
+    "academies_1km": 38,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2030
+    }
+   },
    "type_excl": 59.87,
    "type_hh": 20.0,
    "kb_man": 118333,
@@ -5441,6 +10322,32 @@
    "band": "84",
    "deals_6m": 3,
    "turnover_6m_pct": 1.06,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 1191
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울강일초등학교",
+     "m": 521,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 550.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 543,
+     "class_size": 26.0
+    },
+    "academies_1km": 38,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2030
+    }
+   },
    "type_excl": 84.74,
    "type_hh": 70.0,
    "kb_man": 131667,
@@ -5472,6 +10379,34 @@
    "band": "59",
    "deals_6m": 3,
    "turnover_6m_pct": 0.5,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 587
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강명초등학교",
+     "m": 765,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 474.0
+    },
+    "mid": {
+     "name": "강명중학교",
+     "m": 720,
+     "class_size": 26.0
+    },
+    "academies_1km": 50,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1509
+    }
+   },
    "type_excl": 59.83,
    "type_hh": 9.0,
    "kb_man": 125000,
@@ -5503,6 +10438,34 @@
    "band": "84",
    "deals_6m": 3,
    "turnover_6m_pct": 0.5,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 587
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강명초등학교",
+     "m": 765,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 474.0
+    },
+    "mid": {
+     "name": "강명중학교",
+     "m": 720,
+     "class_size": 26.0
+    },
+    "academies_1km": 50,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1509
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 30.0,
    "kb_man": 137500,
@@ -5534,6 +10497,34 @@
    "band": "84",
    "deals_6m": 6,
    "turnover_6m_pct": 0.77,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "상일동",
+     "line": "서울-5호선",
+     "m": 807
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울고덕초등학교",
+     "m": 346,
+     "by_zone": false,
+     "class_size": 24.0,
+     "students": 660.0
+    },
+    "mid": {
+     "name": "고덕중학교",
+     "m": 789,
+     "class_size": 30.0
+    },
+    "academies_1km": 49,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1464
+    }
+   },
    "type_excl": 84.15,
    "type_hh": 219.0,
    "kb_man": 182500,
@@ -5565,6 +10556,32 @@
    "band": "59",
    "deals_6m": 7,
    "turnover_6m_pct": 0.71,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 1078
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울강일초등학교",
+     "m": 270,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 550.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 373,
+     "class_size": 26.0
+    },
+    "academies_1km": 112,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2153
+    }
+   },
    "type_excl": 59.87,
    "type_hh": 78.0,
    "kb_man": 120000,
@@ -5596,6 +10613,32 @@
    "band": "84",
    "deals_6m": 7,
    "turnover_6m_pct": 0.71,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 1078
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울강일초등학교",
+     "m": 270,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 550.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 373,
+     "class_size": 26.0
+    },
+    "academies_1km": 112,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2153
+    }
+   },
    "type_excl": 84.53,
    "type_hh": 96.0,
    "kb_man": 135000,
@@ -5627,6 +10670,32 @@
    "band": "84",
    "deals_6m": 1,
    "turnover_6m_pct": 0.23,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 1334
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울강일초등학교",
+     "m": 456,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 550.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 104,
+     "class_size": 26.0
+    },
+    "academies_1km": 110,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2431
+    }
+   },
    "type_excl": 84.74,
    "type_hh": 66.0,
    "kb_man": 133333,
@@ -5658,6 +10727,32 @@
    "band": "84",
    "deals_6m": 4,
    "turnover_6m_pct": 0.53,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 1083
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울강일초등학교",
+     "m": 232,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 550.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 326,
+     "class_size": 26.0
+    },
+    "academies_1km": 112,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2211
+    }
+   },
    "type_excl": 84.83,
    "type_hh": 122.0,
    "kb_man": 135000,
@@ -5689,6 +10784,32 @@
    "band": "59",
    "deals_6m": 1,
    "turnover_6m_pct": 0.14,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 1189
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울강일초등학교",
+     "m": 305,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 550.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 201,
+     "class_size": 26.0
+    },
+    "academies_1km": 111,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2415
+    }
+   },
    "type_excl": 59.87,
    "type_hh": 82.0,
    "kb_man": 118333,
@@ -5720,6 +10841,32 @@
    "band": "84",
    "deals_6m": 1,
    "turnover_6m_pct": 0.14,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 1189
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울강일초등학교",
+     "m": 305,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 550.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 201,
+     "class_size": 26.0
+    },
+    "academies_1km": 111,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2415
+    }
+   },
    "type_excl": 84.83,
    "type_hh": 152.0,
    "kb_man": 135000,
@@ -5751,6 +10898,34 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.36,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 765
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강일초등학교",
+     "m": 125,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 550.0
+    },
+    "mid": {
+     "name": "윤슬중학교",
+     "m": 438,
+     "class_size": 32.0
+    },
+    "academies_1km": 131,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2054
+    }
+   },
    "type_excl": 84.53,
    "type_hh": 112.0,
    "kb_man": 135000,
@@ -5782,6 +10957,34 @@
    "band": "59",
    "deals_6m": 4,
    "turnover_6m_pct": 0.55,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 888
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강일초등학교",
+     "m": 158,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 550.0
+    },
+    "mid": {
+     "name": "윤슬중학교",
+     "m": 284,
+     "class_size": 32.0
+    },
+    "academies_1km": 123,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2264
+    }
+   },
    "type_excl": 59.88,
    "type_hh": 24.0,
    "kb_man": 118333,
@@ -5813,6 +11016,34 @@
    "band": "84",
    "deals_6m": 4,
    "turnover_6m_pct": 0.55,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 888
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강일초등학교",
+     "m": 158,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 550.0
+    },
+    "mid": {
+     "name": "윤슬중학교",
+     "m": 284,
+     "class_size": 32.0
+    },
+    "academies_1km": 123,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2264
+    }
+   },
    "type_excl": 84.74,
    "type_hh": 82.0,
    "kb_man": 133333,
@@ -5844,6 +11075,34 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.49,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 543
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강솔초등학교",
+     "m": 259,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 598.0
+    },
+    "mid": {
+     "name": "윤슬중학교",
+     "m": 384,
+     "class_size": 32.0
+    },
+    "academies_1km": 73,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 1995
+    }
+   },
    "type_excl": 84.83,
    "type_hh": 116.0,
    "kb_man": 135000,
@@ -5875,6 +11134,34 @@
    "band": "84",
    "deals_6m": 0,
    "turnover_6m_pct": 0.0,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 452
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강솔초등학교",
+     "m": 247,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 598.0
+    },
+    "mid": {
+     "name": "윤슬중학교",
+     "m": 399,
+     "class_size": 32.0
+    },
+    "academies_1km": 103,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2022
+    }
+   },
    "type_excl": 84.74,
    "type_hh": 52.0,
    "kb_man": 135000,
@@ -5906,6 +11193,34 @@
    "band": "84",
    "deals_6m": 4,
    "turnover_6m_pct": 0.58,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 602
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울강솔초등학교",
+     "m": 189,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 598.0
+    },
+    "mid": {
+     "name": "윤슬중학교",
+     "m": 305,
+     "class_size": 32.0
+    },
+    "academies_1km": 136,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2211
+    }
+   },
    "type_excl": 84.74,
    "type_hh": 78.0,
    "kb_man": 133333,
@@ -5937,6 +11252,32 @@
    "band": "59",
    "deals_6m": 25,
    "turnover_6m_pct": 2.02,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 1710
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울강빛초등학교",
+     "m": 278,
+     "by_zone": true,
+     "class_size": 27.0,
+     "students": 978.0
+    },
+    "mid": {
+     "name": "강빛중학교",
+     "m": 244,
+     "class_size": 24.0
+    },
+    "academies_1km": 33,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2519
+    }
+   },
    "type_excl": 59.99,
    "type_hh": 297.0,
    "kb_man": 118000,
@@ -5968,6 +11309,32 @@
    "band": "84",
    "deals_6m": 13,
    "turnover_6m_pct": 1.61,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 1819
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울강빛초등학교",
+     "m": 360,
+     "by_zone": true,
+     "class_size": 27.0,
+     "students": 978.0
+    },
+    "mid": {
+     "name": "은가람중학교",
+     "m": 320,
+     "class_size": 31.0
+    },
+    "academies_1km": 52,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2705
+    }
+   },
    "type_excl": 84.89,
    "type_hh": 176.0,
    "kb_man": 153500,
@@ -5999,6 +11366,32 @@
    "band": "59",
    "deals_6m": 23,
    "turnover_6m_pct": 2.43,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강일",
+     "line": "서울-5호선",
+     "m": 1608
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울강빛초등학교",
+     "m": 558,
+     "by_zone": true,
+     "class_size": 27.0,
+     "students": 978.0
+    },
+    "mid": {
+     "name": "강동중학교",
+     "m": 278,
+     "class_size": 26.0
+    },
+    "academies_1km": 107,
+    "hospital_general": {
+     "name": "강동경희대학교병원",
+     "m": 2614
+    }
+   },
    "type_excl": 59.97,
    "type_hh": 241.0,
    "kb_man": 122500,
@@ -6030,6 +11423,34 @@
    "band": "84",
    "deals_6m": 12,
    "turnover_6m_pct": 1.2,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 329
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울문덕초등학교",
+     "m": 630,
+     "by_zone": true,
+     "class_size": 18.0,
+     "students": 462.0
+    },
+    "mid": {
+     "name": "문현중학교",
+     "m": 416,
+     "class_size": 26.0
+    },
+    "academies_1km": 49,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1766
+    }
+   },
    "type_excl": 84.97,
    "type_hh": 281.0,
    "kb_man": 198000,
@@ -6061,6 +11482,34 @@
    "band": "84",
    "deals_6m": 6,
    "turnover_6m_pct": 1.1,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 375
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울문덕초등학교",
+     "m": 389,
+     "by_zone": true,
+     "class_size": 18.0,
+     "students": 462.0
+    },
+    "mid": {
+     "name": "문현중학교",
+     "m": 280,
+     "class_size": 26.0
+    },
+    "academies_1km": 69,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1607
+    }
+   },
    "type_excl": 84.39,
    "type_hh": 424.0,
    "kb_man": 178500,
@@ -6092,6 +11541,35 @@
    "band": "59",
    "deals_6m": 3,
    "turnover_6m_pct": 0.55,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 394
+    },
+    "lines_1km": [
+     "서울-8호선",
+     "수인분당선"
+    ],
+    "elem": {
+     "name": "서울문현초등학교",
+     "m": 607,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 707.0
+    },
+    "mid": {
+     "name": "문현중학교",
+     "m": 429,
+     "class_size": 26.0
+    },
+    "academies_1km": 39,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2216
+    }
+   },
    "type_excl": 59.96,
    "type_hh": 139.0,
    "kb_man": 170000,
@@ -6123,6 +11601,34 @@
    "band": "84",
    "deals_6m": 8,
    "turnover_6m_pct": 2.4,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 687
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울문현초등학교",
+     "m": 421,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 707.0
+    },
+    "mid": {
+     "name": "문현중학교",
+     "m": 518,
+     "class_size": 26.0
+    },
+    "academies_1km": 95,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2027
+    }
+   },
    "type_excl": 84.94,
    "type_hh": 138.0,
    "kb_man": 180000,
@@ -6154,6 +11660,34 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.37,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 424
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울문현초등학교",
+     "m": 392,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 707.0
+    },
+    "mid": {
+     "name": "문현중학교",
+     "m": 310,
+     "class_size": 26.0
+    },
+    "academies_1km": 49,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2025
+    }
+   },
    "type_excl": 84.94,
    "type_hh": 153.0,
    "kb_man": 195000,
@@ -6185,6 +11719,35 @@
    "band": "59",
    "deals_6m": 3,
    "turnover_6m_pct": 0.38,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 230
+    },
+    "lines_1km": [
+     "서울-8호선",
+     "수인분당선"
+    ],
+    "elem": {
+     "name": "서울문현초등학교",
+     "m": 499,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 707.0
+    },
+    "mid": {
+     "name": "문현중학교",
+     "m": 262,
+     "class_size": 26.0
+    },
+    "academies_1km": 44,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2062
+    }
+   },
    "type_excl": 59.95,
    "type_hh": 86.0,
    "kb_man": 172500,
@@ -6216,6 +11779,34 @@
    "band": "84",
    "deals_6m": 5,
    "turnover_6m_pct": 0.8,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 810
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울문현초등학교",
+     "m": 258,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 707.0
+    },
+    "mid": {
+     "name": "문현중학교",
+     "m": 556,
+     "class_size": 26.0
+    },
+    "academies_1km": 109,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1638
+    }
+   },
    "type_excl": 84.94,
    "type_hh": 214.0,
    "kb_man": 180000,
@@ -6247,6 +11838,34 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.44,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 367
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울문현초등학교",
+     "m": 284,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 707.0
+    },
+    "mid": {
+     "name": "문현중학교",
+     "m": 186,
+     "class_size": 26.0
+    },
+    "academies_1km": 53,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1898
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 78.0,
    "kb_man": 196000,
@@ -6278,6 +11897,34 @@
    "band": "84",
    "deals_6m": 11,
    "turnover_6m_pct": 1.95,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 583
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울문현초등학교",
+     "m": 289,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 707.0
+    },
+    "mid": {
+     "name": "문현중학교",
+     "m": 387,
+     "class_size": 26.0
+    },
+    "academies_1km": 89,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1918
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 114.0,
    "kb_man": 182500,
@@ -6309,6 +11956,34 @@
    "band": "84",
    "deals_6m": 4,
    "turnover_6m_pct": 1.07,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 692
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울문현초등학교",
+     "m": 127,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 707.0
+    },
+    "mid": {
+     "name": "문현중학교",
+     "m": 431,
+     "class_size": 26.0
+    },
+    "academies_1km": 73,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1560
+    }
+   },
    "type_excl": 84.95,
    "type_hh": 81.0,
    "kb_man": 175000,
@@ -6340,6 +12015,34 @@
    "band": "59",
    "deals_6m": 6,
    "turnover_6m_pct": 0.86,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 217
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울문현초등학교",
+     "m": 392,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 707.0
+    },
+    "mid": {
+     "name": "문현중학교",
+     "m": 139,
+     "class_size": 26.0
+    },
+    "academies_1km": 50,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1938
+    }
+   },
    "type_excl": 59.97,
    "type_hh": 80.0,
    "kb_man": 172500,
@@ -6371,6 +12074,32 @@
    "band": "59",
    "deals_6m": 16,
    "turnover_6m_pct": 1.4,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 1213
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울송례초등학교",
+     "m": 215,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1311.0
+    },
+    "mid": {
+     "name": "송례중학교",
+     "m": 178,
+     "class_size": 27.0
+    },
+    "academies_1km": 124,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2376
+    }
+   },
    "type_excl": 59.85,
    "type_hh": 214.0,
    "kb_man": 176000,
@@ -6402,6 +12131,32 @@
    "band": "59",
    "deals_6m": 38,
    "turnover_6m_pct": 2.1,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 1195
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울송례초등학교",
+     "m": 200,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1311.0
+    },
+    "mid": {
+     "name": "송례중학교",
+     "m": 178,
+     "class_size": 27.0
+    },
+    "academies_1km": 123,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2640
+    }
+   },
    "type_excl": 59.63,
    "type_hh": 231.0,
    "kb_man": 184250,
@@ -6433,6 +12188,32 @@
    "band": "84",
    "deals_6m": 38,
    "turnover_6m_pct": 2.1,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "장지",
+     "line": "서울-8호선",
+     "m": 1195
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울송례초등학교",
+     "m": 200,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 1311.0
+    },
+    "mid": {
+     "name": "송례중학교",
+     "m": 178,
+     "class_size": 27.0
+    },
+    "academies_1km": 123,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2640
+    }
+   },
    "type_excl": 84.93,
    "type_hh": 151.0,
    "kb_man": 218500,
@@ -6464,6 +12245,35 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.78,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "가락시장",
+     "line": "서울-8호선",
+     "m": 404
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울평화초등학교",
+     "m": 205,
+     "by_zone": true,
+     "class_size": 12.0,
+     "students": 149.0
+    },
+    "mid": {
+     "name": "가원중학교",
+     "m": 204,
+     "class_size": 26.0
+    },
+    "academies_1km": 102,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 768
+    }
+   },
    "type_excl": 84.51,
    "type_hh": 172.0,
    "kb_man": 170000,
@@ -6495,6 +12305,34 @@
    "band": "59",
    "deals_6m": 2,
    "turnover_6m_pct": 0.86,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "문정",
+     "line": "서울-8호선",
+     "m": 513
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울문정초등학교",
+     "m": 224,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 737.0
+    },
+    "mid": {
+     "name": "문정중학교",
+     "m": 237,
+     "class_size": 24.0
+    },
+    "academies_1km": 114,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1129
+    }
+   },
    "type_excl": 59.84,
    "type_hh": 81.0,
    "kb_man": 155000,
@@ -6526,6 +12364,34 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.86,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "문정",
+     "line": "서울-8호선",
+     "m": 513
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울문정초등학교",
+     "m": 224,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 737.0
+    },
+    "mid": {
+     "name": "문정중학교",
+     "m": 237,
+     "class_size": 24.0
+    },
+    "academies_1km": 114,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1129
+    }
+   },
    "type_excl": 84.86,
    "type_hh": 152.0,
    "kb_man": 172500,
@@ -6557,6 +12423,36 @@
    "band": "84",
    "deals_6m": 10,
    "turnover_6m_pct": 0.59,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "경찰병원",
+     "line": "서울-3호선",
+     "m": 805
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울문정초등학교",
+     "m": 257,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 737.0
+    },
+    "mid": {
+     "name": "문정중학교",
+     "m": 241,
+     "class_size": 24.0
+    },
+    "academies_1km": 131,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 902
+    }
+   },
    "type_excl": 84.96,
    "type_hh": 342.0,
    "kb_man": 199000,
@@ -6588,6 +12484,32 @@
    "band": "84",
    "deals_6m": 6,
    "turnover_6m_pct": 2.71,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "거여",
+     "line": "서울-5호선",
+     "m": 1071
+    },
+    "lines_1km": [],
+    "elem": {
+     "name": "서울문현초등학교",
+     "m": 614,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 707.0
+    },
+    "mid": {
+     "name": "문정중학교",
+     "m": 450,
+     "class_size": 24.0
+    },
+    "academies_1km": 153,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1446
+    }
+   },
    "type_excl": 84.95,
    "type_hh": 116.0,
    "kb_man": 175000,
@@ -6619,6 +12541,34 @@
    "band": "59",
    "deals_6m": 6,
    "turnover_6m_pct": 2.33,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "거여",
+     "line": "서울-5호선",
+     "m": 148
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울영풍초등학교",
+     "m": 383,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 581.0
+    },
+    "mid": {
+     "name": "보인중학교",
+     "m": 607,
+     "class_size": 22.0
+    },
+    "academies_1km": 87,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1712
+    }
+   },
    "type_excl": 59.91,
    "type_hh": 129.0,
    "kb_man": 102500,
@@ -6650,6 +12600,34 @@
    "band": "84",
    "deals_6m": 6,
    "turnover_6m_pct": 2.33,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "거여",
+     "line": "서울-5호선",
+     "m": 148
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울영풍초등학교",
+     "m": 383,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 581.0
+    },
+    "mid": {
+     "name": "보인중학교",
+     "m": 607,
+     "class_size": 22.0
+    },
+    "academies_1km": 87,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1712
+    }
+   },
    "type_excl": 84.9,
    "type_hh": 92.0,
    "kb_man": 125000,
@@ -6681,6 +12659,34 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.4,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "거여",
+     "line": "서울-5호선",
+     "m": 262
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울영풍초등학교",
+     "m": 375,
+     "by_zone": false,
+     "class_size": 19.0,
+     "students": 581.0
+    },
+    "mid": {
+     "name": "보인중학교",
+     "m": 501,
+     "class_size": 22.0
+    },
+    "academies_1km": 115,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1555
+    }
+   },
    "type_excl": 84.91,
    "type_hh": 243.0,
    "kb_man": 140000,
@@ -6712,6 +12718,34 @@
    "band": "59",
    "deals_6m": 28,
    "turnover_6m_pct": 2.79,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "거여",
+     "line": "서울-5호선",
+     "m": 252
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울거원초등학교",
+     "m": 390,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 548.0
+    },
+    "mid": {
+     "name": "거원중학교",
+     "m": 434,
+     "class_size": 24.0
+    },
+    "academies_1km": 66,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1947
+    }
+   },
    "type_excl": 59.73,
    "type_hh": 172.0,
    "kb_man": 132000,
@@ -6743,6 +12777,34 @@
    "band": "59",
    "deals_6m": 8,
    "turnover_6m_pct": 1.47,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "거여",
+     "line": "서울-5호선",
+     "m": 448
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울거원초등학교",
+     "m": 203,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 548.0
+    },
+    "mid": {
+     "name": "거원중학교",
+     "m": 301,
+     "class_size": 24.0
+    },
+    "academies_1km": 95,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1957
+    }
+   },
    "type_excl": 59.73,
    "type_hh": 195.0,
    "kb_man": 135000,
@@ -6774,6 +12836,34 @@
    "band": "84",
    "deals_6m": 5,
    "turnover_6m_pct": 1.79,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "거여",
+     "line": "서울-5호선",
+     "m": 303
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울영풍초등학교",
+     "m": 380,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 581.0
+    },
+    "mid": {
+     "name": "보인중학교",
+     "m": 731,
+     "class_size": 22.0
+    },
+    "academies_1km": 71,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2066
+    }
+   },
    "type_excl": 82.96,
    "type_hh": 280.0,
    "kb_man": 135000,
@@ -6805,6 +12895,34 @@
    "band": "59",
    "deals_6m": 11,
    "turnover_6m_pct": 1.82,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "거여",
+     "line": "서울-5호선",
+     "m": 511
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울거원초등학교",
+     "m": 128,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 548.0
+    },
+    "mid": {
+     "name": "거원중학교",
+     "m": 192,
+     "class_size": 24.0
+    },
+    "academies_1km": 93,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2071
+    }
+   },
    "type_excl": 59.74,
    "type_hh": 487.0,
    "kb_man": 131500,
@@ -6836,6 +12954,34 @@
    "band": "84",
    "deals_6m": 11,
    "turnover_6m_pct": 1.82,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "거여",
+     "line": "서울-5호선",
+     "m": 511
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울거원초등학교",
+     "m": 128,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 548.0
+    },
+    "mid": {
+     "name": "거원중학교",
+     "m": 192,
+     "class_size": 24.0
+    },
+    "academies_1km": 93,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2071
+    }
+   },
    "type_excl": 84.17,
    "type_hh": 89.0,
    "kb_man": 145000,
@@ -6867,6 +13013,34 @@
    "band": "59",
    "deals_6m": 15,
    "turnover_6m_pct": 1.25,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 301
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울마천초등학교",
+     "m": 299,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 620.0
+    },
+    "mid": {
+     "name": "위례솔중학교",
+     "m": 657,
+     "class_size": 27.0
+    },
+    "academies_1km": 72,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2394
+    }
+   },
    "type_excl": 59.96,
    "type_hh": 184.0,
    "kb_man": 172500,
@@ -6898,6 +13072,34 @@
    "band": "84",
    "deals_6m": 15,
    "turnover_6m_pct": 1.25,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 301
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울마천초등학교",
+     "m": 299,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 620.0
+    },
+    "mid": {
+     "name": "위례솔중학교",
+     "m": 657,
+     "class_size": 27.0
+    },
+    "academies_1km": 72,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2394
+    }
+   },
    "type_excl": 84.96,
    "type_hh": 233.0,
    "kb_man": 190000,
@@ -6929,6 +13131,35 @@
    "band": "59",
    "deals_6m": 4,
    "turnover_6m_pct": 1.02,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "석촌",
+     "line": "서울-9호선",
+     "m": 305
+    },
+    "lines_1km": [
+     "서울-8호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울석촌초등학교",
+     "m": 118,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 550.0
+    },
+    "mid": {
+     "name": "해누리중학교",
+     "m": 615,
+     "class_size": 29.0
+    },
+    "academies_1km": 101,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1867
+    }
+   },
    "type_excl": 59.86,
    "type_hh": 70.0,
    "kb_man": 180000,
@@ -6960,6 +13191,35 @@
    "band": "84",
    "deals_6m": 4,
    "turnover_6m_pct": 1.02,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "석촌",
+     "line": "서울-9호선",
+     "m": 305
+    },
+    "lines_1km": [
+     "서울-8호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울석촌초등학교",
+     "m": 118,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 550.0
+    },
+    "mid": {
+     "name": "해누리중학교",
+     "m": 615,
+     "class_size": 29.0
+    },
+    "academies_1km": 101,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1867
+    }
+   },
    "type_excl": 84.87,
    "type_hh": 219.0,
    "kb_man": 200000,
@@ -6991,6 +13251,35 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.97,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "송파",
+     "line": "서울-8호선",
+     "m": 298
+    },
+    "lines_1km": [
+     "서울-8호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울가락초등학교",
+     "m": 122,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 1133.0
+    },
+    "mid": {
+     "name": "일신여자중학교",
+     "m": 517,
+     "class_size": 18.0
+    },
+    "academies_1km": 125,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1362
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 206.0,
    "kb_man": 189000,
@@ -7022,6 +13311,35 @@
    "band": "59",
    "deals_6m": 51,
    "turnover_6m_pct": 0.54,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "송파",
+     "line": "서울-8호선",
+     "m": 496
+    },
+    "lines_1km": [
+     "서울-8호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울가락초등학교",
+     "m": 261,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 1133.0
+    },
+    "mid": {
+     "name": "해누리중학교",
+     "m": 481,
+     "class_size": 29.0
+    },
+    "academies_1km": 89,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1439
+    }
+   },
    "type_excl": 59.96,
    "type_hh": 746.0,
    "kb_man": 250000,
@@ -7053,6 +13371,35 @@
    "band": "84",
    "deals_6m": 51,
    "turnover_6m_pct": 0.54,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "송파",
+     "line": "서울-8호선",
+     "m": 496
+    },
+    "lines_1km": [
+     "서울-8호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울가락초등학교",
+     "m": 261,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 1133.0
+    },
+    "mid": {
+     "name": "해누리중학교",
+     "m": 481,
+     "class_size": 29.0
+    },
+    "academies_1km": 89,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1439
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 731.0,
    "kb_man": 285000,
@@ -7084,6 +13431,35 @@
    "band": "59",
    "deals_6m": 19,
    "turnover_6m_pct": 2.08,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "송파",
+     "line": "서울-8호선",
+     "m": 488
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울신가초등학교",
+     "m": 500,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 544.0
+    },
+    "mid": {
+     "name": "일신여자중학교",
+     "m": 604,
+     "class_size": 18.0
+    },
+    "academies_1km": 112,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 645
+    }
+   },
    "type_excl": 59.91,
    "type_hh": 322.0,
    "kb_man": 181500,
@@ -7115,6 +13491,35 @@
    "band": "84",
    "deals_6m": 19,
    "turnover_6m_pct": 2.08,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "송파",
+     "line": "서울-8호선",
+     "m": 488
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울신가초등학교",
+     "m": 500,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 544.0
+    },
+    "mid": {
+     "name": "일신여자중학교",
+     "m": 604,
+     "class_size": 18.0
+    },
+    "academies_1km": 112,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 645
+    }
+   },
    "type_excl": 85.0,
    "type_hh": 405.0,
    "kb_man": 207500,
@@ -7146,6 +13551,36 @@
    "band": "59",
    "deals_6m": 5,
    "turnover_6m_pct": 1.02,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "오금",
+     "line": "서울-5호선",
+     "m": 503
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울신가초등학교",
+     "m": 285,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 544.0
+    },
+    "mid": {
+     "name": "석촌중학교",
+     "m": 120,
+     "class_size": 24.0
+    },
+    "academies_1km": 237,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 605
+    }
+   },
    "type_excl": 59.88,
    "type_hh": 175.0,
    "kb_man": 170000,
@@ -7177,6 +13612,36 @@
    "band": "84",
    "deals_6m": 5,
    "turnover_6m_pct": 1.02,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "오금",
+     "line": "서울-5호선",
+     "m": 503
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울신가초등학교",
+     "m": 285,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 544.0
+    },
+    "mid": {
+     "name": "석촌중학교",
+     "m": 120,
+     "class_size": 24.0
+    },
+    "academies_1km": 237,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 605
+    }
+   },
    "type_excl": 84.42,
    "type_hh": 317.0,
    "kb_man": 187500,
@@ -7208,6 +13673,37 @@
    "band": "59",
    "deals_6m": 0,
    "turnover_6m_pct": 0.0,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "송파",
+     "line": "서울-8호선",
+     "m": 659
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선",
+     "서울-8호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울중대초등학교",
+     "m": 531,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 971.0
+    },
+    "mid": {
+     "name": "가락중학교",
+     "m": 98,
+     "class_size": 26.0
+    },
+    "academies_1km": 222,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 896
+    }
+   },
    "type_excl": 59.91,
    "type_hh": 124.0,
    "kb_man": 144000,
@@ -7239,6 +13735,37 @@
    "band": "84",
    "deals_6m": 0,
    "turnover_6m_pct": 0.0,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "송파",
+     "line": "서울-8호선",
+     "m": 659
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선",
+     "서울-8호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울중대초등학교",
+     "m": 531,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 971.0
+    },
+    "mid": {
+     "name": "가락중학교",
+     "m": 98,
+     "class_size": 26.0
+    },
+    "academies_1km": 222,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 896
+    }
+   },
    "type_excl": 84.96,
    "type_hh": 119.0,
    "kb_man": 165000,
@@ -7270,6 +13797,36 @@
    "band": "59",
    "deals_6m": 5,
    "turnover_6m_pct": 1.94,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "경찰병원",
+     "line": "서울-3호선",
+     "m": 286
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울신가초등학교",
+     "m": 333,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 544.0
+    },
+    "mid": {
+     "name": "석촌중학교",
+     "m": 410,
+     "class_size": 24.0
+    },
+    "academies_1km": 134,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 195
+    }
+   },
    "type_excl": 59.94,
    "type_hh": 45.0,
    "kb_man": 146000,
@@ -7301,6 +13858,36 @@
    "band": "84",
    "deals_6m": 5,
    "turnover_6m_pct": 1.94,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "경찰병원",
+     "line": "서울-3호선",
+     "m": 286
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울신가초등학교",
+     "m": 333,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 544.0
+    },
+    "mid": {
+     "name": "석촌중학교",
+     "m": 410,
+     "class_size": 24.0
+    },
+    "academies_1km": 134,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 195
+    }
+   },
    "type_excl": 84.94,
    "type_hh": 64.0,
    "kb_man": 164000,
@@ -7332,6 +13919,36 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.61,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "송파",
+     "line": "서울-8호선",
+     "m": 449
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울중대초등학교",
+     "m": 309,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 971.0
+    },
+    "mid": {
+     "name": "가락중학교",
+     "m": 279,
+     "class_size": 26.0
+    },
+    "academies_1km": 145,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 701
+    }
+   },
    "type_excl": 83.88,
    "type_hh": 16.0,
    "kb_man": 202500,
@@ -7363,6 +13980,36 @@
    "band": "59",
    "deals_6m": 37,
    "turnover_6m_pct": 1.79,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "경찰병원",
+     "line": "서울-3호선",
+     "m": 302
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울가주초등학교",
+     "m": 168,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 735.0
+    },
+    "mid": {
+     "name": "송파중학교",
+     "m": 206,
+     "class_size": 28.0
+    },
+    "academies_1km": 139,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 373
+    }
+   },
    "type_excl": 59.92,
    "type_hh": 1032.0,
    "kb_man": 189500,
@@ -7394,6 +14041,36 @@
    "band": "84",
    "deals_6m": 37,
    "turnover_6m_pct": 1.79,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "경찰병원",
+     "line": "서울-3호선",
+     "m": 302
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울가주초등학교",
+     "m": 168,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 735.0
+    },
+    "mid": {
+     "name": "송파중학교",
+     "m": 206,
+     "class_size": 28.0
+    },
+    "academies_1km": 139,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 373
+    }
+   },
    "type_excl": 84.69,
    "type_hh": 1032.0,
    "kb_man": 217500,
@@ -7425,6 +14102,35 @@
    "band": "59",
    "deals_6m": 10,
    "turnover_6m_pct": 1.09,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "개롱",
+     "line": "서울-5호선",
+     "m": 237
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울가동초등학교",
+     "m": 214,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 674.0
+    },
+    "mid": {
+     "name": "송파중학교",
+     "m": 333,
+     "class_size": 28.0
+    },
+    "academies_1km": 115,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 810
+    }
+   },
    "type_excl": 59.96,
    "type_hh": 194.0,
    "kb_man": 221000,
@@ -7456,6 +14162,35 @@
    "band": "84",
    "deals_6m": 10,
    "turnover_6m_pct": 1.09,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "개롱",
+     "line": "서울-5호선",
+     "m": 237
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울가동초등학교",
+     "m": 214,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 674.0
+    },
+    "mid": {
+     "name": "송파중학교",
+     "m": 333,
+     "class_size": 28.0
+    },
+    "academies_1km": 115,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 810
+    }
+   },
    "type_excl": 84.88,
    "type_hh": 250.0,
    "kb_man": 238000,
@@ -7487,6 +14222,34 @@
    "band": "84",
    "deals_6m": 6,
    "turnover_6m_pct": 1.98,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "거여",
+     "line": "서울-5호선",
+     "m": 431
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울영풍초등학교",
+     "m": 202,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 581.0
+    },
+    "mid": {
+     "name": "보인중학교",
+     "m": 455,
+     "class_size": 22.0
+    },
+    "academies_1km": 90,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1868
+    }
+   },
    "type_excl": 84.94,
    "type_hh": 247.0,
    "kb_man": 135000,
@@ -7518,6 +14281,34 @@
    "band": "59",
    "deals_6m": 5,
    "turnover_6m_pct": 1.86,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "개롱",
+     "line": "서울-5호선",
+     "m": 601
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울개롱초등학교",
+     "m": 393,
+     "by_zone": false,
+     "class_size": 18.0,
+     "students": 275.0
+    },
+    "mid": {
+     "name": "보인중학교",
+     "m": 358,
+     "class_size": 22.0
+    },
+    "academies_1km": 70,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1618
+    }
+   },
    "type_excl": 59.98,
    "type_hh": 215.0,
    "kb_man": 145000,
@@ -7549,6 +14340,34 @@
    "band": "84",
    "deals_6m": 5,
    "turnover_6m_pct": 1.86,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "개롱",
+     "line": "서울-5호선",
+     "m": 601
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울개롱초등학교",
+     "m": 393,
+     "by_zone": false,
+     "class_size": 18.0,
+     "students": 275.0
+    },
+    "mid": {
+     "name": "보인중학교",
+     "m": 358,
+     "class_size": 22.0
+    },
+    "academies_1km": 70,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1618
+    }
+   },
    "type_excl": 84.97,
    "type_hh": 54.0,
    "kb_man": 162000,
@@ -7580,6 +14399,34 @@
    "band": "84",
    "deals_6m": 3,
    "turnover_6m_pct": 1.4,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 395
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울남천초등학교",
+     "m": 478,
+     "by_zone": true,
+     "class_size": 16.0,
+     "students": 230.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 759,
+     "class_size": 28.0
+    },
+    "academies_1km": 36,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2769
+    }
+   },
    "type_excl": 84.95,
    "type_hh": 16.0,
    "kb_man": 112500,
@@ -7611,6 +14458,34 @@
    "band": "59",
    "deals_6m": 109,
    "turnover_6m_pct": 5.6,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 449
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울영풍초등학교",
+     "m": 429,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 581.0
+    },
+    "mid": {
+     "name": "보인중학교",
+     "m": 758,
+     "class_size": 22.0
+    },
+    "academies_1km": 67,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2146
+    }
+   },
    "type_excl": 59.98,
    "type_hh": 254.0,
    "kb_man": 181500,
@@ -7642,6 +14517,34 @@
    "band": "84",
    "deals_6m": 109,
    "turnover_6m_pct": 5.6,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 449
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울영풍초등학교",
+     "m": 429,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 581.0
+    },
+    "mid": {
+     "name": "보인중학교",
+     "m": 758,
+     "class_size": 22.0
+    },
+    "academies_1km": 67,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 2146
+    }
+   },
    "type_excl": 84.98,
    "type_hh": 331.0,
    "kb_man": 210000,
@@ -7673,6 +14576,34 @@
    "band": "59",
    "deals_6m": 5,
    "turnover_6m_pct": 0.56,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 548
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울마천초등학교",
+     "m": 586,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 620.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 681,
+     "class_size": 28.0
+    },
+    "academies_1km": 30,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 3127
+    }
+   },
    "type_excl": 59.91,
    "type_hh": 30.0,
    "kb_man": 117000,
@@ -7704,6 +14635,34 @@
    "band": "84",
    "deals_6m": 5,
    "turnover_6m_pct": 0.56,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 548
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울마천초등학교",
+     "m": 586,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 620.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 681,
+     "class_size": 28.0
+    },
+    "academies_1km": 30,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 3127
+    }
+   },
    "type_excl": 84.86,
    "type_hh": 60.0,
    "kb_man": 134500,
@@ -7735,6 +14694,34 @@
    "band": "59",
    "deals_6m": 3,
    "turnover_6m_pct": 0.37,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 710
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울마천초등학교",
+     "m": 724,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 620.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 390,
+     "class_size": 28.0
+    },
+    "academies_1km": 23,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 3160
+    }
+   },
    "type_excl": 59.91,
    "type_hh": 44.0,
    "kb_man": 120000,
@@ -7766,6 +14753,34 @@
    "band": "84",
    "deals_6m": 3,
    "turnover_6m_pct": 0.37,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "마천",
+     "line": "서울-5호선",
+     "m": 710
+    },
+    "lines_1km": [
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울마천초등학교",
+     "m": 724,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 620.0
+    },
+    "mid": {
+     "name": "감일중학교",
+     "m": 390,
+     "class_size": 28.0
+    },
+    "academies_1km": 23,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 3160
+    }
+   },
    "type_excl": 84.13,
    "type_hh": 63.0,
    "kb_man": 134500,
@@ -7797,6 +14812,35 @@
    "band": "59",
    "deals_6m": 57,
    "turnover_6m_pct": 1.0,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "잠실새내",
+     "line": "서울-2호선",
+     "m": 405
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울잠일초등학교",
+     "m": 143,
+     "by_zone": false,
+     "class_size": 26.0,
+     "students": 1498.0
+    },
+    "mid": {
+     "name": "신천중학교",
+     "m": 380,
+     "class_size": 30.0
+    },
+    "academies_1km": 91,
+    "hospital_general": {
+     "name": "혜민병원",
+     "m": 2460
+    }
+   },
    "type_excl": 59.96,
    "type_hh": 1150.0,
    "kb_man": 287500,
@@ -7828,6 +14872,35 @@
    "band": "84",
    "deals_6m": 57,
    "turnover_6m_pct": 1.0,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "잠실새내",
+     "line": "서울-2호선",
+     "m": 405
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울잠일초등학교",
+     "m": 143,
+     "by_zone": false,
+     "class_size": 26.0,
+     "students": 1498.0
+    },
+    "mid": {
+     "name": "신천중학교",
+     "m": 380,
+     "class_size": 30.0
+    },
+    "academies_1km": 91,
+    "hospital_general": {
+     "name": "혜민병원",
+     "m": 2460
+    }
+   },
    "type_excl": 84.8,
    "type_hh": 2938.0,
    "kb_man": 320000,
@@ -7859,6 +14932,35 @@
    "band": "84",
    "deals_6m": 6,
    "turnover_6m_pct": 0.81,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "잠실",
+     "line": "서울-2호선",
+     "m": 595
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울송전초등학교",
+     "m": 316,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 721.0
+    },
+    "mid": {
+     "name": "잠신중학교",
+     "m": 771,
+     "class_size": 30.0
+    },
+    "academies_1km": 170,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 2105
+    }
+   },
    "type_excl": 84.44,
    "type_hh": 48.0,
    "kb_man": 182500,
@@ -7890,6 +14992,35 @@
    "band": "59",
    "deals_6m": 23,
    "turnover_6m_pct": 0.86,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "잠실",
+     "line": "서울-2호선",
+     "m": 627
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울송전초등학교",
+     "m": 118,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 721.0
+    },
+    "mid": {
+     "name": "잠신중학교",
+     "m": 971,
+     "class_size": 30.0
+    },
+    "academies_1km": 166,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 2216
+    }
+   },
    "type_excl": 59.97,
    "type_hh": 424.0,
    "kb_man": 260000,
@@ -7921,6 +15052,35 @@
    "band": "84",
    "deals_6m": 23,
    "turnover_6m_pct": 0.86,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "잠실",
+     "line": "서울-2호선",
+     "m": 627
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울송전초등학교",
+     "m": 118,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 721.0
+    },
+    "mid": {
+     "name": "잠신중학교",
+     "m": 971,
+     "class_size": 30.0
+    },
+    "academies_1km": 166,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 2216
+    }
+   },
    "type_excl": 84.82,
    "type_hh": 1012.0,
    "kb_man": 307500,
@@ -7952,6 +15112,35 @@
    "band": "59",
    "deals_6m": 37,
    "turnover_6m_pct": 1.0,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "잠실새내",
+     "line": "서울-2호선",
+     "m": 319
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울버들초등학교",
+     "m": 74,
+     "by_zone": true,
+     "class_size": 27.0,
+     "students": 884.0
+    },
+    "mid": {
+     "name": "잠신중학교",
+     "m": 706,
+     "class_size": 30.0
+    },
+    "academies_1km": 177,
+    "hospital_general": {
+     "name": "삼성서울병원",
+     "m": 2409
+    }
+   },
    "type_excl": 59.88,
    "type_hh": 740.0,
    "kb_man": 284000,
@@ -7983,6 +15172,35 @@
    "band": "84",
    "deals_6m": 37,
    "turnover_6m_pct": 1.0,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "잠실새내",
+     "line": "서울-2호선",
+     "m": 319
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울버들초등학교",
+     "m": 74,
+     "by_zone": true,
+     "class_size": 27.0,
+     "students": 884.0
+    },
+    "mid": {
+     "name": "잠신중학교",
+     "m": 706,
+     "class_size": 30.0
+    },
+    "academies_1km": 177,
+    "hospital_general": {
+     "name": "삼성서울병원",
+     "m": 2409
+    }
+   },
    "type_excl": 84.83,
    "type_hh": 1404.0,
    "kb_man": 310000,
@@ -8014,6 +15232,35 @@
    "band": "59",
    "deals_6m": 315,
    "turnover_6m_pct": 5.66,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "잠실새내",
+     "line": "서울-2호선",
+     "m": 207
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울잠신초등학교",
+     "m": 153,
+     "by_zone": true,
+     "class_size": 26.0,
+     "students": 1364.0
+    },
+    "mid": {
+     "name": "잠신중학교",
+     "m": 335,
+     "class_size": 30.0
+    },
+    "academies_1km": 156,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 2385
+    }
+   },
    "type_excl": 59.99,
    "type_hh": 104.0,
    "kb_man": 297500,
@@ -8045,6 +15292,35 @@
    "band": "84",
    "deals_6m": 315,
    "turnover_6m_pct": 5.66,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "잠실새내",
+     "line": "서울-2호선",
+     "m": 207
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울잠신초등학교",
+     "m": 153,
+     "by_zone": true,
+     "class_size": 26.0,
+     "students": 1364.0
+    },
+    "mid": {
+     "name": "잠신중학교",
+     "m": 335,
+     "class_size": 30.0
+    },
+    "academies_1km": 156,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 2385
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 1201.0,
    "kb_man": 330000,
@@ -8076,6 +15352,36 @@
    "band": "59",
    "deals_6m": 3,
    "turnover_6m_pct": 1.32,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "송파나루",
+     "line": "서울-9호선",
+     "m": 420
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-8호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울송파초등학교",
+     "m": 466,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 466.0
+    },
+    "mid": {
+     "name": "방이중학교",
+     "m": 726,
+     "class_size": 25.0
+    },
+    "academies_1km": 100,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 1805
+    }
+   },
    "type_excl": 57.72,
    "type_hh": 32.0,
    "kb_man": 122500,
@@ -8107,6 +15413,36 @@
    "band": "84",
    "deals_6m": 3,
    "turnover_6m_pct": 1.32,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "송파나루",
+     "line": "서울-9호선",
+     "m": 420
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-8호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울송파초등학교",
+     "m": 466,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 466.0
+    },
+    "mid": {
+     "name": "방이중학교",
+     "m": 726,
+     "class_size": 25.0
+    },
+    "academies_1km": 100,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 1805
+    }
+   },
    "type_excl": 84.87,
    "type_hh": 98.0,
    "kb_man": 155000,
@@ -8138,6 +15474,36 @@
    "band": "84",
    "deals_6m": 7,
    "turnover_6m_pct": 0.92,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "방이",
+     "line": "서울-5호선",
+     "m": 256
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울방산초등학교",
+     "m": 198,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 597.0
+    },
+    "mid": {
+     "name": "방산중학교",
+     "m": 123,
+     "class_size": 25.0
+    },
+    "academies_1km": 277,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1386
+    }
+   },
    "type_excl": 84.95,
    "type_hh": 757.0,
    "kb_man": 212500,
@@ -8169,6 +15535,36 @@
    "band": "84",
    "deals_6m": 5,
    "turnover_6m_pct": 1.14,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "방이",
+     "line": "서울-5호선",
+     "m": 292
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울오금초등학교",
+     "m": 229,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 600.0
+    },
+    "mid": {
+     "name": "세륜중학교",
+     "m": 180,
+     "class_size": 24.0
+    },
+    "academies_1km": 236,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1500
+    }
+   },
    "type_excl": 84.92,
    "type_hh": 46.0,
    "kb_man": 166500,
@@ -8200,6 +15596,35 @@
    "band": "59",
    "deals_6m": 0,
    "turnover_6m_pct": 0.0,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "방이",
+     "line": "서울-5호선",
+     "m": 834
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울오금초등학교",
+     "m": 347,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 600.0
+    },
+    "mid": {
+     "name": "세륜중학교",
+     "m": 385,
+     "class_size": 24.0
+    },
+    "academies_1km": 154,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1650
+    }
+   },
    "type_excl": 59.85,
    "type_hh": 30.0,
    "kb_man": 145000,
@@ -8231,6 +15656,35 @@
    "band": "84",
    "deals_6m": 0,
    "turnover_6m_pct": 0.0,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "방이",
+     "line": "서울-5호선",
+     "m": 834
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울오금초등학교",
+     "m": 347,
+     "by_zone": true,
+     "class_size": 20.0,
+     "students": 600.0
+    },
+    "mid": {
+     "name": "세륜중학교",
+     "m": 385,
+     "class_size": 24.0
+    },
+    "academies_1km": 154,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1650
+    }
+   },
    "type_excl": 84.82,
    "type_hh": 76.0,
    "kb_man": 175000,
@@ -8262,6 +15716,35 @@
    "band": "59",
    "deals_6m": 9,
    "turnover_6m_pct": 1.1,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "오금",
+     "line": "서울-3호선",
+     "m": 933
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울거여초등학교",
+     "m": 303,
+     "by_zone": false,
+     "class_size": 18.0,
+     "students": 586.0
+    },
+    "mid": {
+     "name": "오주중학교",
+     "m": 559,
+     "class_size": 26.0
+    },
+    "academies_1km": 84,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1692
+    }
+   },
    "type_excl": 59.87,
    "type_hh": 18.0,
    "kb_man": 145000,
@@ -8293,6 +15776,35 @@
    "band": "84",
    "deals_6m": 9,
    "turnover_6m_pct": 1.1,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "오금",
+     "line": "서울-3호선",
+     "m": 933
+    },
+    "lines_1km": [
+     "서울-3호선",
+     "서울-5호선"
+    ],
+    "elem": {
+     "name": "서울거여초등학교",
+     "m": 303,
+     "by_zone": false,
+     "class_size": 18.0,
+     "students": 586.0
+    },
+    "mid": {
+     "name": "오주중학교",
+     "m": 559,
+     "class_size": 26.0
+    },
+    "academies_1km": 84,
+    "hospital_general": {
+     "name": "경찰병원",
+     "m": 1692
+    }
+   },
    "type_excl": 84.82,
    "type_hh": 134.0,
    "kb_man": 175000,
@@ -8324,6 +15836,35 @@
    "band": "84",
    "deals_6m": 3,
    "turnover_6m_pct": 1.04,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "잠실",
+     "line": "서울-8호선",
+     "m": 314
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울잠동초등학교",
+     "m": 311,
+     "by_zone": true,
+     "class_size": 24.0,
+     "students": 827.0
+    },
+    "mid": {
+     "name": "잠실중학교",
+     "m": 430,
+     "class_size": 32.0
+    },
+    "academies_1km": 47,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 1086
+    }
+   },
    "type_excl": 84.39,
    "type_hh": 54.0,
    "kb_man": 223500,
@@ -8355,6 +15896,36 @@
    "band": "59",
    "deals_6m": 64,
    "turnover_6m_pct": 0.93,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "잠실나루",
+     "line": "서울-2호선",
+     "m": 432
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-8호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울잠현초등학교",
+     "m": 367,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 739.0
+    },
+    "mid": {
+     "name": "풍성중학교",
+     "m": 593,
+     "class_size": 25.0
+    },
+    "academies_1km": 57,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 593
+    }
+   },
    "type_excl": 59.95,
    "type_hh": 600.0,
    "kb_man": 262500,
@@ -8386,6 +15957,36 @@
    "band": "84",
    "deals_6m": 64,
    "turnover_6m_pct": 0.93,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "잠실나루",
+     "line": "서울-2호선",
+     "m": 432
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-8호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울잠현초등학교",
+     "m": 367,
+     "by_zone": true,
+     "class_size": 22.0,
+     "students": 739.0
+    },
+    "mid": {
+     "name": "풍성중학교",
+     "m": 593,
+     "class_size": 25.0
+    },
+    "academies_1km": 57,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 593
+    }
+   },
    "type_excl": 84.9,
    "type_hh": 1978.0,
    "kb_man": 287500,
@@ -8417,6 +16018,36 @@
    "band": "84",
    "deals_6m": 8,
    "turnover_6m_pct": 0.3,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "몽촌토성",
+     "line": "서울-8호선",
+     "m": 150
+    },
+    "lines_1km": [
+     "서울-2호선",
+     "서울-8호선",
+     "서울-9호선"
+    ],
+    "elem": {
+     "name": "서울잠실초등학교",
+     "m": 190,
+     "by_zone": true,
+     "class_size": 21.0,
+     "students": 864.0
+    },
+    "mid": {
+     "name": "방이중학교",
+     "m": 413,
+     "class_size": 25.0
+    },
+    "academies_1km": 68,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 957
+    }
+   },
    "type_excl": 84.88,
    "type_hh": 455.0,
    "kb_man": 415000,
@@ -8448,6 +16079,34 @@
    "band": "59",
    "deals_6m": 6,
    "turnover_6m_pct": 0.67,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동구청",
+     "line": "서울-8호선",
+     "m": 731
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울토성초등학교",
+     "m": 330,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 577.0
+    },
+    "mid": {
+     "name": "풍성중학교",
+     "m": 475,
+     "class_size": 25.0
+    },
+    "academies_1km": 53,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 520
+    }
+   },
    "type_excl": 59.26,
    "type_hh": 315.0,
    "kb_man": 150000,
@@ -8479,6 +16138,34 @@
    "band": "84",
    "deals_6m": 6,
    "turnover_6m_pct": 0.67,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동구청",
+     "line": "서울-8호선",
+     "m": 731
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울토성초등학교",
+     "m": 330,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 577.0
+    },
+    "mid": {
+     "name": "풍성중학교",
+     "m": 475,
+     "class_size": 25.0
+    },
+    "academies_1km": 53,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 520
+    }
+   },
    "type_excl": 84.76,
    "type_hh": 328.0,
    "kb_man": 170000,
@@ -8510,6 +16197,34 @@
    "band": "59",
    "deals_6m": 16,
    "turnover_6m_pct": 2.3,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동구청",
+     "line": "서울-8호선",
+     "m": 727
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울풍성초등학교",
+     "m": 129,
+     "by_zone": true,
+     "class_size": 17.0,
+     "students": 261.0
+    },
+    "mid": {
+     "name": "풍납중학교",
+     "m": 102,
+     "class_size": 26.0
+    },
+    "academies_1km": 54,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 602
+    }
+   },
    "type_excl": 59.97,
    "type_hh": 105.0,
    "kb_man": 225000,
@@ -8541,6 +16256,34 @@
    "band": "84",
    "deals_6m": 16,
    "turnover_6m_pct": 2.3,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동구청",
+     "line": "서울-8호선",
+     "m": 727
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울풍성초등학교",
+     "m": 129,
+     "by_zone": true,
+     "class_size": 17.0,
+     "students": 261.0
+    },
+    "mid": {
+     "name": "풍납중학교",
+     "m": 102,
+     "class_size": 26.0
+    },
+    "academies_1km": 54,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 602
+    }
+   },
    "type_excl": 84.99,
    "type_hh": 66.0,
    "kb_man": 250000,
@@ -8572,6 +16315,34 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.48,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동구청",
+     "line": "서울-8호선",
+     "m": 445
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울풍성초등학교",
+     "m": 410,
+     "by_zone": true,
+     "class_size": 17.0,
+     "students": 261.0
+    },
+    "mid": {
+     "name": "풍납중학교",
+     "m": 276,
+     "class_size": 26.0
+    },
+    "academies_1km": 75,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 862
+    }
+   },
    "type_excl": 84.85,
    "type_hh": 297.0,
    "kb_man": 163500,
@@ -8603,6 +16374,34 @@
    "band": "84",
    "deals_6m": 5,
    "turnover_6m_pct": 0.71,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동구청",
+     "line": "서울-8호선",
+     "m": 195
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울풍성초등학교",
+     "m": 617,
+     "by_zone": true,
+     "class_size": 17.0,
+     "students": 261.0
+    },
+    "mid": {
+     "name": "영파여자중학교",
+     "m": 368,
+     "class_size": 15.0
+    },
+    "academies_1km": 80,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 1007
+    }
+   },
    "type_excl": 83.02,
    "type_hh": 532.0,
    "kb_man": 185000,
@@ -8634,6 +16433,34 @@
    "band": "59",
    "deals_6m": 16,
    "turnover_6m_pct": 2.87,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동구청",
+     "line": "서울-8호선",
+     "m": 439
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울토성초등학교",
+     "m": 121,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 577.0
+    },
+    "mid": {
+     "name": "영파여자중학교",
+     "m": 436,
+     "class_size": 15.0
+    },
+    "academies_1km": 60,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 810
+    }
+   },
    "type_excl": 59.96,
    "type_hh": 56.0,
    "kb_man": 137500,
@@ -8665,6 +16492,34 @@
    "band": "84",
    "deals_6m": 16,
    "turnover_6m_pct": 2.87,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동구청",
+     "line": "서울-8호선",
+     "m": 439
+    },
+    "lines_1km": [
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울토성초등학교",
+     "m": 121,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 577.0
+    },
+    "mid": {
+     "name": "영파여자중학교",
+     "m": 436,
+     "class_size": 15.0
+    },
+    "academies_1km": 60,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 810
+    }
+   },
    "type_excl": 84.95,
    "type_hh": 115.0,
    "kb_man": 162500,
@@ -8696,6 +16551,35 @@
    "band": "59",
    "deals_6m": 2,
    "turnover_6m_pct": 0.52,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동구청",
+     "line": "서울-8호선",
+     "m": 401
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울토성초등학교",
+     "m": 142,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 577.0
+    },
+    "mid": {
+     "name": "영파여자중학교",
+     "m": 285,
+     "class_size": 15.0
+    },
+    "academies_1km": 67,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 989
+    }
+   },
    "type_excl": 59.4,
    "type_hh": 80.0,
    "kb_man": 123500,
@@ -8727,6 +16611,35 @@
    "band": "84",
    "deals_6m": 2,
    "turnover_6m_pct": 0.52,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "강동구청",
+     "line": "서울-8호선",
+     "m": 401
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울토성초등학교",
+     "m": 142,
+     "by_zone": true,
+     "class_size": 19.0,
+     "students": 577.0
+    },
+    "mid": {
+     "name": "영파여자중학교",
+     "m": 285,
+     "class_size": 15.0
+    },
+    "academies_1km": 67,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 989
+    }
+   },
    "type_excl": 84.97,
    "type_hh": 170.0,
    "kb_man": 142500,
@@ -8758,6 +16671,35 @@
    "band": "59",
    "deals_6m": 8,
    "turnover_6m_pct": 1.81,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "천호",
+     "line": "서울-8호선",
+     "m": 475
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울풍납초등학교",
+     "m": 552,
+     "by_zone": true,
+     "class_size": 17.0,
+     "students": 279.0
+    },
+    "mid": {
+     "name": "영파여자중학교",
+     "m": 810,
+     "class_size": 15.0
+    },
+    "academies_1km": 29,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 1561
+    }
+   },
    "type_excl": 59.95,
    "type_hh": 146.0,
    "kb_man": 125000,
@@ -8789,6 +16731,35 @@
    "band": "84",
    "deals_6m": 8,
    "turnover_6m_pct": 1.81,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "천호",
+     "line": "서울-8호선",
+     "m": 475
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울풍납초등학교",
+     "m": 552,
+     "by_zone": true,
+     "class_size": 17.0,
+     "students": 279.0
+    },
+    "mid": {
+     "name": "영파여자중학교",
+     "m": 810,
+     "class_size": 15.0
+    },
+    "academies_1km": 29,
+    "hospital_general": {
+     "name": "성심의료재단강동성심병원",
+     "m": 1561
+    }
+   },
    "type_excl": 84.22,
    "type_hh": 70.0,
    "kb_man": 145000,
@@ -8820,6 +16791,35 @@
    "band": "59",
    "deals_6m": 5,
    "turnover_6m_pct": 2.12,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "천호",
+     "line": "서울-8호선",
+     "m": 585
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울풍납초등학교",
+     "m": 443,
+     "by_zone": true,
+     "class_size": 17.0,
+     "students": 279.0
+    },
+    "mid": {
+     "name": "영파여자중학교",
+     "m": 726,
+     "class_size": 15.0
+    },
+    "academies_1km": 32,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 1559
+    }
+   },
    "type_excl": 59.78,
    "type_hh": 124.0,
    "kb_man": 120000,
@@ -8851,6 +16851,35 @@
    "band": "84",
    "deals_6m": 5,
    "turnover_6m_pct": 2.12,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "천호",
+     "line": "서울-8호선",
+     "m": 585
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울풍납초등학교",
+     "m": 443,
+     "by_zone": true,
+     "class_size": 17.0,
+     "students": 279.0
+    },
+    "mid": {
+     "name": "영파여자중학교",
+     "m": 726,
+     "class_size": 15.0
+    },
+    "academies_1km": 32,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 1559
+    }
+   },
    "type_excl": 84.96,
    "type_hh": 74.0,
    "kb_man": 141500,
@@ -8882,6 +16911,35 @@
    "band": "59",
    "deals_6m": 8,
    "turnover_6m_pct": 1.02,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "천호",
+     "line": "서울-8호선",
+     "m": 706
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울풍납초등학교",
+     "m": 367,
+     "by_zone": true,
+     "class_size": 17.0,
+     "students": 279.0
+    },
+    "mid": {
+     "name": "영파여자중학교",
+     "m": 648,
+     "class_size": 15.0
+    },
+    "academies_1km": 47,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 1359
+    }
+   },
    "type_excl": 59.98,
    "type_hh": 70.0,
    "kb_man": 123500,
@@ -8913,6 +16971,35 @@
    "band": "84",
    "deals_6m": 8,
    "turnover_6m_pct": 1.02,
+   "features": {
+    "distance": "직선거리(1차 시범)",
+    "station": {
+     "name": "천호",
+     "line": "서울-8호선",
+     "m": 706
+    },
+    "lines_1km": [
+     "서울-5호선",
+     "서울-8호선"
+    ],
+    "elem": {
+     "name": "서울풍납초등학교",
+     "m": 367,
+     "by_zone": true,
+     "class_size": 17.0,
+     "students": 279.0
+    },
+    "mid": {
+     "name": "영파여자중학교",
+     "m": 648,
+     "class_size": 15.0
+    },
+    "academies_1km": 47,
+    "hospital_general": {
+     "name": "재단법인아산사회복지재단 서울아산병원",
+     "m": 1359
+    }
+   },
    "type_excl": 84.38,
    "type_hh": 664.0,
    "kb_man": 150000,
