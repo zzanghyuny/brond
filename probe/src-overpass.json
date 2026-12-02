@@ -1,0 +1,2135 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-02T18:08:49Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 355173284,
+  "lat": 37.4980427,
+  "lon": 127.1348103,
+  "tags": {
+    "name": "개롱",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 355173329,
+  "lat": 37.4949558,
+  "lon": 127.1527865,
+  "tags": {
+    "name": "마천",
+    "name:en": "Macheon",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 355173577,
+  "lat": 37.4858500,
+  "lon": 127.1224840,
+  "tags": {
+    "name": "문정",
+    "name:en": "Munjeong",
+    "name:ja": "文井",
+    "name:ko": "문정",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 355173581,
+  "lat": 37.4996207,
+  "lon": 127.1122514,
+  "tags": {
+    "bicycle": "yes",
+    "name": "송파",
+    "name:en": "Songpa",
+    "name:ja": "松坡",
+    "name:ko": "송파",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 357831030,
+  "lat": 37.5875356,
+  "lon": 127.1392058,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "장자호수공원역6번출구",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform",
+    "route_ref": "201"
+  }
+},
+{
+  "type": "node",
+  "id": 357831035,
+  "lat": 37.5884500,
+  "lon": 127.1377700,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "realtime",
+    "highway": "bus_stop",
+    "name": "장자호수공원역3번출구.구리.한양아파트",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform",
+    "ref": "22076, 39078",
+    "route_ref": "201"
+  }
+},
+{
+  "type": "node",
+  "id": 357831303,
+  "lat": 37.5877652,
+  "lon": 127.1391100,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "장자호수공원역5번출구.한성3차.구리고교",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform",
+    "route_ref": "201"
+  }
+},
+{
+  "type": "node",
+  "id": 357831305,
+  "lat": 37.5884099,
+  "lon": 127.1380128,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "realtime",
+    "highway": "bus_stop",
+    "name": "장자호수공원역4번출구.LG원앙.한성아파트",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform",
+    "ref": "22074, 39057",
+    "route_ref": "201"
+  }
+},
+{
+  "type": "node",
+  "id": 2346858840,
+  "lat": 37.4874159,
+  "lon": 127.1018399,
+  "tags": {
+    "bicycle": "yes",
+    "description": "3호선 수서역",
+    "name": "수서",
+    "name:el": "Σούσο",
+    "name:en": "Suseo",
+    "name:ja": "スソ(水西)",
+    "name:ko": "수서",
+    "name:ko-Latn": "Suseo",
+    "name:zh": "水西",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "operator": "서울교통공사",
+    "operator:en": "Seoul Metro",
+    "operator:ko": "서울교통공사",
+    "operator:type": "public",
+    "operator:wikidata": "Q28699048",
+    "payment:climate_card": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "35.2",
+    "railway:ref": "3수서",
+    "ref": "349",
+    "ref:KROIS": "930352",
+    "ref:XROIS": "3900826",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q46157",
+    "wikipedia": "ko:수서역"
+  }
+},
+{
+  "type": "node",
+  "id": 3370211065,
+  "lat": 37.4839181,
+  "lon": 127.1052278,
+  "tags": {
+    "name": "수서",
+    "name:en": "Suseo",
+    "name:ja": "スソ(水西)",
+    "name:ko": "수서",
+    "operator": "한국철도공사",
+    "operator:en": "Korea Railroad Corporation",
+    "operator:ko": "한국철도공사",
+    "operator:type": "public",
+    "operator:wikidata": "Q18169",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:ref": "S수서",
+    "ref:ARS": "0551",
+    "ref:KROIS": "H30000",
+    "ref:XROIS": "3901043",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3418807256,
+  "lat": 37.4953088,
+  "lon": 127.1238319,
+  "tags": {
+    "name": "경찰병원",
+    "name:en": "Nat'l Police Hospital",
+    "name:ko": "경찰병원",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "351",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3605365336,
+  "lat": 37.4624724,
+  "lon": 127.1397967,
+  "tags": {
+    "name": "남위례",
+    "name:en": "Namwirye",
+    "name:ko": "남위례",
+    "operator": "서울교통공사",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "start_date": "2021-12-18",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4733039958,
+  "lat": 37.4716385,
+  "lon": 127.1266838,
+  "tags": {
+    "name": "복정",
+    "name:en": "Bokjeong",
+    "name:ja": "ボクチョン(福井)",
+    "name:ko": "복정",
+    "name:zh": "福井",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "K222",
+    "train": "yes",
+    "wikidata": "Q46170"
+  }
+},
+{
+  "type": "node",
+  "id": 5408273776,
+  "lat": 37.4701567,
+  "lon": 127.1266101,
+  "tags": {
+    "name": "복정",
+    "name:en": "Bokjeong",
+    "name:ja": "ボクチョン",
+    "name:ko": "복정",
+    "name:zh": "福井",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "820",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5408273777,
+  "lat": 37.4705773,
+  "lon": 127.1267127,
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "송파구",
+    "addr:housenumber": "지하6",
+    "addr:street": "송파대로",
+    "name": "복정",
+    "name:en": "Bokjeong",
+    "name:ja": "ボクチョン(福井)",
+    "name:ko": "복정",
+    "name:zh": "福井",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "operator": "서울교통공사",
+    "operator:en": "Seoul Metro",
+    "operator:ko": "서울교통공사",
+    "operator:type": "public",
+    "operator:wikidata": "Q28699048",
+    "payment:climate_card": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "820",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q46170",
+    "wikipedia": "ko:복정역"
+  }
+},
+{
+  "type": "node",
+  "id": 5451488269,
+  "lat": 37.5570469,
+  "lon": 127.1374318,
+  "tags": {
+    "description": "8호선",
+    "name": "암사역사공원",
+    "name:en": "Amsa History Park",
+    "name:ja": "アムサヨクサゴンウォン(岩寺歴史公園)",
+    "name:ko": "암사역사공원",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "operator": "서울교통공사",
+    "operator:en": "Seoul Metro",
+    "operator:ko": "서울교통공사",
+    "operator:type": "public",
+    "operator:wikidata": "Q28699048",
+    "payment:climate_card": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "808",
+    "start_date": "2024-08-10",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5821684795,
+  "lat": 37.4788927,
+  "lon": 127.1260371,
+  "tags": {
+    "name": "장지",
+    "name:en": "Jangji",
+    "name:ja": "長旨",
+    "name:ko": "장지",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5909995037,
+  "lat": 37.4874270,
+  "lon": 127.1019706,
+  "tags": {
+    "name": "수서",
+    "name:en": "Suseo",
+    "name:ja": "水西(スソ)",
+    "name:ko": "수서",
+    "network": "수도권 전철",
+    "operator": "서울교통공사",
+    "operator:en": "Seoul Metro",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:ref": "3수서",
+    "ref": "349",
+    "ref:KROIS": "930352",
+    "ref:XROIS": "3900826",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5909995038,
+  "lat": 37.4870767,
+  "lon": 127.1018511,
+  "tags": {
+    "name": "수서",
+    "name:en": "Suseo",
+    "name:ja": "スソ(水西)",
+    "name:ko": "수서",
+    "network": "수도권 전철",
+    "operator": "한국철도공사",
+    "operator:en": "Korea Railroad Corporation",
+    "operator:ko": "한국철도공사",
+    "operator:short": "KORAIL",
+    "operator:type": "public",
+    "operator:wikidata": "Q18169",
+    "operator:wikipedia": "en:Korail",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:ref": "수서",
+    "ref": "K221",
+    "ref:ARS": "0551",
+    "ref:KROIS": "230124",
+    "ref:XROIS": "3900479",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5930287078,
+  "lat": 37.4922475,
+  "lon": 127.1177039,
+  "tags": {
+    "name": "가락시장",
+    "name:en": "Garak Market",
+    "name:ko": "가락시장",
+    "network": "Seoul Metropolitan Subway",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "350",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5930287079,
+  "lat": 37.4931855,
+  "lon": 127.1181478,
+  "tags": {
+    "name": "가락시장",
+    "name:en": "Garak Market",
+    "name:ko": "가락시장",
+    "network": "Seoul Metropolitan Subway",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "817",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5930287081,
+  "lat": 37.4925324,
+  "lon": 127.1186382,
+  "tags": {
+    "name": "가락시장",
+    "name:en": "Garak Market",
+    "name:ja": "カラクシジャン(可楽市場)",
+    "name:ko": "가락시장",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "operator": "서울교통공사",
+    "operator:en": "Seoul Metro",
+    "operator:ko": "서울교통공사",
+    "operator:type": "public",
+    "payment:climate_card": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "36.6",
+    "railway:ref": "가락시",
+    "ref:KROIS": "930366",
+    "ref:XROIS": "3900827",
+    "station": "subway",
+    "subway": "yes",
+    "train": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q49096"
+  }
+},
+{
+  "type": "node",
+  "id": 6033544227,
+  "lat": 37.4954010,
+  "lon": 127.1239038,
+  "tags": {
+    "name": "경찰병원",
+    "name:en": "National Police Hospital",
+    "name:ja": "警察病院",
+    "name:ko": "경찰병원",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "operator": "서울교통공사",
+    "operator:en": "Seoul Metro",
+    "operator:ko": "서울교통공사",
+    "operator:type": "public",
+    "operator:wikidata": "Q28699048",
+    "payment:climate_card": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "37.4",
+    "railway:ref": "경찰병",
+    "ref:KROIS": "930374",
+    "ref:XROIS": "3900828",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q54938"
+  }
+},
+{
+  "type": "node",
+  "id": 6033544228,
+  "lat": 37.4953510,
+  "lon": 127.1237831,
+  "tags": {
+    "name": "경찰병원",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6033544236,
+  "lat": 37.4874933,
+  "lon": 127.1019573,
+  "tags": {
+    "name": "수서",
+    "name:en": "Suseo",
+    "name:ja": "水西(スソ)",
+    "name:ko": "수서",
+    "network": "수도권 전철",
+    "operator": "서울교통공사",
+    "operator:en": "Seoul Metro",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:ref": "3수서",
+    "ref": "349",
+    "ref:KROIS": "930352",
+    "ref:XROIS": "3900826",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6033544511,
+  "lat": 37.4922717,
+  "lon": 127.1176636,
+  "tags": {
+    "name": "가락시장",
+    "name:en": "Garak Market",
+    "name:ko": "가락시장",
+    "network": "Seoul Metropolitan Subway",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "350",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6039313042,
+  "lat": 37.4949531,
+  "lon": 127.1527241,
+  "tags": {
+    "name": "마천",
+    "name:en": "Macheon",
+    "name:ja": "マチョン(馬川)",
+    "name:ko": "마천",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "operator": "서울교통공사",
+    "operator:en": "Seoul Metro",
+    "operator:ko": "서울교통공사",
+    "operator:type": "public",
+    "operator:wikidata": "Q28699048",
+    "payment:climate_card": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q490921"
+  }
+},
+{
+  "type": "node",
+  "id": 6039313045,
+  "lat": 37.4933453,
+  "lon": 127.1437709,
+  "tags": {
+    "name": "거여",
+    "name:en": "Geoyeo",
+    "name:ja": "コヨ(巨余)",
+    "name:ko": "거여",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "operator": "서울교통공사",
+    "operator:en": "Seoul Metro",
+    "operator:ko": "서울교통공사",
+    "operator:type": "public",
+    "operator:wikidata": "Q28699048",
+    "payment:climate_card": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q490880"
+  }
+},
+{
+  "type": "node",
+  "id": 6039313046,
+  "lat": 37.4933801,
+  "lon": 127.1437715,
+  "tags": {
+    "name": "거여",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6039313047,
+  "lat": 37.4933304,
+  "lon": 127.1437262,
+  "tags": {
+    "name": "거여",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6039313048,
+  "lat": 37.4980749,
+  "lon": 127.1348432,
+  "tags": {
+    "name": "개롱",
+    "name:en": "Gaerong",
+    "name:ja": "ケロン(開籠)",
+    "name:ko": "개롱",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "operator": "서울교통공사",
+    "operator:en": "Seoul Metro",
+    "operator:ko": "서울교통공사",
+    "operator:type": "public",
+    "operator:wikidata": "Q28699048",
+    "payment:climate_card": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q498101"
+  }
+},
+{
+  "type": "node",
+  "id": 6039313049,
+  "lat": 37.4981053,
+  "lon": 127.1348455,
+  "tags": {
+    "name": "개롱",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6039313057,
+  "lat": 37.4949893,
+  "lon": 127.1527509,
+  "tags": {
+    "name": "마천",
+    "name:en": "Macheon",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6094326926,
+  "lat": 37.4627715,
+  "lon": 127.1392162,
+  "tags": {
+    "name": "남위례",
+    "name:en": "Namwirye",
+    "name:ja": "ナムィリェ(南慰礼)",
+    "name:ko": "남위례",
+    "name:zh": "南慰礼",
+    "official_name": "남위례역",
+    "official_name:en": "Namwirye station",
+    "operator": "서울교통공사",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2021-12-18",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q55176531",
+    "wikipedia": "ko:남위례역"
+  }
+},
+{
+  "type": "node",
+  "id": 6094326927,
+  "lat": 37.4788881,
+  "lon": 127.1260670,
+  "tags": {
+    "name": "장지",
+    "name:en": "Jangji",
+    "name:ja": "チャンジ(長旨)",
+    "name:ko": "장지",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "operator": "서울교통공사",
+    "operator:en": "Seoul Metro",
+    "operator:ko": "서울교통공사",
+    "operator:type": "public",
+    "operator:wikidata": "Q28699048",
+    "payment:climate_card": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q75348"
+  }
+},
+{
+  "type": "node",
+  "id": 6094326930,
+  "lat": 37.4858358,
+  "lon": 127.1225184,
+  "tags": {
+    "name": "문정",
+    "name:en": "Munjeong",
+    "name:ja": "ムンジョン(文井)",
+    "name:ko": "문정",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "operator": "서울교통공사",
+    "operator:en": "Seoul Metro",
+    "operator:ko": "서울교통공사",
+    "operator:type": "public",
+    "operator:wikidata": "Q28699048",
+    "payment:climate_card": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q75346"
+  }
+},
+{
+  "type": "node",
+  "id": 6094326939,
+  "lat": 37.4997247,
+  "lon": 127.1121822,
+  "tags": {
+    "bicycle": "yes",
+    "name": "송파",
+    "name:en": "Songpa",
+    "name:ja": "ソンパ(松坡)",
+    "name:ko": "송파",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "operator": "서울교통공사",
+    "operator:en": "Seoul Metro",
+    "operator:ko": "서울교통공사",
+    "operator:type": "public",
+    "operator:wikidata": "Q28699048",
+    "payment:climate_card": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "train": "yes",
+    "wikidata": "Q75341",
+    "wikipedia": "ko:송파역"
+  }
+},
+{
+  "type": "node",
+  "id": 6094327315,
+  "lat": 37.4630565,
+  "lon": 127.1386686,
+  "tags": {
+    "name": "남위례",
+    "name:en": "Namwirye",
+    "name:ko": "남위례",
+    "operator": "서울교통공사",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "start_date": "2021-12-18",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6094327328,
+  "lat": 37.4716458,
+  "lon": 127.1268484,
+  "tags": {
+    "name": "복정",
+    "name:en": "Bokjeong",
+    "name:ja": "ボクチョン",
+    "name:ko": "복정",
+    "name:zh": "福井",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "820",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6094327337,
+  "lat": 37.4789084,
+  "lon": 127.1260841,
+  "tags": {
+    "name": "장지",
+    "name:en": "Jangji",
+    "name:ja": "長旨",
+    "name:ko": "장지",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6094327338,
+  "lat": 37.4858648,
+  "lon": 127.1225314,
+  "tags": {
+    "name": "문정",
+    "name:en": "Munjeong",
+    "name:ja": "文井",
+    "name:ko": "문정",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6094327346,
+  "lat": 37.4932082,
+  "lon": 127.1181900,
+  "tags": {
+    "name": "가락시장",
+    "name:en": "Garak Market",
+    "name:ko": "가락시장",
+    "network": "Seoul Metropolitan Subway",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "817",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6094327349,
+  "lat": 37.4996444,
+  "lon": 127.1122928,
+  "tags": {
+    "bicycle": "yes",
+    "name": "송파",
+    "name:en": "Songpa",
+    "name:ja": "松坡",
+    "name:ko": "송파",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6312484760,
+  "lat": 37.4701492,
+  "lon": 127.1267445,
+  "tags": {
+    "name": "복정",
+    "name:en": "Bokjeong",
+    "name:ja": "ボクチョン(福井)",
+    "name:ko": "복정",
+    "name:zh": "福井",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "K222",
+    "train": "yes",
+    "wikidata": "Q46170"
+  }
+},
+{
+  "type": "node",
+  "id": 7637880029,
+  "lat": 37.4839014,
+  "lon": 127.1051760,
+  "tags": {
+    "name": "수서",
+    "name:en": "Suseo",
+    "name:ja": "スソ(水西)",
+    "name:ko": "수서",
+    "operator": "한국철도공사",
+    "operator:en": "Korea Railroad Corporation",
+    "operator:ko": "한국철도공사",
+    "operator:type": "public",
+    "operator:wikidata": "Q18169",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:ref": "S수서",
+    "ref:ARS": "0551",
+    "ref:KROIS": "H30000",
+    "ref:XROIS": "3901043",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7637880030,
+  "lat": 37.4850990,
+  "lon": 127.1046888,
+  "tags": {
+    "internet_access": "wlan",
+    "name": "수서",
+    "name:el": "Σούσο",
+    "name:en": "Suseo",
+    "name:ja": "スソ(水西)",
+    "name:ko": "수서",
+    "name:ko-Latn": "Suseo",
+    "name:zh": "水西",
+    "network:wikidata": "Q167674",
+    "not:network:wikidata": "Q122238452",
+    "official_name": "S수서",
+    "official_name:en": "SR Suseo",
+    "official_name:ko": "S수서",
+    "operator": "한국철도공사",
+    "operator:en": "Korea Railroad Corporation",
+    "operator:ko": "한국철도공사",
+    "operator:short": "KORAIL",
+    "operator:type": "public",
+    "operator:wikidata": "Q18169",
+    "operator:wikipedia": "en:Korail",
+    "payment:climate_card": "no",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "S수서",
+    "ref:ARS": "0551",
+    "ref:KROIS": "H30000",
+    "ref:XROIS": "3901043",
+    "station": "train",
+    "train": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q46157",
+    "wikipedia": "ko:수서역"
+  }
+},
+{
+  "type": "node",
+  "id": 7746266277,
+  "lat": 37.4871034,
+  "lon": 127.1018995,
+  "tags": {
+    "name": "수서",
+    "name:en": "Suseo",
+    "name:ja": "スソ(水西)",
+    "name:ko": "수서",
+    "network": "수도권 전철",
+    "operator": "한국철도공사",
+    "operator:en": "Korea Railroad Corporation",
+    "operator:ko": "한국철도공사",
+    "operator:short": "KORAIL",
+    "operator:type": "public",
+    "operator:wikidata": "Q18169",
+    "operator:wikipedia": "en:Korail",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:ref": "수서",
+    "ref": "K221",
+    "ref:ARS": "0551",
+    "ref:KROIS": "230124",
+    "ref:XROIS": "3900479",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7908597454,
+  "lat": 37.4876577,
+  "lon": 127.1011515,
+  "tags": {
+    "bicycle": "yes",
+    "description": "수서역 수인분당선 (Suin-Bundang Line)",
+    "name": "수서",
+    "name:el": "Σούσο",
+    "name:en": "Suseo",
+    "name:ja": "スソ(水西)",
+    "name:ko": "수서",
+    "name:ko-Latn": "Suseo",
+    "name:zh": "水西",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "not:network:wikidata": "Q167674",
+    "operator": "한국철도공사",
+    "operator:en": "Korea Railroad Corporation",
+    "operator:ko": "한국철도공사",
+    "operator:short": "KORAIL",
+    "operator:type": "public",
+    "operator:wikidata": "Q18169",
+    "operator:wikipedia": "en:Korail",
+    "payment:climate_card": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "수서",
+    "ref": "K221",
+    "ref:ARS": "0551",
+    "ref:KROIS": "230124",
+    "ref:XROIS": "3900479",
+    "station": "train",
+    "train": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q46157",
+    "wikipedia": "ko:수서역"
+  }
+},
+{
+  "type": "node",
+  "id": 7908597456,
+  "lat": 37.4709160,
+  "lon": 127.1267307,
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "송파구",
+    "addr:housenumber": "지하6",
+    "internet_access": "wlan",
+    "name": "복정",
+    "name:en": "Bokjeong",
+    "name:ja": "ボクチョン(福井)",
+    "name:ko": "복정",
+    "name:zh": "福井",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "operator": "한국철도공사",
+    "operator:en": "Korea Railroad Corporation",
+    "operator:ko": "한국철도공사",
+    "operator:short": "KORAIL",
+    "operator:type": "public",
+    "operator:wikidata": "Q18169",
+    "operator:wikipedia": "en:Korail",
+    "payment:climate_card": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "16.5",
+    "railway:ref": "복정",
+    "ref": "K222",
+    "ref:AFC": "1031",
+    "ref:KROIS": "230156",
+    "ref:XROIS": "3900480",
+    "start_date": "1996-11-23",
+    "station": "train",
+    "train": "yes",
+    "wikidata": "Q46170",
+    "wikipedia": "ko:복정역"
+  }
+},
+{
+  "type": "node",
+  "id": 8445537827,
+  "lat": 37.5568968,
+  "lon": 127.1365133,
+  "tags": {
+    "name": "암사역사공원",
+    "name:en": "Amsa History Park",
+    "name:ja": "アムサヨクサゴンウォン(岩寺歴史公園)",
+    "name:ko": "암사역사공원",
+    "operator": "서울교통공사",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "808",
+    "start_date": "2024-08-10",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8445537832,
+  "lat": 37.5572151,
+  "lon": 127.1381076,
+  "tags": {
+    "name": "암사역사공원",
+    "name:en": "Amsa History Park",
+    "name:ja": "アムサヨクサゴンウォン(岩寺歴史公園)",
+    "name:ko": "암사역사공원",
+    "operator": "서울교통공사",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "808",
+    "start_date": "2024-08-10",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8445537864,
+  "lat": 37.5879813,
+  "lon": 127.1379713,
+  "tags": {
+    "name": "장자호수공원",
+    "name:en": "Jangja Lake Park",
+    "name:ja": "チャンジャホスゴンウォン(長者湖水公園)",
+    "name:ko": "장자호수공원",
+    "operator": "구리도시공사",
+    "operator:en": "Guri Urban Corporation",
+    "operator:ko": "구리도시공사",
+    "operator:type": "public",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8445537865,
+  "lat": 37.5864905,
+  "lon": 127.1378478,
+  "tags": {
+    "name": "장자호수공원",
+    "name:en": "Jangja Lake Park",
+    "name:ja": "チャンジャホスゴンウォン(長者湖水公園)",
+    "name:ko": "장자호수공원",
+    "operator": "구리도시공사",
+    "operator:en": "Guri Urban Corporation",
+    "operator:ko": "구리도시공사",
+    "operator:type": "public",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9025309300,
+  "lat": 37.4642108,
+  "lon": 127.1417947,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "남위례역.창곡교차로",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform",
+    "ref": "05320"
+  }
+},
+{
+  "type": "node",
+  "id": 9025309301,
+  "lat": 37.4643343,
+  "lon": 127.1414861,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "남위례역.창곡교차로",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform",
+    "ref": "05321"
+  }
+},
+{
+  "type": "node",
+  "id": 9424597980,
+  "lat": 37.4631521,
+  "lon": 127.1394985,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "남위례역",
+    "name:en": "남위례역",
+    "name:ko": "남위례역",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform",
+    "ref": "05166"
+  }
+},
+{
+  "type": "node",
+  "id": 9424597981,
+  "lat": 37.4628469,
+  "lon": 127.1410211,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "realtime",
+    "highway": "bus_stop",
+    "name": "남위례역.복정지구",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform",
+    "ref": "05065,48603"
+  }
+},
+{
+  "type": "node",
+  "id": 9424597982,
+  "lat": 37.4640504,
+  "lon": 127.1394122,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "realtime",
+    "highway": "bus_stop",
+    "name": "남위례역.성남여성인력개발센터",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform",
+    "ref": "05163,48073",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11177272170,
+  "lat": 37.4631143,
+  "lon": 127.1394681,
+  "tags": {
+    "bus": "yes",
+    "name": "남위례역",
+    "name:en": "남위례역",
+    "name:ko": "남위례역",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "stop_position",
+    "ref": "05166"
+  }
+},
+{
+  "type": "node",
+  "id": 11177412823,
+  "lat": 37.4849900,
+  "lon": 127.1041985,
+  "tags": {
+    "bus": "yes",
+    "public_transport": "stop_position"
+  }
+},
+{
+  "type": "node",
+  "id": 11697304775,
+  "lat": 37.4869702,
+  "lon": 127.1020082,
+  "tags": {
+    "name": "수서",
+    "name:el": "Σούσο",
+    "name:en": "Suseo",
+    "name:ja": "スソ(水西)",
+    "name:ko": "수서",
+    "name:ko-Hani": "水西",
+    "name:ko-Latn": "Suseo",
+    "name:zh": "水西",
+    "network": "수도권 전철",
+    "network:en": "Seoul Metropolitan Subway",
+    "network:ko": "수도권 전철",
+    "network:wikidata": "Q16950",
+    "operator": "한국철도공사",
+    "operator:en": "Korea Railroad Corporation",
+    "operator:ko": "한국철도공사",
+    "operator:short": "KORAIL",
+    "operator:type": "public",
+    "operator:wikidata": "Q18169",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "G수서",
+    "ref": "X108",
+    "ref:AFC": "9007",
+    "ref:XROIS": "3901130",
+    "start_date": "2024-03-30",
+    "station": "train",
+    "train": "yes",
+    "wikidata": "Q46157",
+    "wikipedia": "ko:수서역"
+  }
+},
+{
+  "type": "node",
+  "id": 11778011712,
+  "lat": 37.4870203,
+  "lon": 127.1013215,
+  "tags": {
+    "name": "수서",
+    "name:en": "Suseo",
+    "name:ja": "スソ(水西)",
+    "name:ko": "수서",
+    "name:ko-Hani": "水西",
+    "name:zh": "水西",
+    "operator": "지티엑스에이운영주식회사",
+    "operator:en": "Great Train eXpress A-Line Operation",
+    "operator:ko": "지티엑스에이운영주식회사",
+    "operator:type": "public",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:ref": "G수서",
+    "ref": "X108",
+    "ref:AFC": "9007",
+    "ref:XROIS": "3901130",
+    "start_date": "2024-03-30",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11778011713,
+  "lat": 37.4869083,
+  "lon": 127.1009984,
+  "tags": {
+    "name": "수서",
+    "name:en": "Suseo",
+    "name:ja": "スソ(水西)",
+    "name:ko": "수서",
+    "name:ko-Hani": "水西",
+    "name:zh": "水西",
+    "operator": "지티엑스에이운영주식회사",
+    "operator:en": "Great Train eXpress A-Line Operation",
+    "operator:ko": "지티엑스에이운영주식회사",
+    "operator:type": "public",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:ref": "G수서",
+    "ref": "X108",
+    "ref:AFC": "9007",
+    "ref:XROIS": "3901130",
+    "start_date": "2024-03-30",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11942201168,
+  "lat": 37.5874060,
+  "lon": 127.1379117,
+  "tags": {
+    "name": "장자호수공원",
+    "name:en": "Jangja Lake Park",
+    "name:ja": "長者湖水公園",
+    "name:ja-Hira": "チャンジャホスゴンウォン",
+    "name:ko": "장자호수공원",
+    "operator": "구리도시공사",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2024-08-10",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12173347922,
+  "lat": 37.4711970,
+  "lon": 127.1342639,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "위례중앙초등학교.성남위례36단지",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 12173347923,
+  "lat": 37.4712826,
+  "lon": 127.1343029,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "위례중앙초등학교.성남위례36단지",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 12372982636,
+  "lat": 37.5575676,
+  "lon": 127.1401596,
+  "tags": {
+    "access": "customers",
+    "amenity": "bicycle_rental",
+    "authentication:app": "true",
+    "bicycle_rental": "docking_station",
+    "brand": "서울자전거 따릉이",
+    "brand:en": "Seoul Bike",
+    "brand:ko": "서울자전거 따릉이",
+    "brand:website": "https://www.bikeseoul.com/",
+    "brand:wikidata": "Q28127084",
+    "fee": "yes",
+    "name": "암사역사공원역 1번출구",
+    "name:ko": "암사역사공원역 1번출구",
+    "network": "서울자전거 따릉이",
+    "network:en": "Seoul Bike",
+    "network:ko": "서울자전거 따릉이",
+    "operator": "서울시설공단",
+    "operator:en": "Seoul Facilities Corporation",
+    "operator:ko": "서울시설공단",
+    "operator:type": "public",
+    "payment:app": "yes",
+    "ref": "4956"
+  }
+},
+{
+  "type": "node",
+  "id": 12372984708,
+  "lat": 37.5574455,
+  "lon": 127.1381683,
+  "tags": {
+    "access": "customers",
+    "amenity": "bicycle_rental",
+    "authentication:app": "true",
+    "bicycle_rental": "docking_station",
+    "brand": "서울자전거 따릉이",
+    "brand:en": "Seoul Bike",
+    "brand:ko": "서울자전거 따릉이",
+    "brand:website": "https://www.bikeseoul.com/",
+    "brand:wikidata": "Q28127084",
+    "fee": "yes",
+    "name": "암사역사공원역 3번출구",
+    "name:ko": "암사역사공원역 3번출구",
+    "network": "서울자전거 따릉이",
+    "network:en": "Seoul Bike",
+    "network:ko": "서울자전거 따릉이",
+    "operator": "서울시설공단",
+    "operator:en": "Seoul Facilities Corporation",
+    "operator:ko": "서울시설공단",
+    "operator:type": "public",
+    "payment:app": "yes",
+    "ref": "4959"
+  }
+},
+{
+  "type": "node",
+  "id": 12716928156,
+  "lat": 37.5873131,
+  "lon": 127.1377918,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "realtime",
+    "highway": "bus_stop",
+    "name": "장자호수공원역",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 12716928157,
+  "lat": 37.5877642,
+  "lon": 127.1372836,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "장자호수공원역2번출구.교문.우성아파트",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform",
+    "route_ref": "201"
+  }
+},
+{
+  "type": "node",
+  "id": 12716928158,
+  "lat": 37.5875290,
+  "lon": 127.1372958,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "장자호수공원1번출구.장자초등학교.우성아파트",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform",
+    "route_ref": "201"
+  }
+},
+{
+  "type": "node",
+  "id": 13227095843,
+  "lat": 37.4783277,
+  "lon": 127.1481092,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "chicken",
+    "name": "자담치킨 하남위례스타필드점"
+  }
+},
+{
+  "type": "node",
+  "id": 13313170838,
+  "lat": 37.5573073,
+  "lon": 127.1386107,
+  "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "departures_board": "realtime",
+    "highway": "bus_stop",
+    "name": "암사역사공원역1번출구",
+    "name:en": "Amsa History Park Station Exit 1",
+    "name:ko": "암사역사공원역1번출구",
+    "network": "서울특별시 시내버스",
+    "network:ko": "서울특별시 시내버스",
+    "network:wikidata": "Q3724007",
+    "public_transport": "platform",
+    "ref": "25-208",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13313170839,
+  "lat": 37.5571885,
+  "lon": 127.1371973,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "암사역사공원역3번출구",
+    "name:en": "Amsa History Park Station Exit 3",
+    "name:ko": "암사역사공원역3번출구",
+    "network": "서울특별시 시내버스",
+    "network:ko": "서울특별시 시내버스",
+    "network:wikidata": "Q3724007",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13424497473,
+  "lat": 37.4604602,
+  "lon": 127.1373892,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "복정고.남위례역아테라",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13424497474,
+  "lat": 37.4603101,
+  "lon": 127.1373227,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "복정고.남위례역아테라",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13424497475,
+  "lat": 37.4598690,
+  "lon": 127.1404195,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "남위례역수자인센트럴.엘리프남위례역에듀포레",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13433950185,
+  "lat": 37.4615536,
+  "lon": 127.1391618,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "남위례역.위례해솔초등학교",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13433950186,
+  "lat": 37.4614239,
+  "lon": 127.1394373,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "남위례역.위례해솔초등학교",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13437054022,
+  "lat": 37.4642745,
+  "lon": 127.1398390,
+  "tags": {
+    "construction:public_transport": "stop_position",
+    "construction:railway": "tram_stop",
+    "name": "남위례",
+    "name:en": "Namwirye",
+    "name:ja": "南慰礼",
+    "name:ko": "남위례",
+    "name:ko-Kana": "ナムィレ",
+    "name:zh-Hans": "南慰礼",
+    "operator": "위례트램운영(주)",
+    "ref": "110",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13890054399,
+  "lat": 37.5572890,
+  "lon": 127.1389540,
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "강동구",
+    "addr:housenumber": "400-3",
+    "addr:street": "암사동",
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "docking_station",
+    "name": "암사역사공원역1번출구 A",
+    "network:en": "Ttareungi",
+    "operator:en": "Seoul Facilities Corporation",
+    "operator:type": "public"
+  }
+},
+{
+  "type": "node",
+  "id": 13890054401,
+  "lat": 37.5574460,
+  "lon": 127.1381680,
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "강동구",
+    "addr:housenumber": "380-25",
+    "addr:street": "암사동",
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "docking_station",
+    "name": "암사역사공원역 3번출구",
+    "network:en": "Ttareungi",
+    "operator:en": "Seoul Facilities Corporation",
+    "operator:type": "public"
+  }
+},
+{
+  "type": "node",
+  "id": 13890054404,
+  "lat": 37.5575680,
+  "lon": 127.1401600,
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "강동구",
+    "addr:housenumber": "36",
+    "addr:street": "고덕로27길",
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "docking_station",
+    "name": "암사역사공원역 1번출구",
+    "network:en": "Ttareungi",
+    "operator:en": "Seoul Facilities Corporation",
+    "operator:type": "public"
+  }
+},
+{
+  "type": "node",
+  "id": 14038653523,
+  "lat": 37.4639068,
+  "lon": 127.1406208,
+  "tags": {
+    "addr:city": "성남시",
+    "addr:district": "수정구",
+    "addr:postcode": "13646",
+    "addr:province": "경기도",
+    "addr:street": "위례서일로 46",
+    "addr:subdistrict": "창곡동",
+    "name": "다이소 남위례역점",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "phone": "1522-4400",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14205403735,
+  "lat": 37.4655516,
+  "lon": 127.1406390,
+  "tags": {
+    "amenity": "cafe",
+    "name": "더벤티 1201호점 남위례역점"
+  }
+},
+{
+  "type": "node",
+  "id": 14219302609,
+  "lat": 37.5380629,
+  "lon": 127.1935557,
+  "tags": {
+    "information": "board",
+    "name": "하남위례길",
+    "tourism": "information"
+  }
+},
+{
+  "type": "way",
+  "id": 434050323,
+  "center": {
+    "lat": 37.4563629,
+    "lon": 127.1321612
+  },
+  "tags": {
+    "highway": "service",
+    "name": "남위례로104번길(구.복정안골로)"
+  }
+},
+{
+  "type": "way",
+  "id": 470922476,
+  "center": {
+    "lat": 37.5859173,
+    "lon": 127.1410827
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "장자호수공원",
+    "name:en": "Jangja Lake Park",
+    "name:ja": "長者湖水公園"
+  }
+},
+{
+  "type": "way",
+  "id": 471119379,
+  "center": {
+    "lat": 37.5818845,
+    "lon": 127.1356587
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "장자호수공원",
+    "name:en": "Jangja Lake Park",
+    "name:ja": "長者湖水公園",
+    "name:ko": "장자호수공원"
+  }
+},
+{
+  "type": "way",
+  "id": 706332743,
+  "center": {
+    "lat": 37.4718641,
+    "lon": 127.1347004
+  },
+  "tags": {
+    "landuse": "residential",
+    "name": "성남위례LH36단지",
+    "residential": "apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 788275366,
+  "center": {
+    "lat": 37.4586066,
+    "lon": 127.1334640
+  },
+  "tags": {
+    "highway": "service",
+    "name": "남위례로104번길(구.복정안골로)",
+    "name:en": "Bokjeongangol-ro",
+    "name:ko": "남위례로104번길"
+  }
+},
+{
+  "type": "way",
+  "id": 888819937,
+  "center": {
+    "lat": 37.5336536,
+    "lon": 127.1900668
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "footway",
+    "layer": "1",
+    "name": "하남위례교"
+  }
+},
+{
+  "type": "way",
+  "id": 895482723,
+  "center": {
+    "lat": 37.5578820,
+    "lon": 127.1323061
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "암사역사공원",
+    "name:en": "Amsa Historical Park",
+    "name:ja": "岩寺歴史公園",
+    "name:ko": "암사역사공원"
+  }
+},
+{
+  "type": "way",
+  "id": 949274648,
+  "center": {
+    "lat": 37.4870387,
+    "lon": 127.1565998
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "하남경찰서 하남위례파출소",
+    "name:ko": "하남경찰서 하남위례파출소"
+  }
+},
+{
+  "type": "way",
+  "id": 1033704277,
+  "center": {
+    "lat": 37.4599247,
+    "lon": 127.1366087
+  },
+  "tags": {
+    "landuse": "residential",
+    "name": "남위례역아테라",
+    "opening_date": "2025-12-00",
+    "residential": "apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 1033704284,
+  "center": {
+    "lat": 37.4595572,
+    "lon": 127.1444477
+  },
+  "tags": {
+    "landuse": "residential",
+    "name": "남위례역수자인더퍼스트",
+    "note": "신혼희망타운",
+    "opening_date": "2024-00-00",
+    "residential": "apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 1033704286,
+  "center": {
+    "lat": 37.4592394,
+    "lon": 127.1418930
+  },
+  "tags": {
+    "landuse": "construction",
+    "name": "엘리프남위례역에듀포레",
+    "note": "민간분양",
+    "opening_date": "2027-06-00"
+  }
+},
+{
+  "type": "way",
+  "id": 1206205729,
+  "center": {
+    "lat": 37.4631562,
+    "lon": 127.1394949
+  },
+  "tags": {
+    "bus": "yes",
+    "highway": "platform",
+    "name": "남위례역",
+    "name:en": "남위례역",
+    "name:ko": "남위례역",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "platform",
+    "ref": "05166"
+  }
+},
+{
+  "type": "way",
+  "id": 1490436081,
+  "center": {
+    "lat": 37.4959095,
+    "lon": 127.1242472
+  },
+  "tags": {
+    "name": "경찰병원",
+    "nat_name:en": "National Police Hospital",
+    "nat_name:ko": "경찰병원",
+    "operator": "서울교통공사",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1490436082,
+  "center": {
+    "lat": 37.4954143,
+    "lon": 127.1236670
+  },
+  "tags": {
+    "name": "경찰병원",
+    "nat_name:en": "National Police Hospital",
+    "nat_name:ko": "경찰병원",
+    "operator": "서울교통공사",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1490436083,
+  "center": {
+    "lat": 37.4954379,
+    "lon": 127.1241466
+  },
+  "tags": {
+    "name": "경찰병원",
+    "nat_name:en": "National Police Hospital",
+    "nat_name:ko": "경찰병원",
+    "operator": "서울교통공사",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1490436084,
+  "center": {
+    "lat": 37.4951556,
+    "lon": 127.1237511
+  },
+  "tags": {
+    "name": "경찰병원",
+    "nat_name:en": "National Police Hospital",
+    "nat_name:ko": "경찰병원",
+    "operator": "서울교통공사",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1497224232,
+  "center": {
+    "lat": 37.5573124,
+    "lon": 127.1386284
+  },
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "암사역사공원역1번출구",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1548233211,
+  "center": {
+    "lat": 37.4603198,
+    "lon": 127.1352203
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "남위례로104번길",
+    "oneway": "no",
+    "surface": "paved"
+  }
+},
+{
+  "type": "relation",
+  "id": 8717806,
+  "center": {
+    "lat": 37.4628563,
+    "lon": 127.1392350
+  },
+  "tags": {
+    "name": "8호선 남위례",
+    "name:en": "Line 8 Namwirye",
+    "name:ko": "8호선 남위례",
+    "operator": "서울교통공사",
+    "public_transport": "stop_area",
+    "start_date": "2021-12-18",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 17951257,
+  "center": {
+    "lat": 37.5570670,
+    "lon": 127.1374246
+  },
+  "tags": {
+    "name": "암사역사공원",
+    "name:en": "Amsa History Park",
+    "name:ja": "アムサヨクサゴンウォン(岩寺歴史公園)",
+    "name:ko": "암사역사공원",
+    "operator": "서울교통공사",
+    "public_transport": "stop_area",
+    "start_date": "2024-08-10",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 17951258,
+  "center": {
+    "lat": 37.5872739,
+    "lon": 127.1380409
+  },
+  "tags": {
+    "name": "장자호수공원",
+    "name:en": "Jangja Lake Park",
+    "name:ja": "チャンジャホスゴンウォン(長者湖水公園)",
+    "name:ko": "장자호수공원",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 20139167,
+  "center": {
+    "lat": 37.4642702,
+    "lon": 127.1398880
+  },
+  "tags": {
+    "name": "위례선 남위례",
+    "name:en": "Wirye Line Namwirye",
+    "name:ja": "南慰礼",
+    "name:ko": "위례선 남위례",
+    "name:ko-Kana": "ナムィレ",
+    "name:zh-Hans": "南慰礼",
+    "public_transport": "stop_area",
+    "ref": "110",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 20139168,
+  "tags": {
+    "name": "남위례",
+    "name:en": "Namwirye",
+    "name:ja": "南慰礼",
+    "name:ko": "남위례",
+    "name:ko-Kana": "ナムィレ",
+    "name:zh-Hans": "南慰礼",
+    "public_transport": "stop_area_group",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 20139235,
+  "center": {
+    "lat": 37.4631519,
+    "lon": 127.1394949
+  },
+  "tags": {
+    "name": "남위례역 정류장",
+    "name:en": "남위례역",
+    "name:ko": "남위례역 정류장",
+    "network": "경기도 시내버스",
+    "network:en": "G-BUS",
+    "network:ko": "경기도 시내버스",
+    "network:wikidata": "Q4859793",
+    "public_transport": "stop_area",
+    "ref": "05166",
+    "type": "public_transport"
+  }
+}
+
+  ]
+}
