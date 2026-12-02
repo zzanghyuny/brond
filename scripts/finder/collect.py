@@ -38,9 +38,9 @@ MAX_AGE_YEARS = 35
 BANDS = {"59": (57.0, 62.0), "84": (82.0, 85.0)}
 
 # 공동주택 단지 목록·기본정보(국토교통부). 버전이 바뀌어 왔으므로 probe로 살아 있는 주소를 먼저 확인한다
-APT_LIST = "https://apis.data.go.kr/1613000/AptListService3/getSigunguAptList3"
-APT_BASIS = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV4/getAphusBassInfoV4"
-APT_DETAIL = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV4/getAphusDtlInfoV4"
+APT_LIST = os.environ.get("FINDER_APT_LIST", "https://apis.data.go.kr/1613000/AptListService3/getSigunguAptList3")
+APT_BASIS = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV5/getAphusBassInfoV5"
+APT_DETAIL = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV5/getAphusDtlInfoV5"
 
 
 # ---------------------------------------------------------------- 응답 파싱(JSON·XML 모두)
@@ -255,34 +255,49 @@ def build_region(region: str, key: str, cache: Path, today: dt.date) -> dict:
 
 # ---------------------------------------------------------------- probe
 
+def _raw(url: str, params: dict, key: str) -> tuple[int, bytes]:
+    """probe 전용: HTTP 오류여도 본문을 돌려준다(400·403 사유 확인용)."""
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+    q = urllib.parse.urlencode({"serviceKey": key, **params})
+    try:
+        with urllib.request.urlopen(urllib.request.Request(f"{url}?{q}", headers={"User-Agent": "brandongsan-finder/1.0"}),
+                                    timeout=40) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+    except Exception as e:  # noqa: BLE001
+        return -1, str(e).encode()
+
+
 def probe(key: str, out: Path):
-    """API마다 원본 1건을 저장한다(주소 버전·필드 이름·활용신청 여부 확인용)."""
+    """API 후보 주소마다 원본 응답을 저장한다(주소 버전·필드 이름·활용신청 여부 확인용)."""
     out.mkdir(parents=True, exist_ok=True)
-    tests = {
-        "aptlist-v3": (APT_LIST, {"sigunguCode": "11740", "pageNo": 1, "numOfRows": 3}),
-        "aptlist-v2": ("https://apis.data.go.kr/1613000/AptListService2/getSigunguAptList",
-                       {"sigunguCode": "11740", "pageNo": 1, "numOfRows": 3}),
-        "rtms-apt": (G.RTMS["apt"], {"LAWD_CD": "11740", "DEAL_YMD": "202510", "pageNo": 1, "numOfRows": 3}),
-    }
+    base = "https://apis.data.go.kr/1613000/"
+    lists = {f"aptlist-{v}": base + p for v, p in (
+        ("v4", "AptListService4/getSigunguAptList4"), ("v3", "AptListService3/getSigunguAptList3"),
+        ("v2", "AptListService2/getSigunguAptList"), ("v3-total", "AptListService3/getTotalAptList3"),
+        ("v4-total", "AptListService4/getTotalAptList4"))}
     first = None
-    for name, (url, params) in tests.items():
-        try:
-            raw = G._get(url, params, key)
-            (out / f"probe-{name}.txt").write_bytes(raw[:20000])
-            print(f"{name}: {len(raw)} bytes · {raw[:200]!r}")
-            if name.startswith("aptlist") and first is None:
-                rows, _ = items_any(raw, name)
-                first = rows[0].get("kaptCode") if rows else None
-        except Exception as e:  # noqa: BLE001
-            print(f"{name}: 실패 {e}")
-    for name, url in (("basis-v4", APT_BASIS), ("detail-v4", APT_DETAIL),
-                      ("basis-v3", "https://apis.data.go.kr/1613000/AptBasisInfoServiceV3/getAphusBassInfoV3")):
-        try:
-            raw = G._get(url, {"kaptCode": first or "A13410002"}, key)
-            (out / f"probe-{name}.txt").write_bytes(raw[:20000])
-            print(f"{name}: {len(raw)} bytes · {raw[:200]!r}")
-        except Exception as e:  # noqa: BLE001
-            print(f"{name}: 실패 {e}")
+    for name, url in lists.items():
+        for extra in ({}, {"_type": "json"}):
+            code, raw = _raw(url, {"sigunguCode": "11740", "pageNo": 1, "numOfRows": 3, **extra}, key)
+            tag = name + ("-json" if extra else "")
+            (out / f"probe-{tag}.txt").write_bytes(raw[:20000])
+            print(f"{tag}: HTTP {code} · {raw[:300]!r}")
+            if code == 200 and first is None:
+                m = re.search(rb"A\d{8}", raw)
+                first = m.group(0).decode() if m else None
+    print("첫 단지코드:", first)
+    for name, path in (("basis-v5", "AptBasisInfoServiceV5/getAphusBassInfoV5"),
+                       ("detail-v5", "AptBasisInfoServiceV5/getAphusDtlInfoV5"),
+                       ("basis-v4", "AptBasisInfoServiceV4/getAphusBassInfoV4")):
+        code, raw = _raw(base + path, {"kaptCode": first or "A13410002"}, key)
+        (out / f"probe-{name}.txt").write_bytes(raw[:20000])
+        print(f"{name}: HTTP {code} · {raw[:300]!r}")
+    code, raw = _raw(G.RTMS["apt"], {"LAWD_CD": "11740", "DEAL_YMD": "202510", "pageNo": 1, "numOfRows": 3}, key)
+    print(f"rtms-apt: HTTP {code} · {len(raw)} bytes")
     try:
         kb, kd = G._kb()
         r = kb.search("고덕그라시움")
@@ -294,7 +309,7 @@ def probe(key: str, out: Path):
             dump["sise_raw"] = kb.get("land-price/price/BasePrcInfoNew", 단지기본일련번호=no,
                                       면적일련번호=dump["types"][0][0])
         (out / "probe-kb.json").write_text(json.dumps(dump, ensure_ascii=False, indent=1), "utf-8")
-        print("kb:", r[:2])
+        print("kb:", r[:2], "types:", dump.get("types"))
     except Exception as e:  # noqa: BLE001
         print("kb: 실패", e)
 
