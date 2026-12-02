@@ -152,6 +152,17 @@ def li(items):
 checks = ''.join(f'<div class="chk{" need" if c.get("need") else ""}"><div class="n">{n+1}</div><div class="t"><b>{e(c["t"])}</b><span class="sub">{e(c.get("sub", ""))}</span></div><span class="who tag {"brass" if c.get("need") else ""}">{e(c["who"])}</span></div>' for n, c in enumerate(S['checks']))
 plan = ''.join(f'<div><div class="t">{e(p["t"])}</div>{e(p["d"])}{("<div class=sub>" + e(p["sub"]) + "</div>") if p.get("sub") else ""}</div>' for p in S['plan'])
 
+def tops():
+    out = []
+    for c in S.get('top', []):
+        if c.get('items'):
+            lis = ''.join(f'<li><span>{e(i["t"])}</span><b>{e(i["v"])}</b>{("<span class=s>" + e(i["sub"]) + "</span>") if i.get("sub") else ""}</li>' for i in c['items'])
+            body = f'<ol>{lis}</ol>'
+        else:
+            body = f'<div class="mini">{e(c.get("empty", "어사이드 일일보고부터 채워집니다"))}</div>'
+        out.append(f'<div class="top"><h3>{e(c["title"])}</h3><div class="p">{e(c["period"])}</div>{body}</div>')
+    return ''.join(out)
+
 style = open(os.path.join(D, 'style.css.part'), encoding='utf-8').read()
 out = open(os.path.join(D, 'tpl2.html'), encoding='utf-8').read()
 rep = {
@@ -161,7 +172,7 @@ rep = {
     '{{YDAY}}': f'{yday.month}.{yday.day:02d}', '{{TODAY_SHORT}}': f'{today.month}.{today.day:02d} ({WD[today.weekday()]})',
     '{{LEAD}}': S['lead'], '{{KPIS}}': ''.join(kp), '{{REV_ROWS}}': ''.join(rev_rows),
     '{{MONTH_LABEL}}': f'{yday.year}년 {yday.month}월', '{{DAILY_CHART}}': daily_chart(), '{{DEPOSITS}}': deposits(),
-    '{{CARDS}}': ''.join(cards), '{{CHART}}': chart,
+    '{{CARDS}}': ''.join(cards), '{{TOP}}': tops(), '{{CHART}}': chart,
     '{{CLAUDE}}': li(S['claude']), '{{CLAUDE_TAG}}': e(S['claude_tag']), '{{ASIDE}}': li(S['aside']), '{{ASIDE_TAG}}': e(S['aside_tag']),
     '{{CHECKS}}': checks, '{{PLAN}}': plan, '{{SOURCES}}': S['sources'], '{{GENERATED}}': e(S['generated']),
 }

@@ -13,6 +13,16 @@
 .bars .ax{font-size:11px;fill:#8A8A8A;font-family:inherit}
 .empty{border:1px dashed var(--hair);border-radius:12px;padding:22px;text-align:center;color:var(--ink-faint);font-size:13.5px}
 .mini{font-size:12.5px;color:var(--ink-faint);margin-top:8px}
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.top{border:1px solid var(--hair);border-radius:12px;padding:14px 16px}
+.top h3{font-size:14px;font-weight:800;margin:0 0 2px}
+.top .p{font-size:12px;color:var(--ink-faint);margin-bottom:8px}
+.top ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:7px}
+.top li{counter-increment:n;display:grid;grid-template-columns:20px 1fr auto;gap:6px;font-size:13.5px;align-items:baseline}
+.top li:before{content:counter(n);font-weight:800;color:var(--ink-faint);font-size:12px}
+.top li:first-child:before{color:var(--brass-ink)}
+.top li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.top li .s{grid-column:2/4;font-size:11.5px;color:var(--ink-faint);margin-top:-5px}
 .grp td{background:var(--soft);font-size:12px;font-weight:800;color:var(--ink-soft);padding:7px 10px}
 @media (max-width:600px){#revenue tr.grp{display:block;padding:0}#revenue tr.grp td{display:block}}
 </style>
@@ -53,6 +63,11 @@
 <section id="business">
   <div class="sec-h"><h2>사업별 현황</h2><span>사이트 = 구글 애널리틱스·서치콘솔 · 블로그·클립·유튜브 = 어사이드 일일보고</span></div>
   <div class="biz">{{CARDS}}</div>
+</section>
+
+<section id="top">
+  <div class="sec-h"><h2>반응 좋은 콘텐츠</h2><span>채널마다 상위 · 조회·클릭 숫자 그대로</span></div>
+  <div class="tops">{{TOP}}</div>
 </section>
 
 <section id="traffic">
