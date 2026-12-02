@@ -247,10 +247,17 @@ def kb_match(name: str, emd: str, jibun: str, log: list) -> dict | None:
         if ej and trade_key(*ej) == want:
             try:
                 info = kd.info(no)
-                types = kd.types(no)
             except Exception as e:  # noqa: BLE001
                 log.append({"api": "KB 상세", "no": no, "error": str(e)[:160]})
                 return {"kb_no": no, "kb_name": nm}
+            hh = G.num(info.get("총세대수"))
+            if hh is not None and hh < MIN_HH:     # 후보가 아니면 면적·시세는 부르지 않는다
+                return {"kb_no": no, "kb_name": nm, "households": hh}
+            try:
+                types = kd.types(no)
+            except Exception as e:  # noqa: BLE001
+                log.append({"api": "KB 면적", "no": no, "error": str(e)[:160]})
+                types = []
             prices = {}
             for seq, ex, sup, hh in types:
                 b = band_of(G.num(ex))
