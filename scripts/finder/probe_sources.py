@@ -84,29 +84,39 @@ def molit(out: Path):
 
 
 def overpass(out: Path):
-    """송파·하남 남쪽(위례) 범위의 OSM 역 원본 이름·태그를 확인."""
-    q = ('[out:json][timeout:90];('
-         'nwr["railway"~"^(station|halt)$"](37.465,127.10,37.50,127.16);'
-         'nwr["public_transport"~"station|stop_position"](37.465,127.10,37.50,127.16);'
-         'nwr["name"~"남위례|암사역사공원|장자호수공원"];'
+    """시범 3곳(+주변) 범위에서 OSM에 그려진 '아직 안 연 역'(공사 중·계획)과 트램 정류장을 모두 본다 — 호재 목록 좌표용."""
+    bb = "37.44,127.04,37.62,127.27"
+    q = ('[out:json][timeout:120];('
+         f'nwr["railway"~"^(construction|proposed)$"]["name"]({bb});'
+         f'nwr["construction:railway"]({bb});nwr["proposed:railway"]({bb});'
+         f'nwr["railway"="tram_stop"]({bb});nwr["station"="tram"]({bb});'
+         f'nwr["construction"~"station|subway|light_rail|tram"]({bb});'
+         f'nwr["public_transport"="station"]["name"~"^[0-9]+$"]({bb});'
+         f'nwr["railway"~"^(station|halt|stop)$"]["name"~"^[0-9]+$"]({bb});'
          ');out center tags;')
     req = urllib.request.Request("https://overpass-api.de/api/interpreter",
                                  data=urllib.parse.urlencode({"data": q}).encode(),
                                  headers={"User-Agent": "brandongsan-finder/1.0 (https://www.brandongsan.com)"})
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        with urllib.request.urlopen(req, timeout=150) as r:
             raw = r.read()
     except Exception as e:  # noqa: BLE001
         print("overpass: 실패", e)
         return
-    (out / "src-overpass.json").write_bytes(raw[:200000])
-    els = json.loads(raw.decode()).get("elements") or []
-    print("overpass:", len(els), "개")
-    for el in els[:60]:
+    (out / "src-overpass-future.json").write_bytes(raw[:400000])
+    res = json.loads(raw.decode())
+    els = res.get("elements") or []
+    print("overpass 미개통·트램:", len(els), "개", res.get("remark", ""))
+    for el in els[:200]:
         t = el.get("tags") or {}
-        keep = {k: t[k] for k in ("name", "railway", "public_transport", "station", "subway", "light_rail", "tram",
-                                  "bus", "line", "network", "construction") if k in t}
-        print("  ", el.get("type"), keep)
+        if el.get("type") == "way" and not any(k in t for k in ("name",)):
+            continue
+        lat = el.get("lat") or (el.get("center") or {}).get("lat")
+        lon = el.get("lon") or (el.get("center") or {}).get("lon")
+        keep = {k: v for k, v in t.items() if k.split(":")[0] in (
+            "name", "railway", "public_transport", "station", "construction", "proposed", "line", "network",
+            "operator", "opening_date", "start_date", "ref", "tram", "subway", "light_rail")}
+        print("  ", el.get("type"), round(lat or 0, 6), round(lon or 0, 6), json.dumps(keep, ensure_ascii=False)[:300])
 
 
 def main():
