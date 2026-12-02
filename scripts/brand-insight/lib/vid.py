@@ -155,6 +155,17 @@ def credit(W, H, text, vertical=False):
     else: d.text((56, H - 34), text, font=F('r', 20), fill=(170, 167, 160), anchor='lm')
     return im
 
+# ---------------- 숏폼 속도 (2026.12.02 Paul: 나레이션 1.2배 + 전개 빠르게)
+SHORTS_RATE = '+39%'                                  # 이전 숏폼 +16%의 1.2배(1.16×1.2 ≈ 1.39)
+SHORTS_TL = dict(lead=0.15, gap=0.12, tail=0.25)      # 이전 lead 0.3 · gap 0.25 · tail 0.4
+def fast_shorts(scenes, k=0.55):
+    """장면별 lead·tail(머무름)을 k배로 줄이고 최소 길이도 0.8배로. 숏폼 스크립트에서 prepare 전에 한 번 부른다."""
+    for s in scenes:
+        for key in ('lead', 'tail'):
+            if s.get(key): s[key] = round(s[key] * k, 2)
+        if s.get('min'): s['min'] = round(s['min'] * 0.8, 2)
+    return scenes
+
 # ---------------- 렌더
 def build_timeline(scenes, lead=0.5, gap=0.35, tail=0.6):
     t = 0.0

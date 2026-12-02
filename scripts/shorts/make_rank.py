@@ -19,7 +19,7 @@ TTS = os.path.join(os.environ.get('RANK_TTS', '/tmp/rank-tts/'), C['out']) + '/'
 OUT = os.environ.get('RANK_OUT', '/tmp/rank-out/')
 IMGD = os.path.join(os.environ.get('RANK_IMG', '/tmp/rank-img/'), KEY) + '/'
 FONTS = os.environ.get('QUIZ_FONTS', '/tmp/nanum/')
-VOICE = C.get('voice', ['ko-KR-InJoonNeural', '+16%', '-3Hz'])
+VOICE = C.get('voice', ['ko-KR-InJoonNeural', '+39%', '-3Hz'])   # 2026.12.02 Paul: 랭킹 쇼츠 나레이션 1.2배(+16% → +39%)
 ITEMS = sorted(C['items'], key=lambda it: -it['rank'])          # 10위 → 1위
 SCN = [('s1', C['narr']['s1'])] + [(f"r{it['rank']}", it['narr']) for it in ITEMS] + [('end', C['narr']['end'])]
 

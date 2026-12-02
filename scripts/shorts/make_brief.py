@@ -54,7 +54,10 @@ def make_tts():
         print(k, round(wav_len(TTS + f'{k}.wav'), 2), text)
 
 if len(sys.argv) > 2 and sys.argv[2] == 'tts':
-    make_tts(); sys.exit(0)
+    make_tts()
+    tot = sum(wav_len(TTS + f'{k}.wav') for k in C['narration'])
+    print(f'나레이션 합계 {tot:.1f}초 — 영상은 약 {tot + 7:.0f}초. 최대 60초이니 53초를 넘으면 나레이션을 줄인다.')
+    sys.exit(0)
 
 # ------------------------------------------------------------------ 도구
 _f = {}
@@ -590,8 +593,9 @@ def sc_end(t, d, nar, lead):
 
 # ------------------------------------------------------------------ 타임라인
 NAR = {k: wav_len(TTS + f'{k}.wav') for k in C['narration']}
-SCN = [('open', sc_open, 0.2, 0.6), ('cash', sc_cash, 0.4, 1.0), ('prem', sc_prem, 0.35, 0.3),
-       ('loc', sc_loc, 0.3, 0.7), ('prod', sc_prod, 0.3, 0.9), ('trap', sc_trap, 0.3, 1.3), ('end', sc_end, 0.3, 1.6)]
+# 2026.12.02 Paul: '1분 총정리는 최대 60초' — 장면 뒤 머무름을 줄이고(예전 0.6~1.6초), 60초를 넘으면 렌더하지 않는다(아래 MAX_DUR).
+SCN = [('open', sc_open, 0.2, 0.4), ('cash', sc_cash, 0.3, 0.5), ('prem', sc_prem, 0.3, 0.3),
+       ('loc', sc_loc, 0.25, 0.4), ('prod', sc_prod, 0.25, 0.5), ('trap', sc_trap, 0.25, 0.7), ('end', sc_end, 0.25, 1.2)]
 SCN = [x for x in SCN if x[0] in C['narration']]
 CH = [k for k, *_ in SCN if k not in ('open', 'end')]   # 진행 막대 순서
 SC = []; cur = 0.0
@@ -602,6 +606,12 @@ for k, fn, lead, tail in SCN:
     SC.append((k, fn, cur, d, lead)); cur += d
 DUR = cur
 XF = 0.3
+MAX_DUR = float(os.environ.get('BRIEF_MAX', 60))
+if DUR > MAX_DUR and len(sys.argv) > 2 and sys.argv[2] == 'render' and not os.environ.get('BRIEF_ALLOW_LONG'):
+    print(f'영상 {DUR:.1f}초 — 최대 {MAX_DUR:.0f}초를 넘습니다. 나레이션을 줄인 뒤 tts부터 다시 하세요.')
+    print('장면별:', [(k, round(d, 1)) for k, _, _, d, _ in SC])
+    print('줄이는 순서: trap(유해·이례적·특수 조건만, 개수 채우지 않기) → cash(핵심 숫자 2~3개) → prod → loc')
+    sys.exit(2)
 
 def draw_scene(i, t):
     k, fn, s, d, lead = SC[i]; lt = t - s

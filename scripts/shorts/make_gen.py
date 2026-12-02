@@ -423,8 +423,11 @@ def build(key):
         draw_text(img, (x, xy[1]), s, px, color, anchor='c' if anchor == 'c' else 'l', bold=b, alpha=alpha)
     BR = c.get('bridge')
     BRIDGE = bridge_anim.Bridge(BR, _btext, SAFE_L, SAFE_R, CX) if BR else None
+    # 2026.12.02 Paul: 시네마틱도 45초 안팎으로 빠르게 — slow 장면 길이에 PACE(기본 0.85)를 곱하고 브릿지 단계 간격·여운을 줄인다.
+    PACE = c.get('pace', 0.85) if c.get('slow') else 1.0
+    BR_GAP, BR_HOLD = (0.7, 2.2) if PACE < 1 else (1.0, 3.2)
     def bridge_T(ln):
-        return bridge_anim.phase_times(BR, 0.4, max(6.0, ln - 4.0))
+        return bridge_anim.phase_times(BR, 0.4, max(6.0, ln - 4.0), BR_GAP, BR_HOLD)
     def bridge_len(ln):                 # 단계 간격(GAP)을 지키도록 장면 길이를 늘린다
         return max(ln, bridge_T(ln)['end'] + 0.5)
 
@@ -464,6 +467,7 @@ def build(key):
 
     scenes = []; cur = 0.0
     for kind, ln in c['scenes']:
+        ln = round(ln * PACE, 2)
         if kind == 'bridge': ln = bridge_len(ln)
         fn, l0 = mk(kind, ln)
         scenes.append((cur, cur + ln, fn, l0, kind)); cur += ln
