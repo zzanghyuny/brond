@@ -674,7 +674,7 @@ def build_audio(path):
 
 def thumbnail(path):
     """2026.12.02 Paul 확정 '3안 1분이면 끝' + 예상 프리미엄 '?' 살짝: 공식 조감도(어둡게) 전면 → 지역·단지명 → 큰 '1분' '이면 끝!'
-    → 황동 테두리 '예상 프리미엄 ?' → '청약 전 알아야 할 5가지' + 다섯 칸(프리미엄 칸만 황동). 사진은 JSON thumb.photo(기본 aerial.jpg).
+    → 황동 바탕 '예상 프리미엄 ?'(강하게) → '청약 전 알아야 할 5가지'(크게) + 다섯 칸(모두 같은 모양). 사진은 JSON thumb.photo(기본 aerial.jpg).
     숫자는 넣지 않는다(예상 프리미엄은 항상 '?')."""
     from PIL import ImageEnhance
     th = C.get('thumb', {})
@@ -699,19 +699,19 @@ def thumbnail(path):
     T((X, 300), C['name'], fit(C['name'], 112, 'K', 990), INKc, 'K', stroke=6)
     T((X, 790), '1분', 470, BRH, 'K', stroke=10)
     T((X, 1075), '이면 끝!', 150, INKc, 'K', stroke=8)
-    # 예상 프리미엄 '?' — 약하게(테두리만 황동, 반투명 바탕)
+    # 예상 프리미엄 '?' — 황동 바탕으로 강하게(2026.12.02 Paul)
     lab, q = '예상 프리미엄', '?'
-    pw = tw(lab, 50, 'X') + 26 + tw(q, 70, 'K') + 80; py = 1248
-    d.rounded_rectangle((X - pw / 2, py - 52, X + pw / 2, py + 52), radius=52, fill=(12, 12, 14, 210), outline=BRc, width=3)
-    T((X - pw / 2 + 40, py + 2), lab, 50, SOFTc, 'X', 'lm')
-    T((X + pw / 2 - 40, py + 4), q, 70, BRH, 'K', 'rm')
-    T((X, 1395), '청약 전 알아야 할 5가지', 62, INKc, 'K', stroke=4)
+    pw = tw(lab, 64, 'K') + 30 + tw(q, 96, 'K') + 100; py = 1265
+    d.rounded_rectangle((X - pw / 2, py - 68, X + pw / 2, py + 68), radius=68, fill=BRc)
+    T((X - pw / 2 + 50, py + 2), lab, 64, BGc, 'K', 'lm')
+    T((X + pw / 2 - 50, py + 6), q, 96, BGc, 'K', 'rm')
+    T((X, 1430), '청약 전 알아야 할 5가지', 76, INKc, 'K', stroke=6)
     chs = th.get('chips') or ['현금', '프리미엄', '입지', '평면', '유의사항']
-    x0, ww = 110, (W - 220) / 5
-    for i, c in enumerate(chs[:5]):
-        cx = x0 + ww * i + ww / 2; hi = c.startswith('프리미엄')
-        d.rounded_rectangle((cx - ww / 2 + 8, 1478, cx + ww / 2 - 8, 1578), radius=18, fill=BRc if hi else (20, 20, 22, 230), outline=BRc, width=3)
-        T((cx, 1530), c, fit(c, 40, 'X', ww - 30), BGc if hi else INKc, 'X')
+    x0, ww = 90, (W - 180) / 5
+    for i, c in enumerate(chs[:5]):     # 다섯 칸은 모두 같은 모양(특정 칸 강조 안 함)
+        cx = x0 + ww * i + ww / 2
+        d.rounded_rectangle((cx - ww / 2 + 8, 1520, cx + ww / 2 - 8, 1632), radius=20, fill=(20, 20, 22, 235), outline=BRc, width=4)
+        T((cx, 1577), c, fit(c, 46, 'K', ww - 30), INKc, 'K')
     bx = X - (tw('브', 40, 'K') + tw('동산', 40, 'M')) / 2
     d.text((bx, 1820), '브', font=F(40, 'K'), fill=INKc, anchor='lm'); d.text((bx + tw('브', 40, 'K'), 1820), '동산', font=F(40, 'M'), fill=SOFTc, anchor='lm')
     im.convert('RGB').save(path)
