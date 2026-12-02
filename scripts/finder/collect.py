@@ -302,8 +302,29 @@ def probe(kb: KB, out: Path):
     print("series:", dump["series_84"][-4:])
 
 
+def debug(kb: KB, nos: list[str], out: Path):
+    """탈락 사유가 이상한 단지의 KB 원본(타입·월별 시세)을 그대로 남긴다."""
+    out.mkdir(parents=True, exist_ok=True)
+    for no in nos:
+        raw_t = kb.get("land-complex/complex/typInfo", 단지기본일련번호=no)
+        types = type_list(kb, no)
+        rec = {"no": no, "typInfo_raw_head": json.dumps(raw_t, ensure_ascii=False)[:3000], "types": types, "charts": {}}
+        for t in types[:6]:
+            raw_c = kb.get("land-price/price/complex/preSaleChart", 거래구분=0, 단지기본일련번호=no, 조회구분=0,
+                           면적일련번호=t["seq"], 면적그룹여부=0)
+            d = data(raw_c) or {}
+            ser = d.get("시세") or []
+            rec["charts"][str(t["seq"])] = {"head": json.dumps(raw_c, ensure_ascii=False)[:600], "n": len(ser),
+                                            "last": ser[-3:] if ser else None}
+        (out / f"debug-{no}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), "utf-8")
+        print("debug", no, "types:", [(t["seq"], t["excl"], t["supply"], t["hh"]) for t in types][:8])
+        for seq, c in rec["charts"].items():
+            print("   chart", seq, "n", c["n"], "last", json.dumps(c["last"], ensure_ascii=False)[:300] if c["last"] else c["head"][:300])
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--debug", default="")
     ap.add_argument("--regions", default=",".join(PILOT))
     ap.add_argument("--out", default=str(HERE / "data"))
     ap.add_argument("--probe", action="store_true")
@@ -313,6 +334,9 @@ def main():
     iso = today.isocalendar()
     # KB 원본 응답은 커서(지역 3곳에 100MB 넘음) 데이터 브랜치에 남기지 않고 실행 임시 폴더에만 둔다
     kb = KB(Path(os.environ.get("RUNNER_TEMP", "/tmp")) / f"kb-{iso.year}w{iso.week:02d}.json")
+    if a.debug:
+        debug(kb, [x.strip() for x in a.debug.split(",") if x.strip()], out / "probe")
+        return
     if a.probe:
         probe(kb, out / "probe")
         kb.flush()

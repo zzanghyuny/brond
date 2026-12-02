@@ -17,6 +17,10 @@ on:
         description: "API 응답 원본만 저장(true/false)"
         required: false
         default: "false"
+      debug:
+        description: "KB 단지번호를 쉼표로 — 타입·월별 시세 원본만 저장(탈락 사유 점검용)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -52,9 +56,10 @@ jobs:
         run: |
           ARGS="--out ../fdata"
           if [ "${{ github.event.inputs.probe }}" = "true" ]; then ARGS="$ARGS --probe"; fi
+          if [ -n "${{ github.event.inputs.debug }}" ]; then ARGS="$ARGS --debug ${{ github.event.inputs.debug }}"; fi
           if [ -n "${{ github.event.inputs.regions }}" ]; then ARGS="$ARGS --regions \"${{ github.event.inputs.regions }}\""; fi
           eval python3 scripts/finder/collect.py $ARGS
-          if [ "${{ github.event.inputs.probe }}" != "true" ]; then
+          if [ "${{ github.event.inputs.probe }}" != "true" ] && [ -z "${{ github.event.inputs.debug }}" ]; then
             python3 scripts/finder/score.py ../fdata/regions --out ../fdata/score.json
           fi
 
