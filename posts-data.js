@@ -124,6 +124,19 @@ const POSTS = [
     preview: `<p>사이공강과 운하, 프랑스의 격자 도심, 쩌런, 푸미흥·투티엠, 2025년 합병까지 호치민이 지금의 모양이 된 순서를 위성사진으로 정리했다.</p>`
   },
   {
+    id: "uiwang-hanshin-thehue",
+    category: "realestate",
+    region: "경기",
+    tag: "청약 언박싱 No.129",
+    title: "경기 - 의왕역 한신더휴 | 조합원 취소분 16세대, 84㎡ 평균 분양가 9.45억, 예상 프리미엄 -1,590만",
+    date: "2026-12-02",
+    dateLabel: "2026. 12. 2",
+    url: "posts/uiwang-hanshin-thehue.html", thumb: "posts/images/uiwang-hanshin-thehue/thumb.jpg",
+    preview: `
+      <p>2026년 12월 2일 입주자모집공고가 나왔다. 경기 의왕시 삼동 의왕역 한신더휴의 조합원 취소분 16세대 가운데 84㎡A 6세대의 가중평균 분양가는 9.45억원으로, 브동산 적정가 9.29억원보다 조금 높아 예상 프리미엄은 -1,590만이다. 브동산 판정은 적정이다.</p><p>투기과열지구(재당첨제한 10년·전매제한 3년), 계약금 10%, 특별공급 12월 14일, 1순위 12월 15일, 당첨자 발표 12월 23일, 입주 2029년 6월 예정이다.</p>
+    `
+  },
+  {
     id: "trivn-gaheung",
     category: "realestate",
     region: "경북",
