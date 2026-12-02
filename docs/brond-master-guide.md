@@ -4,7 +4,7 @@
 
 - 저장소: GitHub `zzanghyuny/brond`(main) → Vercel 자동 배포, 사이트 https://www.brandongsan.com
 - 원본: 저장소 `docs/brond-master-guide.md` = 프로젝트 문서 `claude/brond-master-guide.md` (둘을 같이 고친다)
-- **v1.6(2026.12.3) 채팅방별 결정 취합**: 회사 이름 suenai(0장) · 금리 정기 시리즈 2종(주담대 가장 싼 은행·중도금 무이자 미분양 TOP5, 3·5-1장) · 시뮬레이터 메뉴와 3D 집들이 정식 개시, 가족 맞춤 단지 찾기 준비(8장) · 어사이드 실적 보고(9장) · 쇼츠 속도·1분 총정리 썸네일(4장) · 청약 3시간 주기·신청 확인 3시간 주기·지침 취합 작업(11장) · 지침 갱신 규칙(13장).
+- **v1.6(2026.12.3) 채팅방별 결정 취합**: 회사 이름 suenai(0장) · 금리 정기 시리즈 2종(주담대 가장 싼 은행·중도금 무이자 미분양 TOP5, 3·5-1장) · 시뮬레이터 메뉴와 3D 집들이 정식 개시, 가족 맞춤 단지 찾기 준비(8장) · 어사이드 실적 보고(9장) · 쇼츠 속도·1분 총정리 썸네일(4장) · 청약 3시간 주기·신청 확인 3시간 주기·지침 취합 작업(11장) · 지침 갱신 규칙(13장) · suenai 일일 업무보고 대시보드 07:30(11·12-1장).
 - 2026.12.2 Paul: 공매 브리핑에 쇼츠 2편(유튜브·클립)·카드뉴스 10장을 글과 동시에 만든다(3·5·9·11장).
 - v1.5(2026.12.1 Paul 지시): **수도권 공매 주간 브리핑** 추가 — 목요일 밤 자동 수집(GitHub Actions) → 금요일 아침 사이트 글·네이버 원고 자동 배포, 아파트·오피스텔 각 TOP10 + TOP3 자세히, 온비드 물건 사진(3·5·9·11장).
 - 2026.12.1 BRAND INSIGHT 네이버 원고를 따로 쓰는 공부 에세이에서 **사이트 원문 기반 네이버판(순서·표현 절반 이상 변경, 해요체)**으로 바꿨다(Paul 지시, 1·3·6-1장).
@@ -174,6 +174,8 @@ GitHub에는 사이트 글·이미지만 올린다. 네이버 원고·영상·�
 | 줍줍찬스 광고 레이더 | 매주 수 9:41(베트남) | 클라우드 예약 작업 |
 | 줍줍찬스·3D 집들이 신청 확인 | 3시간마다 — 2:45·5:45·…·23:45(베트남) | 클라우드 예약 작업 |
 | 어사이드 실적 알림 | 매일 10·15·20시(베트남) | 클라우드 예약 작업(통합비서실) |
+| **suenai 일일 업무보고 대시보드**(4개 사업, 수입·방문자·활동) | 매일 07:30(베트남) | Paul의 브동산 대화(회차가 다음 회차를 예약) — `docs/daily-dashboard.md` |
+| 어사이드 일일보고(어제 수익·조회 숫자) | 매일 07:00까지(베트남) | 어사이드 → 'Aside 작업용 폴더' `일일보고_YYYY-MM-DD.txt` |
 | 지침서 취합(채팅방별 새 결정 → 이 문서·CLAUDE.md) | 매일 23:17(베트남) | Paul의 브동산 대화(회차가 다음 회차를 예약) |
 | 주담대 가장 싼 은행 · 중도금 무이자 TOP5 | 매월 은행연합회 공시 다음 날 | 수동(공시 확인 후 제작) |
 | 세계 도시 이야기 한 편(본편·쇼츠 3·글·카드뉴스 8장) | 매일 새벽 2:00(베트남) | Paul의 브동산 대화(회차가 다음 도시를 예약) |
@@ -185,9 +187,14 @@ GitHub에는 사이트 글·이미지만 올린다. 네이버 원고·영상·�
 - 한국어 존댓말, 결론부터, 짧게. 무엇을 만들었고 어디에 있는지(사이트 주소·드라이브 폴더), 확인이 필요한 것만.
 - 숫자를 말할 때도 표기 규칙(금액 먼저·판정 괄호)을 지킨다.
 
+## 12-1. suenai 일일 업무보고 대시보드 (2026.12.3 Paul)
+- 매일 07:30 같은 링크(https://claude.ai/artifact/EVM1HCCD7s9PgAipqNrr3M)로 브동산·효도노트·멍냥노트·Soi Gia Du An 전체 현황을 갱신한다. 디자인은 브동산 가이드(흑백 + 황동). **효도노트와 멍냥노트는 따로 집계.**
+- 수입: 비용은 빼고 수입만, 월 누적·전체 누적. **발생 수입**은 Claude가 넣는다 — 애드포스트는 블로그별 **일 단위**(첫 숫자는 Paul, 이후 어사이드 일일보고), 그 밖의 수입은 **생기는 즉시**. **입금**은 Paul이 드라이브 시트 「suenai 입금 장부」에 직접 적고 Claude는 읽기만 한다.
+- 어사이드는 매일 07:00까지 `일일보고_YYYY-MM-DD.txt`(어제 수익·조회·게시)를 올린다. 절차 `docs/daily-dashboard.md`.
+
 ## 13. 지침 갱신 규칙 (2026.12.3 Paul)
 - 어느 채팅방이든 Paul이 새 규칙·주기·양식을 정하면 **그 자리에서** 이 문서(저장소 `docs/brond-master-guide.md` → 프로젝트 문서 `claude/brond-master-guide.md` 같은 내용으로)와 필요하면 CLAUDE.md를 고친다. 대화로만 정하고 문서에 안 적는 일이 없게 한다.
 - 매일 23:17(베트남) '지침서 취합' 예약 회차가 그날 이 프로젝트의 대화들을 훑어 빠진 결정을 이 문서에 넣고, 바뀐 점을 Paul께 짧게 보고한다(새 결정이 없으면 보고 한 줄). 규칙이 서로 부딪히면 고치지 않고 Paul께 묻는다.
 
 ## 기준 문서 목록 (저장소)
-`CLAUDE.md` · `docs/content-map.md` · `docs/cardnews-plan.md` · `docs/cross-linking.md` · `docs/cheongyak-scheduled-run.md` · `docs/handoff-cheongyak-pipeline.md` · `docs/firstcome-runbook.md` · `docs/handoff-firstcome-ranking.md` · `docs/ad-radar.md` · `docs/unsold-stats-runbook.md` · `docs/gongmae-runbook.md` · `scripts/dosi/RUNBOOK.md` · `scripts/brand-insight/RUNBOOK.md` · `scripts/shorts/README.md` · `docs/shorts-speed-2026-12.md` · `docs/3d-production.md` · 프로젝트 문서 `claude/mortgage-cheapest-bank-plan.md`·`claude/noint-unsold-top5-plan.md` · 스킬 `.claude/skills/beodongsan-*`
+`CLAUDE.md` · `docs/content-map.md` · `docs/cardnews-plan.md` · `docs/cross-linking.md` · `docs/cheongyak-scheduled-run.md` · `docs/handoff-cheongyak-pipeline.md` · `docs/firstcome-runbook.md` · `docs/handoff-firstcome-ranking.md` · `docs/ad-radar.md` · `docs/unsold-stats-runbook.md` · `docs/gongmae-runbook.md` · `scripts/dosi/RUNBOOK.md` · `scripts/brand-insight/RUNBOOK.md` · `scripts/shorts/README.md` · `docs/shorts-speed-2026-12.md` · `docs/3d-production.md` · `docs/daily-dashboard.md` · 프로젝트 문서 `claude/mortgage-cheapest-bank-plan.md`·`claude/noint-unsold-top5-plan.md` · 스킬 `.claude/skills/beodongsan-*`
