@@ -71,11 +71,12 @@ SB = [
 if __name__ == '__main__':
     which = sys.argv[1]; mode = sys.argv[2] if len(sys.argv) > 2 else 'tts'
     S = SA if which == 'A' else SB
-    tot = vid.prepare(S, WK + '/tts/shorts', rate='+16%')
-    T = vid.build_timeline(S, lead=0.3, gap=0.25, tail=0.4)
+    vid.fast_shorts(S)
+    tot = vid.prepare(S, WK + '/tts/shorts', rate=vid.SHORTS_RATE)
+    T = vid.build_timeline(S, **vid.SHORTS_TL)
     print(f'{which}: narration {tot:.1f}s total {T:.1f}s')
     for i, s in enumerate(S): print(i, f"{s['start']:.1f}+{s['dur']:.1f}", [round(l['dur'], 1) for l in s['lines_meta']])
-    tl = dict(lead=0.3, gap=0.25, tail=0.4)
+    tl = vid.SHORTS_TL
     if mode == 'preview':
         pv = {int(a): [float(b)] for a, b in (x.split(':') for x in sys.argv[3:])}
         vid.render(S, W, H, WK + f'/work/pv_short{which}', LABEL, vertical=True, preview=pv, tl=tl)

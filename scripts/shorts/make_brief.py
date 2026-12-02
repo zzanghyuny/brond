@@ -54,7 +54,10 @@ def make_tts():
         print(k, round(wav_len(TTS + f'{k}.wav'), 2), text)
 
 if len(sys.argv) > 2 and sys.argv[2] == 'tts':
-    make_tts(); sys.exit(0)
+    make_tts()
+    tot = sum(wav_len(TTS + f'{k}.wav') for k in C['narration'])
+    print(f'나레이션 합계 {tot:.1f}초 — 영상은 약 {tot + 7:.0f}초. 최대 60초이니 53초를 넘으면 나레이션을 줄인다.')
+    sys.exit(0)
 
 # ------------------------------------------------------------------ 도구
 _f = {}
@@ -590,8 +593,9 @@ def sc_end(t, d, nar, lead):
 
 # ------------------------------------------------------------------ 타임라인
 NAR = {k: wav_len(TTS + f'{k}.wav') for k in C['narration']}
-SCN = [('open', sc_open, 0.2, 0.6), ('cash', sc_cash, 0.4, 1.0), ('prem', sc_prem, 0.35, 0.3),
-       ('loc', sc_loc, 0.3, 0.7), ('prod', sc_prod, 0.3, 0.9), ('trap', sc_trap, 0.3, 1.3), ('end', sc_end, 0.3, 1.6)]
+# 2026.12.02 Paul: '1분 총정리는 최대 60초' — 장면 뒤 머무름을 줄이고(예전 0.6~1.6초), 60초를 넘으면 렌더하지 않는다(아래 MAX_DUR).
+SCN = [('open', sc_open, 0.2, 0.4), ('cash', sc_cash, 0.3, 0.5), ('prem', sc_prem, 0.3, 0.3),
+       ('loc', sc_loc, 0.25, 0.4), ('prod', sc_prod, 0.25, 0.5), ('trap', sc_trap, 0.25, 0.7), ('end', sc_end, 0.25, 1.2)]
 SCN = [x for x in SCN if x[0] in C['narration']]
 CH = [k for k, *_ in SCN if k not in ('open', 'end')]   # 진행 막대 순서
 SC = []; cur = 0.0
@@ -602,6 +606,12 @@ for k, fn, lead, tail in SCN:
     SC.append((k, fn, cur, d, lead)); cur += d
 DUR = cur
 XF = 0.3
+MAX_DUR = float(os.environ.get('BRIEF_MAX', 60))
+if DUR > MAX_DUR and len(sys.argv) > 2 and sys.argv[2] == 'render' and not os.environ.get('BRIEF_ALLOW_LONG'):
+    print(f'영상 {DUR:.1f}초 — 최대 {MAX_DUR:.0f}초를 넘습니다. 나레이션을 줄인 뒤 tts부터 다시 하세요.')
+    print('장면별:', [(k, round(d, 1)) for k, _, _, d, _ in SC])
+    print('줄이는 순서: trap(유해·이례적·특수 조건만, 개수 채우지 않기) → cash(핵심 숫자 2~3개) → prod → loc')
+    sys.exit(2)
 
 def draw_scene(i, t):
     k, fn, s, d, lead = SC[i]; lt = t - s
@@ -663,21 +673,47 @@ def build_audio(path):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype(np.int16).tobytes())
 
 def thumbnail(path):
-    img, sp = open_bg(0, 0.0)
-    rings = img.copy()
-    for r, al in [(150, 0.25), (105, 0.45), (64, 0.7)]: ring(img, sp, r, BR, 5, al)
-    dot(img, sp, 26, BR, 1.0, (255, 255, 255), 6)
-    tx, ty = sp[0] + 60, sp[1] - 150
-    line(img, [(sp[0] + 18, sp[1] - 20), (tx + 10, ty + 70)], BR, 4, 1)
-    label_chip(img, (tx, ty), '단지 위치', 1.0, 50)
-    text(img, (CX, 150), C['region'], 52, BR, 'B', 'c')
-    text(img, (CX, 225), C['name'], 168, INK, 'K', 'c', maxw=900, track=-2)
-    text(img, (CX, 445), '청약하실 분은 이것만 보세요', 64, INK, 'X', 'c', maxw=880)
-    checklist(img, 1.0, [1.0] * len(C['checklist']))
-    rrect(img, (CX - 330, 1562, CX + 330, 1650), BR, 1, 46)
-    text(img, (CX, 1574), '청약 전 1분 총정리', 56, BG, 'K', 'c')
-    text(img, (24, 1888), '© Mapbox © Maxar', 20, FAINT, 'M', 'l')
-    img.save(path)
+    """2026.12.02 Paul 확정 '2안 1분 체크리스트': 조감도 + 단지명 → 황동 띠 '청약 전 1분 총정리' → 질문 5개(답 일부는 공개, 궁금한 것은 '?')
+    → '60초면 다 나와요'. 답은 JSON thumb.answers(5개, '?'·'?개'는 가림). 없으면 계약금만 공개하고 나머지는 '?'.
+    사진은 JSON thumb.photo(기본 aerial.jpg, 공식 조감도). 숫자는 영상·글과 같은 값만."""
+    from PIL import ImageEnhance
+    th = C.get('thumb', {})
+    BGc = (8, 8, 9); INKc = (246, 243, 236); SOFTc = (190, 186, 177); BRc = (200, 164, 92); BRH = (226, 194, 124)
+    def fnt(px, w): return F(px, w)
+    def tw(t, px, w): return fnt(px, w).getlength(t)
+    def fit(t, px, w, mx):
+        while px > 20 and tw(t, px, w) > mx: px -= 2
+        return px
+    im = Image.new('RGBA', (W, H), BGc + (255,))
+    ph = Image.open(C['img'] + th.get('photo', 'aerial.jpg')).convert('RGB')
+    r = max(W / ph.width, 560 / ph.height); ph = ph.resize((int(ph.width * r + 1), int(ph.height * r + 1)), Image.LANCZOS)
+    fx, fy = th.get('focus', [0.42, 0.45]); l = int((ph.width - W) * fx); t = int((ph.height - 560) * fy)
+    ph = ImageEnhance.Brightness(ph.crop((l, t, l + W, t + 560))).enhance(0.8); im.paste(ph, (0, 0))
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+    for y in range(300, 560): od.line([(0, y), (W, y)], fill=BGc + (int(255 * (y - 300) / 260),))
+    im.alpha_composite(ov); d = ImageDraw.Draw(im)
+    def T(xy, t, px, fill, w, anchor='mm', stroke=0):
+        d.text(xy, t, font=fnt(px, w), fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=BGc)
+    T((W / 2, 392), C['region'], fit(C['region'], 40, 'B', 980), BRH, 'B')
+    T((W / 2, 470), C['name'], fit(C['name'], 96, 'K', 990), INKc, 'K', stroke=6)
+    d.rectangle((0, 560, W, 700), fill=BRc)
+    T((W / 2, 630), '청약 전 1분 총정리', 84, BGc, 'K')
+    qs = (th.get('questions') or ['당첨되면 현금 얼마?', '예상 프리미엄 얼마?', '어떤 동네?', '단지·평면은?', '공고문 속 함정은?'])[:5]
+    c0 = C['cash']['cards'][0]
+    dflt = ['계약금 ' + (c0.get('vtxt') or f"{c0['v']:,}{c0.get('unit', '')}"), '?', '?', '?', '?개']
+    ans = (th.get('answers') or dflt)[:5]
+    y = 810
+    for i, (q, a) in enumerate(zip(qs, ans)):
+        d.rounded_rectangle((70, y - 72, W - 70, y + 72), radius=20, fill=(18, 18, 20), outline=(58, 56, 52), width=2)
+        T((120, y), str(i + 1), 56, BRc, 'K', 'lm')
+        T((190, y), q, fit(q, 50, 'X', 520), INKc, 'X', 'lm')
+        hid = a.startswith('?')
+        T((W - 110, y), a, 66 if hid else fit(a, 56, 'K', 300), BRH if hid else SOFTc, 'K', 'rm')
+        y += 168
+    T((W / 2, 1680), '60초면 다 나와요', 60, INKc, 'K')
+    bx = W / 2 - (tw('브', 40, 'K') + tw('동산', 40, 'M')) / 2
+    d.text((bx, 1820), '브', font=fnt(40, 'K'), fill=INKc, anchor='lm'); d.text((bx + tw('브', 40, 'K'), 1820), '동산', font=fnt(40, 'M'), fill=SOFTc, anchor='lm')
+    im.convert('RGB').save(path)
 
 def render():
     name = C['out']; os.makedirs(OUT, exist_ok=True)

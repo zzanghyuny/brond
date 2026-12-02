@@ -1145,5 +1145,121 @@
    }
   ],
   "home": "http://www.해링턴플레이스군산.com"
+ },
+ "hyangnam-lottecastle": {
+  "notices": [
+   {
+    "label": "",
+    "name": "화성 향남 롯데캐슬 시그니처",
+    "pblancNo": "2026000502",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000502&pblancNo=2026000502&atchmnflSeqNo=2001080&atchmnflSn=4"
+   }
+  ],
+  "home": "https://www.hwaseong-lottecastlesignature.com"
+ },
+ "icheon-humanvill": {
+  "notices": [
+   {
+    "label": "",
+    "name": "이천 휴먼빌 클래스원",
+    "pblancNo": "2026000291",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000291&pblancNo=2026000291&atchmnflSeqNo=1858157&atchmnflSn=3"
+   }
+  ],
+  "home": "https://www.이천휴먼빌클래스원.com"
+ },
+ "siheung-elif": {
+  "notices": [
+   {
+    "label": "",
+    "name": "엘리프 시흥 더프라임",
+    "pblancNo": "2026000525",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000525&pblancNo=2026000525&atchmnflSeqNo=2006172&atchmnflSn=6"
+   }
+  ],
+  "home": "https://www.엘리프시흥더프라임.com"
+ },
+ "cheomdan3-jeil": {
+  "notices": [
+   {
+    "label": "",
+    "name": "제일풍경채 첨단3지구 A6BL",
+    "pblancNo": "2026000342",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000342&pblancNo=2026000342&atchmnflSeqNo=1951273&atchmnflSn=7"
+   }
+  ],
+  "home": "https://첨단3지구제일풍경채.com"
+ },
+ "trivn-centum": {
+  "notices": [
+   {
+    "label": "1단지",
+    "name": "트리븐센텀 1단지",
+    "pblancNo": "2026000513",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000513&pblancNo=2026000513&atchmnflSeqNo=2000120&atchmnflSn=4"
+   },
+   {
+    "label": "2단지",
+    "name": "트리븐센텀 2단지",
+    "pblancNo": "2026000514",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000514&pblancNo=2026000514&atchmnflSeqNo=1999083&atchmnflSn=3"
+   }
+  ],
+  "home": "https://www.trivn-doosan-centum.com/"
+ },
+ "jeonju-raon": {
+  "notices": [
+   {
+    "label": "",
+    "name": "전주 라온프라이빗 퍼스티브",
+    "pblancNo": "2025000281",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000281&pblancNo=2025000281&atchmnflSeqNo=1557247&atchmnflSn=4"
+   }
+  ],
+  "home": "https://www.jj-raon.com/"
+ },
+ "yeonje-gallery-xi": {
+  "notices": [
+   {
+    "label": "",
+    "name": "연제갤러리자이",
+    "pblancNo": "2026000469",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000469&pblancNo=2026000469&atchmnflSeqNo=1995111&atchmnflSn=1"
+   }
+  ],
+  "home": "https://www.xi.co.kr/yj"
+ },
+ "sangok-xi": {
+  "notices": [
+   {
+    "label": "",
+    "name": "산곡역자이힐스테이트앤하늘채",
+    "pblancNo": "2026000458",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000458&pblancNo=2026000458&atchmnflSeqNo=1995089&atchmnflSn=2"
+   }
+  ],
+  "home": "https://www.xi.co.kr/sangokxi"
+ },
+ "naengjeong-vista": {
+  "notices": [
+   {
+    "label": "",
+    "name": "냉정역 비스타동원",
+    "pblancNo": "2024000075",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000075&pblancNo=2024000075&atchmnflSeqNo=1204007&atchmnflSn=4"
+   }
+  ],
+  "home": "https://www.dongwonapt.co.kr/naengjeong1/"
+ },
+ "hangang-riverfront": {
+  "notices": [
+   {
+    "label": "",
+    "name": "한강 푸르지오 리버프론트",
+    "pblancNo": "2026000367",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000367&pblancNo=2026000367&atchmnflSeqNo=1929413&atchmnflSn=4"
+   }
+  ],
+  "home": "https://prugio-riverfront.com/"
  }
 }

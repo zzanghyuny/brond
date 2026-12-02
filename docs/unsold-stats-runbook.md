@@ -6,7 +6,7 @@
 | 산출물 | 내용 | 위치 |
 |---|---|---|
 | 사이트 글 | `posts/unsold-stats-YYYY-MM.html` — 핵심 요약, 미분양 가장 많은 시·군·구 TOP10, 한 달 새 가장 많이 늘어난 곳 TOP5, 가장 많이 줄어든 곳 TOP5, 시·도별 증감, 읽는 법. 도시마다 대표 사진 카드 | GitHub main push |
-| 네이버 원고 | 6섹션(결론부터 → TOP10 → 증가 → 감소 → 한줄평 → 결론), 표는 PNG, 쇼핑커넥트 칸 | 드라이브 |
+| 네이버 원고 | 6섹션(결론부터 → TOP10 → 증가 → 감소 → 한줄평 → 결론), 표는 PNG(쇼핑커넥트 없음, 2026.12.02) | 드라이브 |
 | 쇼츠 ① | 미분양 가장 많은 시·군·구 TOP10 (`rank/unsold-sigungu.json`) | 드라이브 |
 | 쇼츠 ② | 미분양 가장 많이 늘어난 곳 TOP5 (`rank/unsold-up.json`) | 드라이브 |
 | 쇼츠 ③ | 미분양 가장 많이 줄어든 곳 TOP5 (`rank/unsold-down.json`) | 드라이브 |
@@ -26,7 +26,7 @@
    - 작업 공간에서 wikimedia가 429로 막히면 Paul 컴퓨터 셸(`device_bash`)에서 Commons API로 받아(1200px) base64 묶음으로 옮긴다(호출당 약 25만 자까지).
    - 쓸 만한 사진이 없으면 쇼츠는 Mapbox 항공사진(기울기 55°, `type: mapbox`), 사이트 글은 도시 이름 글자 타일로 대신한다(지도·위성 이미지는 저장소에 넣지 않는다, Mapbox 토큰도 넣지 않는다).
 3. 사이트 글: `python3 scripts/unsold_stats/build_post.py scripts/unsold_stats/YYYY-MM.json <사진폴더(u_<key>.jpg)> <No>` → `posts-data.js` 등록(`_entry.json` 내용, 등록 뒤 삭제) → `thumb.jpg`(TOP10 그래프) → `apply_coupang.py` → `apply_brand_icons.py` → sitemap → push.
-4. 네이버 원고: `build_naver.py` → `naver_tables_to_png.py naver-html/<slug>.html posts/images/<slug> <slug>` → `apply_naver_shop.py <slug>` → 표 PNG만 push(`naver-html/` 새 파일은 커밋하지 않음).
+4. 네이버 원고: `build_naver.py` → `naver_tables_to_png.py naver-html/<slug>.html posts/images/<slug> <slug>` → 표 PNG만 push(`naver-html/` 새 파일은 커밋하지 않음).
 5. 쇼츠: `build_shorts.py` → 사진 프레임(`compose.py`, Mapbox는 `fetch_sat` 대신 기울인 정적 이미지) → `make_rank.py rank/<키>.json tts` → `stills`로 확인 → `render`(세 편, 2개씩 병렬은 `RANK_OUT`을 따로).
 6. 드라이브 업로드(25MB 넘는 영상은 `SendUserFile` 후 fileUuid로 `device_commit_files`), 보고.
 

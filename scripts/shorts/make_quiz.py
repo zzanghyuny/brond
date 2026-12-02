@@ -25,7 +25,7 @@ IMG = os.path.join(REPO, 'posts', 'images', C['slug']) + '/'
 TTS = os.path.join(os.environ.get('QUIZ_TTS', '/tmp/quiz-tts/'), C['out']) + '/'
 FONTS = os.environ.get('QUIZ_FONTS', '/tmp/nanum/')        # NanumGothic-Regular/Bold/ExtraBold.ttf
 OUT = os.environ.get('QUIZ_OUT', '/tmp/shorts-out/')
-VOICE = C.get('voice', ['ko-KR-InJoonNeural', '+16%', '-3Hz'])   # 채널 보이스 (고정)
+VOICE = C.get('voice', ['ko-KR-InJoonNeural', '+39%', '-3Hz'])   # 채널 보이스. 2026.12.02 Paul: 1.2배 빠르게(+16% → 1.16×1.2 ≈ +39%)
 
 W, H, FPS = 1080, 1920, 30
 SAFE_L, SAFE_R = 54, 885
@@ -183,15 +183,20 @@ import bridge_anim
 BR = C.get('bridge')                  # 있으면 s6·s7 대신 적정가 브릿지 애니메이션 한 장면
 KEYS = ['s1', 's2', 's3', 's4', 's5', 'bridge', 's8'] if BR else ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8']
 NAR = {k: wav_len(TTS + f'{k}.wav') for k in KEYS}
-LEAD = {'s1': 0.25, 's4': 0.6}        # 정답 공개 직전 멈춤
+LEAD = {'s1': 0.2, 's4': 0.45}        # 정답 공개 직전 멈춤
 TAIL = {'s3': 3.0, 's8': 0.7}         # s3: 3초 카운트다운, s8: 마지막 질문 여운
-if C.get('slow', bool(BR)):           # 2026.11.26: 장면이 너무 빨리 넘어가지 않게 — 다 읽을 시간을 준다
+# 2026.12.02 Paul: '전개가 너무 느려 지루하다' → 기본은 빠른 전개. 장면 뒤 머무름을 짧게, 브릿지 단계 간격·여운도 줄인다.
+# (2026.11.26의 'slow'는 JSON에 "slow": true를 직접 넣을 때만 쓴다)
+TAIL.update({'s1': 0.35, 's2': 0.6, 's4': 0.55, 's5': 0.6, 'bridge': 0.8, 's8': 0.9, 's6': 0.5, 's7': 0.6})
+BR_MIN, BR_GAP, BR_HOLD = 6.0, 0.6, 1.8
+if C.get('slow'):
     TAIL.update({'s1': 0.9, 's2': 1.6, 's4': 1.1, 's5': 1.4, 'bridge': 2.4, 's8': 1.3, 's6': 1.2, 's7': 1.4})
+    BR_MIN, BR_GAP, BR_HOLD = 9.0, 1.0, 3.2
 TAIL.update(C.get('tail', {}))
 SC = []; t0 = 0.0
 for k in KEYS:
     lead = LEAD.get(k, 0.18); dur = lead + NAR[k] + TAIL.get(k, 0.26)
-    if k == 'bridge': dur = max(dur, bridge_anim.phase_times(BR, lead, max(NAR['bridge'], 9.0))['end'])
+    if k == 'bridge': dur = max(dur, bridge_anim.phase_times(BR, lead, max(NAR['bridge'], BR_MIN), BR_GAP, BR_HOLD)['end'])
     SC.append((k, t0, dur, lead)); t0 += dur
 DUR = t0
 
@@ -358,7 +363,7 @@ def _btext(img, xy, s, px, color, anchor, alpha, w, maxw=None):
     text(img, xy, s, fit(s, px, w, maxw) if maxw else px, color, w, anchor, alpha)
 BRIDGE = bridge_anim.Bridge(BR, _btext, SAFE_L, SAFE_R, CX) if BR else None
 def bridge_T(lead):
-    n = NAR['bridge']; return bridge_anim.phase_times(BR, lead, max(n, 9.0))
+    n = NAR['bridge']; return bridge_anim.phase_times(BR, lead, max(n, BR_MIN), BR_GAP, BR_HOLD)
 def bridge(t, d, lead):
     img = new(); BRIDGE.draw(img, t, bridge_T(lead)); return img
 
