@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<link rel="canonical" href="https://www.brandongsan.com/3d/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7TD8E3J131"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7TD8E3J131');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 집들이 — 브동산</title><!-- brand-icons --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#111111"><meta property="og:image" content="https://www.brandongsan.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="평면도 한 장을 보내 주시면 입금 확인 후 24시간 안에, 걸어 볼 수 있는 3D 집을 링크로 보내 드립니다. 화이트 인테리어와 스타일 비교까지.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
+<style>
+/* VOICE: 담백한 안내문 — 과장 없이, 숫자와 조건을 먼저
+   IDEA: 견본주택 안내 데스크 — 모형을 먼저 만져 보고, 가격표와 조건을 받는다
+   PICTURE: 첫 화면의 절반을 차지하는 실제로 돌려 볼 수 있는 3D 샘플
+   COLOUR and TYPE: 흰 종이 + 먹색 #111 + 황동 #C8A45C 한 점, 나눔고딕 800/400
+   LAYOUT: 제목 → 3D 샘플(가로 꽉) → 가격 3칸 → 진행 순서 → 주의·환불 → 신청서 */
+:root{color-scheme:light;--paper:#fff;--ink:#111;--soft:#555;--faint:#8a8a8a;--hair:#e3e3e3;--soft-bg:#fafafa;--brass:#C8A45C;--brass-bg:#f7f1e3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 'Nanum Gothic','Apple SD Gothic Neo','Malgun Gothic',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--ink)}
+h1,h2,h3{font-weight:800;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--hair)}
+.hrow{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font-size:19px;text-decoration:none}.brand b{font-weight:800}.brand span{font-weight:400;color:var(--soft)}
+.brand em{font-style:normal;font-size:13px;color:var(--soft);margin-left:8px;font-weight:700}
+.hlinks{display:flex;gap:16px;font-size:14.5px;font-weight:700}.hlinks a{text-decoration:none;color:var(--soft)}
+.hero{padding-top:40px;padding-bottom:18px}
+.hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.22}
+.hero p{color:var(--soft);font-size:17px;margin:14px 0 0;max-width:640px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:800;font-size:15.5px;text-decoration:none;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.solid{background:var(--ink);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.demo{margin-top:8px}
+.frame{position:relative;height:min(62vh,600px);min-height:420px;border-radius:16px;overflow:hidden;border:1px solid var(--hair);background:#f2f1ee}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--faint);margin-top:8px}
+.cap a{font-weight:700;color:var(--ink)}
+section{padding-top:56px;padding-bottom:8px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.3}
+.lead{color:var(--soft);margin:10px 0 0;max-width:680px}
+.get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:14px;overflow:hidden;margin-top:22px}
+.get div{background:var(--paper);padding:20px}
+.get b{display:block;font-size:16.5px}.get p{margin:6px 0 0;color:var(--soft);font-size:14.5px}
+.plans.two-p{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.plan{border:1px solid var(--hair);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.plan.pick{border:2px solid var(--ink);position:relative}
+.plan .tag{position:absolute;top:-12px;left:18px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:20px}
+.plan h3{font-size:18px}
+.price{font-size:32px;font-weight:800;margin:10px 0 4px;white-space:nowrap}.price small{font-size:15px;font-weight:700;color:var(--soft)}
+.plan ul{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px}.plan li{margin:3px 0}
+.extra{margin-top:14px;border:1px solid var(--hair);border-radius:14px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14.5px}
+.extra span{white-space:nowrap}.extra b{font-weight:800}
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:0;border-top:1px solid var(--hair)}
+.steps li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.steps b{font-size:15.5px}.steps p{margin:0;color:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.box{border:1px solid var(--hair);border-radius:14px;padding:20px 22px}
+.box h3{font-size:17px;margin-bottom:6px}
+.box ul{margin:0;padding-left:18px;color:var(--soft);font-size:14.8px}.box li{margin:6px 0}
+.box.warn{background:var(--brass-bg);border-color:#ead9b4}
+details{border-bottom:1px solid var(--hair);padding:14px 0}
+summary{cursor:pointer;font-weight:800;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:'+';color:var(--faint);font-weight:400}details[open] summary::after{content:'−'}
+details p{margin:8px 0 0;color:var(--soft);font-size:15px}
+form{margin-top:22px;border:1px solid var(--hair);border-radius:16px;padding:clamp(18px,3vw,30px);display:grid;gap:16px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label.f,div.f{display:grid;gap:6px;font-weight:800;font-size:14.5px}
+label.f small,div.f small{font-weight:400;color:var(--faint)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{font:inherit;font-size:16px;font-weight:400;border:1px solid #cfcfcf;border-radius:10px;padding:11px 12px;min-height:46px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;border:1px solid #cfcfcf;border-radius:10px;padding:10px 12px;font-weight:700;font-size:14.5px;cursor:pointer;min-height:46px}
+.opt input{width:18px;height:18px;accent-color:#111;margin:0}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.off{opacity:.4;pointer-events:none}
+.opt em{font-style:normal;color:var(--faint);font-weight:400}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--soft);font-weight:400}
+.check input{width:18px;height:18px;margin-top:3px;accent-color:#111;flex:none}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--hair);padding-top:14px}
+.total b{font-size:28px;white-space:nowrap}.total span{color:var(--soft);font-weight:700}
+.drop{display:grid;place-items:center;text-align:center;border:1.5px dashed #bdbdbd;border-radius:12px;min-height:150px;padding:16px;cursor:pointer;background:var(--soft-bg);font-weight:400}
+.drop.on{border-color:var(--ink);background:#fff}.drop img{max-height:220px;max-width:100%;border-radius:8px}.drop small{display:block;color:var(--faint);margin-top:4px}
+.btn[disabled]{opacity:.45;cursor:default}
+.note{margin:0;font-size:14px;color:var(--soft)}
+.msg{color:#b3261e;font-weight:700;margin:0;min-height:1em}
+.done{margin-top:22px;border:2px solid var(--ink);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.done h3{font-size:20px}
+.done dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 14px;margin:14px 0}
+.done dt{color:var(--soft);font-weight:700}.done dd{margin:0;font-weight:800;overflow-wrap:anywhere}
+.done pre{white-space:pre-wrap;background:var(--soft-bg);border:1px solid var(--hair);border-radius:10px;padding:14px;font-family:inherit;font-size:14px;line-height:1.6;max-height:260px;overflow:auto}
+.done .cta{margin-top:12px}
+footer{margin-top:64px;border-top:1px solid var(--hair);padding:26px 0 40px;color:var(--faint);font-size:13.5px}
+footer p{margin:4px 0}
+@media(max-width:760px){.get,.plans,.two,.row{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr);gap:4px}.hlinks{display:none}.frame{height:64vh;min-height:380px}.done dl{grid-template-columns:minmax(0,1fr);gap:2px}.done dd{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <a class="brand" href="/"><b>브</b><span>동산</span><em>3D 집들이</em></a>
+  <nav class="hlinks"><a href="#price">가격</a><a href="#how">진행 순서</a><a href="#note">꼭 알아 두세요</a><a href="#apply">신청</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <h1>평면도 한 장이면,<br>이사 갈 집을 미리 걸어 봅니다</h1>
+  <p>평면도를 보내 주시면 입금 확인 후 24시간 안에, 폰과 PC에서 바로 열리는 3D 집을 링크로 보내 드립니다. 원하시면 인테리어 스타일 1가지를 입혀 드립니다.</p>
+  <div class="cta"><a class="btn solid" href="/3d/try.html">내 평면도로 무료 미리보기</a><a class="btn" href="#apply">바로 신청하기</a><a class="btn" href="#price">가격 보기</a></div>
+</div>
+
+<div class="wrap demo">
+  <div class="frame"><iframe src="/3d/viewer.html#white" title="3D 집들이 샘플 — 84㎡ 예시 평면(가상)" loading="eager"></iframe></div>
+  <div class="cap"><span>직접 돌려 보세요. 방을 누르면 안으로 들어가고, 아래 버튼으로 스타일이 바뀝니다. 샘플용 가상 평면입니다.</span><a href="/3d/viewer.html#white" target="_blank" rel="noopener">크게 열기 ↗</a></div>
+</div>
+
+<section class="wrap">
+  <h2>받으시는 것</h2>
+  <p class="lead">링크 하나로 가족과 함께 볼 수 있고, 같은 내용을 HTML 파일로도 드려 인터넷 없이 열 수 있습니다.</p>
+  <div class="get">
+    <div><b>위에서 보기</b><p>집 전체를 모형처럼 돌려 보며 방 배치와 크기를 한눈에 봅니다.</p></div>
+    <div><b>걸어 보기</b><p>현관에서 거실, 안방까지 눈높이로 걸어 다니며 동선을 확인합니다.</p></div>
+    <div><b>스타일 입혀 보기</b><p>빈 집과 고르신 스타일 1가지(화이트·우드·그레이·북유럽·미드센추리·호텔식 중)를 버튼으로 비교합니다.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="price">
+  <h2>가격</h2>
+  <p class="lead">한 집(평면 하나) 기준, 두 가지 중에서 고르시면 됩니다.</p>
+  <div class="plans two-p">
+    <div class="plan"><h3>빈 집 3D</h3><div class="price">4,900<small>원</small></div>
+      <ul><li>벽·문·창·바닥을 평면대로 세움</li><li>위에서 보기, 걸어 보기</li><li>방 이름·크기 표시</li></ul></div>
+    <div class="plan pick"><span class="tag">스타일까지</span><h3>빈 집 + 스타일 1가지</h3><div class="price">9,900<small>원</small></div>
+      <ul><li>빈 집 3D 전부</li><li>고르신 스타일 1가지의 마감과 기본 가구</li><li>빈 집과 스타일을 버튼으로 비교</li></ul></div>
+  </div>
+
+</section>
+
+<section class="wrap" id="how">
+  <h2>진행 순서</h2>
+  <ol class="steps">
+    <li><b>1. 신청</b><p>아래 신청서에 평면도 이미지를 올리고 이름·이메일·전용면적을 적어 신청하면 바로 접수됩니다.</p></li>
+    <li><b>2. 입금</b><p>신청 후 24시간 안에 안내된 계좌로 입금해 주세요. 입금자명은 신청서의 이름으로 해 주세요.</p></li>
+    <li><b>3. 평면도 확인</b><p>평면도를 읽을 수 없으면 다시 요청드립니다. 끝내 만들 수 없으면 전액 돌려 드립니다.</p></li>
+    <li><b>4. 받기</b><p>입금 확인 후 24시간 안에 링크와 HTML 파일을 메일로 보내 드립니다. 평면도를 다시 받는 동안은 시간을 세지 않습니다.</p></li>
+  </ol>
+</section>
+
+<section class="wrap" id="note">
+  <h2>꼭 알아 두세요</h2>
+  <div class="two">
+    <div class="box warn"><h3>이런 결과물입니다</h3><ul>
+      <li>사진 같은 투시도가 아니라, 모형처럼 단순한 웹 3D입니다. 위 샘플 수준으로 만들어집니다.</li>
+      <li>가구 배치와 공간 감을 보는 <b>참고용</b>이며, 실측·시공용 도면이 아닙니다.</li>
+      <li>치수가 없는 평면도는 전용면적으로 비율을 맞춰서 실제와 차이가 날 수 있습니다.</li>
+      <li>가구는 비슷한 크기의 기본 가구이며, 실제 브랜드 제품이 아닙니다.</li>
+      <li>AI(Claude)로 만들고 사람이 확인한 뒤 보내 드립니다.</li>
+    </ul></div>
+    <div class="box"><h3>좋은 평면도 보내는 법</h3><ul>
+      <li>치수가 적힌 평면도(분양 카탈로그, 입주자모집공고)가 가장 정확합니다.</li>
+      <li>부동산 앱의 평면도 화면을 캡처해도 됩니다. 이때는 전용면적을 꼭 적어 주세요.</li>
+      <li>발코니 확장 여부와 알파룸·팬트리 같은 옵션을 알려 주세요.</li>
+      <li>받으신 자료만 보내 주시고, 동·호수 같은 개인 정보는 적지 않아도 됩니다.</li>
+    </ul></div>
+  </div>
+  <div class="two">
+    <div class="box"><h3>환불 규정</h3><ul>
+      <li>제작을 시작하기 전에 취소하시면 전액 돌려 드립니다.</li>
+      <li>평면도를 읽을 수 없어 만들 수 없을 때도 전액 돌려 드립니다.</li>
+      <li>제작을 시작한 뒤에는 단순 변심으로 인한 환불이 제한됩니다. 그래서 위 샘플로 결과물 수준을 먼저 확인하실 수 있게 했습니다.</li>
+      <li>결과물이 이 페이지의 안내와 다르면 다시 만들어 드리거나 환불해 드립니다.</li>
+    </ul></div>
+    <div class="box"><h3>개인정보</h3><ul>
+      <li>받는 정보: 이름, 이메일, 휴대폰 번호(선택), 단지명·타입, 평면도 이미지</li>
+      <li>쓰는 곳: 3D 제작과 결과물 발송, 입금 확인</li>
+      <li>보관: 납품 후 90일이 지나면 평면도와 링크를 지웁니다. 받으신 HTML 파일은 계속 쓰실 수 있습니다.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="wrap" id="faq">
+  <h2>자주 묻는 질문</h2>
+  <div style="margin-top:14px;border-top:1px solid var(--hair)">
+    <details><summary>얼마나 정확한가요?</summary><p>치수가 적힌 평면도는 벽 위치와 방 크기를 그 치수대로 맞춥니다. 치수가 없으면 전용면적으로 전체 비율을 맞추기 때문에 방마다 차이가 생길 수 있습니다. 가구를 들일 때는 실측을 꼭 해 주세요.</p></details>
+    <details><summary>폰에서도 되나요?</summary><p>네. 폰 브라우저에서 바로 열리고, 손가락으로 돌리고 바닥을 눌러 걸어 다닐 수 있습니다. 앱을 설치하지 않아도 됩니다.</p></details>
+    <details><summary>빌라나 오피스텔도 되나요?</summary><p>평면도가 있으면 만들 수 있습니다. 복층은 신청서에 적어 주시면 가능 여부를 먼저 알려 드립니다.</p></details>
+    <details><summary>가족과 같이 볼 수 있나요?</summary><p>받으신 링크를 보내 주시면 됩니다. 링크는 검색에 나오지 않게 만들고, 90일 동안 열립니다.</p></details>
+    <details><summary>현금영수증이나 세금계산서가 되나요?</summary><p>현재는 발급되지 않습니다.</p></details>
+  </div>
+</section>
+
+<section class="wrap" id="apply">
+  <h2>신청서</h2>
+  <p class="lead">평면도를 올리고 이름·이메일·전용면적만 적으면 바로 접수됩니다.</p>
+  <form id="f" novalidate>
+    <div class="f">평면도 이미지 <small>필수 · JPG·PNG · 분양 카탈로그나 부동산 앱 평면도 캡처</small>
+      <label class="drop" id="drop" tabindex="0"><input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden><span id="dropIn"><b>여기를 눌러 평면도를 고르세요</b><small>또는 끌어다 놓기</small></span></label>
+    </div>
+    <div class="row">
+      <label class="f">이름 <small>입금자명과 같게</small><input type="text" name="name" maxlength="20" autocomplete="name" required></label>
+      <label class="f">결과물 받을 이메일<input type="email" name="email" maxlength="80" autocomplete="email" required></label>
+    </div>
+    <div class="row">
+      <label class="f">전용면적(㎡) <small>예: 84.97</small><input type="text" name="area" inputmode="decimal" maxlength="10" required></label>
+      <label class="f">구성<select name="plan"><option value="1">빈 집 3D · 4,900원</option><option value="2" selected>빈 집 + 스타일 1가지 · 9,900원</option></select></label>
+    </div>
+    <label class="f" id="styleRow">스타일<select name="style"><option>화이트</option><option>내추럴 우드</option><option>모던 그레이</option><option>북유럽</option><option>미드센추리</option><option>호텔식</option></select></label>
+    <label class="check"><input type="checkbox" name="agree"> <span>참고용 웹 3D이며 제작을 시작한 뒤에는 단순 변심 환불이 제한되는 점, 제작·발송을 위해 위 정보와 평면도를 받아 납품 90일 뒤 지우는 데 동의합니다.</span></label>
+    <div class="total"><span>입금 금액</span><b id="total">9,900원</b></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <button class="btn solid" type="submit" id="send" disabled>평면도와 함께 신청하기</button>
+    <p class="note">평면도를 올려야 신청할 수 있습니다. 신청하면 입금 계좌가 바로 나옵니다.</p>
+  </form>
+  <div class="done" id="done" hidden></div>
+
+
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>브동산 3D 집들이는 평면도를 바탕으로 만든 참고용 웹 3D이며, 실측 도면이나 시공 도면이 아닙니다. 부동산 중개·매수 권유를 하지 않습니다.</p>
+  <p>상호 브동산 · 이메일 seodangdog81@gmail.com</p>
+  <p>© 2026 브동산</p>
+</div></footer>
+
+<script>
+{
+  const CFG = { acct: '국민은행 59190101200577 (예금주 김혜인)', hours: 24, endpoint: '/api/order' };
+  const PRICE = { 1: 4900, 2: 9900 };
+  const $ = id => document.getElementById(id);
+  const f = $('f'), msg = $('msg'), done = $('done');
+  const won = n => n.toLocaleString('ko-KR') + '원';
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let img = null; // { b64, mime, url }
+
+  function setImg(data) {
+    img = { b64: data.split(',')[1], mime: 'image/jpeg', url: data };
+    $('dropIn').innerHTML = '<img alt="고른 평면도"><small>바꾸려면 다시 누르세요</small>'; $('dropIn').querySelector('img').src = data;
+    $('drop').classList.add('on'); check();
+  }
+  function pick(file) {
+    if (!file || !/^image\//.test(file.type)) { msg.textContent = '이미지 파일(JPG·PNG)을 골라 주세요.'; return; }
+    const im = new Image(), url = URL.createObjectURL(file);
+    im.onload = () => { // 1600px 이하 JPEG로 줄여 보낸다
+      const k = Math.min(1, 1600 / Math.max(im.width, im.height)), cv = document.createElement('canvas');
+      cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+      const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height);
+      msg.textContent = ''; setImg(cv.toDataURL('image/jpeg', 0.88));
+    };
+    im.onerror = () => { msg.textContent = '이미지를 열지 못했습니다. 다른 파일로 해 주세요.'; };
+    im.src = url;
+  }
+  $('file').addEventListener('change', e => pick(e.target.files[0]));
+  $('drop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+  ['dragover', 'dragenter'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('on'); }));
+  $('drop').addEventListener('drop', e => { e.preventDefault(); pick(e.dataTransfer.files[0]); });
+
+  function check() { $('send').disabled = !img; }
+  function refresh() { const p = +f.plan.value; $('styleRow').hidden = p !== 2; $('total').textContent = won(PRICE[p]); }
+  f.addEventListener('change', () => { refresh(); done.hidden = true; });
+
+  // 무료 미리보기에서 넘어온 평면도·면적 이어 받기
+  try { const o = JSON.parse(sessionStorage.getItem('order3d') || 'null'); if (o && o.url) { setImg(o.url); if (o.area) f.area.value = o.area; } } catch (e) { /* 저장소 없음 */ }
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); msg.textContent = '';
+    const v = k => (f[k].value || '').trim(), p = +f.plan.value, area = parseFloat(v('area'));
+    if (!img) { msg.textContent = '평면도 이미지를 먼저 올려 주세요.'; return; }
+    if (!v('name')) { msg.textContent = '이름을 적어 주세요.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) { msg.textContent = '결과물 받을 이메일을 확인해 주세요.'; return; }
+    if (!(area > 10 && area < 400)) { msg.textContent = '전용면적을 숫자로 적어 주세요. 예: 84.97'; return; }
+    if (!f.agree.checked) { msg.textContent = '확인 항목에 체크해 주세요.'; return; }
+    const btn = $('send'); btn.disabled = true; btn.textContent = '접수하는 중…';
+    try {
+      const r = await fetch(CFG.endpoint, { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: v('name'), email: v('email'), area, plan: p, style: f.style.value, image: img.b64, mime: img.mime, agree: true }) });
+      let j = null; try { j = await r.json(); } catch (x) { /* 서버 없음 */ }
+      if (!r.ok || !j || !j.id) throw new Error((j && j.error) || ([404, 405, 501, 503].includes(r.status) ? '접수 서버가 아직 연결되지 않았습니다(시제품). 사이트에 배포되면 이 버튼으로 바로 접수됩니다.' : '접수하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'));
+      try { sessionStorage.removeItem('order3d'); } catch (x) { /* 무시 */ }
+      done.innerHTML = '<h3>접수됐습니다. 24시간 안에 입금해 주세요</h3><dl><dt>신청번호</dt><dd>' + esc(j.id) + '</dd><dt>입금 계좌</dt><dd>' + esc(CFG.acct) + '</dd><dt>입금 금액</dt><dd>' + esc(won(j.total)) + '</dd><dt>입금자명</dt><dd>' + esc(j.name) + '</dd><dt>입금 기한</dt><dd>신청 후 ' + CFG.hours + '시간 안</dd></dl><p style="margin:0;color:var(--soft)">입금이 확인되면 24시간 안에 결과물을 ' + esc(v('email')) + '로 보내 드립니다.</p>';
+      done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      msg.textContent = err.message === 'Failed to fetch' ? '접수 서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.' : err.message;
+    } finally { btn.textContent = '평면도와 함께 신청하기'; check(); }
+  });
+  refresh(); check();
+}
+</script>
+
+
+</body>
+</html>
