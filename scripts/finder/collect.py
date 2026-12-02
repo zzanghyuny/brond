@@ -36,7 +36,7 @@ MIN_HH = 200
 MAX_AGE_YEARS = 35
 BANDS = {"59": (57.0, 62.0), "84": (82.0, 85.0)}
 SERIES_FROM = "202001"     # 직전 고점(2021~2022)·1년 전 비교에 필요한 만큼만 저장
-TILE = 0.02                # 지도 목록을 부를 사각 칸 크기(도)
+TILE = 0.01                # 지도 목록을 부를 사각 칸 크기(도) — 칸이 크면 목록이 잘릴 수 있어 1km 안팎으로
 
 
 def regions_table() -> dict:
@@ -98,7 +98,7 @@ def data(d: dict):
 
 # ---------------------------------------------------------------- 단지 목록(지도)
 
-MAP_BODY = {"selectCode": "1,2,3", "zoomLevel": 16, "물건종류": "01,05", "거래유형": "1,2,3", "webCheck": "Y",
+MAP_BODY = {"selectCode": "1,2,3", "zoomLevel": 16, "물건종류": "01,05,41", "거래유형": "1,2,3", "webCheck": "Y",
             "단지묶음여부": "N", "분양단지구분코드": "C01", "분양진행단계코드": "S01,S11,S12", "일반분양여부": "1,0",
             "전용면적선택여부": False, "세대수시작값": str(MIN_HH)}
 
@@ -119,8 +119,6 @@ def map_list(kb: KB, bbox: list[float], log: list) -> dict[str, dict]:
                 log.append({"api": "지도 목록", "tile": [lat, lng], "error": str(ex)[:160]})
                 d = {}
             for c in d.get("단지리스트") or []:
-                if str(c.get("물건종류") or "01") not in ("01", "05"):     # 아파트·재건축만
-                    continue
                 no = str(c.get("단지기본일련번호") or "")
                 if no:
                     out.setdefault(no, c)
@@ -189,6 +187,7 @@ def build_region(region: str, kb: KB, today: dt.date) -> dict:
     listed = map_list(kb, bbox, log)
     print(f"  {region}: 지도 목록 {len(listed)}곳(200세대 이상)", flush=True)
     cutoff = today.year - MAX_AGE_YEARS
+    gone: list[dict] = []
     out, dropped = [], {"다른 지역": 0, "세대수 미달": 0, "35년 초과": 0, "59·84 타입 없음": 0, "KB 시세 없음": 0, "오류": 0}
     for i, no in enumerate(listed, 1):
         if i % 50 == 0:
@@ -205,10 +204,14 @@ def build_region(region: str, kb: KB, today: dt.date) -> dict:
         hh = num(info.get("총세대수"))
         if not hh or hh < MIN_HH:
             dropped["세대수 미달"] += 1
+            gone.append({"kb_no": no, "name": info.get("단지명"), "hh": info.get("총세대수"),
+                         "built": info.get("준공년월"), "kind": listed[no].get("물건종류"), "why": "세대수 미달"})
             continue
         yr = str(info.get("준공년월일") or info.get("준공년월") or "")[:4]
         if yr.isdigit() and int(yr) < cutoff:
             dropped["35년 초과"] += 1
+            gone.append({"kb_no": no, "name": info.get("단지명"), "hh": info.get("총세대수"),
+                         "built": info.get("준공년월"), "kind": listed[no].get("물건종류"), "why": "35년 초과"})
             continue
         try:
             types = type_list(kb, no)
@@ -220,6 +223,8 @@ def build_region(region: str, kb: KB, today: dt.date) -> dict:
             t["band"] = band_of(t["excl"])
         if not any(t["band"] for t in types):
             dropped["59·84 타입 없음"] += 1
+            gone.append({"kb_no": no, "name": info.get("단지명"), "hh": info.get("총세대수"),
+                         "built": info.get("준공년월"), "kind": listed[no].get("물건종류"), "why": "59·84 타입 없음"})
             continue
         for t in types[:16]:             # 회전율은 모든 타입 거래량을 더하므로 타입마다 부른다
             try:
@@ -229,6 +234,8 @@ def build_region(region: str, kb: KB, today: dt.date) -> dict:
                 log.append({"api": "월별 시세", "no": no, "seq": t["seq"], "error": str(ex)[:160]})
         if not any(t["band"] and any(p for _, p, _ in t.get("series", [])) for t in types):
             dropped["KB 시세 없음"] += 1
+            gone.append({"kb_no": no, "name": info.get("단지명"), "hh": info.get("총세대수"),
+                         "built": info.get("준공년월"), "kind": listed[no].get("물건종류"), "why": "KB 시세 없음"})
             continue
         out.append({"kb_no": no, "name": info.get("단지명"), "addr": info.get("지번주소") or info.get("도로기본주소"),
                     "road": info.get("도로기본주소"), "households": int(hh),
@@ -237,7 +244,7 @@ def build_region(region: str, kb: KB, today: dt.date) -> dict:
                     "lat": num(info.get("wgs84위도")), "lon": num(info.get("wgs84경도")), "types": types})
     kb.flush()
     return {"region": region, "as_of": today.isoformat(), "source": "KB부동산", "listed": len(listed),
-            "candidates": len(out), "dropped": dropped, "complexes": out, "log": log[:200]}
+            "candidates": len(out), "dropped": dropped, "dropped_list": gone, "complexes": out, "log": log[:200]}
 
 
 # ---------------------------------------------------------------- probe
