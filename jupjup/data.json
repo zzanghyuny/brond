@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "regions": [
   {
    "rid": "sudogwon",
    "label": "수도권",
    "areas": "서울·경기·인천",
    "date": "2026-12-01",
-   "count": 41
+   "count": 46
   },
   {
    "rid": "chungcheong",
@@ -20,7 +20,7 @@
    "label": "부산·울산",
    "areas": "부산·울산",
    "date": "2026-11-17",
-   "count": 20
+   "count": 23
   },
   {
    "rid": "daegu-gyeongbuk-gangwon",
@@ -34,7 +34,7 @@
    "label": "경남·호남·제주",
    "areas": "경남·광주·전북·전남·제주",
    "date": "2026-11-17",
-   "count": 17
+   "count": 19
   }
  ],
  "sites": [
@@ -213,6 +213,40 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-11-17",
    "status": "open"
+  },
+  {
+   "key": "naengjeong-vista",
+   "name": "냉정역 비스타동원",
+   "rid": "busan-ulsan",
+   "rlabel": "부산·울산",
+   "sido": "부산",
+   "area": "부산 사상구 주례동",
+   "n": 120,
+   "builder": "동원개발",
+   "yr": 2025,
+   "mo": 3,
+   "done": true,
+   "badge": "바로 입주",
+   "movein": "2025년 3월 준공 · 바로 입주",
+   "size": "84",
+   "price": 7.0,
+   "range": "84㎡ 5.93~7.00억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "2025년 3월 입주한 단지",
+    "부산 사상구 주례동 120세대",
+    "동원개발 비스타동원"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/naengjeong-vista-aerial.jpg",
+    "src": "냉정역 비스타동원 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000075&pblancNo=2024000075&atchmnflSeqNo=1204007&atchmnflSn=4",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-02",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "eumseong-markverre",
@@ -1213,6 +1247,37 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-12-01",
    "status": "open"
+  },
+  {
+   "key": "jeonju-raon",
+   "name": "전주 라온프라이빗 퍼스티브",
+   "rid": "gyeongnam-honam-jeju",
+   "rlabel": "경남·호남·제주",
+   "sido": "전북",
+   "area": "전주 완산구 평화동",
+   "n": 507,
+   "builder": "라온건설",
+   "yr": 2028,
+   "mo": 3,
+   "done": false,
+   "badge": "2028.03 입주",
+   "movein": "2028년 3월 입주 예정",
+   "size": "84",
+   "price": 4.89,
+   "range": "84A 4.36~4.89억 · 84B 4.31~4.83억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "전주 완산구 평화동 507세대",
+    "84㎡ 단일 면적 A·B 2개 타입",
+    "지상 최고 29층 7개동"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000281&pblancNo=2025000281&atchmnflSeqNo=1557247&atchmnflSn=4",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-02",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "yeoju-rosebien",
@@ -2951,6 +3016,71 @@
    "status": "open"
   },
   {
+   "key": "siheung-elif",
+   "name": "엘리프 시흥 더프라임",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "시흥",
+   "area": "시흥 거모지구",
+   "n": 338,
+   "builder": "계룡건설",
+   "yr": 2029,
+   "mo": 8,
+   "done": false,
+   "badge": "2029.08 입주",
+   "movein": "2029년 8월 입주 예정",
+   "size": "84",
+   "price": 5.99,
+   "range": "84A·84B 5.69~5.99억(입주자모집공고 공급금액, 분양가상한제)",
+   "benefit": "",
+   "points": [
+    "시흥거모지구 B-5블록 공공택지",
+    "분양가상한제 적용 단지",
+    "계룡건설 엘리프 338세대"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/siheung-elif-aerial.jpg",
+    "src": "엘리프 시흥 더프라임 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000525&pblancNo=2026000525&atchmnflSeqNo=2006172&atchmnflSn=6",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-02",
+   "status": "open",
+   "extra": true
+  },
+  {
+   "key": "cheomdan3-jeil",
+   "name": "제일풍경채 첨단3지구 A6BL",
+   "rid": "gyeongnam-honam-jeju",
+   "rlabel": "경남·호남·제주",
+   "sido": "광주",
+   "area": "광주 북구 월출동",
+   "n": 638,
+   "builder": "제일건설",
+   "yr": 2029,
+   "mo": 8,
+   "done": false,
+   "badge": "2029.08 입주",
+   "movein": "2029년 8월 입주 예정",
+   "size": "84",
+   "price": 5.18,
+   "range": "84A 4.61~5.18억 · 84B 4.58~5.15억(입주자모집공고 공급금액, 분양가상한제)",
+   "benefit": "",
+   "points": [
+    "광주연구개발특구 첨단3지구 A6블록",
+    "분양가상한제 적용 638세대",
+    "제일건설 제일풍경채"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000342&pblancNo=2026000342&atchmnflSeqNo=1951273&atchmnflSn=7",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-02",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "forena-sicheong",
    "name": "포레나더샵 인천시청역",
    "rid": "sudogwon",
@@ -3087,6 +3217,40 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-11-17",
    "status": "open"
+  },
+  {
+   "key": "icheon-humanvill",
+   "name": "이천 휴먼빌 클래스원",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "이천",
+   "area": "이천 갈산동",
+   "n": 536,
+   "builder": "일신건영",
+   "yr": 2029,
+   "mo": 9,
+   "done": false,
+   "badge": "2029.09 입주",
+   "movein": "2029년 9월 입주 예정",
+   "size": "84",
+   "price": 5.74,
+   "range": "84A 5.42~5.74억 · 84B 5.31~5.74억 · 84C 5.21~5.64억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "이천 갈산동 536세대",
+    "84㎡ 단일 면적 A·B·C 3개 타입",
+    "지상 최고 26층 8개동"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/icheon-humanvill-aerial.jpg",
+    "src": "이천 휴먼빌 클래스원 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000291&pblancNo=2026000291&atchmnflSeqNo=1858157&atchmnflSn=3",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-02",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "eopseong-lake2",
@@ -3330,6 +3494,74 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-11-17",
    "status": "open"
+  },
+  {
+   "key": "sangok-xi",
+   "name": "산곡역자이힐스테이트앤하늘채",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "인천",
+   "area": "인천 부평구 산곡동",
+   "n": 2706,
+   "builder": "GS건설·현대건설·코오롱글로벌",
+   "yr": 2029,
+   "mo": 12,
+   "done": false,
+   "badge": "2029.12 입주",
+   "movein": "2029년 12월 입주 예정",
+   "size": "84",
+   "price": 10.32,
+   "range": "84A 9.11~9.41억 · 84B 9.72~10.32억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "산곡6구역 재개발 2,706세대 대단지",
+    "7호선 산곡역 역세권",
+    "GS건설·현대건설·코오롱글로벌 공동 시공"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/sangok-xi-aerial.jpg",
+    "src": "산곡역자이힐스테이트앤하늘채 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000458&pblancNo=2026000458&atchmnflSeqNo=1995089&atchmnflSn=2",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-02",
+   "status": "open",
+   "extra": true
+  },
+  {
+   "key": "hyangnam-lottecastle",
+   "name": "화성 향남 롯데캐슬 시그니처",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "화성",
+   "area": "화성 향남읍",
+   "n": 1542,
+   "builder": "롯데건설",
+   "yr": 2029,
+   "mo": 12,
+   "done": false,
+   "badge": "2029.12 입주",
+   "movein": "2029년 12월 입주 예정",
+   "size": "84",
+   "price": 5.46,
+   "range": "84㎡ A~G 7개 타입 4.67~5.46억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "화성 향남읍 1,542세대 대단지",
+    "롯데건설 롯데캐슬 브랜드",
+    "지상 최고 29층 17개동"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/hyangnam-lottecastle-aerial.jpg",
+    "src": "화성 향남 롯데캐슬 시그니처 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000502&pblancNo=2026000502&atchmnflSeqNo=2001080&atchmnflSn=4",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-02",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "dujeong-granpeak",
@@ -3578,6 +3810,40 @@
    "status": "open"
   },
   {
+   "key": "yeonje-gallery-xi",
+   "name": "연제갤러리자이",
+   "rid": "busan-ulsan",
+   "rlabel": "부산·울산",
+   "sido": "부산",
+   "area": "부산 연제구 연산동",
+   "n": 499,
+   "builder": "GS건설",
+   "yr": 2030,
+   "mo": 10,
+   "done": false,
+   "badge": "2030.10 입주",
+   "movein": "2030년 10월 입주 예정",
+   "size": "84",
+   "price": 9.16,
+   "range": "84㎡ A~D 4개 타입 7.41~9.16억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "부산 연제구 연산동 최고 43층 3개동",
+    "GS건설 자이 499세대",
+    "전 세대 84㎡ 4개 타입"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/yeonje-gallery-xi-aerial.jpg",
+    "src": "연제갤러리자이 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000469&pblancNo=2026000469&atchmnflSeqNo=1995111&atchmnflSn=1",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-02",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "guwol-artpark",
    "name": "힐스테이트 구월아트파크",
    "rid": "sudogwon",
@@ -3646,6 +3912,71 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-11-17",
    "status": "open"
+  },
+  {
+   "key": "hangang-riverfront",
+   "name": "한강 푸르지오 리버프론트",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "김포",
+   "area": "김포 고촌읍",
+   "n": 2432,
+   "builder": "대우건설",
+   "yr": 2031,
+   "mo": 1,
+   "done": false,
+   "badge": "2031.01 입주",
+   "movein": "2031년 1월 입주 예정",
+   "size": "84",
+   "price": 7.73,
+   "range": "84㎡ A~F 6개 타입 6.43~7.73억(입주자모집공고 공급금액, 분양가상한제)",
+   "benefit": "",
+   "points": [
+    "김포 고촌읍 지상 최고 38층 2,432세대 대단지",
+    "대우건설 푸르지오",
+    "분양가상한제 적용 단지"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000367&pblancNo=2026000367&atchmnflSeqNo=1929413&atchmnflSn=4",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-02",
+   "status": "open",
+   "extra": true
+  },
+  {
+   "key": "trivn-centum",
+   "name": "트리븐센텀 1·2단지",
+   "rid": "busan-ulsan",
+   "rlabel": "부산·울산",
+   "sido": "부산",
+   "area": "부산 해운대구 반여동",
+   "n": 1644,
+   "builder": "두산에너빌리티",
+   "yr": 2031,
+   "mo": 2,
+   "done": false,
+   "badge": "2031.02 입주",
+   "movein": "2031년 2월 입주 예정",
+   "size": "84",
+   "price": 7.8,
+   "range": "1단지 84㎡ 7.05~7.80억 · 2단지 84㎡ 7.08~7.72억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "해운대구 반여동 1·2단지 합계 1,644세대",
+    "두산에너빌리티 트리븐 브랜드",
+    "지상 최고 29층"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/trivn-centum-aerial.jpg",
+    "src": "트리븐센텀 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000513&pblancNo=2026000513&atchmnflSeqNo=2000120&atchmnflSn=4",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-02",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "doosan-bucheon",
