@@ -154,3 +154,10 @@
 .fd-policy{ margin-top:12px; font-size:13px; }
 .fd-policy ul{ padding-left:18px; margin:8px 0 0; color:var(--ink-soft); line-height:1.7; }
 .fd-order-mode #f, .fd-order-mode .fd-pilot{ display:none; }
+
+/* 지역 선택: 서울 25개 구 + 경기 — 전체 선택·해제 버튼, 가능 지역 안내 */
+.fd-regions .seg{ margin-bottom:8px; }
+.fd-rg-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:6px 0; font-size:14px; }
+.fd-rg-btn{ font:inherit; font-size:12.5px; font-weight:700; color:#111; background:#fff; border:1px solid #111; border-radius:999px; padding:3px 11px; cursor:pointer; }
+.fd-rg-btn:first-of-type{ margin-left:auto; }
+#coverNote{ margin-top:4px; line-height:1.55; }

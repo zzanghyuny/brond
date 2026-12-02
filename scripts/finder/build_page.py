@@ -17,7 +17,7 @@ import build_calc as calc  # noqa: E402
 PUBLIC = False
 CANON = 'https://www.brandongsan.com/finder/'
 TITLE = '우리 가족 맞춤 단지 찾기 (시범) — 브동산'
-DESC = ('예산·평형·아이 나이·우선순위를 넣으면 강동구·송파구·하남시 아파트 가운데 우리 가족에게 맞는 단지 5곳을 '
+DESC = ('예산·평형·아이 나이·우선순위를 넣으면 서울특별시(25개 구)와 하남시 아파트 가운데 우리 가족에게 맞는 단지 5곳을 '
         'KB시세와 학교·역·병원 거리로 골라 드립니다.')
 
 

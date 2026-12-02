@@ -4,7 +4,9 @@
 // 환경 변수는 3D 집들이(api/order.js)와 같다: RESEND_API_KEY, ORDER_FROM, ORDER_TO(선택)
 
 const PRICE = 4900;
-const REGIONS = ['서울특별시 강동구', '서울특별시 송파구', '경기도 하남시'];   // 시범 지역 — 넓히면 같이 늘린다
+const SEOUL_GU = ['강남구', '강동구', '강북구', '강서구', '관악구', '광진구', '구로구', '금천구', '노원구', '도봉구', '동대문구', '동작구', '마포구',
+  '서대문구', '서초구', '성동구', '성북구', '송파구', '양천구', '영등포구', '용산구', '은평구', '종로구', '중구', '중랑구'];
+const REGIONS = [...SEOUL_GU.map(g => '서울특별시 ' + g), '경기도 하남시'];   // 이용 가능 지역 — 넓히면 같이 늘린다(2026.12.3 서울 전체)
 const KIDS = { none: '아이 없음·계획 중', pre: '미취학', elem: '초등학생', teen: '중·고등학생' };
 const ITEMS = { price: '가격 매력', school: '학교·육아', transit: '교통·인프라', life: '생활' };
 const AGES = [99, 20, 10, 5];
@@ -53,7 +55,9 @@ module.exports = async function handler(req, res) {
 
   const id = orderId();
   const short = r => r.replace(/^서울특별시 |^경기도 /, '');
-  const subject = '맞춤단지 리포트 신청 - ' + name + ' · ' + cond.regions.map(short).join('·') + ' ' + cond.band + '㎡ [' + id + ']';
+  const seoulN = cond.regions.filter(r => r.startsWith('서울특별시')).length;
+  const label = seoulN >= 25 ? '서울 전체' + (cond.regions.length > seoulN ? ' 외' : '') : (cond.regions.length > 4 ? cond.regions.slice(0, 3).map(short).join('·') + ' 외 ' + (cond.regions.length - 3) + '곳' : cond.regions.map(short).join('·'));
+  const subject = '맞춤단지 리포트 신청 - ' + name + ' · ' + label + ' ' + cond.band + '㎡ [' + id + ']';
   const text = [
     '신청번호: ' + id,
     '이름(입금자명): ' + name,

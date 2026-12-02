@@ -49,6 +49,45 @@
     return (sign && x > 0 ? '+' : '') + x.toFixed(1) + '%';
   }
   function shortRegion(r) { return r.replace(/^서울특별시 |^경기도 /, ''); }
+  function isSeoul(r) { return /^서울특별시 /.test(r); }
+  function regionLabel(rs) {                // 고른 지역을 짧게: 서울 전체 / 강동구·송파구 / 강남구·서초구·송파구 외 4곳
+    var seoul = rs.filter(isSeoul), etc = rs.filter(function (r) { return !isSeoul(r); });
+    var parts = [];
+    if (seoul.length === SEOUL_GU.length) parts.push('서울 전체(' + seoul.length + '개 구)');
+    else if (seoul.length > 4) parts.push(seoul.slice(0, 3).map(shortRegion).join('·') + ' 외 ' + (seoul.length - 3) + '곳');
+    else seoul.forEach(function (r) { parts.push(shortRegion(r)); });
+    etc.forEach(function (r) { parts.push(shortRegion(r)); });
+    return parts.join('·');
+  }
+  var SEOUL_GU = ['강남구', '강동구', '강북구', '강서구', '관악구', '광진구', '구로구', '금천구', '노원구', '도봉구', '동대문구', '동작구', '마포구',
+    '서대문구', '서초구', '성동구', '성북구', '송파구', '양천구', '영등포구', '용산구', '은평구', '종로구', '중구', '중랑구'];
+  function buildRegions(d) {                // 자료에 실제로 들어 있는 지역만 고르게 하고, 준비 중인 지역은 따로 밝힌다
+    var have = {}, cnt = {};
+    d.rows.forEach(function (r) { have[r.region] = 1; cnt[r.region] = (cnt[r.region] || 0) + 1; });
+    var seoul = SEOUL_GU.map(function (g) { return '서울특별시 ' + g; });
+    var seoulOk = seoul.filter(function (r) { return have[r]; }), seoulWait = seoul.filter(function (r) { return !have[r]; });
+    var etc = Object.keys(have).filter(function (r) { return !isSeoul(r); }).sort();
+    function box(r, on) { return '<label><input type="checkbox" name="rg" value="' + r + '"' + (on ? ' checked' : '') + '>' + shortRegion(r) + '</label>'; }
+    var h = '';
+    if (seoulOk.length) {
+      h += '<div class="fd-rg-head"><b>서울특별시</b> <span class="fd-mute">' + seoulOk.length + '개 구</span>' +
+        '<button type="button" class="fd-rg-btn" data-rg="all">전체 선택</button><button type="button" class="fd-rg-btn" data-rg="none">모두 해제</button></div>' +
+        '<div class="seg">' + seoulOk.map(function (r) { return box(r, true); }).join('') + '</div>';
+    }
+    if (etc.length) h += '<div class="fd-rg-head"><b>경기도</b> <span class="fd-mute">시범</span></div><div class="seg">' + etc.map(function (r) { return box(r, false); }).join('') + '</div>';
+    $('regions').innerHTML = h;
+    $('regions').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.fd-rg-btn') : null; if (!b) return;
+      var on = b.getAttribute('data-rg') === 'all';
+      [].forEach.call(document.querySelectorAll('input[name=rg]'), function (x) { if (isSeoul(x.value)) x.checked = on; });
+    });
+    var parts = [];
+    if (seoulOk.length) parts.push(seoulOk.length === 25 ? '서울특별시 전체(25개 구)' : '서울특별시 ' + seoulOk.length + '개 구(' + seoulOk.map(shortRegion).join('·') + ')');
+    if (etc.length) parts.push('경기도 ' + etc.map(shortRegion).join('·'));
+    var wait = (seoulWait.length ? '서울 나머지 ' + seoulWait.length + '개 구, ' : '') + '그 밖의 경기·인천·광역시 등';
+    $('coverBadge').textContent = '시범 운영 · 이용 가능 지역: ' + parts.join(' + ');
+    $('coverNote').textContent = '지금은 ' + parts.join(' + ') + ' 아파트만 볼 수 있어요. ' + wait + ' 지역은 준비 중이며, 전국으로 넓힐 때까지 이 안내를 계속 표시합니다.';
+  }
   function place(r) {                       // 동 이름이 있으면 동, 없으면 도로명('서울특별시 강동구 풍성로' → '풍성로')
     if (r.dong) return r.dong;
     var t = String(r.addr || '').replace(/^\S+\s+\S+\s*/, '').trim();
@@ -138,7 +177,7 @@
     var html = '';
     html += '<div class="fd-sum"><b>' + res.list.length + '곳</b>이 조건에 맞습니다' +
       (res.list.length > 5 ? ' — 그중 점수가 높은 5곳' : '') + '. ' +
-      '<span class="fd-mute">' + q.regions.map(shortRegion).join('·') + ' · 전용 ' + q.band + '㎡ · KB시세 ' + q.budget + '억 이하' +
+      '<span class="fd-mute">' + regionLabel(q.regions) + ' · 전용 ' + q.band + '㎡ · KB시세 ' + q.budget + '억 이하' +
       (q.age < 99 ? ' · 준공 ' + q.age + '년 이내' : '') + '</span></div>';
     if (!top.length) {
       var cheapest = res.pool.filter(function (r) { return r.kb_man != null; }).sort(function (a, b) { return a.kb_man - b.kb_man; })[0];
@@ -614,7 +653,7 @@
     var o = window.FINDER_ORDER;
     return '<div class="rp-cover">' + (MODE === 'sample' ? '<span class="rp-sample">샘플 리포트 · 예시 조건</span>' : '') +
       '<span class="rp-k">브동산 맞춤 분석 리포트' + (MODE === 'order' && o ? ' · ' + esc(o.id) + ' · ' + esc(o.issued) + ' 발행' : '') + '</span>' +
-      '<h2>' + q.regions.map(shortRegion).join('·') + ' <span class="nw">전용 ' + q.band + '㎡</span> <span class="nw">' + q.budget + '억 이하</span>, 우리 가족 맞춤 ' + top.length + '곳</h2>' +
+      '<h2>' + regionLabel(q.regions) + ' <span class="nw">전용 ' + q.band + '㎡</span> <span class="nw">' + q.budget + '억 이하</span>, 우리 가족 맞춤 ' + top.length + '곳</h2>' +
       '<div class="rp-chips"><span>' + KID_NAME[q.kid] + '</span>' + (pri ? '<span>' + pri + '</span>' : '') + (q.age < 99 ? '<span>준공 ' + q.age + '년 이내</span>' : '') +
       '<span>후보 ' + res.list.length + '곳 비교</span><span>KB시세 ' + ym(DATA.kb_ym) + '</span></div></div>';
   }
@@ -629,7 +668,7 @@
   }
   function cta(q) {
     return '<div class="fd-buy" id="fdBuy"><div class="fd-buy-h"><b>맞춤 분석 리포트</b><span class="fd-price-tag">' + won(PAY.price) + '</span></div>' +
-      '<p>지금 조건(' + q.regions.map(shortRegion).join('·') + ' · ' + q.band + '㎡ · ' + q.budget + '억 이하)으로 위 ②~⑧을 모두 담은 리포트를 만들어 메일로 보내 드립니다. 링크와 HTML 파일로 받아 폰·PC에서 보고 가족과 나눌 수 있습니다.</p>' +
+      '<p>지금 조건(' + regionLabel(q.regions) + ' · ' + q.band + '㎡ · ' + q.budget + '억 이하)으로 위 ②~⑧을 모두 담은 리포트를 만들어 메일로 보내 드립니다. 링크와 HTML 파일로 받아 폰·PC에서 보고 가족과 나눌 수 있습니다.</p>' +
       '<div class="fd-buy-b"><a class="fd-btn line" href="/finder/?sample=1#fdReport" target="_blank" rel="noopener">샘플 리포트 전체 보기</a>' +
       '<button type="button" class="fd-btn solid" id="fdOrderOpen">이 조건으로 리포트 신청하기</button></div>' +
       '<form class="fd-order" id="fdOrder" hidden novalidate>' +
@@ -730,6 +769,7 @@
     $('go').addEventListener('click', function () { if (MODE === 'sample') MODE = 'free'; run(); });
     (window.FINDER_DATA ? Promise.resolve(window.FINDER_DATA) : fetch('/finder/data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })).then(function (d) {
       DATA = d;
+      buildRegions(d);
       if (window.FINDER_ORDER) {                         // 구매자에게 보내는 리포트(조건 고정·전체 공개)
         MODE = 'order'; document.body.classList.add('fd-order-mode');
         var o = window.FINDER_ORDER, h1 = document.querySelector('.finder-page h1'), lede = document.querySelector('.finder-page .calc-lede');

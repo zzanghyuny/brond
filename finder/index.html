@@ -19,9 +19,9 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우리 가족 맞춤 단지 찾기 (시범) — 브동산</title><!-- brand-icons --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#111111"><meta property="og:image" content="https://www.brandongsan.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="예산·평형·아이 나이·우선순위를 넣으면 강동구·송파구·하남시 아파트 가운데 우리 가족에게 맞는 단지 5곳을 KB시세와 학교·역·병원 거리로 골라 드립니다.">
+<meta name="description" content="예산·평형·아이 나이·우선순위를 넣으면 서울특별시(25개 구)와 하남시 아파트 가운데 우리 가족에게 맞는 단지 5곳을 KB시세와 학교·역·병원 거리로 골라 드립니다.">
 <meta property="og:title" content="우리 가족 맞춤 단지 찾기 (시범) — 브동산">
-<meta property="og:description" content="예산·평형·아이 나이·우선순위를 넣으면 강동구·송파구·하남시 아파트 가운데 우리 가족에게 맞는 단지 5곳을 KB시세와 학교·역·병원 거리로 골라 드립니다.">
+<meta property="og:description" content="예산·평형·아이 나이·우선순위를 넣으면 서울특별시(25개 구)와 하남시 아파트 가운데 우리 가족에게 맞는 단지 5곳을 KB시세와 학교·역·병원 거리로 골라 드립니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.brandongsan.com/finder/">
 <link rel="stylesheet" href="/styles.css">
@@ -47,7 +47,7 @@
 </header>
 <div class="hairline"></div>
 <div class="wrap"><div class="page calc-page finder-page">
-  <span class="fd-pilot">시범 운영 · 강동구 · 송파구 · 하남시</span>
+  <span class="fd-pilot" id="coverBadge">시범 운영 · 이용 가능 지역을 확인하는 중</span>
   <h1>우리 가족 맞춤 단지 찾기</h1>
   <p class="calc-lede">예산과 평형, 아이 나이, 가장 중요한 것 세 가지를 고르면 조건에 맞는 아파트 가운데 우리 가족에게 맞는 단지 5곳을 골라 드립니다. 시세는 KB시세, 학교·역·병원은 단지에서 잰 거리로 비교합니다.</p>
   <span class="calc-asof" id="asof">불러오는 중…</span>
@@ -56,11 +56,8 @@
     <h2>어디서, 어떤 집을</h2>
     <div class="fld">
       <span class="lbl">지역 <small class="fd-mute">여러 곳 고를 수 있어요</small></span>
-      <div class="seg" id="regions">
-        <label><input type="checkbox" name="rg" value="서울특별시 강동구" checked>강동구</label>
-        <label><input type="checkbox" name="rg" value="서울특별시 송파구" checked>송파구</label>
-        <label><input type="checkbox" name="rg" value="경기도 하남시" checked>하남시</label>
-      </div>
+      <div id="regions" class="fd-regions"><span class="fd-mute">지역을 불러오는 중…</span></div>
+      <p class="hint" id="coverNote">이용 가능 지역만 고를 수 있어요. 나머지 지역은 준비되는 대로 늘립니다.</p>
     </div>
     <div class="row2">
       <div class="fld">

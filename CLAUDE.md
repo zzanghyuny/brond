@@ -189,7 +189,7 @@ master 문서는 claude.ai 클라우드 채팅 세션 기준으로 작성돼 일
 - 무료 수정 없음, 링크는 `3d/r/<토큰>/`(noindex·목록 제외) 90일 뒤 삭제(`scripts/3d/deliveries.json`, 개인정보 없음). 자동 평면 읽기(API)는 비용 때문에 쓰지 않는다.
 
 ## 맞춤단지 찾기 `/finder/` — 리포트 유료 4,900원, 입금완료 한 마디면 고객 전달까지 (2026.12.3 Paul 지시)
-- 시범(강동·송파·하남, 검색 제외·메뉴 미노출). 검색 결과 상위 5곳 카드·지도는 무료, **맞춤 분석 리포트는 4,900원**이다. 리포트는 ① 점수표만 보이고 ②~⑧은 제목만 흐리게, 그 아래 '샘플 리포트 전체 보기'(`/finder/?sample=1`, 예시 조건 전체 공개)와 신청서가 있다.
+- **가능 지역은 화면에 항상 밝힌다(2026.12.3 Paul).** 전국으로 언제 넓힐지 모르므로, 페이지 맨 위 배지와 지역 선택 아래 안내(`#coverBadge`·`#coverNote`)가 `data.json`에 실제로 들어 있는 지역을 읽어 '이용 가능 지역'과 '준비 중'을 자동으로 보여 준다(전국까지 계속 표시). 지역을 늘릴 때는 `scripts/finder/regions.json`(조회 범위)·`api/finder-order.js`의 `REGIONS`·워크플로 수집만 늘리면 된다. 1차 범위: **서울특별시 25개 구 전체 + 경기 하남시**, 시범(검색 제외·메뉴 미노출). 검색 결과 상위 5곳 카드·지도는 무료, **맞춤 분석 리포트는 4,900원**이다. 리포트는 ① 점수표만 보이고 ②~⑧은 제목만 흐리게, 그 아래 '샘플 리포트 전체 보기'(`/finder/?sample=1`, 예시 조건 전체 공개)와 신청서가 있다.
 - 결제·발송은 3D 집들이와 같다: 신청서 → `api/finder-order.js`(Resend) → seodangdog81@gmail.com 메일(제목 `맞춤단지 리포트 신청 … [FDyymmdd-XXXX]`, 본문에 조건 JSON) → 계좌이체 → **Paul이 "입금완료"라고 하면 묻지 않고** `scripts/finder/build_order.py <신청번호> '<조건 JSON>'` → push → 고객 메일(링크 + HTML 첨부) → Paul께 동시 보고. 절차·메일 틀은 `docs/finder-production.md`(메일 문구는 Paul 승인 후 고정).
 - 링크는 `finder/r/<토큰>/`(noindex) 90일 뒤 삭제(`scripts/finder/deliveries.json`, 개인정보 없음). 데이터 갱신은 `scripts/finder/collect.py`(Actions `finder-collect`, `finder-data` 브랜치) → `score.py --web finder/data.json`(+`series.json`).
 - 배포 한도 주의(2026.12.3 Vercel 하루 100회 초과): finder 작업은 모아서 push한다.

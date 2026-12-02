@@ -60,3 +60,7 @@ https://www.brandongsan.com/finder/
 
 ## 5. 90일 정리
 정기 확인 작업이 돌 때마다 `scripts/finder/deliveries.json`에서 `delete_after`가 지난 항목의 `finder/r/<토큰>/`을 지우고 항목을 뺀다. 보고에 '90일 지난 리포트 링크 N개 삭제'로 적는다.
+
+
+## 이용 가능 지역 (2026.12.3)
+- 서울특별시 25개 구 전체 + 경기도 하남시. 화면 배지·안내는 data.json의 지역을 읽어 자동 표시하고, 신청 API(`api/finder-order.js`)는 `REGIONS`에 있는 지역만 받는다. 새 지역을 열 때: ① `scripts/finder/regions.json`에 조회 범위 추가 ② Actions `finder-collect`를 `regions` 입력으로 실행(한 번에 7~9개 구, 120분 제한 때문) ③ `score.py --web`로 data.json 갱신 ④ `REGIONS` 갱신. 동시에 두 실행을 넣으면 하나가 취소되므로 앞 실행이 끝난 뒤에 다음을 넣는다.
