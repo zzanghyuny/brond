@@ -84,21 +84,24 @@ def features(c: dict, am: dict) -> dict:
     f: dict = {"distance": "직선거리(1차 시범)"}
     st = sorted(am.get("stations") or [], key=m)
     if st:
-        f["station"] = {"name": st[0]["name"], "line": st[0]["line"], "m": m(st[0]), "src": st[0].get("src", "KB")}
+        f["station"] = {"name": st[0]["name"], "line": st[0]["line"], "m": m(st[0]), "src": st[0].get("src", "KB"),
+                        "ll": [round(st[0]["lat"], 5), round(st[0]["lon"], 5)]}
         f["lines_1km"] = sorted({s["line"] for s in st if m(s) <= 1000})
     el = am.get("elem") or []
     zone = [e for e in el if in_zone(c["lat"], c["lon"], e.get("polygon"))]
     pick = min(zone, key=m) if zone else (min(el, key=m) if el else None)
     if pick:
         f["elem"] = {"name": pick["name"], "m": m(pick), "by_zone": bool(zone),
-                     "class_size": pick.get("class_size"), "students": pick.get("students")}
+                     "class_size": pick.get("class_size"), "students": pick.get("students"),
+                     "ll": [round(pick["lat"], 5), round(pick["lon"], 5)]}
     mid = sorted(am.get("mid") or [], key=m)
     if mid:
-        f["mid"] = {"name": mid[0]["name"], "m": m(mid[0]), "class_size": mid[0].get("class_size")}
+        f["mid"] = {"name": mid[0]["name"], "m": m(mid[0]), "class_size": mid[0].get("class_size"),
+                    "ll": [round(mid[0]["lat"], 5), round(mid[0]["lon"], 5)]}
     f["academies_1km"] = sum(a["n"] for a in am.get("academies") or [] if m(a) <= 1000)
     hg = sorted(am.get("hospitals_general") or [], key=m)
     if hg:
-        f["hospital_general"] = {"name": hg[0]["name"], "m": m(hg[0])}
+        f["hospital_general"] = {"name": hg[0]["name"], "m": m(hg[0]), "ll": [round(hg[0]["lat"], 5), round(hg[0]["lon"], 5)]}
     return f
 
 
@@ -245,7 +248,7 @@ def score(regions_dir: Path, today: dt.date) -> dict:
 
 
 WEB_KEYS = ("region", "kb_no", "name", "addr", "dong", "households", "built_year", "band", "type_excl", "kb_man", "kb_ym",
-            "yoy_pct", "recovery_pct", "peak_ym", "underrise", "turnover_6m_pct", "turnover_region_median", "active",
+            "yoy_pct", "yoy_pct_peer_avg", "recovery_pct", "recovery_pct_peer_avg", "peak_ym", "underrise", "turnover_6m_pct", "turnover_region_median", "active",
             "quadrant", "price_flag", "peer_scope", "peer_n", "features", "sub", "pos")
 
 

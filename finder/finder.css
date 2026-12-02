@@ -32,3 +32,43 @@
 .fd-nokb ul{ margin:6px 0 0; padding-left:18px; font-size:14px; line-height:1.8; }
 .fd-src{ font-size:12.5px; color:var(--ink-faint); }
 @media (max-width:520px){ .fd-title h3{ font-size:16.5px; } .fd-score b{ font-size:22px; } .fd-card{ padding:16px 16px 6px; } }
+
+/* 지도 — 단지 빨강 · 역 검정 · 초등학교 파랑(브동산 지도 색 규칙) */
+.fd-mapwrap{ margin:12px 0 6px; }
+.fd-map{ height:220px; border:1px solid var(--hair); border-radius:10px; overflow:hidden; background:#f4f4f2; }
+.fd-map.off{ display:flex; align-items:center; justify-content:center; font-size:13px; color:var(--ink-faint); }
+.fd-maplinks{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-top:7px; font-size:13px; }
+.fd-maplinks a{ white-space:nowrap; }
+.fd-maplinks a{ font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.fd-legend{ color:var(--ink-soft); margin-right:auto; display:inline-flex; align-items:center; gap:4px; }
+.fd-legend .pin{ margin-left:6px; }
+.fd-legend .pin:first-child{ margin-left:0; }
+.pin{ display:inline-block; width:12px; height:12px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.25); vertical-align:middle; }
+.pin.s{ background:#D63A2F; width:14px; height:14px; }
+.pin.t{ background:#111; border-radius:3px; }
+.pin.e{ background:#2563EB; }
+.fd-mk{ display:flex; align-items:center; gap:4px; pointer-events:none; }
+.fd-mk span{ font-size:11.5px; font-weight:800; color:#111; background:rgba(255,255,255,.92); border-radius:4px; padding:1px 5px; white-space:nowrap; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+.fd-mk.s span{ color:#fff; background:#D63A2F; }
+@media (max-width:520px){ .fd-map{ height:190px; } .fd-maplinks{ font-size:12.5px; } }
+
+/* 약식 리포트 — 앞부분만 보이고 아래는 흐리게 */
+.fd-report{ border:1px solid var(--hair); border-radius:12px; padding:22px 22px 8px; margin:26px 0 0; background:#fff; position:relative; font-size:14.5px; line-height:1.75; }
+.fd-report .rp-k{ font-size:12.5px; font-weight:800; color:var(--brass-ink); }
+.fd-report h2{ font-size:18px; margin:4px 0 2px; line-height:1.45; word-break:keep-all; }
+.fd-report .rp-head{ padding-bottom:12px; border-bottom:2px solid var(--ink); margin-bottom:6px; }
+.fd-report .rp-head p{ margin:0; font-size:13px; }
+.fd-report h3{ font-size:15.5px; margin:20px 0 6px; }
+.fd-report p{ margin:6px 0; }
+.fd-report .rp-tbl{ overflow-x:auto; }
+.fd-report .tbl{ font-size:13px; }
+.fd-report .tbl th, .fd-report .tbl td{ padding:8px 4px; word-break:keep-all; }
+.fd-report .tbl th:first-child, .fd-report .tbl td:first-child{ padding-left:0; }
+.fd-report .tbl th{ white-space:nowrap; }
+.fd-report .rp-list{ padding-left:18px; margin:6px 0; }
+.fd-report .rp-list li{ margin:4px 0; }
+.fd-report.locked{ max-height:560px; overflow:hidden; }
+.fd-report.locked::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:220px; background:linear-gradient(to bottom, rgba(255,255,255,0), #fff 85%); pointer-events:none; }
+.fd-more{ display:block; width:100%; font:inherit; font-size:15px; font-weight:800; padding:13px; margin:-6px 0 30px; border:1px solid var(--brass); border-radius:0 0 12px 12px; background:var(--brass-tint); color:var(--brass-ink); cursor:pointer; position:relative; z-index:1; }
+.fd-more:hover{ background:#F6EED8; }
+.fd-report .nw{ white-space:nowrap; }
