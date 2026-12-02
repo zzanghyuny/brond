@@ -15,16 +15,14 @@
   /* ---------- 스타일(재질 세트) ---------- */
   const STYLES = {
     empty: { name: '빈 집', wall: '#e5e2dc', floor: { k: 'concrete', c: '#b8b3aa' }, wet: { k: 'concrete', c: '#c6c2ba' }, furniture: false, bg: '#f2f1ee' },
-    white: { name: '화이트', wall: '#f8f7f4', floor: { k: 'tile', c: '#ecebe6', l: '#d8d5ce', s: [0.6, 1.2] }, wet: { k: 'tile', c: '#f2f1ed', l: '#d6d3cc', s: [0.3, 0.6] },
+    white: { name: '화이트톤', wall: '#f8f7f4', floor: { k: 'wood', c: '#e6dcc8', l: '#d3c6ac' }, wet: { k: 'tile', c: '#f2f1ed', l: '#d6d3cc', s: [0.3, 0.6] },
       fab: '#e8e4dc', fab2: '#d3cdc2', wood: '#e6dfd3', dark: '#b9b2a6', cab: '#f7f6f3', top: '#e3e1dc', acc: '#c8a45c', rug: '#ddd7cb', closet: '#f3f2ee', bg: '#f4f3f0' },
-    wood: { name: '내추럴 우드', wall: '#f0ebe2', floor: { k: 'wood', c: '#b68a5c', l: '#94704a' }, wet: { k: 'tile', c: '#e4ddd1', l: '#cbc2b3', s: [0.3, 0.6] },
+    brown: { name: '브라운톤', wall: '#f7f5f1', floor: { k: 'wood', c: '#7b5337', l: '#5d3d27' }, wet: { k: 'tile', c: '#e9e4db', l: '#cfc6b8', s: [0.3, 0.6] },
+      fab: '#d8cfc2', fab2: '#8a6a4f', wood: '#6b4630', dark: '#2f241c', cab: '#efebe4', top: '#e8e3da', acc: '#b58a52', rug: '#c9b9a2', closet: '#f1eee8', bg: '#f3f1ed' },
+    wood: { name: '내추럴 우드', wall: '#f7f5f1', floor: { k: 'wood', c: '#b68a5c', l: '#94704a' }, wet: { k: 'tile', c: '#e4ddd1', l: '#cbc2b3', s: [0.3, 0.6] },
       fab: '#d9ccb6', fab2: '#a88d6c', wood: '#a7774b', dark: '#4b3c2d', cab: '#c39a6d', top: '#efe9df', acc: '#6f7d5c', rug: '#cdbb9b', closet: '#d8c3a3', bg: '#f3efe8' },
-    grey: { name: '모던 그레이', wall: '#d8d8d6', floor: { k: 'tile', c: '#9a9a97', l: '#7f7f7c', s: [0.8, 0.8] }, wet: { k: 'tile', c: '#8d8d8a', l: '#737370', s: [0.6, 0.6] },
+    grey: { name: '모던 그레이', wall: '#cfcfcd', floor: { k: 'tile', c: '#9a9a97', l: '#7f7f7c', s: [0.8, 0.8] }, wet: { k: 'tile', c: '#8d8d8a', l: '#737370', s: [0.6, 0.6] },
       fab: '#5d5f62', fab2: '#3f4145', wood: '#3b3936', dark: '#1e1e1e', cab: '#4b4c4e', top: '#dad8d3', acc: '#c8a45c', rug: '#78787b', closet: '#c9c9c7', bg: '#e9e9e8' },
-    nordic: { name: '북유럽', wall: '#f5f3ef', floor: { k: 'wood', c: '#dac39f', l: '#c2a77f' }, wet: { k: 'tile', c: '#eef0ef', l: '#d3d7d6', s: [0.2, 0.2] },
-      fab: '#c9cdd0', fab2: '#8ea2a7', wood: '#d6b98b', dark: '#2e2e2e', cab: '#fbfbfa', top: '#d6b98b', acc: '#7ea08a', rug: '#ebe6dd', closet: '#f6f5f2', bg: '#f5f4f1' },
-    mid: { name: '미드센추리', wall: '#efe5d4', floor: { k: 'wood', c: '#8b5c37', l: '#6c4529' }, wet: { k: 'tile', c: '#e7dccb', l: '#c9baa2', s: [0.2, 0.2] },
-      fab: '#c4692c', fab2: '#2f5c59', wood: '#7a4a2a', dark: '#232323', cab: '#2f5c59', top: '#ece3d3', acc: '#d9a441', rug: '#d9caa8', closet: '#7a4a2a', bg: '#f1ebe1' },
     hotel: { name: '호텔식', wall: '#cbc3b8', floor: { k: 'tile', c: '#cfc7bb', l: '#b3aa9c', s: [0.9, 0.9] }, wet: { k: 'tile', c: '#b9b0a3', l: '#998f81', s: [0.6, 1.2] },
       fab: '#3d3733', fab2: '#8c7b6a', wood: '#3a2c22', dark: '#151515', cab: '#2c2724', top: '#ebe7e1', acc: '#c8a45c', rug: '#6d635a', closet: '#3a2c22', bg: '#ece8e2', tallHead: true }
   };
@@ -144,6 +142,8 @@
     return pieces;
   }
   const PIECES = wallLines();
+  const seg = p => p.a === 'h' ? [p.s, p.at, p.e, p.at] : [p.at, p.s, p.at, p.e];
+  const wallSegs = PIECES.filter(p => p.solid).map(seg), winSegs = PIECES.filter(p => p.op && p.op.t === 'window').map(seg);
 
   /* ---------- 장면 짓기 ---------- */
   let root = null, floors = [], colliders = [], ceiling = null;
@@ -327,6 +327,36 @@
     const r = roomAt(walk.x, walk.z); const el = document.getElementById('here');
     if (el) el.textContent = mode === 'walk' ? (r ? r.name : '') : '';
   }
+  /* ---------- 걸어 보기 미니맵: 지금 위치와 보는 방향 ---------- */
+  const mini = document.createElement('canvas'); mini.id = 'mini'; mini.setAttribute('aria-label', '평면 지도: 지금 위치와 보는 방향');
+  document.body.appendChild(mini);
+  const MP = 10, MW = 300, MS = (MW - MP * 2) / (maxX - minX), MH = Math.round((maxZ - minZ) * MS + MP * 2);
+  mini.width = MW; mini.height = MH; const mc = mini.getContext('2d');
+  const mx = x => MP + (x - minX) * MS, mz = z => MP + (z - minZ) * MS;
+  function drawMini() {
+    mc.clearRect(0, 0, MW, MH);
+    const here = roomAt(walk.x, walk.z);
+    plan.rooms.forEach(r => { const [x, z, w, d] = r.rect;
+      mc.fillStyle = (here && here.name === r.name) ? 'rgba(200,164,92,.30)' : (WET[r.type] ? '#e7e5e0' : '#f4f2ee');
+      mc.fillRect(mx(x), mz(z), w * MS, d * MS); });
+    mc.strokeStyle = '#2b2b2b'; mc.lineWidth = 3; mc.lineCap = 'square';
+    wallSegs.forEach(g => { mc.beginPath(); mc.moveTo(mx(g[0]), mz(g[1])); mc.lineTo(mx(g[2]), mz(g[3])); mc.stroke(); });
+    mc.strokeStyle = '#8fb3c9'; mc.lineWidth = 2; mc.lineCap = 'butt';
+    winSegs.forEach(g => { mc.beginPath(); mc.moveTo(mx(g[0]), mz(g[1])); mc.lineTo(mx(g[2]), mz(g[3])); mc.stroke(); });
+    mc.fillStyle = '#6b6b6b'; mc.font = '600 15px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'; mc.textAlign = 'center'; mc.textBaseline = 'middle';
+    plan.rooms.forEach(r => { if (r.label === false) return; const [x, z, w, d] = r.rect; if (w * MS < 34 || d * MS < 18) return;
+      mc.fillText(r.name, mx(x + w / 2), mz(z + d / 2)); });
+    const px = mx(walk.x), pz = mz(walk.z), a = Math.atan2(-Math.cos(walk.yaw), -Math.sin(walk.yaw)), half = 0.62, L = 2.8 * MS;
+    const g = mc.createRadialGradient(px, pz, 2, px, pz, L); g.addColorStop(0, 'rgba(200,164,92,.75)'); g.addColorStop(1, 'rgba(200,164,92,0)');
+    mc.fillStyle = g; mc.beginPath(); mc.moveTo(px, pz); mc.arc(px, pz, L, a - half, a + half); mc.closePath(); mc.fill();
+    mc.beginPath(); mc.arc(px, pz, 8, 0, Math.PI * 2); mc.fillStyle = '#c8a45c'; mc.fill(); mc.lineWidth = 3; mc.strokeStyle = '#111'; mc.stroke();
+    mc.beginPath(); mc.moveTo(px + Math.cos(a) * 15, pz + Math.sin(a) * 15); mc.lineTo(px + Math.cos(a + 2.5) * 7, pz + Math.sin(a + 2.5) * 7); mc.lineTo(px + Math.cos(a - 2.5) * 7, pz + Math.sin(a - 2.5) * 7); mc.closePath(); mc.fillStyle = '#111'; mc.fill();
+  }
+  mini.addEventListener('click', e => { // 지도를 누르면 그 자리로 걸어간다
+    const b = mini.getBoundingClientRect(), k = mini.width / b.width;
+    const x = minX + ((e.clientX - b.left) * k - MP) / MS, z = minZ + ((e.clientY - b.top) * k - MP) / MS;
+    if (!blocked(x, z)) { walk.tx = x; walk.tz = z; }
+  });
   function goRoom(r) {
     if (LIMIT) return;
     const [x, z, w, d] = r.rect; const t = r.view || [x + w / 2, z + d * 0.35, 180];
@@ -402,7 +432,7 @@
           if (Math.hypot(walk.x - ox, walk.z - oz) < st * 0.3) { if (!blocked(walk.tx, walk.tz)) { walk.x = walk.tx; walk.z = walk.tz; } walk.tx = null; }
         }
       }
-      updateHud();
+      updateHud(); drawMini();
     }
     applyCamera();
     renderer.render(scene, camera);

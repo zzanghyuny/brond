@@ -23,7 +23,7 @@
 
 ## 3. 결과물 만들기·배포
 ```
-python3 scripts/3d/build_order.py <plan.json> <신청번호> <empty|white|wood|grey|nordic|mid|hotel 또는 한글 스타일명>
+python3 scripts/3d/build_order.py <plan.json> <신청번호> <empty|white|brown|wood|grey|hotel 또는 한글 스타일명>
 ```
 - 결과: `3d/r/<토큰>/index.html`(비공개 링크, noindex, 목록·사이트맵에 넣지 않음), `tmp/3d-orders/<신청번호>-3d.html`(메일 첨부용 단독 파일, 인터넷 없이 열림), `<신청번호>-link.txt`.
 - `scripts/3d/deliveries.json`에 `{"token", "order", "delivered": "YYYY-MM-DD", "delete_after": 납품+90일}`을 추가한다(이름·이메일은 넣지 않는다). plan.json·평면도·tmp는 커밋하지 않는다.

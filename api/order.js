@@ -6,7 +6,7 @@
 
 const PRICE = { 1: 4900, 2: 9900 };
 const NAMES = { 1: '빈 집 3D', 2: '빈 집 + 스타일 1가지' };
-const STYLES = ['화이트', '내추럴 우드', '모던 그레이', '북유럽', '미드센추리', '호텔식'];
+const STYLES = ['화이트톤', '브라운톤', '내추럴 우드', '모던 그레이', '호텔식'];
 const MAX_BYTES = 3 * 1024 * 1024;
 const hits = new Map(); // IP당 1시간에 5건
 
@@ -32,7 +32,7 @@ module.exports = async function handler(req, res) {
 
   const b = req.body || {};
   const name = clean(b.name, 20), email = clean(b.email, 80), area = parseFloat(b.area);
-  const plan = +b.plan === 1 ? 1 : 2, style = STYLES.includes(b.style) ? b.style : '화이트';
+  const plan = +b.plan === 1 ? 1 : 2, style = STYLES.includes(b.style) ? b.style : '화이트톤';
   if (!name) return bad(res, 400, '이름을 적어 주세요');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return bad(res, 400, '이메일을 확인해 주세요');
   if (!(area > 10 && area < 400)) return bad(res, 400, '전용면적을 확인해 주세요');
