@@ -116,10 +116,10 @@ footer p{margin:4px 0}
 <div class="wrap hero">
   <h1>평면도 한 장이면,<br>이사 갈 집을 미리 걸어 봅니다</h1>
   <p>평면도를 보내 주시면 입금 확인 후 24시간 안에, 폰과 PC에서 바로 열리는 3D 집을 링크로 보내 드립니다. 원하시면 인테리어 스타일 1가지를 입혀 드립니다.</p>
-  <div class="cta"><a class="btn solid" href="/3d/try.html">내 평면도로 무료 미리보기</a><a class="btn" href="#apply">바로 신청하기</a><a class="btn" href="#price">가격 보기</a></div>
+  <div class="cta"><a class="btn solid" href="#apply">바로 신청하기</a><a class="btn" href="#sample">예시 3D 둘러보기</a><a class="btn" href="#price">가격 보기</a></div>
 </div>
 
-<div class="wrap demo">
+<div class="wrap demo" id="sample">
   <div class="frame"><iframe src="/3d/viewer.html#white" title="3D 집들이 샘플 — 84㎡ 예시 평면(가상)" loading="eager"></iframe></div>
   <div class="cap"><span>직접 돌려 보세요. 방을 누르면 안으로 들어가고, 아래 버튼으로 스타일이 바뀝니다. 샘플용 가상 평면입니다.</span><a href="/3d/viewer.html#white" target="_blank" rel="noopener">크게 열기 ↗</a></div>
 </div>
@@ -269,8 +269,6 @@ footer p{margin:4px 0}
   function refresh() { const p = +f.plan.value; $('styleRow').hidden = p !== 2; $('total').textContent = won(PRICE[p]); }
   f.addEventListener('change', () => { refresh(); done.hidden = true; });
 
-  // 무료 미리보기에서 넘어온 평면도·면적 이어 받기
-  try { const o = JSON.parse(sessionStorage.getItem('order3d') || 'null'); if (o && o.url) { setImg(o.url); if (o.area) f.area.value = o.area; } } catch (e) { /* 저장소 없음 */ }
 
   f.addEventListener('submit', async e => {
     e.preventDefault(); msg.textContent = '';
@@ -286,7 +284,6 @@ footer p{margin:4px 0}
         body: JSON.stringify({ name: v('name'), email: v('email'), area, plan: p, style: f.style.value, image: img.b64, mime: img.mime, agree: true }) });
       let j = null; try { j = await r.json(); } catch (x) { /* 서버 없음 */ }
       if (!r.ok || !j || !j.id) throw new Error((j && j.error) || ([404, 405, 501, 503].includes(r.status) ? '접수 서버가 아직 연결되지 않았습니다(시제품). 사이트에 배포되면 이 버튼으로 바로 접수됩니다.' : '접수하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'));
-      try { sessionStorage.removeItem('order3d'); } catch (x) { /* 무시 */ }
       done.innerHTML = '<h3>접수됐습니다. 24시간 안에 입금해 주세요</h3><dl><dt>신청번호</dt><dd>' + esc(j.id) + '</dd><dt>입금 계좌</dt><dd>' + esc(CFG.acct) + '</dd><dt>입금 금액</dt><dd>' + esc(won(j.total)) + '</dd><dt>입금자명</dt><dd>' + esc(j.name) + '</dd><dt>입금 기한</dt><dd>신청 후 ' + CFG.hours + '시간 안</dd></dl><p style="margin:0;color:var(--soft)">입금이 확인되면 24시간 안에 결과물을 ' + esc(v('email')) + '로 보내 드립니다.</p>';
       done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (err) {
