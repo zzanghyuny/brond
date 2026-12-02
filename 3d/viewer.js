@@ -17,7 +17,7 @@
     empty: { name: '빈 집', wall: '#e5e2dc', floor: { k: 'concrete', c: '#b8b3aa' }, wet: { k: 'concrete', c: '#c6c2ba' }, furniture: false, bg: '#f2f1ee' },
     white: { name: '화이트톤', wall: '#f8f7f4', floor: { k: 'wood', c: '#e6dcc8', l: '#d3c6ac' }, wet: { k: 'tile', c: '#f2f1ed', l: '#d6d3cc', s: [0.3, 0.6] },
       fab: '#e8e4dc', fab2: '#d3cdc2', wood: '#e6dfd3', dark: '#b9b2a6', cab: '#f7f6f3', top: '#e3e1dc', acc: '#c8a45c', rug: '#ddd7cb', closet: '#f3f2ee', bg: '#f4f3f0' },
-    brown: { name: '브라운톤', wall: '#f7f5f1', floor: { k: 'wood', c: '#7b5337', l: '#5d3d27' }, wet: { k: 'tile', c: '#e9e4db', l: '#cfc6b8', s: [0.3, 0.6] },
+    brown: { name: '브라운톤', wall: '#f7f5f1', floor: { k: 'wood', c: '#36200f', l: '#22130a' }, wet: { k: 'tile', c: '#e9e4db', l: '#cfc6b8', s: [0.3, 0.6] },
       fab: '#d8cfc2', fab2: '#8a6a4f', wood: '#6b4630', dark: '#2f241c', cab: '#efebe4', top: '#e8e3da', acc: '#b58a52', rug: '#c9b9a2', closet: '#f1eee8', bg: '#f3f1ed' },
     wood: { name: '내추럴 우드', wall: '#f7f5f1', floor: { k: 'wood', c: '#b68a5c', l: '#94704a' }, wet: { k: 'tile', c: '#e4ddd1', l: '#cbc2b3', s: [0.3, 0.6] },
       fab: '#d9ccb6', fab2: '#a88d6c', wood: '#a7774b', dark: '#4b3c2d', cab: '#c39a6d', top: '#efe9df', acc: '#6f7d5c', rug: '#cdbb9b', closet: '#d8c3a3', bg: '#f3efe8' },
