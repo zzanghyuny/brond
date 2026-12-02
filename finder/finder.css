@@ -16,7 +16,7 @@
 .fd-card:first-of-type .fd-rank{ background:var(--brass); }
 .fd-title{ flex:1 1 auto; min-width:0; }
 .fd-title h3{ margin:0; font-size:18px; line-height:1.35; }
-.fd-meta{ margin:3px 0 0; font-size:13px; color:var(--ink-soft); }
+.fd-meta{ margin:3px 0 0; font-size:13px; color:var(--ink-soft); word-break:keep-all; }
 .fd-score{ flex:0 0 auto; text-align:right; }
 .fd-score b{ display:block; font-size:26px; line-height:1.1; font-variant-numeric:tabular-nums; }
 .fd-score span{ font-size:11.5px; color:var(--ink-faint); }
@@ -24,7 +24,7 @@
 .fd-price .k{ font-size:12.5px; font-weight:800; color:var(--brass-ink); }
 .fd-price b{ font-size:22px; font-variant-numeric:tabular-nums; }
 .fd-price .fd-mute{ font-size:12.5px; }
-.fd-card .bar .b-note{ line-height:1.6; }
+.fd-card .bar .b-note{ line-height:1.6; word-break:keep-all; }
 .fd-flag{ display:inline-block; font-size:11.5px; border:1px solid var(--hair); border-radius:4px; padding:0 5px; color:var(--ink-soft); margin-left:2px; }
 
 .fd-nokb{ border:1px dashed var(--hair); border-radius:10px; padding:14px 16px; margin:18px 0 8px; }
