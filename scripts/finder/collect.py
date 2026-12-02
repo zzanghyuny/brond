@@ -98,7 +98,7 @@ def data(d: dict):
 
 # ---------------------------------------------------------------- 단지 목록(지도)
 
-MAP_BODY = {"selectCode": "1,2,3", "zoomLevel": 16, "물건종류": "01", "거래유형": "1,2,3", "webCheck": "Y",
+MAP_BODY = {"selectCode": "1,2,3", "zoomLevel": 16, "물건종류": "01,05", "거래유형": "1,2,3", "webCheck": "Y",
             "단지묶음여부": "N", "분양단지구분코드": "C01", "분양진행단계코드": "S01,S11,S12", "일반분양여부": "1,0",
             "전용면적선택여부": False, "세대수시작값": str(MIN_HH)}
 
@@ -119,6 +119,8 @@ def map_list(kb: KB, bbox: list[float], log: list) -> dict[str, dict]:
                 log.append({"api": "지도 목록", "tile": [lat, lng], "error": str(ex)[:160]})
                 d = {}
             for c in d.get("단지리스트") or []:
+                if str(c.get("물건종류") or "01") not in ("01", "05"):     # 아파트·재건축만
+                    continue
                 no = str(c.get("단지기본일련번호") or "")
                 if no:
                     out.setdefault(no, c)
@@ -268,7 +270,8 @@ def main():
     out = Path(a.out)
     today = dt.datetime.now(KST).date()
     iso = today.isocalendar()
-    kb = KB(out / "cache" / f"kb-{iso.year}w{iso.week:02d}.json")   # 같은 주에 다시 돌리면 KB를 다시 부르지 않음
+    # KB 원본 응답은 커서(지역 3곳에 100MB 넘음) 데이터 브랜치에 남기지 않고 실행 임시 폴더에만 둔다
+    kb = KB(Path(os.environ.get("RUNNER_TEMP", "/tmp")) / f"kb-{iso.year}w{iso.week:02d}.json")
     if a.probe:
         probe(kb, out / "probe")
         kb.flush()
