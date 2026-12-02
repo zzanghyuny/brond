@@ -2,7 +2,7 @@
 """3D 집들이 주문 결과물 만들기 (2026.12.3).
 
 사용법:
-  python3 scripts/3d/build_order.py <plan.json> <신청번호> <구성: empty|white|wood|grey|nordic|mid|hotel> [--out 폴더]
+  python3 scripts/3d/build_order.py <plan.json> <신청번호> <구성: empty|white|brown|wood|grey|hotel> [--out 폴더]
 
 결과:
   1) 3d/r/<토큰>/index.html  — 사이트에 올릴 비공개 링크(검색 제외, 목록·사이트맵에 넣지 않음)
@@ -16,9 +16,10 @@ import json, os, re, secrets, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SITE = 'https://www.brandongsan.com'
-STYLE_NAMES = {'white': '화이트', 'wood': '내추럴 우드', 'grey': '모던 그레이', 'nordic': '북유럽',
-               'mid': '미드센추리', 'hotel': '호텔식'}
+STYLE_NAMES = {'white': '화이트톤', 'brown': '브라운톤', 'wood': '내추럴 우드', 'grey': '모던 그레이',
+               'hotel': '호텔식'}
 KR2KEY = {v: k for k, v in STYLE_NAMES.items()}
+KR2KEY['화이트'] = 'white'  # 2026.12.3 이전 신청서 표기
 
 
 def main():
