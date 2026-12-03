@@ -79,6 +79,8 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "main": true,
+      "**": false,
       "gongmae-data": false,
       "finder-data": false
     }
