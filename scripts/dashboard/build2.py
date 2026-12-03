@@ -80,7 +80,9 @@ def daily_chart():
     w, h, l, t, r, b = 640, 200, 52, 14, 10, 26
     iw, ih = w - l - r, h - t - b
     per = {d: {bz: ssum(pick(frm=d, to=d, biz=bz)) for bz in BIZ} for d in days}
-    mx = max(sum(v.values()) for v in per.values()) or 1
+    mx = max(sum(v.values()) for v in per.values())
+    if not mx:
+        return f'<div class="empty">{yday.month}월 발생 수입은 아직 0원입니다. 수입이 생기면 날마다 블로그·사이트별 막대로 쌓입니다.</div>'
     step = 10 ** max(0, len(str(int(mx))) - 1); mx = ((int(mx) // step) + 1) * step
     bw = iw / max(len(days), 1) * 0.62
     o = [f'<div class="chartbox"><div class="legend">' + ''.join(f'<span><i style="background:{BIZC[bz]};border:{"1.2px solid #555" if bz in BIZS else "0"};height:9px;width:14px"></i>{bz}</span>' for bz in BIZ[:3]) + f'</div><svg viewBox="0 0 {w} {h}" class="bars">']
