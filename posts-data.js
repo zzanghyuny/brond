@@ -134,6 +134,19 @@ const POSTS = [
     preview: `<p>사이공강과 운하, 프랑스의 격자 도심, 쩌런, 푸미흥·투티엠, 2025년 합병까지 호치민이 지금의 모양이 된 순서를 위성사진으로 정리했다.</p>`
   },
   {
+    id: "yongin-yangji-starhills-highview",
+    category: "realestate",
+    region: "경기",
+    tag: "청약 언박싱 No.130",
+    title: "경기 - 용인 양지 서희스타힐스 하이뷰 | 조합원 취소분 2회차 5세대, 84㎡ 분양가 5.62억, 예상 프리미엄 -170만",
+    date: "2026-12-03",
+    dateLabel: "2026. 12. 3",
+    url: "posts/yongin-yangji-starhills-highview.html", thumb: "posts/images/yongin-yangji-starhills-highview/thumb.jpg",
+    preview: `
+      <p>2026년 12월 3일 입주자모집공고가 나왔다. 경기 용인시 처인구 양지읍 용인 양지 서희스타힐스 하이뷰의 조합원 취소분 2회차 5세대 가운데 84㎡A 1세대의 분양가는 5.62억원으로, 브동산 적정가 5.60억원과 거의 같아 예상 프리미엄은 -170만이다. 브동산 판정은 적정이다.</p><p>비규제지역(재당첨제한 없음·전매제한 6개월), 계약금 5%, 1순위 12월 14일, 당첨자 발표 12월 21일, 입주 2030년 9월 예정이다.</p>
+    `
+  },
+  {
     id: "uiwang-hanshin-thehue",
     category: "realestate",
     region: "경기",
