@@ -382,7 +382,7 @@ def anim_card(W, H, D, cues, o, geo, short=False):
         for i, it in enumerate(items):
             big, lab, at = it[0], it[1], (it[2] if len(it) > 2 else 0)
             a = fade(t, cue(cues, at) + 0.1 + 0.12 * i, 0.35)
-            if short: cx, cy = W / 2, (520 + i * 300) * s
+            if short: cx, cy = W / 2, ((520 + i * 300) if n < 3 else (470 + i * 270)) * s   # 3칸이면 자막과 겹치지 않게 위로
             else:
                 cols = min(n, 4); cx = W * (i % cols + 0.5) / cols; cy = (330 + (i // cols) * 260) * s
             put_text(cr, big, cx, cy, 'se7', (92 if short else 78) * s, BRASS if i == 0 else INK, a, 'mm')
