@@ -1,34 +1,19 @@
 # 사이트 묶음 배포 (2026.12.3 Paul: Vercel 하루 배포 한도 100회 대응)
 # - main에 push해도 Vercel이 바로 배포하지 않는다(vercel.json git.deploymentEnabled.main=false로 바꾼 뒤).
 # - 이 작업이 3시간마다 Vercel Deploy Hook을 불러 그때까지 main에 쌓인 변경을 한 번에 배포한다. 하루 최대 8회.
-# - 지난 3시간 동안 main에 새 커밋이 없으면 부르지 않는다.
+# - 새 커밋이 없어도 매번 부른다(한도에 걸려 실패한 배포를 다음 회차가 자동으로 메우도록). 하루 8회라 한도에 여유가 크다.
 # - 비밀값: 저장소 Secrets의 VERCEL_DEPLOY_HOOK (Vercel brond 프로젝트 Settings > Git > Deploy Hooks 'scheduled-every-3h', branch main).
-# - 급히 내보내야 하면 Actions 탭에서 이 작업을 'Run workflow'로 직접 실행한다(force=yes면 새 커밋이 없어도 배포).
+# - 급히 내보내야 하면 Actions 탭에서 이 작업을 'Run workflow'로 직접 실행한다.
 name: deploy-every-3h
 on:
   schedule:
     - cron: "5 */3 * * *"   # UTC 00:05, 03:05 … = 베트남 07:05, 10:05, 13:05, 16:05, 19:05, 22:05, 01:05, 04:05
   workflow_dispatch:
-    inputs:
-      force:
-        description: "새 커밋이 없어도 배포 (yes/no)"
-        default: "no"
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 50
-      - name: 지난 3시간 새 커밋 확인
-        id: check
-        run: |
-          n=$(git log --since="190 minutes ago" --format=%h | wc -l)
-          echo "새 커밋 $n개"
-          if [ "$n" -gt 0 ] || [ "${{ github.event.inputs.force }}" = "yes" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "go=no" >> "$GITHUB_OUTPUT"; fi
       - name: Vercel 배포 호출
-        if: steps.check.outputs.go == 'yes'
         env:
           HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
