@@ -83,7 +83,7 @@
       "**": false,
       "gongmae-data": false,
       "finder-data": false,
-      "main": true
+      "main": false
     }
   }
 }

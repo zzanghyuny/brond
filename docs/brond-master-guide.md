@@ -162,7 +162,7 @@ GitHub에는 사이트 글·이미지만 올린다. 네이버 원고·영상·�
 
 ## 10. 배포·작업 규칙
 - 커밋·push는 묻지 않고 진행. **push 직전 `git fetch` → 바뀌었으면 merge 후 등록 파일(posts-data.js·posts-manifest.json·sitemap.xml·feed.xml) 대조.** 회차당 push 한 번(Vercel 하루 100회 한도, 'rate limited'면 다시 push하지 않음). 배포 후 글·이미지 URL 200 확인.
-- **배포 방식(2026.12.3 Paul)**: Vercel 프로젝트는 `brond` 하나(중복 `brond81` 삭제). main 외 브랜치(finder-data·gongmae-data 등)는 배포하지 않는다. 비밀값 `VERCEL_DEPLOY_HOOK` 등록 후에는 main push도 바로 배포되지 않고 GitHub Actions `deploy-every-3h`가 **3시간마다(베트남 01:05·04:05·07:05·10:05·13:05·16:05·19:05·22:05)** 묶어서 배포한다. 그래서 push 직후 URL이 404여도 실패가 아니다 — 다음 묶음 배포 뒤에 200을 확인하고, 급하면 Actions에서 'Run workflow'로 바로 배포한다. 어사이드 전달물에는 '사이트 게시 대기' 줄을 그대로 둔다. 내부 파일(CLAUDE.md·claude/·docs/·scripts/·naver-html/·drafts/·.claude/·.github/·shorts-upload/·naver-kit/)은 `.vercelignore`로 배포에서 뺀다 — 사이트가 이 폴더의 파일을 읽게 만들지 않는다.
+- **배포 방식(2026.12.3 Paul)**: Vercel 프로젝트는 `brond` 하나(중복 `brond81` 삭제). main 외 브랜치(finder-data·gongmae-data 등)는 배포하지 않는다. 비밀값 `VERCEL_DEPLOY_HOOK` 등록 완료(12.3) — main push도 바로 배포되지 않고 GitHub Actions `deploy-every-3h`가 **3시간마다(베트남 01:05·04:05·07:05·10:05·13:05·16:05·19:05·22:05)** 묶어서 배포한다. 그래서 push 직후 URL이 404여도 실패가 아니다 — 다음 묶음 배포 뒤에 200을 확인하고, 급하면 Actions에서 'Run workflow'로 바로 배포한다. 어사이드 전달물에는 '사이트 게시 대기' 줄을 그대로 둔다. 내부 파일(CLAUDE.md·claude/·docs/·scripts/·naver-html/·drafts/·.claude/·.github/·shorts-upload/·naver-kit/)은 `.vercelignore`로 배포에서 뺀다 — 사이트가 이 폴더의 파일을 읽게 만들지 않는다.
 - 커밋하지 않는 것: `~/.secrets/`, KB·지도 캐시(`scripts/beodongsan/kbcache.json`), `*-result.json`, `__pycache__`, Mapbox 토큰·지도·위성 이미지. 미완성 세트는 push하지 않는다.
 - 사이트 글은 390px 폭에서 가로 넘침을 확인하고, 만든 이미지·정지 화면·카드는 직접 열어 글자 잘림·겹침을 본다.
 - 오래 걸리는 작업은 작업 목록으로 진행 상황을 보이고, 끝나면 결론부터 짧게 보고한다.

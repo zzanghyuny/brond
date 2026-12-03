@@ -130,7 +130,7 @@ master 문서는 claude.ai 클라우드 채팅 세션 기준으로 작성돼 일
 
 ## 사이트 배포는 3시간마다 묶어서 (2026.12.3 Paul 지시)
 - Vercel Hobby 하루 배포 100회 한도에 걸려 12.3 오후 배포가 멈춘 일이 있었다. Vercel 프로젝트는 `brond` 하나(중복 `brond81` 삭제), main 외 브랜치는 배포하지 않는다(`vercel.json` git.deploymentEnabled, 데이터 브랜치에도 같은 설정).
-- GitHub Actions `deploy-every-3h`가 3시간마다(베트남 01:05·04:05·07:05·10:05·13:05·16:05·19:05·22:05) Deploy Hook으로 main을 배포한다. 비밀값 `VERCEL_DEPLOY_HOOK`이 등록되면 `vercel.json`의 `"main": true`를 `false`로 바꿔 push 즉시 배포를 끈다. 그 뒤로는 push 직후 404가 정상이며, 다음 묶음 배포 뒤 200을 확인한다(급하면 Actions에서 Run workflow).
+- GitHub Actions `deploy-every-3h`가 3시간마다(베트남 01:05·04:05·07:05·10:05·13:05·16:05·19:05·22:05) Deploy Hook으로 main을 배포한다. 비밀값 `VERCEL_DEPLOY_HOOK` 등록 완료(12.3), `vercel.json`의 `"main": false`로 push 즉시 배포는 꺼 뒀다. 그래서 push 직후 404가 정상이며, 다음 묶음 배포 뒤 200을 확인한다(급하면 Actions에서 Run workflow).
 - 내부 작업 파일은 `.vercelignore`로 배포에서 뺀다. 사이트 페이지·api가 그 폴더 파일을 읽게 만들지 않는다.
 
 ## 청약 자동 글 배포는 Paul 대화 세션 안에서 돈다 (2026.11.28 Paul 지시)
