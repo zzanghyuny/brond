@@ -23,6 +23,16 @@
 
 const POSTS = [
   {
+    id: "dubai-city-structure",
+    category: "city",
+    tag: "도시이야기 No.010",
+    title: "두바이, 땅이 넓은데 왜 바다에 야자수 섬을 만들었을까 — 모자란 바닷가를 그려 넣은 도시",
+    date: "2026-12-04",
+    dateLabel: "2026. 12. 4",
+    url: "posts/dubai-city-structure.html", thumb: "posts/images/dubai-city-structure/thumb.jpg",
+    preview: `<p>두바이는 땅이 4,114㎢로 서울의 약 6.8배인데도 바다에 모래를 부어 야자수 모양 섬(팜 주메이라)과 섬 300개짜리 세계지도(더 월드)를 만들었다. 크릭의 작은 포구, 1966년 석유와 1972·1979년 두 항구, 원래 70km쯤이던 바닷가, 2002년 외국인 프리홀드, 아직 대부분 모래뿐인 더 월드까지 질문을 따라 정리했다.</p>`
+  },
+  {
     id: "brand-insight-02-store-as-museum",
     category: "brand",
     tag: "BRAND INSIGHT EP.02",
