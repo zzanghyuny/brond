@@ -1,1 +1,11 @@
+# 사이트에 필요 없는 작업 파일은 배포하지 않는다(2026.12.3: 배포 저장 용량·내부 문서 공개 방지)
 shorts-upload/
+CLAUDE.md
+claude/
+docs/
+scripts/
+naver-html/
+naver-kit/
+drafts/
+.claude/
+.github/
