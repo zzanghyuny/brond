@@ -145,6 +145,19 @@ const POSTS = [
     preview: `<p>사이공강과 운하, 프랑스의 격자 도심, 쩌런, 푸미흥·투티엠, 2025년 합병까지 호치민이 지금의 모양이 된 순서를 위성사진으로 정리했다.</p>`
   },
   {
+    id: "uijeongbu-beopjo-s3-lh",
+    category: "realestate",
+    region: "경기",
+    tag: "청약 언박싱 No.133",
+    title: "경기 - 의정부법조타운 S3블록 공공분양 | LH 544세대, 59㎡ 평균 분양가 4.44억, 예상 프리미엄 +1,820만",
+    date: "2026-12-04",
+    dateLabel: "2026. 12. 4",
+    url: "posts/uijeongbu-beopjo-s3-lh.html", thumb: "posts/images/uijeongbu-beopjo-s3-lh/thumb.jpg",
+    preview: `
+      <p>2026년 12월 4일 LH 입주자모집공고가 나왔다. 의정부 고산동 의정부법조타운 공공주택지구 S3블록 544세대 가운데 59㎡ 412세대의 가중평균 분양가는 4.44억원으로, 브동산 적정가 4.62억원보다 약 1,820만원 낮아 예상 프리미엄은 +1,820만이다. 브동산 판정은 저평가다.</p><p>분양가상한제·전매제한 3년·재당첨제한 10년, 수도권 무주택세대구성원 청약, 특별공급 12월 15~16일, 일반공급 12월 17~18일, 당첨자 발표 2027년 1월 5일, 입주 2030년 1월 예정이다.</p>
+    `
+  },
+  {
     id: "uijeongbu-beopjo-s1-lh",
     category: "realestate",
     region: "경기",
