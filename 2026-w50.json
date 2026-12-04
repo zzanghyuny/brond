@@ -4,7 +4,7 @@
   "start": "2026-12-07",
   "end": "2026-12-13"
  },
- "collected_at": "2026-12-04T09:39+09:00",
+ "collected_at": "2026-12-04T17:29+09:00",
  "scope": {
   "sido": [
    "서울특별시",
@@ -21,15 +21,15 @@
   "kb_reachable": true,
   "rtms_reachable": true,
   "matched": {
-   "KB": 349,
+   "KB": 344,
    "실거래": 51
   }
  },
  "counts": {
-  "listed_raw": 2824,
-  "candidates": 468,
+  "listed_raw": 2781,
+  "candidates": 463,
   "excluded": {
-   "지분 물건": 3,
+   "지분 물건": 2,
    "감정가·최저가 없음(비공개 포함)": 68,
    "입찰 마감이 대상 주 밖": 4,
    "일괄입찰": 2
@@ -37,16 +37,16 @@
   "deep_discount_total": 33,
   "by_kind": {
    "아파트": {
-    "candidates": 85,
-    "ranked": 21
+    "candidates": 83,
+    "ranked": 19
    },
    "오피스텔": {
-    "candidates": 383,
-    "ranked": 188
+    "candidates": 380,
+    "ranked": 185
    }
   },
-  "market_matched": 209,
-  "match_rate_pct": 44.7
+  "market_matched": 204,
+  "match_rate_pct": 44.1
  },
  "all": [
   {
@@ -1891,7 +1891,7 @@
    "apsl_txt": "131억 7,580만",
    "lowest_txt": "756억 6,590만",
    "lowest_to_apsl_pct": 574.3,
-   "fail_count": 2,
+   "fail_count": 4,
    "bid_start": "202612091000",
    "bid_end": "202612091700",
    "pvct": "N",
@@ -2064,51 +2064,6 @@
     "deals": null,
     "few_deals": false,
     "lowest_to_market_pct": 68.9
-   }
-  },
-  {
-   "id": "2026-16263-003|6193971",
-   "cltrMngNo": "2026-16263-003",
-   "pbctCdtnNo": 6193971,
-   "onbidCltrno": 2046997,
-   "name": "서울특별시 강동구 둔촌동 435-1 외 1필지 한울둔촌베아체 제5층 제502호",
-   "kind": "오피스텔",
-   "sido": "서울특별시",
-   "sgg": "강동구",
-   "emd": "둔촌동",
-   "loc": {
-    "sgg": "11740",
-    "jibun": "435-1",
-    "emd": "둔촌동",
-    "via": "PNU"
-   },
-   "area_m2": 27.95,
-   "prpt": "압류재산",
-   "org": "한국자산관리공사",
-   "apsl_won": 322000000,
-   "lowest_won": 322000000,
-   "apsl_txt": "3억 2,200만",
-   "lowest_txt": "3억 2,200만",
-   "lowest_to_apsl_pct": 100.0,
-   "fail_count": 0,
-   "bid_start": "202612071400",
-   "bid_end": "202612091700",
-   "pvct": "N",
-   "handover": "매수자",
-   "thumb": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17111500&atchSn=2&hashCrpsNo=APJAONJNCNOIBNOKBHAJOOGOFIBJHGFBLDFCINIKIFNAOCEPJJPBNHFOIINCDDGN&downloadImageKind=THNL_NM",
-   "market": {
-    "source": "KB 일반거래가",
-    "complex": "한울둔촌베아체",
-    "kb_no": "424364",
-    "address": "서울특별시 강동구 둔촌동 435-1",
-    "area_m2": 27.95,
-    "as_of": "20261204",
-    "matched_by": "PNU",
-    "median_won": 262000000,
-    "median_txt": "2억 6,200만",
-    "deals": null,
-    "few_deals": false,
-    "lowest_to_market_pct": 122.9
    }
   },
   {
@@ -5090,7 +5045,7 @@
    "apsl_txt": "131억 7,580만",
    "lowest_txt": "782억 3,700만",
    "lowest_to_apsl_pct": 593.8,
-   "fail_count": 2,
+   "fail_count": 4,
    "bid_start": "202612071400",
    "bid_end": "202612071700",
    "pvct": "N",
@@ -5117,7 +5072,7 @@
    "apsl_txt": "131억 7,580만",
    "lowest_txt": "868억 3,300만",
    "lowest_to_apsl_pct": 659.0,
-   "fail_count": 2,
+   "fail_count": 4,
    "bid_start": "202612071000",
    "bid_end": "202612071300",
    "pvct": "N",
@@ -6000,7 +5955,7 @@
    "apsl_txt": "5억 3,600만",
    "lowest_txt": "3억 7,289만",
    "lowest_to_apsl_pct": 69.6,
-   "fail_count": 6,
+   "fail_count": 8,
    "bid_start": "202612101400",
    "bid_end": "202612101600",
    "pvct": "N",
@@ -6062,7 +6017,7 @@
    "apsl_txt": "4억 6,600만",
    "lowest_txt": "3억 2,419만",
    "lowest_to_apsl_pct": 69.6,
-   "fail_count": 6,
+   "fail_count": 8,
    "bid_start": "202612101400",
    "bid_end": "202612101600",
    "pvct": "N",
@@ -6124,7 +6079,7 @@
    "apsl_txt": "4억 5,600만",
    "lowest_txt": "3억 1,723만",
    "lowest_to_apsl_pct": 69.6,
-   "fail_count": 6,
+   "fail_count": 8,
    "bid_start": "202612101400",
    "bid_end": "202612101600",
    "pvct": "N",
@@ -6410,7 +6365,7 @@
    "apsl_txt": "5억 3,600만",
    "lowest_txt": "4억 96만",
    "lowest_to_apsl_pct": 74.8,
-   "fail_count": 6,
+   "fail_count": 8,
    "bid_start": "202612100900",
    "bid_end": "202612101100",
    "pvct": "N",
@@ -6455,7 +6410,7 @@
    "apsl_txt": "4억 6,600만",
    "lowest_txt": "3억 4,859만",
    "lowest_to_apsl_pct": 74.8,
-   "fail_count": 6,
+   "fail_count": 8,
    "bid_start": "202612100900",
    "bid_end": "202612101100",
    "pvct": "N",
@@ -6500,7 +6455,7 @@
    "apsl_txt": "4억 5,600만",
    "lowest_txt": "3억 4,111만",
    "lowest_to_apsl_pct": 74.8,
-   "fail_count": 6,
+   "fail_count": 8,
    "bid_start": "202612100900",
    "bid_end": "202612101100",
    "pvct": "N",
@@ -6699,96 +6654,6 @@
     "deals": null,
     "few_deals": false,
     "lowest_to_market_pct": 104.4
-   }
-  },
-  {
-   "id": "2026-01536-001|6241050",
-   "cltrMngNo": "2026-01536-001",
-   "pbctCdtnNo": 6241050,
-   "onbidCltrno": 1976043,
-   "name": "경기도 고양시 일산서구 일산동 1050 후곡마을아파트 제605동 제1층 제101호",
-   "kind": "아파트",
-   "sido": "경기도",
-   "sgg": "고양시 일산서구",
-   "emd": "일산동",
-   "loc": {
-    "sgg": "41287",
-    "jibun": "1050",
-    "emd": "일산동",
-    "via": "PNU"
-   },
-   "area_m2": 84.5,
-   "prpt": "압류재산",
-   "org": "한국자산관리공사",
-   "apsl_won": 445000000,
-   "lowest_won": 445000000,
-   "apsl_txt": "4억 4,500만",
-   "lowest_txt": "4억 4,500만",
-   "lowest_to_apsl_pct": 100.0,
-   "fail_count": 0,
-   "bid_start": "202612071400",
-   "bid_end": "202612091700",
-   "pvct": "N",
-   "handover": "매수자",
-   "thumb": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17111564&atchSn=2&hashCrpsNo=APJAONJNCNOIBNOKBHAJOOGOFIBJHGFBLDFCINIKIFNAOCEPJJPBNHFOIINCDDGN&downloadImageKind=THNL_NM",
-   "market": {
-    "source": "KB 일반거래가",
-    "complex": "후곡(6단지건영,동부)",
-    "kb_no": "36565",
-    "address": "경기도 고양시일산서구 일산동 1050",
-    "area_m2": 84.5,
-    "as_of": "20261204",
-    "matched_by": "PNU",
-    "median_won": 485000000,
-    "median_txt": "4억 8,500만",
-    "deals": null,
-    "few_deals": false,
-    "lowest_to_market_pct": 91.8
-   }
-  },
-  {
-   "id": "2026-01981-001|6241052",
-   "cltrMngNo": "2026-01981-001",
-   "pbctCdtnNo": 6241052,
-   "onbidCltrno": 1982216,
-   "name": "경기도 고양시 덕양구 도내동 1010 도래울 센트럴 더 힐 제308동 제1층 제102호",
-   "kind": "아파트",
-   "sido": "경기도",
-   "sgg": "고양시 덕양구",
-   "emd": "도내동",
-   "loc": {
-    "sgg": "41281",
-    "jibun": "1010",
-    "emd": "도내동",
-    "via": "PNU"
-   },
-   "area_m2": 59.96,
-   "prpt": "압류재산",
-   "org": "한국자산관리공사",
-   "apsl_won": 562000000,
-   "lowest_won": 562000000,
-   "apsl_txt": "5억 6,200만",
-   "lowest_txt": "5억 6,200만",
-   "lowest_to_apsl_pct": 100.0,
-   "fail_count": 0,
-   "bid_start": "202612071400",
-   "bid_end": "202612091700",
-   "pvct": "N",
-   "handover": "매수인",
-   "thumb": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17111436&atchSn=2&hashCrpsNo=APJAONJNCNOIBNOKBHAJOOGOFIBJHGFBLDFCINIKIFNAOCEPJJPBNHFOIINCDDGN&downloadImageKind=THNL_NM",
-   "market": {
-    "source": "KB 일반거래가",
-    "complex": "도래울센트럴더힐",
-    "kb_no": "378998",
-    "address": "경기도 고양시덕양구 도내동 1010",
-    "area_m2": 59.96,
-    "as_of": "20261204",
-    "matched_by": "PNU",
-    "median_won": 655000000,
-    "median_txt": "6억 5,500만",
-    "deals": null,
-    "few_deals": false,
-    "lowest_to_market_pct": 85.8
    }
   },
   {
@@ -8202,7 +8067,7 @@
    "apsl_txt": "5억 3,600만",
    "lowest_txt": "4억 3,114만",
    "lowest_to_apsl_pct": 80.4,
-   "fail_count": 6,
+   "fail_count": 8,
    "bid_start": "202612071400",
    "bid_end": "202612071600",
    "pvct": "N",
@@ -8247,7 +8112,7 @@
    "apsl_txt": "4억 6,600만",
    "lowest_txt": "3억 7,483만",
    "lowest_to_apsl_pct": 80.4,
-   "fail_count": 6,
+   "fail_count": 8,
    "bid_start": "202612071400",
    "bid_end": "202612071600",
    "pvct": "N",
@@ -8292,7 +8157,7 @@
    "apsl_txt": "4억 5,600만",
    "lowest_txt": "3억 6,679만",
    "lowest_to_apsl_pct": 80.4,
-   "fail_count": 6,
+   "fail_count": 8,
    "bid_start": "202612071400",
    "bid_end": "202612071600",
    "pvct": "N",
@@ -9069,7 +8934,7 @@
    "apsl_txt": "5억 3,600만",
    "lowest_txt": "4억 6,359만",
    "lowest_to_apsl_pct": 86.5,
-   "fail_count": 6,
+   "fail_count": 8,
    "bid_start": "202612070900",
    "bid_end": "202612071100",
    "pvct": "N",
@@ -9114,7 +8979,7 @@
    "apsl_txt": "4억 6,600만",
    "lowest_txt": "4억 304만",
    "lowest_to_apsl_pct": 86.5,
-   "fail_count": 6,
+   "fail_count": 8,
    "bid_start": "202612070900",
    "bid_end": "202612071100",
    "pvct": "N",
@@ -9159,7 +9024,7 @@
    "apsl_txt": "4억 5,600만",
    "lowest_txt": "3억 9,439만",
    "lowest_to_apsl_pct": 86.5,
-   "fail_count": 6,
+   "fail_count": 8,
    "bid_start": "202612070900",
    "bid_end": "202612071100",
    "pvct": "N",
@@ -15617,96 +15482,6 @@
    }
   },
   {
-   "id": "2026-13772-002|6163394",
-   "cltrMngNo": "2026-13772-002",
-   "pbctCdtnNo": 6163394,
-   "onbidCltrno": 2034202,
-   "name": "인천광역시 남동구 남촌동 624-3 제이케이루체스타지식산업센터 제7층 제742호",
-   "kind": "오피스텔",
-   "sido": "인천광역시",
-   "sgg": "남동구",
-   "emd": "남촌동",
-   "loc": {
-    "sgg": "28200",
-    "jibun": "624-3",
-    "emd": "남촌동",
-    "via": "PNU"
-   },
-   "area_m2": 20.75,
-   "prpt": "압류재산",
-   "org": "한국자산관리공사",
-   "apsl_won": 104000000,
-   "lowest_won": 104000000,
-   "apsl_txt": "1억 400만",
-   "lowest_txt": "1억 400만",
-   "lowest_to_apsl_pct": 100.0,
-   "fail_count": 0,
-   "bid_start": "202612071400",
-   "bid_end": "202612091700",
-   "pvct": "N",
-   "handover": "매수인",
-   "thumb": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17111587&atchSn=2&hashCrpsNo=APJAONJNCNOIBNOKBHAJOOGOFIBJHGFBLDFCINIKIFNAOCEPJJPBNHFOIINCDDGN&downloadImageKind=THNL_NM",
-   "market": {
-    "source": "KB 일반거래가",
-    "complex": "JK루체스타",
-    "kb_no": "50139",
-    "address": "인천광역시 남동구 남촌동 624-3",
-    "area_m2": 20.75,
-    "as_of": "20261204",
-    "matched_by": "PNU",
-    "median_won": 86500000,
-    "median_txt": "8,650만",
-    "deals": null,
-    "few_deals": false,
-    "lowest_to_market_pct": 120.2
-   }
-  },
-  {
-   "id": "2026-13774-001|6163395",
-   "cltrMngNo": "2026-13774-001",
-   "pbctCdtnNo": 6163395,
-   "onbidCltrno": 2034157,
-   "name": "인천광역시 남동구 만수동 1-52 디에이치씨밀레 제2동 제2층 제201호",
-   "kind": "오피스텔",
-   "sido": "인천광역시",
-   "sgg": "남동구",
-   "emd": "만수동",
-   "loc": {
-    "sgg": "28200",
-    "jibun": "1-52",
-    "emd": "만수동",
-    "via": "PNU"
-   },
-   "area_m2": 58.681,
-   "prpt": "압류재산",
-   "org": "한국자산관리공사",
-   "apsl_won": 156000000,
-   "lowest_won": 156000000,
-   "apsl_txt": "1억 5,600만",
-   "lowest_txt": "1억 5,600만",
-   "lowest_to_apsl_pct": 100.0,
-   "fail_count": 0,
-   "bid_start": "202612071400",
-   "bid_end": "202612091700",
-   "pvct": "N",
-   "handover": "매수인",
-   "thumb": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17111607&atchSn=2&hashCrpsNo=APJAONJNCNOIBNOKBHAJOOGOFIBJHGFBLDFCINIKIFNAOCEPJJPBNHFOIINCDDGN&downloadImageKind=THNL_NM",
-   "market": {
-    "source": "KB 일반거래가",
-    "complex": "DH씨밀레",
-    "kb_no": "35301",
-    "address": "인천광역시 남동구 만수동 1-52",
-    "area_m2": 58.68,
-    "as_of": "20261204",
-    "matched_by": "PNU",
-    "median_won": 139000000,
-    "median_txt": "1억 3,900만",
-    "deals": null,
-    "few_deals": false,
-    "lowest_to_market_pct": 112.2
-   }
-  },
-  {
    "id": "2026-16251-001|6163412",
    "cltrMngNo": "2026-16251-001",
    "pbctCdtnNo": 6163412,
@@ -21228,7 +21003,7 @@
   "end": "2026-12-06",
   "counts": {
    "낙찰": 17,
-   "유찰": 195,
+   "유찰": 208,
    "취소": 3
   },
   "median_win_to_apsl_pct": 56.5,
@@ -21359,7 +21134,7 @@
    "api": "물건목록",
    "sido": "서울특별시",
    "pvct": "N",
-   "rows": 612
+   "rows": 613
   },
   {
    "api": "물건목록",
@@ -21371,7 +21146,7 @@
    "api": "물건목록",
    "sido": "경기도",
    "pvct": "N",
-   "rows": 1669
+   "rows": 1647
   },
   {
    "api": "물건목록",
@@ -21383,7 +21158,7 @@
    "api": "물건목록",
    "sido": "인천광역시",
    "pvct": "N",
-   "rows": 543
+   "rows": 521
   },
   {
    "api": "물건목록",
@@ -21499,7 +21274,7 @@
   {
    "api": "입찰결과",
    "sido": "경기도",
-   "rows": 2204
+   "rows": 2203
   },
   {
    "api": "입찰결과",
@@ -22347,51 +22122,6 @@
     }
    },
    {
-    "id": "2026-01981-001|6241052",
-    "cltrMngNo": "2026-01981-001",
-    "pbctCdtnNo": 6241052,
-    "onbidCltrno": 1982216,
-    "name": "경기도 고양시 덕양구 도내동 1010 도래울 센트럴 더 힐 제308동 제1층 제102호",
-    "kind": "아파트",
-    "sido": "경기도",
-    "sgg": "고양시 덕양구",
-    "emd": "도내동",
-    "loc": {
-     "sgg": "41281",
-     "jibun": "1010",
-     "emd": "도내동",
-     "via": "PNU"
-    },
-    "area_m2": 59.96,
-    "prpt": "압류재산",
-    "org": "한국자산관리공사",
-    "apsl_won": 562000000,
-    "lowest_won": 562000000,
-    "apsl_txt": "5억 6,200만",
-    "lowest_txt": "5억 6,200만",
-    "lowest_to_apsl_pct": 100.0,
-    "fail_count": 0,
-    "bid_start": "202612071400",
-    "bid_end": "202612091700",
-    "pvct": "N",
-    "handover": "매수인",
-    "thumb": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17111436&atchSn=2&hashCrpsNo=APJAONJNCNOIBNOKBHAJOOGOFIBJHGFBLDFCINIKIFNAOCEPJJPBNHFOIINCDDGN&downloadImageKind=THNL_NM",
-    "market": {
-     "source": "KB 일반거래가",
-     "complex": "도래울센트럴더힐",
-     "kb_no": "378998",
-     "address": "경기도 고양시덕양구 도내동 1010",
-     "area_m2": 59.96,
-     "as_of": "20261204",
-     "matched_by": "PNU",
-     "median_won": 655000000,
-     "median_txt": "6억 5,500만",
-     "deals": null,
-     "few_deals": false,
-     "lowest_to_market_pct": 85.8
-    }
-   },
-   {
     "id": "2026-0400-021343|6298142",
     "cltrMngNo": "2026-0400-021343",
     "pbctCdtnNo": 6298142,
@@ -22415,7 +22145,7 @@
     "apsl_txt": "5억 3,600만",
     "lowest_txt": "3억 7,289만",
     "lowest_to_apsl_pct": 69.6,
-    "fail_count": 6,
+    "fail_count": 8,
     "bid_start": "202612101400",
     "bid_end": "202612101600",
     "pvct": "N",
@@ -22452,6 +22182,51 @@
       "bid_end": "202612071100"
      }
     ]
+   },
+   {
+    "id": "2025-01663-001|6240718",
+    "cltrMngNo": "2025-01663-001",
+    "pbctCdtnNo": 6240718,
+    "onbidCltrno": 1865665,
+    "name": "경기도 남양주시 화도읍 묵현리 628 남양주두산위브트레지움 제108동 제17층 제1704호",
+    "kind": "아파트",
+    "sido": "경기도",
+    "sgg": "남양주시",
+    "emd": "화도읍",
+    "loc": {
+     "sgg": "41360",
+     "jibun": "628",
+     "emd": "화도읍",
+     "via": "PNU"
+    },
+    "area_m2": 59.9812,
+    "prpt": "압류재산",
+    "org": "한국자산관리공사",
+    "apsl_won": 328000000,
+    "lowest_won": 328000000,
+    "apsl_txt": "3억 2,800만",
+    "lowest_txt": "3억 2,800만",
+    "lowest_to_apsl_pct": 100.0,
+    "fail_count": 0,
+    "bid_start": "202612071400",
+    "bid_end": "202612091700",
+    "pvct": "N",
+    "handover": "매수인",
+    "thumb": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17111506&atchSn=2&hashCrpsNo=APJAONJNCNOIBNOKBHAJOOGOFIBJHGFBLDFCINIKIFNAOCEPJJPBNHFOIINCDDGN&downloadImageKind=THNL_NM",
+    "market": {
+     "source": "KB 일반거래가",
+     "complex": "남양주두산위브트레지움",
+     "kb_no": "40828",
+     "address": "경기도 남양주시 화도읍 628",
+     "area_m2": 59.98,
+     "as_of": "20261204",
+     "matched_by": "PNU",
+     "median_won": 337500000,
+     "median_txt": "3억 3,750만",
+     "deals": null,
+     "few_deals": false,
+     "lowest_to_market_pct": 97.2
+    }
    }
   ],
   "오피스텔": [
