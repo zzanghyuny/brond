@@ -145,6 +145,19 @@ const POSTS = [
     preview: `<p>사이공강과 운하, 프랑스의 격자 도심, 쩌런, 푸미흥·투티엠, 2025년 합병까지 호치민이 지금의 모양이 된 순서를 위성사진으로 정리했다.</p>`
   },
   {
+    id: "yongin-raon-private-parkone",
+    category: "realestate",
+    region: "경기",
+    tag: "청약 언박싱 No.131",
+    title: "경기 - 용인반도체클러스터 라온프라이빗 파크원 | SK하이닉스 산단 D2블록 564세대, 84㎡ 평균 분양가 5.55억, 예상 프리미엄 -1,340만",
+    date: "2026-12-04",
+    dateLabel: "2026. 12. 4",
+    url: "posts/yongin-raon-private-parkone.html", thumb: "posts/images/yongin-raon-private-parkone/thumb.jpg",
+    preview: `
+      <p>2026년 12월 4일 입주자모집공고가 나왔다. 용인 처인구 원삼면 용인반도체클러스터 일반산업단지 D2블록 564세대 가운데 84㎡ 218세대의 가중평균 분양가는 5.55억원으로, 브동산 적정가 5.42억원보다 약 1,340만원 높아 예상 프리미엄은 -1,340만이다. 브동산 판정은 적정이다.</p><p>분양가상한제·전매제한 3년·거주의무 없음, 전국 청약 가능, 1순위 12월 16일, 당첨자 발표 12월 23일, 입주 2029년 8월 예정이다.</p>
+    `
+  },
+  {
     id: "yongin-yangji-starhills-highview",
     category: "realestate",
     region: "경기",

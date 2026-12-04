@@ -3721,6 +3721,39 @@
       "naver_published": false,
       "naver_post_id": null,
       "published_at": null
+    },
+    {
+      "slug": "yongin-raon-private-parkone",
+      "number": 131,
+      "title": "경기 - 용인반도체클러스터 라온프라이빗 파크원 | SK하이닉스 산단 D2블록 564세대, 84㎡ 평균 분양가 5.55억, 예상 프리미엄 -1,340만",
+      "category": "부동산",
+      "naver_category": "부동산이야기",
+      "date": "2026-12-04",
+      "site_url": "https://www.brandongsan.com/posts/yongin-raon-private-parkone.html",
+      "naver_html": "naver-html/yongin-raon-private-parkone.html",
+      "naver_title": "용인반도체클러스터 라온프라이빗 파크원 | 예상프리미엄 -1,340만, 분양가 평면 총정리",
+      "naver_tags": [
+        "라온프라이빗파크원",
+        "용인반도체클러스터",
+        "라온프라이빗",
+        "용인아파트",
+        "용인분양",
+        "용인청약",
+        "원삼면",
+        "처인구",
+        "SK하이닉스",
+        "라온건설",
+        "분양가상한제",
+        "청약일정",
+        "아파트청약",
+        "부동산정보"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/yongin-raon-private-parkone/chart-map-naver.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
     }
   ]
 }
