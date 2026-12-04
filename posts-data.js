@@ -22,6 +22,7 @@
 */
 
 const POSTS = [
+  { id: "gongmae-2026-w50", category: "realestate", region: "수도권", tag: "공매 브리핑 No.001", title: "수도권 - 12월 2주 공매 아파트·오피스텔 TOP10 | 유호루하스 420호 아파트, 최저입찰가 6,900만(실거래가의 57.5%)", date: "2026-12-04", dateLabel: "2026. 12. 4", url: "posts/gongmae-2026-w50.html", thumb: "posts/images/gongmae-2026-w50/thumb.jpg", preview: `<p>12/7~12/13 입찰이 끝나는 수도권 공매 아파트·오피스텔 각 TOP10.</p><p>아파트 1위 유호루하스 420호: 최저입찰가 6,900만, 실거래가의 57.5%.</p><p>오피스텔 1위 벨리지움 501호: 최저입찰가 1억 7,940만, KB 시세의 61.4%.</p>` },
   {
     id: "dubai-city-structure",
     category: "city",

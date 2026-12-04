@@ -10,6 +10,38 @@
   },
   "posts": [
     {
+      "slug": "gongmae-2026-w50",
+      "number": 1,
+      "title": "수도권 - 12월 2주 공매 아파트·오피스텔 TOP10 | 유호루하스 420호 아파트, 최저입찰가 6,900만(실거래가의 57.5%)",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-04",
+      "site_url": "https://www.brandongsan.com/posts/gongmae-2026-w50.html",
+      "naver_html": "naver-html/gongmae-2026-w50.html",
+      "naver_title": "수도권 공매 12월 2주 | 유호루하스 420호 아파트 최저입찰가 6,900만, 실거래가의 57.5%",
+      "naver_tags": [
+        "공매",
+        "온비드",
+        "온비드공매",
+        "수도권공매",
+        "아파트공매",
+        "오피스텔공매",
+        "공매물건",
+        "압류재산",
+        "은평구공매",
+        "금천구공매",
+        "부동산공매",
+        "공매입찰",
+        "부동산정보"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/gongmae-2026-w50/chart-top.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "sudogwon-firstcome-20261201",
       "number": 1,
       "title": "수도권 - 미분양 선착순 단지 TOP41 | 지금 해볼 만한 단지가 있을까?, 1위 엘리프 검단 포레듀 예상 프리미엄은 +6,090만",
