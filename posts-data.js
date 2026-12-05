@@ -22,6 +22,19 @@
 */
 
 const POSTS = [
+  { id: "rail-plan-5th-new-lines", category: "realestate", region: "전국", tag: "철도 리포트 No.002", title: "전국 - 우리 동네에 철도가? 5차 국가철도망 신규 75개 노선 총정리", date: "2026-12-05", dateLabel: "2026. 12. 5", url: "posts/rail-plan-5th-new-lines.html", thumb: "posts/images/rail-plan-5th-new-lines/thumb.jpg", preview: `<p>제5차 국가철도망 구축계획(2026~2035) 공청회 안에 신규 철도사업 75개, 103.6조원이 담겼다.</p><p>수도권 GTX-D·E·F와 지하철 연장, 지방 광역철도·고속철도를 권역별로 정리했다. 확정 전 계획이다.</p>` },
+  { id: "gyeonggi-nambu-railway-5th-plan", category: "realestate", region: "경기", tag: "철도 리포트 No.001", title: "경기 - 판교·수지·광교·봉담 잇는 경기남부광역철도, 5차 철도망 들어갔다… 그럼 언제 타나?", date: "2026-12-05", dateLabel: "2026. 12. 5", url: "posts/gyeonggi-nambu-railway-5th-plan.html", thumb: "posts/images/gyeonggi-nambu-railway-5th-plan/thumb.jpg", preview: `<p>경기남부광역철도(잠실종합운동장~수서~판교~용인 신봉·성복~수원 광교~화성 봉담)가 12월 4일 공개된 제5차 국가철도망 구축계획안에 신규사업으로 올랐다. 아직 확정 고시 전인 계획안이다.</p><p>4개 시 용역안 기준 약 50.7km·정거장 22개, 사업비 약 5조2,750억원. 2019년부터의 경과와 개통까지 남은 절차를 정리했다.</p>` },
+  { id: "gongmae-2026-w50", category: "realestate", region: "수도권", tag: "공매 브리핑 No.001", title: "수도권 - 12월 2주 공매 아파트·오피스텔 TOP10 | 유호루하스 420호 아파트, 최저입찰가 6,900만(실거래가의 57.5%)", date: "2026-12-04", dateLabel: "2026. 12. 4", url: "posts/gongmae-2026-w50.html", thumb: "posts/images/gongmae-2026-w50/thumb.jpg", preview: `<p>12/7~12/13 입찰이 끝나는 수도권 공매 아파트·오피스텔 각 TOP10.</p><p>아파트 1위 유호루하스 420호: 최저입찰가 6,900만, 실거래가의 57.5%.</p><p>오피스텔 1위 벨리지움 501호: 최저입찰가 1억 7,940만, KB 시세의 61.4%.</p>` },
+  {
+    id: "dubai-city-structure",
+    category: "city",
+    tag: "도시이야기 No.010",
+    title: "두바이, 땅이 넓은데 왜 바다에 야자수 섬을 만들었을까 — 모자란 바닷가를 그려 넣은 도시",
+    date: "2026-12-04",
+    dateLabel: "2026. 12. 4",
+    url: "posts/dubai-city-structure.html", thumb: "posts/images/dubai-city-structure/thumb.jpg",
+    preview: `<p>두바이는 땅이 4,114㎢로 서울의 약 6.8배인데도 바다에 모래를 부어 야자수 모양 섬(팜 주메이라)과 섬 300개짜리 세계지도(더 월드)를 만들었다. 크릭의 작은 포구, 1966년 석유와 1972·1979년 두 항구, 원래 70km쯤이던 바닷가, 2002년 외국인 프리홀드, 아직 대부분 모래뿐인 더 월드까지 질문을 따라 정리했다.</p>`
+  },
   {
     id: "brand-insight-02-store-as-museum",
     category: "brand",
@@ -132,6 +145,58 @@ const POSTS = [
     dateLabel: "2026. 11. 26",
     url: "posts/hcmc-city-structure.html", thumb: "posts/images/hcmc-city-structure/thumb.jpg",
     preview: `<p>사이공강과 운하, 프랑스의 격자 도심, 쩌런, 푸미흥·투티엠, 2025년 합병까지 호치민이 지금의 모양이 된 순서를 위성사진으로 정리했다.</p>`
+  },
+  {
+    id: "uijeongbu-beopjo-s3-lh",
+    category: "realestate",
+    region: "경기",
+    tag: "청약 언박싱 No.133",
+    title: "경기 - 의정부법조타운 S3블록 공공분양 | LH 544세대, 59㎡ 평균 분양가 4.44억, 예상 프리미엄 +1,820만",
+    date: "2026-12-04",
+    dateLabel: "2026. 12. 4",
+    url: "posts/uijeongbu-beopjo-s3-lh.html", thumb: "posts/images/uijeongbu-beopjo-s3-lh/thumb.jpg",
+    preview: `
+      <p>2026년 12월 4일 LH 입주자모집공고가 나왔다. 의정부 고산동 의정부법조타운 공공주택지구 S3블록 544세대 가운데 59㎡ 412세대의 가중평균 분양가는 4.44억원으로, 브동산 적정가 4.62억원보다 약 1,820만원 낮아 예상 프리미엄은 +1,820만이다. 브동산 판정은 저평가다.</p><p>분양가상한제·전매제한 3년·재당첨제한 10년, 수도권 무주택세대구성원 청약, 특별공급 12월 15~16일, 일반공급 12월 17~18일, 당첨자 발표 2027년 1월 5일, 입주 2030년 1월 예정이다.</p>
+    `
+  },
+  {
+    id: "uijeongbu-beopjo-s1-lh",
+    category: "realestate",
+    region: "경기",
+    tag: "청약 언박싱 No.132",
+    title: "경기 - 의정부법조타운 S1블록 공공분양 | LH 354세대, 84㎡ 평균 분양가 6.09억, 예상 프리미엄 -490만",
+    date: "2026-12-04",
+    dateLabel: "2026. 12. 4",
+    url: "posts/uijeongbu-beopjo-s1-lh.html", thumb: "posts/images/uijeongbu-beopjo-s1-lh/thumb.jpg",
+    preview: `
+      <p>2026년 12월 4일 LH 입주자모집공고가 나왔다. 의정부 고산동 의정부법조타운 공공주택지구 S1블록 354세대 가운데 84㎡A 50세대의 가중평균 분양가는 6.09억원으로, 브동산 적정가 6.04억원보다 약 490만원 높아 예상 프리미엄은 -490만이다. 브동산 판정은 적정이다.</p><p>분양가상한제·전매제한 3년·재당첨제한 10년, 수도권 무주택세대구성원 청약, 특별공급 12월 15~16일, 일반공급 12월 17~18일, 당첨자 발표 2027년 1월 6일, 입주 2030년 8월 예정이다.</p>
+    `
+  },
+  {
+    id: "yongin-raon-private-parkone",
+    category: "realestate",
+    region: "경기",
+    tag: "청약 언박싱 No.131",
+    title: "경기 - 용인반도체클러스터 라온프라이빗 파크원 | SK하이닉스 산단 D2블록 564세대, 84㎡ 평균 분양가 5.55억, 예상 프리미엄 -1,340만",
+    date: "2026-12-04",
+    dateLabel: "2026. 12. 4",
+    url: "posts/yongin-raon-private-parkone.html", thumb: "posts/images/yongin-raon-private-parkone/thumb.jpg",
+    preview: `
+      <p>2026년 12월 4일 입주자모집공고가 나왔다. 용인 처인구 원삼면 용인반도체클러스터 일반산업단지 D2블록 564세대 가운데 84㎡ 218세대의 가중평균 분양가는 5.55억원으로, 브동산 적정가 5.42억원보다 약 1,340만원 높아 예상 프리미엄은 -1,340만이다. 브동산 판정은 적정이다.</p><p>분양가상한제·전매제한 3년·거주의무 없음, 전국 청약 가능, 1순위 12월 16일, 당첨자 발표 12월 23일, 입주 2029년 8월 예정이다.</p>
+    `
+  },
+  {
+    id: "yongin-yangji-starhills-highview",
+    category: "realestate",
+    region: "경기",
+    tag: "청약 언박싱 No.130",
+    title: "경기 - 용인 양지 서희스타힐스 하이뷰 | 조합원 취소분 2회차 5세대, 84㎡ 분양가 5.62억, 예상 프리미엄 -170만",
+    date: "2026-12-03",
+    dateLabel: "2026. 12. 3",
+    url: "posts/yongin-yangji-starhills-highview.html", thumb: "posts/images/yongin-yangji-starhills-highview/thumb.jpg",
+    preview: `
+      <p>2026년 12월 3일 입주자모집공고가 나왔다. 경기 용인시 처인구 양지읍 용인 양지 서희스타힐스 하이뷰의 조합원 취소분 2회차 5세대 가운데 84㎡A 1세대의 분양가는 5.62억원으로, 브동산 적정가 5.60억원과 거의 같아 예상 프리미엄은 -170만이다. 브동산 판정은 적정이다.</p><p>비규제지역(재당첨제한 없음·전매제한 6개월), 계약금 5%, 1순위 12월 14일, 당첨자 발표 12월 21일, 입주 2030년 9월 예정이다.</p>
+    `
   },
   {
     id: "uiwang-hanshin-thehue",
