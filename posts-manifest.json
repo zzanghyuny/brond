@@ -3820,6 +3820,38 @@
       "naver_published": false,
       "naver_post_id": null,
       "published_at": null
+    },
+    {
+      "slug": "gyeonggi-nambu-railway-5th-plan",
+      "number": 1,
+      "title": "경기 - 판교·수지·광교·봉담 잇는 경기남부광역철도, 5차 철도망 들어갔다… 그럼 언제 타나?",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-05",
+      "site_url": "https://www.brandongsan.com/posts/gyeonggi-nambu-railway-5th-plan.html",
+      "naver_html": "naver-html/gyeonggi-nambu-railway-5th-plan.html",
+      "naver_title": "판교·수지·광교·봉담 잇는 경기남부광역철도, 5차 철도망 들어갔다… 그럼 언제 타나?",
+      "naver_tags": [
+        "경기남부광역철도",
+        "국가철도망구축계획",
+        "5차국가철도망",
+        "판교",
+        "수지",
+        "신봉동",
+        "성복동",
+        "광교",
+        "봉담",
+        "수서",
+        "철도호재",
+        "경기남부",
+        "부동산정보"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/gyeonggi-nambu-railway-5th-plan/route-map.jpg"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
     }
   ]
 }
