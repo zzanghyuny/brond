@@ -46,10 +46,11 @@ def page(order: dict, inline_css: bool) -> str:
         h = re.sub(r'<!-- Google tag \(gtag.js\) -->.*?</script>\s*<script>.*?</script>', '', h, flags=re.S)
     data = read('finder/data.json').replace('</', '<\\/')
     series = read('finder/series.json')
+    nearby = read('finder/nearby.json').replace('</', '<\\/')
     od = json.dumps(order, ensure_ascii=False).replace('</', '<\\/')
     js = read('finder/finder.js')
     h = h.replace('<script src="/finder/finder.js" defer></script>',
-                  '<script>window.FINDER_DATA=' + data + ';window.FINDER_SERIES=' + series + ';window.FINDER_ORDER=' + od +
+                  '<script>window.FINDER_DATA=' + data + ';window.FINDER_SERIES=' + series + ';window.FINDER_NEARBY=' + nearby + ';window.FINDER_ORDER=' + od +
                   ';</script><script>' + js + '</script>')
     assert 'FINDER_ORDER' in h
     return h
@@ -72,6 +73,8 @@ def main():
     for k in ('regions', 'band', 'budget', 'age', 'kid', 'pri'):
         if k not in cond:
             sys.exit('조건에 %s가 없습니다' % k)
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(HERE, 'build_nearby.py')], check=True)   # 근처 청약 글 목록 최신화
     now = dt.datetime.now(KST).date()
     order = {'id': order_id, 'cond': cond, 'issued': now.strftime('%Y.%m.%d')}
     token = token or secrets.token_urlsafe(9).replace('-', 'x').replace('_', 'y')
