@@ -10,6 +10,38 @@
   },
   "posts": [
     {
+      "slug": "bunsangje-price-history",
+      "number": 2,
+      "title": "서울 - 분양가상한제 가격 역사 | 원베일리 5,669만에서 디에이치 반포124 9,768만까지, 약 6년 만에 72% 올랐다",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-05",
+      "site_url": "https://www.brandongsan.com/posts/bunsangje-price-history.html",
+      "naver_html": "naver-html/bunsangje-price-history.html",
+      "naver_title": "분양가상한제 역대 최고가 계보 | 원베일리 5,669만원에서 디에이치 반포124 9,768만원까지",
+      "naver_tags": [
+        "분양가상한제",
+        "분상제",
+        "역대최고분양가",
+        "디에이치반포124",
+        "래미안트리니원",
+        "래미안원펜타스",
+        "메이플자이",
+        "청담르엘",
+        "래미안원베일리",
+        "반포",
+        "분양가심사위원회",
+        "분양가",
+        "부동산정보"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/bunsangje-price-history/chart-record-history.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "rail-plan-5th-new-lines",
       "number": 1,
       "title": "전국 - 우리 동네에 철도가? 5차 국가철도망 신규 75개 노선 총정리",
@@ -2420,22 +2452,22 @@
     {
       "slug": "banpo-dh-classtre",
       "number": 55,
-      "title": "서울 - 디에이치 반포124 | 분양가 재심의 12월 4일, 평당 9천만~1억이면 84㎡ 30.6억~34억, 브동산 적정가 57.3억",
+      "title": "서울 - 디에이치 반포124 | 분양가 3.3㎡당 9,768만원 확정, 84㎡ 약 33.2억, 예상 프리미엄 +24.07억",
       "category": "부동산",
       "naver_category": "부동산이야기",
-      "date": "2026-11-26",
+      "date": "2026-12-05",
       "site_url": "https://www.brandongsan.com/posts/banpo-dh-classtre.html",
-      "naver_html": "naver-html/banpo-dh-classtre.html",
-      "naver_title": "디에이치 반포124 | 분양가 재심의 12월 4일, 브동산 적정가 57.3억 시나리오 총정리",
+      "naver_html": "naver-html/banpo-dh-classtre-confirmed.html",
+      "naver_title": "디에이치 반포124 분양가 확정 3.3㎡당 9,768만원 | 84㎡ 약 33.2억, 브동산 적정가 57.3억 예상 프리미엄 총정리",
       "naver_tags": [
         "디에이치반포124",
         "반포주공1단지",
-        "분양가재심의",
+        "분양가확정",
+        "분양가상한제",
         "반포",
         "서초구",
         "현대건설",
         "서울청약",
-        "분양가상한제",
         "래미안원베일리",
         "반포래미안트리니원",
         "예상프리미엄",
@@ -2445,11 +2477,11 @@
       "cover_candidates": [
         "https://www.brandongsan.com/posts/images/banpo-dh-classtre/chart-map-naver.png"
       ],
-      "naver_published": true,
-      "naver_post_id": "224429690570",
-      "published_at": "2026-11-02T22:55:00+07:00",
-      "naver_republish_needed": true,
-      "naver_republish_reason": "분양가 재심의(12.4) 일정·평당 9천만~1억 시나리오 반영, 비교단지 재선정(KB)으로 적정가 72.0억→57.28억, 제목 변경"
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null,
+      "naver_republish_needed": false,
+      "previous_naver_post_id": "224429690570"
     },
     {
       "slug": "sangdaewon2-redevelopment",
