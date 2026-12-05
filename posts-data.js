@@ -22,6 +22,7 @@
 */
 
 const POSTS = [
+  { id: "rail-plan-5th-new-lines", category: "realestate", region: "전국", tag: "철도 리포트 No.002", title: "전국 - 우리 동네에 철도가? 5차 국가철도망 신규 75개 노선 총정리", date: "2026-12-05", dateLabel: "2026. 12. 5", url: "posts/rail-plan-5th-new-lines.html", thumb: "posts/images/rail-plan-5th-new-lines/thumb.jpg", preview: `<p>제5차 국가철도망 구축계획(2026~2035) 공청회 안에 신규 철도사업 75개, 103.6조원이 담겼다.</p><p>수도권 GTX-D·E·F와 지하철 연장, 지방 광역철도·고속철도를 권역별로 정리했다. 확정 전 계획이다.</p>` },
   { id: "gyeonggi-nambu-railway-5th-plan", category: "realestate", region: "경기", tag: "철도 리포트 No.001", title: "경기 - 판교·수지·광교·봉담 잇는 경기남부광역철도, 5차 철도망 들어갔다… 그럼 언제 타나?", date: "2026-12-05", dateLabel: "2026. 12. 5", url: "posts/gyeonggi-nambu-railway-5th-plan.html", thumb: "posts/images/gyeonggi-nambu-railway-5th-plan/thumb.jpg", preview: `<p>경기남부광역철도(잠실종합운동장~수서~판교~용인 신봉·성복~수원 광교~화성 봉담)가 12월 4일 공개된 제5차 국가철도망 구축계획안에 신규사업으로 올랐다. 아직 확정 고시 전인 계획안이다.</p><p>4개 시 용역안 기준 약 50.7km·정거장 22개, 사업비 약 5조2,750억원. 2019년부터의 경과와 개통까지 남은 절차를 정리했다.</p>` },
   { id: "gongmae-2026-w50", category: "realestate", region: "수도권", tag: "공매 브리핑 No.001", title: "수도권 - 12월 2주 공매 아파트·오피스텔 TOP10 | 유호루하스 420호 아파트, 최저입찰가 6,900만(실거래가의 57.5%)", date: "2026-12-04", dateLabel: "2026. 12. 4", url: "posts/gongmae-2026-w50.html", thumb: "posts/images/gongmae-2026-w50/thumb.jpg", preview: `<p>12/7~12/13 입찰이 끝나는 수도권 공매 아파트·오피스텔 각 TOP10.</p><p>아파트 1위 유호루하스 420호: 최저입찰가 6,900만, 실거래가의 57.5%.</p><p>오피스텔 1위 벨리지움 501호: 최저입찰가 1억 7,940만, KB 시세의 61.4%.</p>` },
   {

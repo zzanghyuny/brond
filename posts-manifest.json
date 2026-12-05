@@ -10,6 +10,38 @@
   },
   "posts": [
     {
+      "slug": "rail-plan-5th-new-lines",
+      "number": 1,
+      "title": "전국 - 우리 동네에 철도가? 5차 국가철도망 신규 75개 노선 총정리",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-05",
+      "site_url": "https://www.brandongsan.com/posts/rail-plan-5th-new-lines.html",
+      "naver_html": "naver-html/rail-plan-5th-new-lines.html",
+      "naver_title": "5차 국가철도망 신규 노선 총정리 | 우리 동네에 철도가 들어올까? (12월 4일 공청회 안)",
+      "naver_tags": [
+        "5차국가철도망",
+        "국가철도망구축계획",
+        "5차철도망",
+        "GTX-D",
+        "GTX-E",
+        "GTX-F",
+        "신규노선",
+        "철도망공청회",
+        "광역철도",
+        "지하철연장",
+        "중부권동서횡단철도",
+        "원주춘천철도",
+        "부동산정보"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/rail-plan-5th-new-lines/map-korea.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "gongmae-2026-w50",
       "number": 1,
       "title": "수도권 - 12월 2주 공매 아파트·오피스텔 TOP10 | 유호루하스 420호 아파트, 최저입찰가 6,900만(실거래가의 57.5%)",
