@@ -63,6 +63,7 @@ HEAD = '''<!doctype html>
       <a href="/realestate.html">부동산이야기</a>
       <a href="/jupjup/">줍줍찬스</a>
       <a href="/calc/">시뮬레이터</a>
+      <a href="/finder/">맞춤단지</a>
       <a href="/brand.html">브랜드이야기</a>
       <a href="/space-story.html">공간이야기</a>
       <a href="/city-story.html">도시이야기</a>
@@ -116,9 +117,11 @@ def update_nav():
         if 'class="site-nav"' not in t:
             continue
         nav = t.split('class="site-nav"', 1)[1].split('</nav>', 1)[0]
-        if '/calc/' in nav:
+        if '/finder/' in nav:
             continue
-        t2 = re.sub(r'(<a href="/jupjup/">줍줍찬스</a>)(\s*)', lambda m: m.group(1) + m.group(2) + '<a href="/calc/">시뮬레이터</a>' + m.group(2), t, count=1)
+        if '/calc/' not in nav:
+            t = re.sub(r'(<a href="/jupjup/">줍줍찬스</a>)(\s*)', lambda m: m.group(1) + m.group(2) + '<a href="/calc/">시뮬레이터</a>' + m.group(2), t, count=1)
+        t2 = re.sub(r'(<a href="/calc/">시뮬레이터</a>)(\s*)', lambda m: m.group(1) + m.group(2) + '<a href="/finder/">맞춤단지</a>' + m.group(2), t, count=1)
         if t2 != t:
             open(f, 'w', encoding='utf-8').write(t2)
 

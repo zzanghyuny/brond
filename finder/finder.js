@@ -1,4 +1,4 @@
-/* 브동산 맞춤단지 찾기 (시범) — 점수 계산은 모두 이 브라우저에서 한다.
+/* 브동산 맞춤단지 찾기 — 점수 계산은 모두 이 브라우저에서 한다.
    데이터: /finder/data.json (scripts/finder/score.py --web). 각 단지·평형의 세부 점수(sub, 0~100)는 미리 계산돼 있고,
    여기서는 ① 조건으로 거르고 ② 아이 단계에 따라 학교·육아 점수를 묶고 ③ 우선순위 가중치로 합친다. */
 (function () {
@@ -74,7 +74,7 @@
         '<button type="button" class="fd-rg-btn" data-rg="all">전체 선택</button><button type="button" class="fd-rg-btn" data-rg="none">모두 해제</button></div>' +
         '<div class="seg">' + seoulOk.map(function (r) { return box(r, true); }).join('') + '</div>';
     }
-    if (etc.length) h += '<div class="fd-rg-head"><b>경기도</b> <span class="fd-mute">시범</span></div><div class="seg">' + etc.map(function (r) { return box(r, false); }).join('') + '</div>';
+    if (etc.length) h += '<div class="fd-rg-head"><b>경기도</b> <span class="fd-mute">일부 지역</span></div><div class="seg">' + etc.map(function (r) { return box(r, false); }).join('') + '</div>';
     $('regions').innerHTML = h;
     $('regions').addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.fd-rg-btn') : null; if (!b) return;
@@ -85,7 +85,7 @@
     if (seoulOk.length) parts.push(seoulOk.length === 25 ? '서울특별시 전체(25개 구)' : '서울특별시 ' + seoulOk.length + '개 구(' + seoulOk.map(shortRegion).join('·') + ')');
     if (etc.length) parts.push('경기도 ' + etc.map(shortRegion).join('·'));
     var wait = (seoulWait.length ? '서울 나머지 ' + seoulWait.length + '개 구, ' : '') + '그 밖의 경기·인천·광역시 등';
-    $('coverBadge').textContent = '시범 운영 · 이용 가능 지역: ' + parts.join(' + ');
+    $('coverBadge').textContent = '이용 가능 지역: ' + parts.join(' + ');
     $('coverNote').textContent = '지금은 ' + parts.join(' + ') + ' 아파트만 볼 수 있어요. ' + wait + ' 지역은 준비 중이며, 전국으로 넓힐 때까지 이 안내를 계속 표시합니다.';
   }
   function place(r) {                       // 동 이름이 있으면 동, 없으면 도로명('서울특별시 강동구 풍성로' → '풍성로')
