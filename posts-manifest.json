@@ -10,6 +10,32 @@
   },
   "posts": [
     {
+      "slug": "crypto-realestate-2026-12",
+      "number": 3,
+      "title": "전국 - 비트코인 고점 대비 59% 하락, 부동산 자금 계획은 이렇게 점검해 보자",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-06",
+      "site_url": "https://www.brandongsan.com/posts/crypto-realestate-2026-12.html",
+      "naver_html": "naver-html/crypto-realestate-2026-12.html",
+      "naver_title": "비트코인 고점 대비 59% 하락, 부동산 자금 계획 점검해 보기",
+      "naver_tags": [
+        "비트코인",
+        "비트코인폭락",
+        "가상자산",
+        "부동산자금계획",
+        "청약자금",
+        "자금계획",
+        "현금흐름"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/crypto-realestate/chart-btc-drawdown.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "bunsangje-price-history",
       "number": 2,
       "title": "서울 - 분양가상한제 가격 역사 | 원베일리 5,669만에서 디에이치 반포124 9,768만까지, 약 6년 만에 72% 올랐다",
