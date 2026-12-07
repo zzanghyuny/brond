@@ -5,8 +5,16 @@
     <link>https://www.brandongsan.com/</link>
     <description>브랜드와 부동산에 관한 인사이트를 공유하는 공간, 브동산. 청약·분양 정보를 담백하고 과장 없이 전달합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 04 Dec 2026 05:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 06:00:00 +0900</lastBuildDate>
     <atom:link href="https://www.brandongsan.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>도쿄, 왜 멀쩡한 집을 허물고 새로 지을까 — 땅을 지키려고 건물을 갈아 끼우는 도시</title>
+      <link>https://www.brandongsan.com/posts/tokyo-city-structure.html</link>
+      <guid isPermaLink="true">https://www.brandongsan.com/posts/tokyo-city-structure.html</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 +0900</pubDate>
+      <category>도시이야기</category>
+      <description>도쿄 23구는 627.51㎢로 서울과 비슷한 땅에 973만 명이 산다. 일본 세법은 목조 주택을 22년, 철근콘크리트 집을 47년 쓰는 걸로 보고, 1927년에 지은 아파트는 76년을 버티고도 헐렸다. 1923년 관동대지진과 1945년 공습, 1981년 신내진 기준, 땅값이 건물을 갈아 끼우게 만드는 이유, 도쿄 밖 빈집 900만 호까지 질문을 따라 정리했다.</description>
+    </item>
     <item>
       <title>두바이, 땅이 넓은데 왜 바다에 야자수 섬을 만들었을까 — 모자란 바닷가를 그려 넣은 도시</title>
       <link>https://www.brandongsan.com/posts/dubai-city-structure.html</link>

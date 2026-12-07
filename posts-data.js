@@ -23,6 +23,16 @@
 
 const POSTS = [
   {
+    id: "tokyo-city-structure",
+    category: "city",
+    tag: "도시이야기 No.011",
+    title: "도쿄, 왜 멀쩡한 집을 허물고 새로 지을까 — 땅을 지키려고 건물을 갈아 끼우는 도시",
+    date: "2026-12-08",
+    dateLabel: "2026. 12. 8",
+    url: "posts/tokyo-city-structure.html", thumb: "posts/images/tokyo-city-structure/thumb.jpg",
+    preview: `<p>도쿄 23구는 627.51㎢로 서울과 비슷한 땅에 973만 명이 산다. 일본 세법은 목조 주택을 22년, 철근콘크리트 집을 47년 쓰는 걸로 보고, 1927년에 지은 아파트는 76년을 버티고도 헐렸다. 1923년 관동대지진과 1945년 공습, 1981년 신내진 기준, 땅값이 건물을 갈아 끼우게 만드는 이유, 도쿄 밖 빈집 900만 호까지 질문을 따라 정리했다.</p>`
+  },
+  {
     id: "dubai-city-structure",
     category: "city",
     tag: "도시이야기 No.010",
