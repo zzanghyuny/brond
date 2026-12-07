@@ -10,6 +10,31 @@
   },
   "posts": [
     {
+      "slug": "kimpo-2-line-extension",
+      "number": 4,
+      "title": "경기 - 서울 2호선 신정지선 김포 연장 총정리",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-08",
+      "site_url": "https://www.brandongsan.com/posts/kimpo-2-line-extension.html",
+      "naver_html": "naver-html/kimpo-2-line-extension.html",
+      "naver_title": "서울 2호선 신정지선 김포 연장 총정리",
+      "naver_tags": [
+        "김포2호선",
+        "신정지선",
+        "김포연장",
+        "GTX-D",
+        "김포골드라인",
+        "신정차량기지"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/kimpo-2-line-extension/cover.jpg"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "crypto-realestate-2026-12",
       "number": 3,
       "title": "전국 - 비트코인 고점 대비 59% 하락, 부동산 자금 계획은 이렇게 점검해 보자",
