@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
-from build_post import label, week_of_month, when, ymd_dot  # noqa: E402
+from build_post import has_rtms, kb_asof_of, label, mlabel, week_of_month, when, ymd_dot  # noqa: E402
 
 D = json.loads(Path(sys.argv[1]).read_text("utf-8"))
 wk = D["week"]
@@ -41,8 +41,14 @@ tbk = D.get("top_by_kind") or {}
 first = next((r for k in ("아파트", "오피스텔") for r in (tbk.get(k) or [])[:1]), None)
 if not first:
     sys.exit("순위가 비어 있어 쇼츠를 만들지 않습니다.")
-SRC = [f"온비드 공매({D['collected_at'][:10].replace('-', '.')} 수집) · KB부동산 일반거래가({ymd_dot(first['market'].get('as_of'))})",
-       "사진: 온비드(한국자산관리공사) · 권리관계는 공고문 확인 · 투자 권유 아님"]
+KB_ASOF = kb_asof_of(tbk.get(k) or [] for k in ("아파트", "오피스텔"))
+
+
+def src_lines(v):
+    """출처 두 줄 — 이 영상 순위에 국토부 실거래가로 맞춘 물건이 있으면 함께 밝힌다(2026.12.4)."""
+    rt = has_rtms([v])
+    s1 = f"온비드 공매({D['collected_at'][:10].replace('-', '.')} 수집) · KB부동산 일반거래가({KB_ASOF})" + (" · 국토부 실거래가" if rt else "")
+    return [s1, "사진: 온비드(한국자산관리공사) · 권리관계는 공고문 확인 · 투자 권유 아님"]
 
 
 N_SHORT = 5   # 쇼츠는 종류별 TOP5(나레이션 1.2배 기준 45초 안팎, 2026.12.02 쇼츠 속도 개정). TOP10 전체는 사이트 글.
@@ -96,17 +102,20 @@ for kind, tag in (("아파트", "apt"), ("오피스텔", "offi")):
         pct = m["lowest_to_market_pct"]
         it = dict(rank=i, name=name, hh=0, photo=True,
                   sub=f"{r.get('sido', '')[:2]} {r.get('sgg') or ''} · 최저입찰가 {r['lowest_txt']}".strip(),
-                  val=f"KB 시세의 {pct}%", short=f"{pct}%", end_name=cx,
+                  val=f"{mlabel(m)}의 {pct}%", short=f"{pct}%", end_name=cx,
                   narr=(f"{i}위, {sgg} {cx}. 최저입찰가 {r['lowest_txt']}, 시세의 {pct}퍼센트." if i <= 3
                         else f"{i}위, {sgg} {cx}. 시세의 {pct}퍼센트."))
         if i == 1:
-            it["narr"] = (f"1위는 {sgg} {cx}. 최저입찰가는 {r['lowest_txt']}. KB 시세 {m['median_txt']}의 {pct}퍼센트입니다. "
-                          f"입찰 마감은 {say_time(r['bid_end'])}.")
+            it["narr"] = (f"1위는 {sgg} {cx}. 최저입찰가는 {r['lowest_txt']}. {mlabel(m)} {m['median_txt']}의 {pct}퍼센트입니다. "
+                          + ("최근 실거래 한 건 기준이에요. " if m.get("few_deals") and m.get("deals") == 1 else
+                             "실거래가 적은 곳이에요. " if m.get("few_deals") else "")
+                          + f"입찰 마감은 {say_time(r['bid_end'])}.")
         items.append(it)
     frame(IMG / f"p-{tag}-1.jpg", d / "hook.jpg")
     t1 = v[0]
-    C = dict(out=f"gongmae-{wk['label'].split('-')[1]}-{tag}", ring=False, min_item=3.4, min_top=4.6, src=SRC,
-             hook=dict(q1=f"다음 주 수도권 공매 {kind}", q2="가장 싸게 나온 곳은?", sub=f"{SPAN} 입찰 · 최저입찰가 ÷ KB 시세 · 온비드"),
+    C = dict(out=f"gongmae-{wk['label'].split('-')[1]}-{tag}", ring=False, min_item=3.4, min_top=4.6, src=src_lines(v),
+             hook=dict(q1=f"다음 주 수도권 공매 {kind}", q2="가장 싸게 나온 곳은?",
+                       sub=f"{SPAN} 입찰 · 최저입찰가 ÷ {'시세' if has_rtms([v]) else 'KB 시세'} · 온비드"),
              end=dict(title=f"수도권 공매 {kind} TOP{len(v)} · {WL}", q=f"1위 시세의 {t1['market']['lowest_to_market_pct']}%",
                       note="10위까지·사진은 브동산 · 권리관계는 공고문 확인"),
              narr=dict(s1=f"다음 주 수도권 공매 {kind}, 시세보다 가장 싸게 시작하는 곳은? {len(v)}위부터 갑니다.",
@@ -124,8 +133,10 @@ for n, (kind, tag) in enumerate((("아파트", "apt"), ("오피스텔", "offi"))
         continue
     t1 = v[0]
     lines += [f"[0{n}] {kind} TOP{len(v)}",
-              f"제목: 다음 주 수도권 공매 {kind}, 시세보다 가장 싸게 나온 곳 TOP{len(v)} | 1위 KB 시세의 {t1['market']['lowest_to_market_pct']}% #공매",
-              f"설명: {SPAN} 입찰이 끝나는 서울·경기·인천 공매 {kind}을(를) 최저입찰가 ÷ KB 시세 순으로 줄 세운 TOP5입니다(10위까지는 사이트). "
+              f"제목: 다음 주 수도권 공매 {kind}, 시세보다 가장 싸게 나온 곳 TOP{len(v)} | 1위 {mlabel(t1['market'])}의 {t1['market']['lowest_to_market_pct']}% #공매",
+              f"설명: {SPAN} 입찰이 끝나는 서울·경기·인천 공매 {kind}을(를) 최저입찰가 ÷ "
+              + ("시세(KB 일반거래가, 없으면 국토부 실거래가) " if has_rtms([v]) else "KB 시세 ")
+              + f"순으로 줄 세운 TOP5입니다(10위까지는 사이트). "
               f"1위 {label(t1)[1]}({label(t1)[0]}) 최저입찰가 {t1['lowest_txt']}. 권리관계·명도 조건은 온비드 공고문으로 꼭 확인하세요. 투자 권유가 아닙니다.",
               f"전체 순위와 사진: {site}",
               "해시태그: #공매 #온비드 #수도권공매 #" + kind + "공매 #부동산 #브동산",

@@ -161,3 +161,33 @@
 .fd-rg-btn{ font:inherit; font-size:12.5px; font-weight:700; color:#111; background:#fff; border:1px solid #111; border-radius:999px; padding:3px 11px; cursor:pointer; }
 .fd-rg-btn:first-of-type{ margin-left:auto; }
 #coverNote{ margin-top:4px; line-height:1.55; }
+
+/* 확장 섹션 */
+.rp-tw{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.rp-tbl{ width:100%; border-collapse:collapse; font-size:12.5px; }
+.rp-tbl th{ font-size:12px; color:var(--ink-faint); font-weight:700; text-align:right; padding:4px 6px; border-bottom:1px solid var(--hair); white-space:nowrap; }
+.rp-tbl th:first-child, .rp-tbl td.nm{ text-align:left; }
+.rp-tbl td{ white-space:nowrap; text-align:right; padding:8px 6px; border-bottom:1px solid #f0f0f0; font-variant-numeric:tabular-nums; vertical-align:top; }
+.rp-tbl td.nm{ font-weight:700; word-break:keep-all; line-height:1.35; }
+.rp-tbl td.nm small{ display:block; font-weight:400; color:var(--ink-faint); font-size:11.5px; margin-left:26px; }
+.rp-tbl small, .rp-heat small{ color:var(--ink-faint); font-weight:400; font-size:11px; }
+.rp-heat td.hc small{ color:inherit; opacity:.7; }
+.rp-near h4{ margin:14px 0 4px; }
+.rp-nr{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; border:1px solid var(--hair); border-radius:10px; padding:10px 12px; margin:6px 0; font-size:13.5px; }
+.rp-nr b{ font-weight:800; }
+.rp-nr span{ color:var(--ink-soft); font-size:12.5px; }
+.rp-nr .ln{ margin-left:auto; font-size:12.5px; font-weight:700; }
+
+.rp-tbl td.nm{ white-space:normal; width:28%; }
+.rp-tbl td small{ display:block; }
+.rp-tbl td.nm small{ display:block; }
+.rp-heat.tight{ font-size:12.5px; border-spacing:2px; }
+.rp-heat.tight td.nm{ width:30%; font-size:12.5px; }
+.rp-heat.tight td.nm small{ margin-left:0; }
+.rp-heat.tight td.hc{ padding:8px 0; }
+.rp-heat.tight th{ font-size:11.5px; }
+.rp-tbl td small{ white-space:normal; }
+.rp-tbl td, .rp-tbl th{ padding-left:4px; padding-right:4px; }
+.rp-tbl td.nm{ width:25%; }
+.rp-tbl{ font-size:12px; }
+.rp-tbl td.nm{ width:21%; }

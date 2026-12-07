@@ -1,4 +1,4 @@
-/* 브동산 맞춤단지 찾기 (시범) — 점수 계산은 모두 이 브라우저에서 한다.
+/* 브동산 맞춤단지 찾기 — 점수 계산은 모두 이 브라우저에서 한다.
    데이터: /finder/data.json (scripts/finder/score.py --web). 각 단지·평형의 세부 점수(sub, 0~100)는 미리 계산돼 있고,
    여기서는 ① 조건으로 거르고 ② 아이 단계에 따라 학교·육아 점수를 묶고 ③ 우선순위 가중치로 합친다. */
 (function () {
@@ -74,7 +74,7 @@
         '<button type="button" class="fd-rg-btn" data-rg="all">전체 선택</button><button type="button" class="fd-rg-btn" data-rg="none">모두 해제</button></div>' +
         '<div class="seg">' + seoulOk.map(function (r) { return box(r, true); }).join('') + '</div>';
     }
-    if (etc.length) h += '<div class="fd-rg-head"><b>경기도</b> <span class="fd-mute">시범</span></div><div class="seg">' + etc.map(function (r) { return box(r, false); }).join('') + '</div>';
+    if (etc.length) h += '<div class="fd-rg-head"><b>경기도</b> <span class="fd-mute">일부 지역</span></div><div class="seg">' + etc.map(function (r) { return box(r, false); }).join('') + '</div>';
     $('regions').innerHTML = h;
     $('regions').addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.fd-rg-btn') : null; if (!b) return;
@@ -85,7 +85,7 @@
     if (seoulOk.length) parts.push(seoulOk.length === 25 ? '서울특별시 전체(25개 구)' : '서울특별시 ' + seoulOk.length + '개 구(' + seoulOk.map(shortRegion).join('·') + ')');
     if (etc.length) parts.push('경기도 ' + etc.map(shortRegion).join('·'));
     var wait = (seoulWait.length ? '서울 나머지 ' + seoulWait.length + '개 구, ' : '') + '그 밖의 경기·인천·광역시 등';
-    $('coverBadge').textContent = '시범 운영 · 이용 가능 지역: ' + parts.join(' + ');
+    $('coverBadge').textContent = '이용 가능 지역: ' + parts.join(' + ');
     $('coverNote').textContent = '지금은 ' + parts.join(' + ') + ' 아파트만 볼 수 있어요. ' + wait + ' 지역은 준비 중이며, 전국으로 넓힐 때까지 이 안내를 계속 표시합니다.';
   }
   function place(r) {                       // 동 이름이 있으면 동, 없으면 도로명('서울특별시 강동구 풍성로' → '풍성로')
@@ -490,7 +490,7 @@
       '<h4>최근 KB시세 흐름 (2020년~)</h4><p class="rp-lede">회색 띠가 2021~22년 고점 시기, 점선이 예산입니다. 다섯 단지의 세로 눈금은 같습니다.</p>' +
       '<div class="rp-grid">' + trends + '</div>' +
       '<h4>덜 올랐나, 거래는 활발한가</h4><p class="rp-lede">오른쪽일수록 주변 비슷한 단지보다 덜 올랐고, 위쪽일수록 세대수 대비 거래가 많습니다. 회색 점은 예산 안 다른 후보 ' + Math.max(0, res.list.length - top.length) + '곳.</p>' +
-      '<div class="rp-fig" id="rpQuad"></div></section>';
+      '<div class="rp-fig" id="rpQuad"></div>' + peakTable(top) + '</section>';
   }
   function trendCharts(top, q) {
     var all = [], key = function (r) { return r.kb_no + '-' + r.band; };
@@ -577,7 +577,7 @@
       return sv(W, H, g, '1위와 2위의 항목별 점수 차');
     });
     var win = rows.slice().sort(function (x, y) { return y.c - x.c; })[0], lose = rows.slice().sort(function (x, y) { return x.c - y.c; })[0];
-    return '<section class="rp-sec"><h3>⑤ 1위는 왜 1위인가</h3>' +
+    return '<section class="rp-sec"><h3>⑥ 1위는 왜 1위인가</h3>' +
       '<p class="rp-lede"><b>' + esc(a.r.name) + '</b>(' + Math.round(a.t) + '점)와 <b>' + esc(b.r.name) + '</b>(' + Math.round(b.t) + '점)의 맞춤 점수 차 ' + (a.t - b.t).toFixed(1) + '점을 항목별로 나눴습니다. ' +
       (win && win.c > 0 ? '가장 크게 벌린 항목은 <b>' + ITEM_NAME[win.k] + '</b>입니다. ' : '') +
       (lose && lose.c < 0 ? ITEM_NAME[lose.k] + '은 ' + esc(b.r.name) + '가 앞섭니다.' : '') + '</p>' +
@@ -613,7 +613,7 @@
     return sv(SW, S, g, '항목별 점수');
   }
   function secEach(top) {
-    return '<section class="rp-sec"><h3>⑥ 단지별 한 장 요약</h3><div class="rp-cards">' + top.map(function (x, i) {
+    return '<section class="rp-sec"><h3>⑦ 단지별 한 장 요약</h3><div class="rp-cards">' + top.map(function (x, i) {
       var r = x.r, p = pros(r);
       return '<div class="rp-card' + (i === 0 ? ' first' : '') + '"><div class="rp-card-h">' + badge(i + 1) + '<b>' + esc(r.name) + '</b><span>' + Math.round(x.t) + '점</span></div>' +
         '<div class="rp-card-b"><div class="rp-dia">' + diamond(x.sc, i === 0) + '</div><div class="rp-card-t">' +
@@ -626,26 +626,179 @@
   }
 
   // ⑦ 예산을 1억 바꾸면 · ⑧ 확인할 것 · 방법
-  function secBudget(q, top) {
+  function secBudget(q, top, res) {
     var key = function (x) { return x.r.kb_no + x.r.band; }, now = top.map(key);
     var up = rank(q, (q.budget + 1) * 10000), down = rank(q, Math.max(0, q.budget - 1) * 10000);
     var newIn = up.list.slice(0, 5).filter(function (x) { return now.indexOf(key(x)) < 0; });
     var stay = down.list.slice(0, 5).filter(function (x) { return now.indexOf(key(x)) >= 0; });
     var chip = function (x, n) { return '<span class="rp-chip">' + (n ? badge(n) : '') + esc(x.r.name) + ' <small>' + Math.round(x.t) + '점 · ' + eok(x.r.kb_man) + '</small></span>'; };
-    return '<section class="rp-sec"><h3>⑦ 예산을 1억 바꾸면</h3><div class="rp-two">' +
+    return '<section class="rp-sec"><h3>⑨ 예산을 바꾸면, 그리고 아쉽게 빠진 곳</h3><div class="rp-two">' +
       '<div class="rp-box"><h4>−1억 · ' + Math.max(0, q.budget - 1) + '억 이하</h4><p class="rp-big">' + down.list.length + '곳</p><p class="rp-cap">후보 수. 지금 상위 5곳 중 남는 단지</p>' +
       (stay.length ? stay.map(function (x) { return chip(x, now.indexOf(key(x)) + 1); }).join('') : '<p>없음</p>') + '</div>' +
       '<div class="rp-box"><h4>+1억 · ' + (q.budget + 1) + '억 이하</h4><p class="rp-big">' + up.list.length + '곳</p><p class="rp-cap">후보 수. 상위 5곳에 새로 들어오는 단지</p>' +
-      (newIn.length ? newIn.map(function (x) { return chip(x); }).join('') : '<p>상위 5곳은 그대로</p>') + '</div></div></section>';
+      (newIn.length ? newIn.map(function (x) { return chip(x); }).join('') : '<p>상위 5곳은 그대로</p>') + '</div></div>' + nearMiss(res, top) + '</section>';
   }
   function secCheck() {
     var li = ['로드뷰와 지도로 역·학교까지 실제로 걸을 길을 따라가 보세요. 큰길·육교·언덕이 있으면 체감 거리가 달라집니다.',
       '초등학교 배정은 관할 교육지원청 \'학구도 안내\'에서 주소로 확인하세요(이 리포트는 KB 학구도 기준 추정).',
       'KB시세는 ' + ym(DATA.kb_ym) + ' 기준 일반거래가입니다. 같은 단지도 동·층·향·수리 상태에 따라 수천만 원씩 다릅니다.',
-      '최근 6개월 거래가 적은 단지는 사고팔 때 시간이 걸릴 수 있습니다(⑤의 아래쪽 단지).',
+      '최근 6개월 거래가 적은 단지는 사고팔 때 시간이 걸릴 수 있습니다(③ 사분면의 아래쪽 단지).',
       '준공 30년 안팎 단지는 재건축 추진 단계·분담금 이야기가 가격에 섞여 있을 수 있습니다. 조합·추진위 공지를 확인하세요.'];
-    return '<section class="rp-sec"><h3>⑧ 계약 전에 꼭 확인하세요</h3><ol class="rp-check">' + li.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
+    return '<section class="rp-sec"><h3>⑫ 계약 전에 꼭 확인하세요</h3><ol class="rp-check">' + li.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
       '<p class="rp-cap">점수는 브동산 기준으로 낸 참고값이며 투자 권유가 아닙니다. 자료: KB부동산(시세·단지·학교·학원·병원·역), 지도 © OpenStreetMap contributors · OpenMapTiles · OpenFreeMap.</p></section>';
+  }
+
+
+  // ---------------------------------------------------------------- 확장 섹션 (③ 표 · ⑤ · ⑧ · ⑨ 아쉬운 곳 · ⑩ · ⑪)
+  var BASE = 'https://www.brandongsan.com';
+  var NEAR = null, NEAR_WAIT = [];
+  function loadNearby(cb) {
+    if (NEAR) return cb();
+    NEAR_WAIT.push(cb);
+    if (NEAR_WAIT.length > 1) return;
+    (window.FINDER_NEARBY ? Promise.resolve(window.FINDER_NEARBY) : fetch('/finder/nearby.json').then(function (r) { return r.json(); }))
+      .then(function (d) { NEAR = d; }).catch(function () { NEAR = {}; })
+      .then(function () { var w = NEAR_WAIT; NEAR_WAIT = []; w.forEach(function (f) { f(); }); });
+  }
+  function ymDot(s) { return s ? s.slice(0, 4) + '.' + s.slice(4, 6) : '—'; }
+  function shortReg(r) { return String(r || '').replace('서울특별시 ', '').replace('경기도 ', ''); }
+
+  // ③ 고점 대비·상승·거래 한눈 표
+  function peakTable(top) {
+    var rows = top.map(function (x, i) {
+      var r = x.r, peak = (r.recovery_pct && r.kb_man) ? r.kb_man / (r.recovery_pct / 100) : null;
+      var turn = r.turnover_6m_pct != null ? '<b>' + r.turnover_6m_pct.toFixed(1) + '%</b>' + (r.turnover_region_median ? '<small>중간 ' + r.turnover_region_median.toFixed(1) + '%</small>' : '') : '—';
+      return '<tr><td class="nm">' + badge(i + 1) + esc(r.name) + '</td>' +
+        '<td><b>' + eok(r.kb_man) + '</b><small>고점 ' + (peak ? eok(peak) : '—') + ' (' + ymDot(r.peak_ym).slice(2) + ')</small></td>' +
+        '<td>' + (r.recovery_pct != null ? '<b>' + r.recovery_pct.toFixed(0) + '%</b>' : '—') + (r.recovery_pct_peer_avg != null ? '<small>주변 ' + r.recovery_pct_peer_avg.toFixed(0) + '%</small>' : '') + '</td>' +
+        '<td>' + (r.yoy_pct != null ? '<b>' + pct(r.yoy_pct, true) + '</b>' : '—') + (r.yoy_pct_peer_avg != null ? '<small>주변 ' + pct(r.yoy_pct_peer_avg, true) + '</small>' : '') + '</td>' +
+        '<td>' + turn + '</td></tr>';
+    }).join('');
+    return '<h4>고점 대비·1년 상승·거래 — 한 표로</h4><p class="rp-lede">고점은 2020년 이후 KB시세의 가장 높은 달입니다. 작은 글씨는 같은 지역 비슷한 단지 평균(회전율은 지역 중간값)입니다.</p>' +
+      '<div class="rp-tw"><table class="rp-tbl"><thead><tr><th>단지</th><th>지금(고점)</th><th>고점 대비</th><th>1년</th><th>거래</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  // ⑤ 같은 구 안에서 위치
+  function secLocal(q, top) {
+    var all = rank(Object.assign({}, q, { age: 99 }), 1e9).list;
+    var METRICS = [
+      ['가격', function (x) { return x.r.kb_man; }, 1, '낮은 순'],
+      ['학교', function (x) { return x.sc.school; }, -1, '점수 높은 순'],
+      ['교통', function (x) { return x.sc.transit; }, -1, '점수 높은 순'],
+      ['생활', function (x) { return x.sc.life; }, -1, '점수 높은 순'],
+      ['거래', function (x) { return x.r.turnover_6m_pct; }, -1, '회전율 높은 순'],
+      ['맞춤', function (x) { return x.t; }, -1, '맞춤 점수 순']
+    ];
+    var pos = function (x, m) {
+      var v = m[1](x); if (v == null) return null;
+      var peers = all.filter(function (y) { return y.r.region === x.r.region && m[1](y) != null; });
+      var better = peers.filter(function (y) { return m[2] > 0 ? m[1](y) < v : m[1](y) > v; }).length;
+      return { p: better + 1, n: peers.length };
+    };
+    var hl = [];
+    var body = top.map(function (x, i) {
+      var cells = METRICS.map(function (m) {
+        var o = pos(x, m);
+        if (!o) return '<td class="hc">—</td>';
+        var score = o.n > 1 ? 100 * (1 - (o.p - 1) / (o.n - 1)) : 100;
+        return '<td class="hc" style="background:' + heat(score) + ';color:' + (score >= 68 ? '#fff' : '#111') + '">' + o.p + '위</td>';
+      }).join('');
+      if (i === 0) {
+        var ps = METRICS.slice(0, 5).map(function (m) { return { k: m[0], o: pos(x, m) }; }).filter(function (z) { return z.o; });
+        ps.sort(function (a, b) { return (a.o.p / a.o.n) - (b.o.p / b.o.n); });
+        if (ps.length) hl.push('1위 <b>' + esc(x.r.name) + '</b>은 ' + shortReg(x.r.region) + ' ' + q.band + '㎡ ' + ps[0].o.n + '곳 중 <b>' + ps[0].k + ' ' + ps[0].o.p + '위</b>가 가장 높은 순위입니다.');
+      }
+      return '<tr><td class="nm">' + badge(i + 1) + esc(x.r.name) + '<small>' + shortReg(x.r.region) + ' ' + (pos(x, METRICS[0]) ? pos(x, METRICS[0]).n + '곳 중' : '') + '</small></td>' + cells + '</tr>';
+    }).join('');
+    return '<section class="rp-sec"><h3>⑤ 같은 구 안에서 어느 정도 위치인가</h3>' +
+      '<p class="rp-lede">예산과 상관없이 같은 구(시)·같은 평형 단지 전체와 견준 순위입니다. 가격은 싼 순, 나머지는 높은 순이고 진할수록 앞쪽입니다. ' + (hl[0] || '') + '</p>' +
+      '<div class="rp-tw"><table class="rp-heat tight"><thead><tr><th>단지</th>' + METRICS.map(function (m) { return '<th>' + m[0] + '</th>'; }).join('') + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+      '<p class="rp-cap">"곳 중"은 그 구(시)에서 같은 평형 시세가 있는 단지 수입니다. 거래는 최근 6개월 회전율입니다.</p></section>';
+  }
+
+  // ⑧ 59㎡·84㎡ 평형 비교
+  function secLadder(q, top) {
+    var other = q.band === '84' ? '59' : '84';
+    var rows = top.map(function (x) {
+      var o = DATA.rows.filter(function (r) { return r.kb_no === x.r.kb_no && r.region === x.r.region && r.band === other && r.kb_man != null; })[0];
+      return { x: x, o: o };
+    });
+    var mx = Math.max.apply(null, rows.map(function (z) { return Math.max(z.x.r.kb_man, z.o ? z.o.kb_man : 0); })) || 1;
+    var bar = function (label, r, first) {
+      return '<div class="rp-hb"><span class="l">' + label + '㎡</span><span class="t"><i style="width:' + Math.max(2, 100 * r.kb_man / mx) + '%;background:' + (first ? BRASS : INK) + '"></i></span><span class="v">' + eok(r.kb_man) + '</span></div>';
+    };
+    var cards = rows.map(function (z, i) {
+      var r = z.x.r, a = q.band === '84' ? r : z.o, b = q.band === '84' ? z.o : r;   // a=84, b=59
+      var head = '<div class="rp-sm-h">' + badge(i + 1) + esc(r.name) + '</div>';
+      if (!z.o) return '<div class="rp-sm">' + head + bar(q.band, r, i === 0) + '<p class="rp-cap">' + other + '㎡ 시세는 KB에 없습니다.</p></div>';
+      var d = a.kb_man - b.kb_man;
+      return '<div class="rp-sm">' + head + bar('59', b, i === 0) + bar('84', a, i === 0) +
+        '<p class="rp-sm-f">84㎡가 59㎡보다 <b>' + eok(d) + '</b> 비쌈 (59㎡의 ' + (100 * a.kb_man / b.kb_man).toFixed(0) + '%)' +
+        (a.yoy_pct != null && b.yoy_pct != null ? '<br>1년 상승 59㎡ ' + pct(b.yoy_pct, true) + ' · 84㎡ ' + pct(a.yoy_pct, true) : '') +
+        (a.kb_man > q.budget * 10000 ? '<br>84㎡는 예산보다 ' + eok(a.kb_man - q.budget * 10000) + ' 높음' : '') + '</p></div>';
+    }).join('');
+    return '<section class="rp-sec"><h3>⑧ 59㎡와 84㎡ — 평형을 바꾸면 얼마나 달라지나</h3>' +
+      '<p class="rp-lede">같은 단지의 두 평형을 KB시세로 나란히 놓았습니다. 아이가 크거나 가족이 늘 때 갈아타는 차액을 가늠하는 용도입니다.</p>' +
+      '<div class="rp-grid">' + cards + '</div></section>';
+  }
+
+  // ⑨ 아쉽게 빠진 곳(6~10위)
+  function nearMiss(res, top) {
+    var last = top[top.length - 1]; if (!last) return '';
+    var rest = res.list.slice(top.length, top.length + 5);
+    if (!rest.length) return '';
+    var li = rest.map(function (x, i) {
+      var best = Object.keys(ITEM_SHORT).filter(function (k) { return x.sc[k] != null; }).sort(function (a, b) { return x.sc[b] - x.sc[a]; })[0];
+      return '<tr><td class="nm">' + badge(top.length + i + 1) + esc(x.r.name) + '<small>' + shortReg(x.r.region) + ' · ' + (x.r.built_year || '') + '년</small></td><td>' + Math.round(x.t) + '점 <small>(' + (x.t - last.t).toFixed(1) + ')</small></td><td>' + eok(x.r.kb_man) + '</td><td>' + (best ? ITEM_SHORT[best] + ' ' + Math.round(x.sc[best]) : '—') + '</td></tr>';
+    }).join('');
+    return '<h4>아쉽게 5곳에 못 든 단지 (6~10위)</h4><p class="rp-lede">괄호는 5위(' + esc(last.r.name) + ' ' + Math.round(last.t) + '점)와의 점수 차입니다. 가장 높은 항목을 함께 적었습니다.</p>' +
+      '<div class="rp-tw"><table class="rp-tbl"><thead><tr><th>단지</th><th>맞춤 점수</th><th>KB시세</th><th>가장 강한 항목</th></tr></thead><tbody>' + li + '</tbody></table></div>';
+  }
+
+  // ⑩ 사려면 필요한 돈 — 취득세·중개보수 (1주택 기본세율 기준)
+  function acqCost(man, over85) {
+    var p = man * 10000, eokv = p / 1e8;
+    var rate = eokv <= 6 ? 0.01 : eokv <= 9 ? (eokv * 2 / 3 - 3) / 100 : 0.03;
+    var t = p * rate, edu = t * 0.1, ag = over85 ? p * 0.002 : 0;
+    var tiers = [[5e7, 0.006, 250000], [2e8, 0.005, 800000], [9e8, 0.004, null], [12e8, 0.005, null], [15e8, 0.006, null], [Infinity, 0.007, null]], fee = 0;
+    for (var i = 0; i < tiers.length; i++) { if (p < tiers[i][0]) { fee = p * tiers[i][1]; if (tiers[i][2]) fee = Math.min(fee, tiers[i][2]); break; } }
+    return { tax: (t + edu + ag) / 1e4, fee: fee / 1e4 };
+  }
+  function manTxt(m) { return Math.round(m).toLocaleString('ko-KR') + '만'; }
+  function secCost(top) {
+    var rows = top.map(function (x, i) {
+      var r = x.r, c = acqCost(r.kb_man, r.type_excl > 85);
+      return '<tr><td class="nm">' + badge(i + 1) + esc(r.name) + '</td><td>' + eok(r.kb_man) + '</td>' +
+        '<td><b>' + manTxt(c.tax + c.fee) + '</b><small>세금 ' + manTxt(c.tax) + ' · 중개 ' + manTxt(c.fee) + '</small></td>' +
+        '<td><a href="' + BASE + '/calc/acquisition-tax.html?price=' + Math.round(r.kb_man) + '" target="_blank" rel="noopener">계산기</a></td></tr>';
+    }).join('');
+    return '<section class="rp-sec"><h3>⑩ 사려면 필요한 돈 — 취득세·중개보수</h3>' +
+      '<p class="rp-lede">KB시세를 매매가로 보고, 집이 이 한 채(1주택)라면 집값 외에 얼마가 더 드는지 계산했습니다. 등기·이사·수리비는 포함하지 않았습니다.</p>' +
+      '<div class="rp-tw"><table class="rp-tbl"><thead><tr><th>단지</th><th>매매가(KB)</th><th>부대비용 합계</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="rp-cap">세금 = 취득세(6억 이하 1%, 6~9억은 구간식, 9억 초과 3%) + 지방교육세 + (전용 85㎡ 초과면) 농어촌특별세. 중개 = 공인중개사법 시행규칙의 매매 상한 요율이며 부가세 별도, 실제는 협의합니다. 2주택 이상·조정대상지역 중과나 생애최초 감면(200만 원 한도)은 \'계산기\' 링크에서 조건을 바꿔 볼 수 있습니다. 대출 한도는 계산하지 않았습니다.</p></section>';
+  }
+
+  // ⑪ 근처 청약·분양 (지금 진행 중인 새 집 선택지)
+  function secNear() {
+    return '<section class="rp-sec"><h3>⑪ 근처에서 진행 중인 청약·분양</h3>' +
+      '<p class="rp-lede">기존 단지 대신 새 집으로 갈아타는 길도 있습니다. 브동산이 최근 분석한 같은 구(시)의 청약·분양 글입니다.</p><div id="rpNear" class="rp-near"><p class="rp-cap">불러오는 중…</p></div></section>';
+  }
+  function fillNear(top) {
+    var el = $('rpNear'); if (!el) return;
+    var seen = [], out = '';
+    top.forEach(function (x) { if (seen.indexOf(x.r.region) < 0) seen.push(x.r.region); });
+    seen.forEach(function (reg) {
+      var d = (NEAR && NEAR[reg]) || { posts: [], first: [] };
+      var items = d.posts.slice(0, 3).map(function (p) {
+        var fact = [p.price ? p.area + '㎡ 분양가 ' + p.price.toFixed(2) + '억' : '', p.prem ? '예상 프리미엄 ' + p.prem : ''].filter(Boolean).join(' · ');
+        return '<div class="rp-nr"><a href="' + BASE + p.url + '" target="_blank" rel="noopener"><b>' + esc(p.name) + '</b></a>' + (fact ? '<span>' + esc(fact) + '</span>' : '<span>분석 글 보기</span>') +
+          (p.cash ? '<a class="ln" href="' + BASE + '/calc/cash-plan.html?apt=' + encodeURIComponent(p.id) + '" target="_blank" rel="noopener">당첨되면 필요한 돈 →</a>' : '') + '</div>';
+      }).join('') + d.first.slice(0, 2).map(function (p) {
+        return '<div class="rp-nr"><a href="' + BASE + p.url + '" target="_blank" rel="noopener"><b>' + esc(p.name) + '</b></a><span>선착순 계약' + (p.price ? ' · ' + p.size + '㎡ ' + p.price.toFixed(2) + '억~' : '') + '</span></div>';
+      }).join('');
+      out += '<h4>' + esc(shortReg(reg)) + '</h4>' + (items || '<p class="rp-cap">최근 브동산이 분석한 이 지역 청약 글은 아직 없습니다. 새 글이 올라오면 <a href="' + BASE + '/realestate.html" target="_blank" rel="noopener">청약·분양 코너</a>에서 확인하실 수 있습니다.</p>');
+    });
+    el.innerHTML = out;
   }
 
   function cover(q, res, top) {
@@ -660,15 +813,16 @@
   // 잠긴 부분: 실제 숫자 없이 구성만 흐리게 보여 준다(내용은 결제 후 리포트에만 들어간다)
   function ghost() {
     var bar = function (w) { return '<i style="width:' + w + '%"></i>'; };
-    var secs = ['② 다섯 곳은 어디에 있나 — 순위 지도', '③ 가격 — 예산 대비 · 2020년~ KB시세 흐름 · 덜 오름×거래 사분면', '④ 아이 키우기와 출퇴근 — 학교·역 거리, 학원 수, 학급 규모',
-      '⑤ 1위는 왜 1위인가 — 2위와 항목별 차이', '⑥ 단지별 한 장 요약 — 점수판·강점·아쉬운 점', '⑦ 예산을 1억 바꾸면', '⑧ 계약 전에 꼭 확인하세요'];
+    var secs = ['② 다섯 곳은 어디에 있나 — 순위 지도', '③ 가격 — 예산 대비 · 2020년~ KB시세 흐름 · 고점 대비 · 덜 오름×거래 사분면', '④ 아이 키우기와 출퇴근 — 학교·역 거리, 학원 수, 학급 규모',
+      '⑤ 같은 구 안에서 어느 정도 위치인가 — 구 전체 단지와 비교한 순위', '⑥ 1위는 왜 1위인가 — 2위와 항목별 차이', '⑦ 단지별 한 장 요약 — 점수판·강점·아쉬운 점', '⑧ 59㎡와 84㎡ — 평형을 바꾸면 얼마나 달라지나',
+      '⑨ 예산을 바꾸면, 그리고 아쉽게 빠진 곳', '⑩ 사려면 필요한 돈 — 취득세·중개보수', '⑪ 근처에서 진행 중인 청약·분양', '⑫ 계약 전에 꼭 확인하세요'];
     return '<div class="rp-ghost" aria-hidden="true">' + secs.map(function (t, i) {
       return '<div class="gh"><b>' + t + '</b><div class="gh-fig">' + (i === 0 ? '<span class="gh-map"></span>' : [86, 62, 74, 48, 68].map(bar).join('')) + '</div></div>';
     }).join('') + '</div>';
   }
   function cta(q) {
     return '<div class="fd-buy" id="fdBuy"><div class="fd-buy-h"><b>맞춤 분석 리포트</b><span class="fd-price-tag">' + won(PAY.price) + '</span></div>' +
-      '<p>지금 조건(' + regionLabel(q.regions) + ' · ' + q.band + '㎡ · ' + q.budget + '억 이하)으로 위 ②~⑧을 모두 담은 리포트를 만들어 메일로 보내 드립니다. 링크와 HTML 파일로 받아 폰·PC에서 보고 가족과 나눌 수 있습니다.</p>' +
+      '<p>지금 조건(' + regionLabel(q.regions) + ' · ' + q.band + '㎡ · ' + q.budget + '억 이하)으로 위 ②~⑫를 모두 담은 리포트를 만들어 메일로 보내 드립니다. 링크와 HTML 파일로 받아 폰·PC에서 보고 가족과 나눌 수 있습니다.</p>' +
       '<div class="fd-buy-b"><a class="fd-btn line" href="/finder/?sample=1#fdReport" target="_blank" rel="noopener">샘플 리포트 전체 보기</a>' +
       '<button type="button" class="fd-btn solid" id="fdOrderOpen">이 조건으로 리포트 신청하기</button></div>' +
       '<form class="fd-order" id="fdOrder" hidden novalidate>' +
@@ -696,7 +850,7 @@
       return '<div class="fd-report locked" id="fdReport">' + cover(q, res, top) + secScore(top) + ghost() + '</div>' + cta(q);
     }
     return '<div class="fd-report" id="fdReport">' + cover(q, res, top) +
-      secScore(top) + secMap(top) + secPrice(q, res, top) + secPlace(q, top) + secWhy(q, res, top) + secEach(top) + secBudget(q, top) + secCheck() +
+      secScore(top) + secMap(top) + secPrice(q, res, top) + secPlace(q, top) + secLocal(q, top) + secWhy(q, res, top) + secEach(top) + secLadder(q, top) + secBudget(q, top, res) + secCost(top) + secNear(top) + secCheck() +
       '</div>' + (MODE === 'sample' ? '<div class="fd-buy after"><p><b>내 조건으로 받아 보세요.</b> 위 샘플은 예시 조건입니다. 위쪽에서 지역·예산·아이 단계·우선순위를 바꿔 찾은 뒤, 결과 아래에서 ' + won(PAY.price) + '에 신청하실 수 있습니다.</p>' +
         '<a class="fd-btn solid" href="#f">내 조건 넣으러 가기</a></div>' : '');
   }
@@ -706,6 +860,7 @@
     if (MODE === 'free') { mountOrder(q); return; }
     if (RO) RO.observe(rep);
     loadSeries(function () { trendCharts(top, q); });
+    loadNearby(function () { fillNear(top); });
     if ('IntersectionObserver' in window) {
       var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { drawOverview(top); io2.disconnect(); } }); });
       var m = $('fdMapAll'); if (m) io2.observe(m);

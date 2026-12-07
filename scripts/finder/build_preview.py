@@ -21,9 +21,10 @@ def main():
     h = re.sub(r'<script async src="https://pagead2[^>]*>\s*</script>', '', h, flags=re.S)
     data = r('finder/data.json').replace('</', '<\\/')
     series = r('finder/series.json')
+    nearby = r('finder/nearby.json').replace('</', '<\\/')
     js = r('finder/finder.js')
     h = h.replace('<script src="/finder/finder.js" defer></script>',
-                  '<script>window.FINDER_DATA=' + data + ';window.FINDER_SERIES=' + series + ';</script><script>' + js + '</script>')
+                  '<script>window.FINDER_DATA=' + data + ';window.FINDER_SERIES=' + series + ';window.FINDER_NEARBY=' + nearby + ';</script><script>' + js + '</script>')
     assert 'FINDER_SERIES' in h and 'finder.css"' not in h
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, 'w', encoding='utf-8').write(h)

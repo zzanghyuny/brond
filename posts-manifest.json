@@ -10,6 +10,153 @@
   },
   "posts": [
     {
+      "slug": "kimpo-2-line-extension",
+      "number": 4,
+      "title": "경기 - 서울 2호선 신정지선 김포 연장 총정리",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-08",
+      "site_url": "https://www.brandongsan.com/posts/kimpo-2-line-extension.html",
+      "naver_html": "naver-html/kimpo-2-line-extension.html",
+      "naver_title": "서울 2호선 신정지선 김포 연장 총정리",
+      "naver_tags": [
+        "김포2호선",
+        "신정지선",
+        "김포연장",
+        "GTX-D",
+        "김포골드라인",
+        "신정차량기지"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/kimpo-2-line-extension/cover.jpg"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
+      "slug": "crypto-realestate-2026-12",
+      "number": 3,
+      "title": "전국 - 비트코인 고점 대비 59% 하락, 부동산 자금 계획은 이렇게 점검해 보자",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-06",
+      "site_url": "https://www.brandongsan.com/posts/crypto-realestate-2026-12.html",
+      "naver_html": "naver-html/crypto-realestate-2026-12.html",
+      "naver_title": "비트코인 고점 대비 59% 하락, 부동산 자금 계획 점검해 보기",
+      "naver_tags": [
+        "비트코인",
+        "비트코인폭락",
+        "가상자산",
+        "부동산자금계획",
+        "청약자금",
+        "자금계획",
+        "현금흐름"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/crypto-realestate/chart-btc-drawdown.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
+      "slug": "bunsangje-price-history",
+      "number": 2,
+      "title": "서울 - 분양가상한제 가격 역사 | 원베일리 5,669만에서 디에이치 반포124 9,768만까지, 약 6년 만에 72% 올랐다",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-05",
+      "site_url": "https://www.brandongsan.com/posts/bunsangje-price-history.html",
+      "naver_html": "naver-html/bunsangje-price-history.html",
+      "naver_title": "분양가상한제 역대 최고가 계보 | 원베일리 5,669만원에서 디에이치 반포124 9,768만원까지",
+      "naver_tags": [
+        "분양가상한제",
+        "분상제",
+        "역대최고분양가",
+        "디에이치반포124",
+        "래미안트리니원",
+        "래미안원펜타스",
+        "메이플자이",
+        "청담르엘",
+        "래미안원베일리",
+        "반포",
+        "분양가심사위원회",
+        "분양가",
+        "부동산정보"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/bunsangje-price-history/chart-record-history.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
+      "slug": "rail-plan-5th-new-lines",
+      "number": 1,
+      "title": "전국 - 우리 동네에 철도가? 5차 국가철도망 신규 75개 노선 총정리",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-05",
+      "site_url": "https://www.brandongsan.com/posts/rail-plan-5th-new-lines.html",
+      "naver_html": "naver-html/rail-plan-5th-new-lines.html",
+      "naver_title": "5차 국가철도망 신규 노선 총정리 | 우리 동네에 철도가 들어올까? (12월 4일 공청회 안)",
+      "naver_tags": [
+        "5차국가철도망",
+        "국가철도망구축계획",
+        "5차철도망",
+        "GTX-D",
+        "GTX-E",
+        "GTX-F",
+        "신규노선",
+        "철도망공청회",
+        "광역철도",
+        "지하철연장",
+        "중부권동서횡단철도",
+        "원주춘천철도",
+        "부동산정보"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/rail-plan-5th-new-lines/map-korea.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
+      "slug": "gongmae-2026-w50",
+      "number": 1,
+      "title": "수도권 - 12월 2주 공매 아파트·오피스텔 TOP10 | 유호루하스 420호 아파트, 최저입찰가 6,900만(실거래가의 57.5%)",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-04",
+      "site_url": "https://www.brandongsan.com/posts/gongmae-2026-w50.html",
+      "naver_html": "naver-html/gongmae-2026-w50.html",
+      "naver_title": "수도권 공매 12월 2주 | 유호루하스 420호 아파트 최저입찰가 6,900만, 실거래가의 57.5%",
+      "naver_tags": [
+        "공매",
+        "온비드",
+        "온비드공매",
+        "수도권공매",
+        "아파트공매",
+        "오피스텔공매",
+        "공매물건",
+        "압류재산",
+        "은평구공매",
+        "금천구공매",
+        "부동산공매",
+        "공매입찰",
+        "부동산정보"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/gongmae-2026-w50/chart-top.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "sudogwon-firstcome-20261201",
       "number": 1,
       "title": "수도권 - 미분양 선착순 단지 TOP41 | 지금 해볼 만한 단지가 있을까?, 1위 엘리프 검단 포레듀 예상 프리미엄은 +6,090만",
@@ -2356,22 +2503,22 @@
     {
       "slug": "banpo-dh-classtre",
       "number": 55,
-      "title": "서울 - 디에이치 반포124 | 분양가 재심의 12월 4일, 평당 9천만~1억이면 84㎡ 30.6억~34억, 브동산 적정가 57.3억",
+      "title": "서울 - 디에이치 반포124 | 분양가 3.3㎡당 9,768만원 확정, 84㎡ 약 33.2억, 예상 프리미엄 +24.07억",
       "category": "부동산",
       "naver_category": "부동산이야기",
-      "date": "2026-11-26",
+      "date": "2026-12-05",
       "site_url": "https://www.brandongsan.com/posts/banpo-dh-classtre.html",
-      "naver_html": "naver-html/banpo-dh-classtre.html",
-      "naver_title": "디에이치 반포124 | 분양가 재심의 12월 4일, 브동산 적정가 57.3억 시나리오 총정리",
+      "naver_html": "naver-html/banpo-dh-classtre-confirmed.html",
+      "naver_title": "디에이치 반포124 분양가 확정 3.3㎡당 9,768만원 | 84㎡ 약 33.2억, 브동산 적정가 57.3억 예상 프리미엄 총정리",
       "naver_tags": [
         "디에이치반포124",
         "반포주공1단지",
-        "분양가재심의",
+        "분양가확정",
+        "분양가상한제",
         "반포",
         "서초구",
         "현대건설",
         "서울청약",
-        "분양가상한제",
         "래미안원베일리",
         "반포래미안트리니원",
         "예상프리미엄",
@@ -2381,11 +2528,11 @@
       "cover_candidates": [
         "https://www.brandongsan.com/posts/images/banpo-dh-classtre/chart-map-naver.png"
       ],
-      "naver_published": true,
-      "naver_post_id": "224429690570",
-      "published_at": "2026-11-02T22:55:00+07:00",
-      "naver_republish_needed": true,
-      "naver_republish_reason": "분양가 재심의(12.4) 일정·평당 9천만~1억 시나리오 반영, 비교단지 재선정(KB)으로 적정가 72.0억→57.28억, 제목 변경"
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null,
+      "naver_republish_needed": false,
+      "previous_naver_post_id": "224429690570"
     },
     {
       "slug": "sangdaewon2-redevelopment",
@@ -3685,6 +3832,137 @@
       ],
       "cover_candidates": [
         "https://www.brandongsan.com/posts/images/yongin-yangji-starhills-highview/chart-map-naver.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
+      "slug": "yongin-raon-private-parkone",
+      "number": 131,
+      "title": "경기 - 용인반도체클러스터 라온프라이빗 파크원 | SK하이닉스 산단 D2블록 564세대, 84㎡ 평균 분양가 5.55억, 예상 프리미엄 -1,340만",
+      "category": "부동산",
+      "naver_category": "부동산이야기",
+      "date": "2026-12-04",
+      "site_url": "https://www.brandongsan.com/posts/yongin-raon-private-parkone.html",
+      "naver_html": "naver-html/yongin-raon-private-parkone.html",
+      "naver_title": "용인반도체클러스터 라온프라이빗 파크원 | 예상프리미엄 -1,340만, 분양가 평면 총정리",
+      "naver_tags": [
+        "라온프라이빗파크원",
+        "용인반도체클러스터",
+        "라온프라이빗",
+        "용인아파트",
+        "용인분양",
+        "용인청약",
+        "원삼면",
+        "처인구",
+        "SK하이닉스",
+        "라온건설",
+        "분양가상한제",
+        "청약일정",
+        "아파트청약",
+        "부동산정보"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/yongin-raon-private-parkone/chart-map-naver.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
+      "slug": "uijeongbu-beopjo-s1-lh",
+      "number": 132,
+      "title": "경기 - 의정부법조타운 S1블록 공공분양 | LH 354세대, 84㎡ 평균 분양가 6.09억, 예상 프리미엄 -490만",
+      "category": "부동산",
+      "naver_category": "부동산이야기",
+      "date": "2026-12-04",
+      "site_url": "https://www.brandongsan.com/posts/uijeongbu-beopjo-s1-lh.html",
+      "naver_html": "naver-html/uijeongbu-beopjo-s1-lh.html",
+      "naver_title": "의정부법조타운 S1블록 공공분양 | 예상프리미엄 -490만, 분양가 평면 총정리",
+      "naver_tags": [
+        "의정부법조타운",
+        "법조타운S1블록",
+        "의정부공공분양",
+        "LH공공분양",
+        "의정부아파트",
+        "의정부분양",
+        "의정부청약",
+        "고산동",
+        "고산지구",
+        "탑석역",
+        "분양가상한제",
+        "청약일정",
+        "아파트청약",
+        "부동산정보"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/uijeongbu-beopjo-s1-lh/chart-map-naver.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
+      "slug": "uijeongbu-beopjo-s3-lh",
+      "number": 133,
+      "title": "경기 - 의정부법조타운 S3블록 공공분양 | LH 544세대, 59㎡ 평균 분양가 4.44억, 예상 프리미엄 +1,820만",
+      "category": "부동산",
+      "naver_category": "부동산이야기",
+      "date": "2026-12-04",
+      "site_url": "https://www.brandongsan.com/posts/uijeongbu-beopjo-s3-lh.html",
+      "naver_html": "naver-html/uijeongbu-beopjo-s3-lh.html",
+      "naver_title": "의정부법조타운 S3블록 공공분양 | 예상프리미엄 +1,820만, 분양가 평면 총정리",
+      "naver_tags": [
+        "의정부법조타운",
+        "법조타운S3블록",
+        "의정부공공분양",
+        "LH공공분양",
+        "의정부아파트",
+        "의정부분양",
+        "의정부청약",
+        "고산동",
+        "고산지구",
+        "리듬시티",
+        "분양가상한제",
+        "청약일정",
+        "아파트청약",
+        "부동산정보"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/uijeongbu-beopjo-s3-lh/chart-map-naver.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
+      "slug": "gyeonggi-nambu-railway-5th-plan",
+      "number": 1,
+      "title": "경기 - 판교·수지·광교·봉담 잇는 경기남부광역철도, 5차 철도망 들어갔다… 그럼 언제 타나?",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-05",
+      "site_url": "https://www.brandongsan.com/posts/gyeonggi-nambu-railway-5th-plan.html",
+      "naver_html": "naver-html/gyeonggi-nambu-railway-5th-plan.html",
+      "naver_title": "판교·수지·광교·봉담 잇는 경기남부광역철도, 5차 철도망 들어갔다… 그럼 언제 타나?",
+      "naver_tags": [
+        "경기남부광역철도",
+        "국가철도망구축계획",
+        "5차국가철도망",
+        "판교",
+        "수지",
+        "신봉동",
+        "성복동",
+        "광교",
+        "봉담",
+        "수서",
+        "철도호재",
+        "경기남부",
+        "부동산정보"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/gyeonggi-nambu-railway-5th-plan/route-map.jpg"
       ],
       "naver_published": false,
       "naver_post_id": null,
