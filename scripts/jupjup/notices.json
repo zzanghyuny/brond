@@ -1261,5 +1261,55 @@
    }
   ],
   "home": "https://prugio-riverfront.com/"
+ },
+ "dujeong-yangwoo": {
+  "notices": [
+   {
+    "label": "",
+    "name": "천안 두정역 양우내안애 퍼스트로",
+    "pblancNo": "2024000726",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000726&pblancNo=2024000726&atchmnflSeqNo=1424065&atchmnflSn=2"
+   }
+  ],
+  "home": ""
+ },
+ "sinbunpyeong-epit": {
+  "notices": [
+   {
+    "label": "",
+    "name": "신분평 에피트 더웨이시티",
+    "pblancNo": "2026000455",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000455&pblancNo=2026000455&atchmnflSeqNo=1969991&atchmnflSn=5"
+   }
+  ],
+  "home": "https://brand.hldni.com/thewaycity/"
+ },
+ "asan-xi-grandpark": {
+  "notices": [
+   {
+    "label": "1단지",
+    "name": "아산자이 그랜드파크 1단지",
+    "pblancNo": "2022000798",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2022000798&pblancNo=2022000798&atchmnflSeqNo=817238&atchmnflSn=3"
+   },
+   {
+    "label": "2단지",
+    "name": "아산자이 그랜드파크 2단지",
+    "pblancNo": "2022000799",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2022000799&pblancNo=2022000799&atchmnflSeqNo=816258&atchmnflSn=4"
+   }
+  ],
+  "home": "https://xi.co.kr/asy"
+ },
+ "daeheung-centumsky": {
+  "notices": [
+   {
+    "label": "",
+    "name": "대전 경남아너스빌 센텀스카이",
+    "pblancNo": "2026000202",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000202&pblancNo=2026000202&atchmnflSeqNo=1832252&atchmnflSn=10"
+   }
+  ],
+  "home": "https://www.sky-honorsville.co.kr/"
  }
 }
