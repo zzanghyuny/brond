@@ -57,10 +57,11 @@ open(OUT + '12_Performance/업로드주소.txt', 'w').write(f"""[세계 도시 �
 """)
 story = '\n'.join(' ' + s for s in EP['story'])
 opts = '\n'.join(f'  {i}. {t}' for i, t in enumerate(EP['title_options'], 1))
-tail = f" | {city}({nat}) · 세계 도시 이야기"
+place = city if city == nat else f"{city}({nat})"
+tail = f" | {place} · 세계 도시 이야기"
 st = EP['shorts_title']
 notes = '\n'.join('- ' + n for n in D['notes'])
-readme = f"""브동산 세계 도시 이야기 No.{no:03d} · {city}({nat}) ({EP['series_id']}) — Aside 배포용
+readme = f"""브동산 세계 도시 이야기 No.{no:03d} · {place} ({EP['series_id']}) — Aside 배포용
 ({D['made']} 미리 제작 · 질문 사슬 · 여성 목소리(선희) · 본편 {L} · 쇼츠 3편 · 카드뉴스 8장)
 ※ 사이트 글은 {D['publish']} 새벽에 공개돼요. 네이버 글·영상은 그날부터 올려 주세요(앞 편을 먼저 올린 뒤 순서대로).
 
