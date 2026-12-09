@@ -10,6 +10,40 @@
   },
   "posts": [
     {
+      "slug": "chungcheong-firstcome-20261208",
+      "number": 2,
+      "title": "충청권 - 미분양 선착순 단지 TOP23 | 새로 들어온 단지 4곳, 실거주로 볼 만한 곳은?, 1위 대전 문화공원 수자인 예상 프리미엄은 +2,900만",
+      "category": "부동산",
+      "naver_category": "부동산이야기",
+      "date": "2026-12-08",
+      "site_url": "https://www.brandongsan.com/posts/chungcheong-firstcome-20261208.html",
+      "naver_html": "naver-html/chungcheong-firstcome-20261208.html",
+      "naver_title": "충청권 미분양 선착순 단지 TOP23 | 새로 들어온 4곳, 실거주로 볼 만한 곳은?",
+      "naver_tags": [
+        "충청권미분양",
+        "천안미분양아파트",
+        "대전미분양아파트",
+        "청주미분양아파트",
+        "미분양아파트",
+        "선착순분양",
+        "잔여세대",
+        "동호수지정",
+        "예상프리미엄",
+        "대전문화공원수자인",
+        "두정역양우내안애퍼스트로",
+        "신분평에피트더웨이시티",
+        "아산자이그랜드파크",
+        "해링턴플레이스오룡역",
+        "브동산"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/chungcheong-firstcome-20261208/chart-summary.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "kimpo-2-line-extension",
       "number": 4,
       "title": "경기 - 서울 2호선 신정지선 김포 연장 총정리",
