@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "regions": [
   {
    "rid": "sudogwon",
    "label": "수도권",
    "areas": "서울·경기·인천",
    "date": "2026-12-01",
-   "count": 46
+   "count": 52
   },
   {
    "rid": "chungcheong",
    "label": "충청권",
    "areas": "충남·대전·충북·세종",
    "date": "2026-12-08",
-   "count": 23
+   "count": 24
   },
   {
    "rid": "busan-ulsan",
    "label": "부산·울산",
    "areas": "부산·울산",
    "date": "2026-11-17",
-   "count": 23
+   "count": 24
   },
   {
    "rid": "daegu-gyeongbuk-gangwon",
@@ -34,7 +34,7 @@
    "label": "경남·호남·제주",
    "areas": "경남·광주·전북·전남·제주",
    "date": "2026-11-17",
-   "count": 19
+   "count": 21
   }
  ],
  "sites": [
@@ -393,6 +393,40 @@
    "status": "open"
   },
   {
+   "key": "daejeon-ether-switzen",
+   "name": "대전 에테르 스위첸",
+   "rid": "chungcheong",
+   "rlabel": "충청권",
+   "sido": "대전",
+   "area": "대전 서구 용문동",
+   "n": 138,
+   "builder": "KCC건설",
+   "yr": 2026,
+   "mo": 2,
+   "done": true,
+   "badge": "바로 입주",
+   "movein": "2026년 2월 준공 · 바로 입주",
+   "size": "84",
+   "price": 5.999,
+   "range": "84㎡ A~D 4개 타입 5.57~6.00억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "대전 서구 용문동, 지상 38층 2개동 138세대",
+    "KCC건설 스위첸",
+    "바로 입주할 수 있는 준공 단지"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/daejeon-ether-switzen-aerial.jpg",
+    "src": "대전 에테르 스위첸 분양 홈페이지"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2022000774&pblancNo=2022000774&atchmnflSeqNo=803052&atchmnflSn=6",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-09",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "dalseo-prugio",
    "name": "달서 푸르지오 시그니처",
    "rid": "daegu-gyeongbuk-gangwon",
@@ -734,6 +768,40 @@
    "status": "open"
   },
   {
+   "key": "ulsan-thepol-sinjeong",
+   "name": "더폴 울산신정",
+   "rid": "busan-ulsan",
+   "rlabel": "부산·울산",
+   "sido": "울산",
+   "area": "울산 남구 신정동",
+   "n": 168,
+   "builder": "우성종합건설",
+   "yr": 2027,
+   "mo": 2,
+   "done": false,
+   "badge": "2027.02 입주",
+   "movein": "2027년 2월 입주 예정",
+   "size": "84",
+   "price": 7.216,
+   "range": "84A 6.52~7.05억 · 84B 6.69~7.22억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "울산 남구 신정동, 지상 37층 2개동 168세대",
+    "모든 세대 전용 84㎡(84A·84B)",
+    "2027년 2월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/ulsan-thepol-sinjeong-aerial.jpg",
+    "src": "더폴 울산신정 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000085&pblancNo=2024000085&atchmnflSeqNo=1209021&atchmnflSn=5",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-09",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "anseong-honors",
    "name": "안성당왕 경남아너스빌 하이스트",
    "rid": "sudogwon",
@@ -1042,6 +1110,37 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-12-08",
    "status": "open"
+  },
+  {
+   "key": "jeju-wepark",
+   "name": "위파크 제주",
+   "rid": "gyeongnam-honam-jeju",
+   "rlabel": "경남·호남·제주",
+   "sido": "제주",
+   "area": "제주시 오라이동",
+   "n": 1401,
+   "builder": "호반건설",
+   "yr": 2027,
+   "mo": 11,
+   "done": false,
+   "badge": "2027.11 입주",
+   "movein": "2027년 11월 입주 예정",
+   "size": "84",
+   "price": 8.98,
+   "range": "84A·84B 7.77~8.98억(1·2단지 입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "제주시 오라이동 1·2단지 1,401세대",
+    "호반건설 시공",
+    "2027년 11월 입주 예정"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000382&pblancNo=2024000382&atchmnflSeqNo=1321413&atchmnflSn=3",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-09",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "gwangju-songam",
@@ -1587,6 +1686,40 @@
    "status": "open"
   },
   {
+   "key": "yeongjong-biaf",
+   "name": "신일 비아프 크레스트",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "인천",
+   "area": "인천 영종하늘도시 운남동",
+   "n": 960,
+   "builder": "신일",
+   "yr": 2028,
+   "mo": 8,
+   "done": false,
+   "badge": "2028.08 입주",
+   "movein": "2028년 8월 입주 예정",
+   "size": "84",
+   "price": 5.728,
+   "range": "1단지 84A~D 4.76~5.69억 · 2단지 84A~D 4.76~5.73억(입주자모집공고 공급금액, 분양가상한제)",
+   "benefit": "",
+   "points": [
+    "영종하늘도시 A19·A20블록 1·2단지 960세대",
+    "신일 시공, 분양가상한제 적용 단지",
+    "2028년 8월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/yeongjong-biaf-aerial.jpg",
+    "src": "신일 비아프 크레스트 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000634&pblancNo=2025000634&atchmnflSeqNo=1645406&atchmnflSn=5",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-09",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "geomo-elium",
    "name": "시흥거모 대방엘리움 더 루체",
    "rid": "sudogwon",
@@ -1800,6 +1933,37 @@
    "status": "open"
   },
   {
+   "key": "icheon-kantavil-edupark",
+   "name": "이천 증포5지구 칸타빌 에듀파크",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "이천",
+   "area": "이천 증포동(증포5지구)",
+   "n": 355,
+   "builder": "디더블유대원",
+   "yr": 2028,
+   "mo": 10,
+   "done": false,
+   "badge": "2028.10 입주",
+   "movein": "2028년 10월 입주 예정",
+   "size": "84",
+   "price": 5.987,
+   "range": "84A 5.69~5.99억 · 84B 5.79~5.99억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "이천 증포5지구 355세대 모두 일반분양",
+    "대원 칸타빌 시공",
+    "2028년 10월 입주 예정"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000545&pblancNo=2025000545&atchmnflSeqNo=1631069&atchmnflSn=5",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-09",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "onam1",
    "name": "오남역 서희스타힐스 여의재 1단지",
    "rid": "sudogwon",
@@ -1903,6 +2067,37 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-11-17",
    "status": "open"
+  },
+  {
+   "key": "paju-unjeong-ipark",
+   "name": "운정 아이파크 포레스트",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "파주",
+   "area": "파주 서패동(파주메디컬클러스터)",
+   "n": 3250,
+   "builder": "HDC현대산업개발",
+   "yr": 2028,
+   "mo": 12,
+   "done": false,
+   "badge": "2028.12 입주",
+   "movein": "2028년 12월 입주 예정",
+   "size": "84",
+   "price": 6.689,
+   "range": "84㎡ A~C 3개 타입 5.65~6.69억(입주자모집공고 공급금액, 공고명 운정 아이파크 시티)",
+   "benefit": "",
+   "points": [
+    "파주메디컬클러스터 A2블록 25개동 3,250세대",
+    "HDC현대산업개발 아이파크",
+    "2028년 12월 입주 예정"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000487&pblancNo=2025000487&atchmnflSeqNo=1608176&atchmnflSn=4",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-09",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "godeok-sujain",
@@ -3507,6 +3702,40 @@
    "status": "open"
   },
   {
+   "key": "pyeongtaek-forena-jije",
+   "name": "한화포레나 지제역",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "평택",
+   "area": "평택 세교동",
+   "n": 1098,
+   "builder": "한화 건설부문",
+   "yr": 2029,
+   "mo": 11,
+   "done": false,
+   "badge": "2029.11 입주",
+   "movein": "2029년 11월 입주 예정",
+   "size": "84",
+   "price": 7.245,
+   "range": "84㎡ A~D 4개 타입 6.27~7.25억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "평택 세교동, 지상 최고 27층 12개동 1,098세대",
+    "한화 건설부문 포레나",
+    "2029년 11월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/pyeongtaek-forena-jije-aerial.jpg",
+    "src": "한화포레나 지제역 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000499&pblancNo=2026000499&atchmnflSeqNo=2008162&atchmnflSn=4",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-09",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "geoje-marinepiece",
    "name": "거제 푸르지오 마린피스",
    "rid": "gyeongnam-honam-jeju",
@@ -3607,6 +3836,37 @@
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000502&pblancNo=2026000502&atchmnflSeqNo=2001080&atchmnflSn=4",
    "psrc_label": "청약홈 입주자모집공고",
    "date": "2026-12-02",
+   "status": "open",
+   "extra": true
+  },
+  {
+   "key": "gimpo-kantavil-edition",
+   "name": "김포북변 칸타빌 디 에디션",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "김포",
+   "area": "김포 북변동",
+   "n": 612,
+   "builder": "대원",
+   "yr": 2029,
+   "mo": 12,
+   "done": false,
+   "badge": "2029.12 입주",
+   "movein": "2029년 12월 입주 예정",
+   "size": "84",
+   "price": 6.85,
+   "range": "84A 6.05~6.78억 · 84B 6.11~6.85억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "김포 북변동 9개동 612세대",
+    "대원 칸타빌 시공",
+    "2029년 12월 입주 예정"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000573&pblancNo=2025000573&atchmnflSeqNo=1621189&atchmnflSn=5",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-09",
    "status": "open",
    "extra": true
   },
@@ -3752,6 +4012,40 @@
    "status": "open"
   },
   {
+   "key": "changwon-xi-thesky",
+   "name": "창원자이 더 스카이",
+   "rid": "gyeongnam-honam-jeju",
+   "rlabel": "경남·호남·제주",
+   "sido": "경남",
+   "area": "창원 성산구 중앙동",
+   "n": 519,
+   "builder": "GS건설",
+   "yr": 2030,
+   "mo": 4,
+   "done": false,
+   "badge": "2030.04 입주",
+   "movein": "2030년 4월 입주 예정",
+   "size": "84",
+   "price": 9.361,
+   "range": "84㎡ A~D 4개 타입 8.05~9.36억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "창원 성산구 중앙동, 지상 45~49층 4개동 519세대",
+    "GS건설 자이",
+    "2030년 4월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/changwon-xi-thesky-aerial.jpg",
+    "src": "창원자이 더 스카이 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000075&pblancNo=2026000075&atchmnflSeqNo=1763127&atchmnflSn=3",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-09",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "leel-centum",
    "name": "르엘 리버파크 센텀",
    "rid": "busan-ulsan",
@@ -3786,6 +4080,37 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-11-17",
    "status": "open"
+  },
+  {
+   "key": "yangju-okjeong-dietre",
+   "name": "옥정중앙역 대방 디에트르",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "양주",
+   "area": "양주 옥정동(옥정지구)",
+   "n": 2807,
+   "builder": "대방건설",
+   "yr": 2030,
+   "mo": 6,
+   "done": false,
+   "badge": "2030.06 입주",
+   "movein": "2030년 6월 입주 예정",
+   "size": "84",
+   "price": 6.16,
+   "range": "84A·84B 4.81~6.16억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "옥정지구 중상1·복합1블록, 최고 49층 2,807세대",
+    "대방건설 디에트르",
+    "2030년 6월 입주 예정"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000049&pblancNo=2026000049&atchmnflSeqNo=1749022&atchmnflSn=6",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-09",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "zenith-daeyeon",
