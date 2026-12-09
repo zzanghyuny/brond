@@ -5,23 +5,23 @@
 ## 편성 순서
 | 회차 | 노선 | 권역 | slug(안) |
 |---|---|---|---|
-| 1 | GTX-D·E·F | 수도권 | gtx-def-5th-plan |
-| 2 | 위례신사선 하남 연장 | 수도권 | wirye-sinsa-hanam |
-| 3 | CTX 서대전 연장 | 지방(대전·세종) | ctx-seodaejeon |
-| 4 | 서울 8호선 의정부 연장 | 수도권 | line8-uijeongbu |
-| 5 | 서울 6호선 남양주 연장 | 수도권 | line6-namyangju |
-| 6 | 대구 1호선 영천 연장·대구 순환선 | 지방(대구) | daegu-line1-yeongcheon |
-| 7 | 위례과천선 의왕 연장 | 수도권 | wirye-gwacheon-uiwang |
-| 8 | 고양은평선 일산 연장 | 수도권 | goyang-eunpyeong-ilsan |
-| 9 | 가덕도신공항~울산·녹산~진해 광역철도 | 지방(부울경) | gadeok-ulsan-rail |
-| 10 | 광명시흥선 | 수도권 | gwangmyeong-siheung-line |
-| 11 | 인천발 KTX 인천공항 연장 | 수도권 | incheon-ktx-airport |
-| 12 | 광주~화순 광역철도 | 지방(광주) | gwangju-hwasun-rail |
-| 13 | 경강선 삼동~부발 2복선화 | 수도권 | gyeonggang-double-track |
-| 14 | 대구경북신공항 광역철도 안동 연장 | 지방(대구·경북) | tk-airport-andong |
+| 1 | CTX 서대전 연장 | 지방(대전·세종) | ctx-seodaejeon |
+| 2 | GTX-D·E·F | 수도권 | gtx-def-5th-plan |
+| 3 | 위례신사선 하남 연장 | 수도권 | wirye-sinsa-hanam |
+| 4 | 대구 1호선 영천 연장·대구 순환선 | 지방(대구) | daegu-line1-yeongcheon |
+| 5 | 서울 8호선 의정부 연장 | 수도권 | line8-uijeongbu |
+| 6 | 서울 6호선 남양주 연장 | 수도권 | line6-namyangju |
+| 7 | 가덕도신공항~울산·녹산~진해 광역철도 | 지방(부울경) | gadeok-ulsan-rail |
+| 8 | 위례과천선 의왕 연장 | 수도권 | wirye-gwacheon-uiwang |
+| 9 | 고양은평선 일산 연장 | 수도권 | goyang-eunpyeong-ilsan |
+| 10 | 광주~화순 광역철도 | 지방(광주) | gwangju-hwasun-rail |
+| 11 | 광명시흥선 | 수도권 | gwangmyeong-siheung-line |
+| 12 | 인천발 KTX 인천공항 연장 | 수도권 | incheon-ktx-airport |
+| 13 | 대구경북신공항 광역철도 안동 연장 | 지방(대구·경북) | tk-airport-andong |
+| 14 | 경강선 삼동~부발 2복선화 | 수도권 | gyeonggang-double-track |
 | 15 | 고속철도 세종 연결선 | 지방(세종) | sejong-ktx-link |
 | 16 | 원주~춘천 | 지방(강원) | wonju-chuncheon |
-(수도권 노선이 13편째에서 끝나므로 14편부터는 지방만 이어진다.)
+(2026.12.10 Paul: 지방 관심도를 먼저 보려고 1편을 지방(CTX)으로 시작, 이후 수도권 2 → 지방 1. 수도권이 14편째에서 끝나 15편부터는 지방만.)
 
 ## 제목 형식 (2026.12.10 Paul 확정 — 1·1·1안)
 - 사이트: `<권역> - <노선>, 우리 동네 지나갈까? | 제5차 국가철도망 공청회안 지도로 본 예상 노선` (광역교통시행계획 노선이면 '제5차 광역교통시행계획안')

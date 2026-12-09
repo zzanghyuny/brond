@@ -10,6 +10,34 @@
   },
   "posts": [
     {
+      "slug": "ctx-seodaejeon",
+      "number": 134,
+      "title": "대전 - CTX 서대전 연장, 우리 동네 지나갈까? | 제5차 국가철도망 공청회안 지도로 본 예상 노선",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-10",
+      "site_url": "https://www.brandongsan.com/posts/ctx-seodaejeon.html",
+      "naver_html": "naver-html/ctx-seodaejeon.html",
+      "naver_title": "CTX 서대전 연장 노선도, 우리 동네 지나갈까요? | 5차 철도망 예상 노선 위성지도로 봤어요",
+      "naver_tags": [
+        "CTX",
+        "서대전역",
+        "충청권광역급행철도",
+        "대전철도",
+        "5차국가철도망",
+        "정부대전청사",
+        "탄방동",
+        "용문동",
+        "대전부동산"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/ctx-seodaejeon/map-route.jpg"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "transfer-centers-5th-plan",
       "number": 5,
       "title": "경기 - 판교에만 복합환승센터가 2곳? 수도권 신규 환승센터 9곳 위치 총정리 | 제5차 광역교통시행계획안",
