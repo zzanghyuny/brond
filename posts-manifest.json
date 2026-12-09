@@ -10,6 +10,34 @@
   },
   "posts": [
     {
+      "slug": "transfer-centers-5th-plan",
+      "number": 5,
+      "title": "경기 - 판교에만 복합환승센터가 2곳? 수도권 신규 환승센터 9곳 위치 총정리 | 제5차 광역교통시행계획안",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-09",
+      "site_url": "https://www.brandongsan.com/posts/transfer-centers-5th-plan.html",
+      "naver_html": "naver-html/transfer-centers-5th-plan.html",
+      "naver_title": "판교에만 복합환승센터 2곳, 왜일까요? 수도권 신규 환승센터 9곳 위치",
+      "naver_tags": [
+        "복합환승센터",
+        "성남역",
+        "대왕판교IC",
+        "판교",
+        "죽전휴게소",
+        "하남드림",
+        "광역교통시행계획",
+        "환승센터",
+        "분당"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/transfer-centers-5th-plan/map-pangyo.jpg"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "chungcheong-firstcome-20261208",
       "number": 2,
       "title": "충청권 - 미분양 선착순 단지 TOP23 | 새로 들어온 단지 4곳, 실거주로 볼 만한 곳은?, 1위 대전 문화공원 수자인 예상 프리미엄은 +2,900만",
