@@ -22,6 +22,7 @@
 */
 
 const POSTS = [
+  { id: "2027-rural-admissions-gyeonggi", category: "realestate", region: "경기", tag: "교육·생활정보", title: "2027 정시 농어촌 특별전형｜한국항공대·한국공학대·한양대 ERICA 모집인원과 2026 입결", date: "2026-12-10", dateLabel: "2026. 12. 10", url: "posts/2027-rural-admissions-gyeonggi.html", thumb: "posts/images/2027-rural-admissions-gyeonggi/01-erica-campus.webp", preview: `<p>한국항공대·한국공학대·한양대 ERICA 농어촌 정시 133명. 2027학년도 모집군과 전년도 충원, 통학 동선을 비교했다.</p>` },
   { id: "chungcheong-firstcome-20261208", category: "realestate", region: "충청권", tag: "미분양 랭킹 No.002", title: "충청권 - 미분양 선착순 단지 TOP23 | 새로 들어온 단지 4곳, 실거주로 볼 만한 곳은?, 1위 대전 문화공원 수자인 예상 프리미엄은 +2,900만", date: "2026-12-08", dateLabel: "2026. 12. 8", url: "posts/chungcheong-firstcome-20261208.html", thumb: "posts/images/chungcheong-firstcome-20261208/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 충남·대전·충북·세종 미분양 선착순 단지 23곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 대전 문화공원 수자인(+5.4%, +2,900만)다.</p>` },
   { id: "wirye-sinsa-hanam", category: "realestate", region: "하남", tag: "교통 리포트 No.007", title: "하남 - 위례신사선 하남 연장, 우리 동네 지나갈까? | 제5차 국가철도망 공청회안 지도로 본 예상 노선", date: "2026-12-11", dateLabel: "2026. 12. 11", url: "posts/wirye-sinsa-hanam.html", thumb: "posts/images/wirye-sinsa-hanam/thumb.jpg", preview: `<p>위례신사선을 위례중앙에서 하남 위례를 거쳐 감일지구까지 약 5km 연장하는 사업이 제5차 국가철도망 공청회안에 수도권 신규사업으로 들어갔다. 하남시 연장안은 정거장 3곳 신설, 사업비 약 4,800억원(시 추산)이다.</p><p>공식 노선도가 없어 예상 경로를 위성지도에 얹어 봤다(브동산 추정). 본선 착공이 남은 점과 경제성 과제도 정리했다.</p>` },
   { id: "daegu-line1-yeongcheon", category: "realestate", region: "대구", tag: "교통 리포트 No.008", title: "대구·경북 - 대구 1호선 영천 도심 연장, 우리 동네 지나갈까? | 제5차 국가철도망 공청회안 지도로 본 예상 노선", date: "2026-12-11", dateLabel: "2026. 12. 11", url: "posts/daegu-line1-yeongcheon.html", thumb: "posts/images/daegu-line1-yeongcheon/thumb.jpg", preview: `<p>대구도시철도 1호선을 영천 금호읍에서 영천 도심까지 9.7km 더 잇는 사업이 제5차 국가철도망 공청회안 신규사업에 들어갔다. 사업비는 계획안 기준 3,260억원이다.</p><p>하양~금호 1단계(예타 통과)와 이번 도심 연장 예상 경로를 위성지도에 얹어 봤다(브동산 추정). 같이 반영된 1·2호선 순환선(20.38km)도 정리했다.</p>` },
@@ -34,6 +35,16 @@ const POSTS = [
   { id: "rail-plan-5th-new-lines", category: "realestate", region: "전국", tag: "철도 리포트 No.002", title: "전국 - 우리 동네에 철도가? 5차 국가철도망 신규 75개 노선 총정리", date: "2026-12-05", dateLabel: "2026. 12. 5", url: "posts/rail-plan-5th-new-lines.html", thumb: "posts/images/rail-plan-5th-new-lines/thumb.jpg", preview: `<p>제5차 국가철도망 구축계획(2026~2035) 공청회 안에 신규 철도사업 75개, 103.6조원이 담겼다.</p><p>수도권 GTX-D·E·F와 지하철 연장, 지방 광역철도·고속철도를 권역별로 정리했다. 확정 전 계획이다.</p>` },
   { id: "gyeonggi-nambu-railway-5th-plan", category: "realestate", region: "경기", tag: "철도 리포트 No.001", title: "경기 - 판교·수지·광교·봉담 잇는 경기남부광역철도, 5차 철도망 들어갔다… 그럼 언제 타나?", date: "2026-12-05", dateLabel: "2026. 12. 5", url: "posts/gyeonggi-nambu-railway-5th-plan.html", thumb: "posts/images/gyeonggi-nambu-railway-5th-plan/thumb.jpg", preview: `<p>경기남부광역철도(잠실종합운동장~수서~판교~용인 신봉·성복~수원 광교~화성 봉담)가 12월 4일 공개된 제5차 국가철도망 구축계획안에 신규사업으로 올랐다. 아직 확정 고시 전인 계획안이다.</p><p>4개 시 용역안 기준 약 50.7km·정거장 22개, 사업비 약 5조2,750억원. 2019년부터의 경과와 개통까지 남은 절차를 정리했다.</p>` },
   { id: "gongmae-2026-w50", category: "realestate", region: "수도권", tag: "공매 브리핑 No.001", title: "수도권 - 12월 2주 공매 아파트·오피스텔 TOP10 | 유호루하스 420호 아파트, 최저입찰가 6,900만(실거래가의 57.5%)", date: "2026-12-04", dateLabel: "2026. 12. 4", url: "posts/gongmae-2026-w50.html", thumb: "posts/images/gongmae-2026-w50/thumb.jpg", preview: `<p>12/7~12/13 입찰이 끝나는 수도권 공매 아파트·오피스텔 각 TOP10.</p><p>아파트 1위 유호루하스 420호: 최저입찰가 6,900만, 실거래가의 57.5%.</p><p>오피스텔 1위 벨리지움 501호: 최저입찰가 1억 7,940만, KB 시세의 61.4%.</p>` },
+  {
+    id: "newyork-city-structure",
+    category: "city",
+    tag: "도시이야기 No.013",
+    title: "뉴욕 빌딩은 왜 위로 갈수록 계단처럼 좁아질까 — 거리의 햇빛을 지키려고 하늘을 깎은 도시",
+    date: "2026-12-11",
+    dateLabel: "2026. 12. 11",
+    url: "posts/newyork-city-structure.html", thumb: "posts/images/newyork-city-structure/thumb.jpg",
+    preview: `<p>엠파이어 스테이트 빌딩처럼 뉴욕의 옛 빌딩은 위로 갈수록 계단처럼 좁아진다. 1811년 맨해튼 바둑판, 1915년 약 7에이커를 그늘로 덮은 에퀴터블 빌딩, 1916년 미국 첫 종합 조닝이 그 모양을 만들었다. 1961년 바닥 면적 규칙으로 공중권을 사서 올린 435m 연필 빌딩과 센트럴파크로 돌아온 그림자까지 질문을 따라 정리했다.</p>`
+  },
   {
     id: "barcelona-city-structure",
     category: "city",
