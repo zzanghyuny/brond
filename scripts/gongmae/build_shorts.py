@@ -134,7 +134,7 @@ for n, (kind, tag) in enumerate((("아파트", "apt"), ("오피스텔", "offi"))
     t1 = v[0]
     lines += [f"[0{n}] {kind} TOP{len(v)}",
               f"제목: 다음 주 수도권 공매 {kind}, 시세보다 가장 싸게 나온 곳 TOP{len(v)} | 1위 {mlabel(t1['market'])}의 {t1['market']['lowest_to_market_pct']}% #공매",
-              f"설명: {SPAN} 입찰이 끝나는 서울·경기·인천 공매 {kind}을(를) 최저입찰가 ÷ "
+              f"설명: {SPAN} 입찰이 끝나는 서울·경기·인천 공매 {kind}{'를' if kind == '아파트' else '을'} 최저입찰가 ÷ "
               + ("시세(KB 일반거래가, 없으면 국토부 실거래가) " if has_rtms([v]) else "KB 시세 ")
               + f"순으로 줄 세운 TOP5입니다(10위까지는 사이트). "
               f"1위 {label(t1)[1]}({label(t1)[0]}) 최저입찰가 {t1['lowest_txt']}. 권리관계·명도 조건은 온비드 공고문으로 꼭 확인하세요. 투자 권유가 아닙니다.",
