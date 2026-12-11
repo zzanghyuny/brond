@@ -22,7 +22,12 @@
 */
 
 const POSTS = [
+  { id: "gongmae-2026-w51", category: "realestate", region: "수도권", tag: "공매 브리핑 No.002", title: "수도권 - 12월 3주 공매 아파트·오피스텔 TOP10 | 유호루하스 420호 아파트, 최저입찰가 5,750만(실거래가의 47.9%)", date: "2026-12-11", dateLabel: "2026. 12. 11", url: "posts/gongmae-2026-w51.html", thumb: "posts/images/gongmae-2026-w51/thumb.jpg", preview: `<p>12/14~12/20 입찰이 끝나는 수도권 공매 아파트·오피스텔 각 TOP10.</p><p>아파트 1위 유호루하스 420호: 최저입찰가 5,750만, 실거래가의 47.9%.</p><p>오피스텔 1위 벨리지움 501호: 최저입찰가 1억 4,950만, KB 시세의 51.2%.</p>` },
+  { id: "2027-rural-admissions-gyeonggi", category: "realestate", region: "경기", tag: "교육·생활정보", title: "2027 정시 농어촌 특별전형｜한국항공대·한국공학대·한양대 ERICA 모집인원과 2026 입결", date: "2026-12-10", dateLabel: "2026. 12. 10", url: "posts/2027-rural-admissions-gyeonggi.html", thumb: "posts/images/2027-rural-admissions-gyeonggi/01-erica-campus.webp", preview: `<p>한국항공대·한국공학대·한양대 ERICA 농어촌 정시 133명. 2027학년도 모집군과 전년도 충원, 통학 동선을 비교했다.</p>` },
   { id: "chungcheong-firstcome-20261208", category: "realestate", region: "충청권", tag: "미분양 랭킹 No.002", title: "충청권 - 미분양 선착순 단지 TOP23 | 새로 들어온 단지 4곳, 실거주로 볼 만한 곳은?, 1위 대전 문화공원 수자인 예상 프리미엄은 +2,900만", date: "2026-12-08", dateLabel: "2026. 12. 8", url: "posts/chungcheong-firstcome-20261208.html", thumb: "posts/images/chungcheong-firstcome-20261208/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 충남·대전·충북·세종 미분양 선착순 단지 23곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 대전 문화공원 수자인(+5.4%, +2,900만)다.</p>` },
+  { id: "wirye-sinsa-hanam", category: "realestate", region: "하남", tag: "교통 리포트 No.007", title: "하남 - 위례신사선 하남 연장, 우리 동네 지나갈까? | 제5차 국가철도망 공청회안 지도로 본 예상 노선", date: "2026-12-11", dateLabel: "2026. 12. 11", url: "posts/wirye-sinsa-hanam.html", thumb: "posts/images/wirye-sinsa-hanam/thumb.jpg", preview: `<p>위례신사선을 위례중앙에서 하남 위례를 거쳐 감일지구까지 약 5km 연장하는 사업이 제5차 국가철도망 공청회안에 수도권 신규사업으로 들어갔다. 하남시 연장안은 정거장 3곳 신설, 사업비 약 4,800억원(시 추산)이다.</p><p>공식 노선도가 없어 예상 경로를 위성지도에 얹어 봤다(브동산 추정). 본선 착공이 남은 점과 경제성 과제도 정리했다.</p>` },
+  { id: "daegu-line1-yeongcheon", category: "realestate", region: "대구", tag: "교통 리포트 No.008", title: "대구·경북 - 대구 1호선 영천 도심 연장, 우리 동네 지나갈까? | 제5차 국가철도망 공청회안 지도로 본 예상 노선", date: "2026-12-11", dateLabel: "2026. 12. 11", url: "posts/daegu-line1-yeongcheon.html", thumb: "posts/images/daegu-line1-yeongcheon/thumb.jpg", preview: `<p>대구도시철도 1호선을 영천 금호읍에서 영천 도심까지 9.7km 더 잇는 사업이 제5차 국가철도망 공청회안 신규사업에 들어갔다. 사업비는 계획안 기준 3,260억원이다.</p><p>하양~금호 1단계(예타 통과)와 이번 도심 연장 예상 경로를 위성지도에 얹어 봤다(브동산 추정). 같이 반영된 1·2호선 순환선(20.38km)도 정리했다.</p>` },
+  { id: "gtx-def-5th-plan", category: "realestate", region: "수도권", tag: "교통 리포트 No.006", title: "수도권 - GTX-D·E·F, 우리 동네 지나갈까? | 제5차 국가철도망 공청회안 지도로 본 예상 노선", date: "2026-12-11", dateLabel: "2026. 12. 11", url: "posts/gtx-def-5th-plan.html", thumb: "posts/images/gtx-def-5th-plan/thumb.jpg", preview: `<p>GTX-D·E·F 3개 노선(투자 21조6천억원)이 제5차 국가철도망 공청회안에 수도권 신규사업으로 들어갔다. D는 인천공항·김포~강남~팔당·원주, E는 인천공항~연신내~덕소, F는 수도권 외곽 순환이다.</p><p>공청회안 정거장은 아직 공개되지 않아 2024년 1월 정부 구상의 역 이름을 위성지도에 얹어 봤다(브동산 개략). 1·2단계 구분과 지자체별 요구도 정리했다.</p>` },
   { id: "ctx-seodaejeon", category: "realestate", region: "대전", tag: "교통 리포트 No.005", title: "대전 - CTX 서대전 연장, 우리 동네 지나갈까? | 제5차 국가철도망 공청회안 지도로 본 예상 노선", date: "2026-12-10", dateLabel: "2026. 12. 10", url: "posts/ctx-seodaejeon.html", thumb: "posts/images/ctx-seodaejeon/thumb.jpg", preview: `<p>충청권 광역급행철도(CTX)를 정부대전청사에서 서대전역까지 약 5km 연장하는 사업이 제5차 국가철도망 공청회안에 들어갔다. 정거장 1곳 신설, 사업비 약 6,727억원.</p><p>공식 노선도가 없어 두 종점 사이 예상 경로를 위성지도에 얹어 봤다(브동산 추정). 서대전역 환승 효과와 남은 절차를 정리했다.</p>` },
   { id: "transfer-centers-5th-plan", category: "realestate", region: "경기", tag: "교통 리포트 No.004", title: "경기 - 판교에만 복합환승센터가 2곳? 수도권 신규 환승센터 9곳 위치 총정리 | 제5차 광역교통시행계획안", date: "2026-12-09", dateLabel: "2026. 12. 9", url: "posts/transfer-centers-5th-plan.html", thumb: "posts/images/transfer-centers-5th-plan/thumb.jpg", preview: `<p>제5차 광역교통시행계획안에 수도권 신규 환승센터 9곳이 들어갔다. 복합환승센터 4곳 중 성남역과 대왕판교IC가 판교 한복판 직선 약 1.5km 거리에 함께 계획됐다.</p><p>성남역은 GTX-A·경강선, 대왕판교IC는 경부고속도로 광역버스를 잇는다. 공식 위치도·위성 지도·비행 영상으로 9곳의 위치와 사업비를 정리했다.</p>` },
   { id: "kimpo-2-line-extension", category: "realestate", region: "경기", tag: "철도 리포트 No.003", title: "경기 - 서울 2호선 신정지선 김포 연장 총정리 | 광역교통시행계획안도 반영, 대광위 지도로 본 예상 노선은 까치산~신월~고촌~풍무", date: "2026-12-09", dateLabel: "2026. 12. 9", url: "posts/kimpo-2-line-extension.html", thumb: "posts/images/kimpo-2-line-extension/thumb.jpg", preview: `<p>12월 8일 제5차 광역교통시행계획안에도 신규 사업으로 들어갔다. 공청회 지도의 ⑥번 선을 위성사진에 옮겨 보면 까치산~신월~김포공항 동측~고촌~풍무·사우 남측으로 이어진다(브동산 추정).</p><p>역 위치는 아직 발표되지 않았고 확정 고시·예타가 남았다. 공청회 자료·위성 비행 영상·현장 사진으로 정리했다.</p>` },
@@ -40,6 +45,16 @@ const POSTS = [
     dateLabel: "2026. 12. 11",
     url: "posts/brand-insight-03-quiet-logo.html", thumb: "posts/images/brand-insight-03-quiet-logo/thumb.jpg",
     preview: `<p>500달러가 넘는 선글라스는 로고가 보이는 비율이 30%로, 100~300달러대(84%)보다 낮다. 보테가 베네타·로로피아나·브루넬로 쿠치넬리가 로고 대신 무엇으로 알아보게 했는지, 조용해지려다 고전한 구찌까지 미묘한 신호·문화자본 이론으로 따져 봤다.</p>`
+  },
+  {
+    id: "newyork-city-structure",
+    category: "city",
+    tag: "도시이야기 No.013",
+    title: "뉴욕 빌딩은 왜 위로 갈수록 계단처럼 좁아질까 — 거리의 햇빛을 지키려고 하늘을 깎은 도시",
+    date: "2026-12-11",
+    dateLabel: "2026. 12. 11",
+    url: "posts/newyork-city-structure.html", thumb: "posts/images/newyork-city-structure/thumb.jpg",
+    preview: `<p>엠파이어 스테이트 빌딩처럼 뉴욕의 옛 빌딩은 위로 갈수록 계단처럼 좁아진다. 1811년 맨해튼 바둑판, 1915년 약 7에이커를 그늘로 덮은 에퀴터블 빌딩, 1916년 미국 첫 종합 조닝이 그 모양을 만들었다. 1961년 바닥 면적 규칙으로 공중권을 사서 올린 435m 연필 빌딩과 센트럴파크로 돌아온 그림자까지 질문을 따라 정리했다.</p>`
   },
   {
     id: "barcelona-city-structure",

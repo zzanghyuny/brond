@@ -2,6 +2,11 @@
 <!-- 새 포스팅을 추가할 때마다 <url> 블록을 하나씩 추가하면 됩니다. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.brandongsan.com/posts/brand-insight-03-quiet-logo.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.brandongsan.com/posts/gongmae-2026-w51.html</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.brandongsan.com/posts/gtx-def-5th-plan.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.brandongsan.com/posts/daegu-line1-yeongcheon.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.brandongsan.com/posts/wirye-sinsa-hanam.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.brandongsan.com/posts/2027-rural-admissions-gyeonggi.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.brandongsan.com/posts/ctx-seodaejeon.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.brandongsan.com/posts/transfer-centers-5th-plan.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.brandongsan.com/posts/kimpo-2-line-extension.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -566,4 +571,5 @@
   <url><loc>https://www.brandongsan.com/finder/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.brandongsan.com/jupjup/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.brandongsan.com/posts/barcelona-city-structure.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://www.brandongsan.com/posts/newyork-city-structure.html</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>
