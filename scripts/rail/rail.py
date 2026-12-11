@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """교통 노선 시리즈 공통 생성기 (2026.12.11).
 노선 한 편 = scripts/rail/<slug>/ep.py(EP 설정) + body.html(사이트 본문) + naver.html(네이버 원고).
-사용: python3 scripts/rail/rail.py <slug> maps|fly|post|register|shorts-script|all
+사용: python3 scripts/rail/rail.py <slug> maps|neon|fly|post|register|shorts-script|all
+지도는 2026.12.11부터 네온 스타일(scripts/rail/neon.py, maps 스펙에 neon=True). 쇼츠 장면 src=('neon', 이름, 0, 999)로 neon_anim 프레임을 쓴다.
 지도·비행 영상은 Mapbox 위성(토큰 /home/claude/hub/token, 커밋 금지). 경로는 브동산 추정, 오차·'실제 노선 아님' 표기 필수.
 """
 import os, sys, re, math, json, subprocess, importlib.util, shutil
@@ -104,6 +105,8 @@ def render_map(spec, out, tmp):
 def maps(slug):
     EP = load_ep(slug); W = work(slug); I = imgdir(slug)
     for name, spec in EP['maps'].items():
+        if spec.get('neon'):  # 2026.12.11 Paul: 앞으로 네온 위성지도(예시 스타일)가 기본
+            import neon; neon.still(spec, os.path.join(I, name), os.path.join(W, '_sat_' + name)); print('neon map', name); continue
         render_map(spec, os.path.join(I, name), os.path.join(W, '_base_' + name))
         print('map', name)
     for k, v in EP.get('route_km', {}).items(): print('km', k, round(path_km(v), 2))
@@ -142,6 +145,19 @@ def fly(slug):
     subprocess.run(q + ['-i', f'{fd}/r%03d.jpg', '-vf', 'minterpolate=fps=24:mi_mode=blend,crop=720:720,scale=1080:1080', '-q:v', '3', f'{sf}/%04d.jpg'], check=True)
     for name, idx in EP.get('stills', {}).items(): shutil.copy(f'{fd}/f{idx:03d}.jpg', f'{I}/{name}')
     print('frames', len(frames), 'shorts frames', len(os.listdir(sf)))
+
+
+# ---------- 네온 애니메이션(쇼츠 1080×1080 프레임 + 사이트용 짧은 영상) ----------
+def neon_anim(slug):
+    import neon
+    EP = load_ep(slug); W = work(slug); I = imgdir(slug)
+    for name, spec in EP.get('neon_anim', {}).items():
+        d = f'/tmp/rail-neon-{slug}/{name}'; shutil.rmtree(d, ignore_errors=True)
+        n = neon.frames(spec, d, os.path.join(W, f'_sat_anim_{name}.jpg'), dur=spec.get('dur', 8), fps=24)
+        print('neon frames', name, n)
+        if spec.get('site_clip'):
+            neon.clip(spec, os.path.join(I, spec['site_clip']), os.path.join(W, f'_sat_anim_{name}.jpg'), dur=spec.get('dur', 8))
+            print('neon clip', spec['site_clip'])
 
 
 # ---------- 사이트 글 ----------
@@ -208,6 +224,7 @@ def shorts_script(slug):
     tag = slug.replace('-', '')[:10]
     s = s.replace("OUT = os.environ.get('HUB_OUT', '/tmp/hub-out/'); TTS = '/tmp/hub-tts/'", f"OUT = os.environ.get('HUB_OUT', '/home/claude/rail/{slug}/out/'); TTS = '/tmp/{tag}-tts/'")
     s = s.replace("FLY = '/tmp/hub-fly/'; IMG = os.path.join(ROOT, 'posts/images/transfer-centers-5th-plan/')", f"FLY = '/tmp/rail-fly-{slug}/'; IMG = os.path.join(ROOT, 'posts/images/{slug}/')")
+    s = s.replace("    if src[0] == 'fit':", f"    if src[0] == 'neon':  # ('neon', 이름, 시작프레임, 끝프레임) 24fps 실시간 재생\n        d_ = '/tmp/rail-neon-{slug}/' + src[1] + '/'; n_ = len(os.listdir(d_)); i = min(src[3], src[2] + int(lt * 24))\n        return Image.open(d_ + '%04d.jpg' % max(1, min(n_, i))).convert('RGB')\n    if src[0] == 'fit':", 1)
     s = s.replace('_hub_', f'_{tag}_').replace('/tmp/hub-still-', f'/tmp/{tag}-still-')
     p = os.path.join(HERE, slug, 'make_shorts.py'); open(p, 'w', encoding='utf-8').write(s)
     os.makedirs(f'/home/claude/rail/{slug}/out', exist_ok=True); print('shorts script', p)
@@ -215,5 +232,5 @@ def shorts_script(slug):
 
 if __name__ == '__main__':
     slug, what = sys.argv[1], sys.argv[2]
-    steps = {'maps': maps, 'fly': fly, 'post': post, 'register': register, 'shorts-script': shorts_script}
+    steps = {'maps': maps, 'neon': neon_anim, 'fly': fly, 'post': post, 'register': register, 'shorts-script': shorts_script}
     for k in (steps if what == 'all' else [what]): steps[k](slug)
