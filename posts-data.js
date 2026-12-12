@@ -23,6 +23,18 @@
 
 const POSTS = [
   {
+    id: "namhansanseong-hanshin-thehue-arkel",
+    category: "realestate",
+    region: "경기",
+    tag: "청약 언박싱 No.134",
+    title: "경기 - 남한산성입구역 한신더휴 아르크엘 | 84㎡ 평균 분양가 13.78억, 예상 프리미엄 -3,730만",
+    date: "2026-12-12",
+    dateLabel: "2026. 12. 12",
+    url: "posts/namhansanseong-hanshin-thehue-arkel.html",
+    thumb: "posts/images/namhansanseong-hanshin-thehue-arkel/thumb.jpg",
+    preview: `<p>성남 중원구 금광동, 총 236세대 중 140세대 일반분양. 전용 84㎡ 45세대 가중평균 13.78억, 브동산 적정가 13.40억, 예상 프리미엄 -3,730만 (적정).</p><p>특별공급 12월 21일 · 1순위 해당 22일, 기타 23일 · 당첨 발표 12월 31일.</p>`
+  },
+  {
     id: "brand-insight-04-ten-times-price",
     category: "brand",
     tag: "BRAND INSIGHT EP.04",

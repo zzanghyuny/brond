@@ -10,6 +10,33 @@
   },
   "posts": [
     {
+      "slug": "namhansanseong-hanshin-thehue-arkel",
+      "number": 140,
+      "title": "경기 - 남한산성입구역 한신더휴 아르크엘 | 84㎡ 평균 분양가 13.78억, 예상 프리미엄 -3,730만",
+      "category": "부동산",
+      "naver_category": "부동산이야기",
+      "date": "2026-12-12",
+      "site_url": "https://www.brandongsan.com/posts/namhansanseong-hanshin-thehue-arkel.html",
+      "naver_html": null,
+      "naver_title": "남한산성입구역 한신더휴 아르크엘 | 예상 프리미엄 -3,730만, 분양가·청약 일정",
+      "naver_tags": [
+        "남한산성입구역한신더휴아르크엘",
+        "남한산성입구역",
+        "한신더휴아르크엘",
+        "성남청약",
+        "금광동",
+        "성남분양",
+        "청약일정",
+        "브동산"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/namhansanseong-hanshin-thehue-arkel/chart-map-naver.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "brand-insight-04-ten-times-price",
       "number": 4,
       "title": "우리는 물건값을 내는 걸까, 이름값을 내는 걸까?",
