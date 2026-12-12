@@ -1,9 +1,12 @@
-# 브동산 통합 지침서 (v1.14 · 2026.12.12)
+# 브동산 통합 지침서 (v1.15 · 2026.12.12)
 
 이 문서 하나로 브동산의 모든 작업 기준을 잡는다. 브동산 프로젝트의 어느 채팅방·세션이든 이 지침을 먼저 따르고, 세부 절차는 각 장 끝의 기준 문서를 연다. 충돌하면 **이 문서 → 저장소 CLAUDE.md → 기준 문서·스킬** 순서로 앞의 것이 이긴다. 이 문서와 CLAUDE.md가 서로 다르면 Paul에게 알리고 둘 다 고친다.
 
 - 저장소: GitHub `zzanghyuny/brond`(`main`) → GitHub Actions 3시간 묶음 배포 → Vercel, 사이트 https://www.brandongsan.com
-- 원본: 저장소 `docs/brond-master-guide.md` = 프로젝트 문서 `claude/brond-master-guide.md` (둘을 같이 고친다)
+- **공식 원본·공유 주소:** [GitHub `zzanghyuny/brond`의 `main/docs/brond-master-guide.md`](https://github.com/zzanghyuny/brond/blob/main/docs/brond-master-guide.md).
+- **모든 AI의 작업 시작 규칙:** ChatGPT, Claude, Gemini 등 어떤 AI·채팅방·자동화에서든 브동산 작업을 시작하거나 이어받기 전에 위 주소의 `main` 최신본을 열어 확인한다. 로컬 저장소를 쓰면 먼저 원격 `main`을 확인한다. 프로젝트에 붙여넣은 사본, 기존 대화 요약, 캐시가 최신본과 다르면 GitHub 원본을 따른다. Paul이 이번 작업에서 직접 내린 최신 지시는 우선 적용하고, 확정된 변경은 GitHub 원본에 반영한다. GitHub 원본을 읽을 수 없으면 그 사실을 밝히고 최신 지침 적용이 필요한 판단·발행은 보류한다.
+- 프로젝트 문서 `claude/brond-master-guide.md` 등 배포한 사본도 갱신할 수 있을 때 함께 동기화한다.
+- **v1.15(2026.12.12 Paul 지시)**: 사용하는 AI와 관계없이 작업 전 GitHub `main`의 최신 통합 지침 확인을 공통 규칙으로 명시.
 - **v1.13(2026.12.11 Paul 지시)**: 교통 지도(정지·쇼츠)는 **네온 위성지도 스타일** — 예상 노선 빨간 네온+흐르는 흰 점선, 기존 노선·도로 흰 네온, 지구 경계 민트 점선, 역 금색 핀·이름표(`scripts/rail/neon.py`, `docs/rail-route-series.md` '지도 스타일'). 이 지도에 한해 빨강·민트 허용.
 - **v1.12(2026.12.10 Paul 지시)**: 교통 노선 시리즈를 **하루 2편(수도권 1 + 지방 1), 매일 02:00(베트남) 제작을 시작해 04:05 묶음 배포 전 push**하는 방식으로 바꿈. 수도권은 이미 쓴 글과 겹치면 건너뜀(3·11장, `docs/rail-route-series.md`).
 - **v1.11(2026.12.10 Paul 지시)**: 교통 노선 시리즈 — 5차 철도망·광역교통 노선을 하루 한 편(수도권 2 → 지방 1 교차), 글+네이버+쇼츠, 제목 '<노선>, 우리 동네 지나갈까?'(3·9·11장, `docs/rail-route-series.md`).

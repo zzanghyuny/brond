@@ -1,8 +1,8 @@
 # 브동산 — Claude Code 작업 지침
 
-이 저장소에서 작업할 때는 [브동산 통합 지침서](docs/brond-master-guide.md)를 먼저 읽는다. 적용 순서는 통합 지침서 → 이 문서 → 해당 작업의 기준 문서·스킬이다. [claude/handoff-master.md](claude/handoff-master.md)는 세부 참고 문서다.
+이 저장소에서 작업할 때는 [GitHub `main`의 최신 브동산 통합 지침서](https://github.com/zzanghyuny/brond/blob/main/docs/brond-master-guide.md)를 먼저 확인한다. 적용 순서는 통합 지침서 → 이 문서 → 해당 작업의 기준 문서·스킬이다. [claude/handoff-master.md](claude/handoff-master.md)는 세부 참고 문서다.
 
-## 브동산 통합 지침서 — v1.14 (2026.12.12)
+## 브동산 통합 지침서 — v1.15 (2026.12.12)
 - 모든 콘텐츠·배포·전달·표기 기준을 한 장으로 모은 **[docs/brond-master-guide.md](docs/brond-master-guide.md)**(프로젝트 문서 `claude/brond-master-guide.md`와 같은 내용)를 먼저 읽는다. 이 CLAUDE.md의 세부 규칙과 다르면 Paul에게 알리고 둘 다 고친다. 규칙을 바꿀 때는 이 지침서도 함께 고친다.
 - **지침 갱신 규칙(2026.12.3 Paul)**: 어느 채팅방에서든 Paul이 새 규칙·주기·양식을 정하면 **그 대화에서 바로** `docs/brond-master-guide.md`(→ 프로젝트 문서 `claude/brond-master-guide.md` 같은 내용으로)와 필요하면 이 CLAUDE.md를 고쳐 push한다. 매일 23:17(베트남) '지침서 취합' 예약 회차가 그날 프로젝트 대화들을 훑어 빠진 결정을 넣고 Paul께 짧게 보고한다. 규칙끼리 부딪히면 고치지 않고 묻는다.
 - **회사 이름 suenai**(2026.12.3, 옛 SUEN): 앞으로 만드는 콘텐츠만 바꾼다. 영상 끝 화면 표기는 `a suenai company`(소문자).
