@@ -2,7 +2,7 @@
 
 이 저장소에서 작업할 때는 [브동산 통합 지침서](docs/brond-master-guide.md)를 먼저 읽는다. 적용 순서는 통합 지침서 → 이 문서 → 해당 작업의 기준 문서·스킬이다. [claude/handoff-master.md](claude/handoff-master.md)는 세부 참고 문서다.
 
-## 브동산 통합 지침서 — v1.13 (2026.12.11)
+## 브동산 통합 지침서 — v1.14 (2026.12.12)
 - 모든 콘텐츠·배포·전달·표기 기준을 한 장으로 모은 **[docs/brond-master-guide.md](docs/brond-master-guide.md)**(프로젝트 문서 `claude/brond-master-guide.md`와 같은 내용)를 먼저 읽는다. 이 CLAUDE.md의 세부 규칙과 다르면 Paul에게 알리고 둘 다 고친다. 규칙을 바꿀 때는 이 지침서도 함께 고친다.
 - **지침 갱신 규칙(2026.12.3 Paul)**: 어느 채팅방에서든 Paul이 새 규칙·주기·양식을 정하면 **그 대화에서 바로** `docs/brond-master-guide.md`(→ 프로젝트 문서 `claude/brond-master-guide.md` 같은 내용으로)와 필요하면 이 CLAUDE.md를 고쳐 push한다. 매일 23:17(베트남) '지침서 취합' 예약 회차가 그날 프로젝트 대화들을 훑어 빠진 결정을 넣고 Paul께 짧게 보고한다. 규칙끼리 부딪히면 고치지 않고 묻는다.
 - **회사 이름 suenai**(2026.12.3, 옛 SUEN): 앞으로 만드는 콘텐츠만 바꾼다. 영상 끝 화면 표기는 `a suenai company`(소문자).
@@ -181,6 +181,7 @@ master 문서는 claude.ai 클라우드 채팅 세션 기준으로 작성돼 일
 - 드라이브: `브동산 도시이야기\NN 도시명 (CITY-NNN-<도시>)\` 안 `00_README.txt`·`01_Research`·`07_Full_Video`·`08_Shorts`·`09_Blog`·`10_Thumbnail`·`11_Cardnews`·`12_Performance`(업로드주소.txt). 영상은 이 대화에서 Paul 컴퓨터 폴더에 원본 화질로 직접 쓴다.
 
 ## BRAND INSIGHT — 브랜드 마케팅 시리즈 (2026.12.1 Paul 지시)
+- **브랜드 글 실사 이미지 외부 링크 금지(2026.12.12 Paul 지시)**: 사용 허가된 관련 실사를 직접 다운로드 또는 캡처하여 실제 파일로 확보한다. 검토용 HTML에는 이미지 데이터를 Base64로 내장하고, 사이트 발행본은 `posts/images/<slug>/`에 저장한 이미지의 상대경로만 사용한다. 네이버 원고는 이미지 파일을 함께 전달한다. 외부 URL을 img src로 사용하는 것은 금지하며, 출처 링크는 유지한다. 저작자·라이선스·변경 여부를 표기하고 실제 이미지 표시를 검수한 뒤 배포한다.
 - Paul 작업지시서(Ver.1.0) 기준 한 편 = 심층 리서치 · 사이트 심층 분석 아티클(브랜드이야기, `posts/brand-insight-NN-<영문>.html`) · 네이버판 원고(사이트 원문의 순서·표현을 절반 이상 바꾼 해요체, Paul 2026.12.1) · 메인 영상(16:9, 2분 30초 안팎) · 숏폼 2(9:16) · 카드뉴스 6~8장.
 - **주 2편 화·토 05:00(베트남, 이 대화 예약 — 2026.12.5 Paul: 18:43→새벽 5시, 만들고 바로 배포) 작업**이 (2026.12.2 Paul: 주 3편→2편, 청약 공고가 몰리는 목·금을 피해 화·토) 라인업 순서대로 한 편씩 만들고, **운영자 승인 없이** 검수 후 사이트 push + 드라이브 `Aside 작업용 폴더\브동산 BRAND INSIGHT\` 저장까지 한다(Paul 2026.12.1 "앞으로 일정에 맞게 자동 게시하고 구글드라이브에 저장까지").
 - 절차·라인업·환경: `scripts/brand-insight/RUNBOOK.md`. 기준 예 `scripts/brand-insight/ep01/`, 공용 코드 `scripts/brand-insight/lib/`(영상 엔진 `vid.py`, 작업 폴더는 `BI_WORK`).
