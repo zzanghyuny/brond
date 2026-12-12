@@ -22,6 +22,7 @@
 */
 
 const POSTS = [
+  {"id": "centum-riverluce", "category": "realestate", "region": "부산", "tag": "청약 언박싱 No.135", "title": "부산 - e편한세상 센텀 리버루체 | 84㎡ 평균 분양가 8.12억, 예상 프리미엄 +2,930만", "date": "2026-12-12", "dateLabel": "2026. 12. 12", "url": "posts/centum-riverluce.html", "thumb": "posts/images/centum-riverluce/thumb.jpg", "preview": "<p>전용 84㎡ 93세대 가중평균 8억 1,235만원. 브동산 적정가 8억 4,169만원, 예상 프리미엄 +2,930만 (저평가). 12월 22일 1순위.</p>"},
   {
     id: "namhansanseong-hanshin-thehue-arkel",
     category: "realestate",

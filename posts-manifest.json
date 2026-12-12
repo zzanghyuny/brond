@@ -10,6 +10,29 @@
   },
   "posts": [
     {
+      "slug": "centum-riverluce",
+      "number": 141,
+      "title": "부산 - e편한세상 센텀 리버루체 | 84㎡ 평균 분양가 8.12억, 예상 프리미엄 +2,930만",
+      "category": "부동산",
+      "naver_category": "부동산이야기",
+      "date": "2026-12-12",
+      "site_url": "https://www.brandongsan.com/posts/centum-riverluce.html",
+      "naver_html": null,
+      "naver_title": "e편한세상 센텀 리버루체 | 예상 프리미엄 +2,930만, 분양가·청약 일정",
+      "naver_tags": [
+        "e편한세상센텀리버루체",
+        "부산청약",
+        "분양가",
+        "브동산"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/centum-riverluce/chart-map-naver.jpg"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "namhansanseong-hanshin-thehue-arkel",
       "number": 140,
       "title": "경기 - 남한산성입구역 한신더휴 아르크엘 | 84㎡ 평균 분양가 13.78억, 예상 프리미엄 -3,730만",
