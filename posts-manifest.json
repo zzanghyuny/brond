@@ -10,6 +10,37 @@
   },
   "posts": [
     {
+      "slug": "brand-insight-04-ten-times-price",
+      "number": 4,
+      "title": "우리는 물건값을 내는 걸까, 이름값을 내는 걸까?",
+      "category": "브랜드",
+      "naver_category": "브랜드이야기",
+      "date": "2026-12-12",
+      "site_url": "https://www.brandongsan.com/posts/brand-insight-04-ten-times-price.html",
+      "naver_html": "naver-html/brand-insight-04-ten-times-price.html",
+      "naver_title": "같은 물건인데 왜 더 비쌀까요? | 애플·나이키로 보는 이름값",
+      "naver_tags": [
+        "브동산",
+        "브랜드인사이트",
+        "브랜드자산",
+        "브랜드마케팅",
+        "애플",
+        "나이키",
+        "가격프리미엄",
+        "브랜드전략",
+        "고객경험",
+        "소비자행동",
+        "아파트브랜드",
+        "부동산마케팅"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/brand-insight-04-ten-times-price/thumb.jpg"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "gangnam-drop-2026-12",
       "number": 139,
       "title": "강남3구 - 고점 대비 가장 많이 빠진 아파트 TOP20 | 1위 압구정 현대8차 -17.9%·은마 -17.7%, KB시세·실거래로 본 '진짜 하락'",

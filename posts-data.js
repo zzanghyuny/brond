@@ -22,6 +22,17 @@
 */
 
 const POSTS = [
+  {
+    id: "brand-insight-04-ten-times-price",
+    category: "brand",
+    tag: "BRAND INSIGHT EP.04",
+    title: "우리는 물건값을 내는 걸까, 이름값을 내는 걸까?",
+    date: "2026-12-12",
+    dateLabel: "2026. 12. 12",
+    url: "posts/brand-insight-04-ten-times-price.html",
+    thumb: "posts/images/brand-insight-04-ten-times-price/thumb.jpg",
+    preview: `<p>애플의 브랜드 가치는 5,146억 달러, 나이키는 전년 대비 35.5% 하락했다. 브랜드 자산과 가격 프리미엄을 기업 공시·연구·뉴욕 5번가 사례로 분석했다.</p>`
+  },
   { id: "gangnam-drop-2026-12", category: "realestate", region: "서울", tag: "강남 하락 리포트 No.001", title: "강남3구 - 고점 대비 가장 많이 빠진 아파트 TOP20 | 1위 압구정 현대8차 -17.9%·은마 -17.7%, KB시세·실거래로 본 '진짜 하락'", date: "2026-12-12", dateLabel: "2026. 12. 12", url: "posts/gangnam-drop-2026-12.html", thumb: "posts/images/gangnam-drop-2026-12/thumb.jpg", preview: `<p>강남3구 300세대 이상 179곳 중 KB시세가 고점보다 3% 넘게 내린 곳은 45곳.</p><p>1위 압구정 현대8차 -17.9%, 2위 은마 -17.7%. 실거래로도 확인된 '진짜 하락'은 20곳.</p>` },
   { id: "gongmae-2026-w51", category: "realestate", region: "수도권", tag: "공매 브리핑 No.002", title: "수도권 - 12월 3주 공매 아파트·오피스텔 TOP10 | 유호루하스 420호 아파트, 최저입찰가 5,750만(실거래가의 47.9%)", date: "2026-12-11", dateLabel: "2026. 12. 11", url: "posts/gongmae-2026-w51.html", thumb: "posts/images/gongmae-2026-w51/thumb.jpg", preview: `<p>12/14~12/20 입찰이 끝나는 수도권 공매 아파트·오피스텔 각 TOP10.</p><p>아파트 1위 유호루하스 420호: 최저입찰가 5,750만, 실거래가의 47.9%.</p><p>오피스텔 1위 벨리지움 501호: 최저입찰가 1억 4,950만, KB 시세의 51.2%.</p>` },
   { id: "2027-rural-admissions-gyeonggi", category: "realestate", region: "경기", tag: "교육·생활정보", title: "2027 정시 농어촌 특별전형｜한국항공대·한국공학대·한양대 ERICA 모집인원과 2026 입결", date: "2026-12-10", dateLabel: "2026. 12. 10", url: "posts/2027-rural-admissions-gyeonggi.html", thumb: "posts/images/2027-rural-admissions-gyeonggi/01-erica-campus.webp", preview: `<p>한국항공대·한국공학대·한양대 ERICA 농어촌 정시 133명. 2027학년도 모집군과 전년도 충원, 통학 동선을 비교했다.</p>` },
