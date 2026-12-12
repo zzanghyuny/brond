@@ -1,4 +1,4 @@
-# 브동산 통합 지침서 (v1.16 · 2026.12.12)
+# 브동산 통합 지침서 (v1.17 · 2026.12.12)
 
 이 문서 하나로 브동산의 모든 작업 기준을 잡는다. 브동산 프로젝트의 어느 채팅방·세션이든 이 지침을 먼저 따르고, 세부 절차는 각 장 끝의 기준 문서를 연다. 충돌하면 **이 문서 → 저장소 CLAUDE.md → 기준 문서·스킬** 순서로 앞의 것이 이긴다. 이 문서와 CLAUDE.md가 서로 다르면 Paul에게 알리고 둘 다 고친다.
 
@@ -6,6 +6,7 @@
 - **공식 원본·공유 주소:** [GitHub `zzanghyuny/brond`의 `main/docs/brond-master-guide.md`](https://github.com/zzanghyuny/brond/blob/main/docs/brond-master-guide.md).
 - **모든 AI의 작업 시작 규칙:** ChatGPT, Claude, Gemini 등 어떤 AI·채팅방·자동화에서든 브동산 작업을 시작하거나 이어받기 전에 위 주소의 `main` 최신본을 열어 확인한다. 로컬 저장소를 쓰면 먼저 원격 `main`을 확인한다. 프로젝트에 붙여넣은 사본, 기존 대화 요약, 캐시가 최신본과 다르면 GitHub 원본을 따른다. Paul이 이번 작업에서 직접 내린 최신 지시는 우선 적용하고, 확정된 변경은 GitHub 원본에 반영한다. GitHub 원본을 읽을 수 없으면 그 사실을 밝히고 최신 지침 적용이 필요한 판단·발행은 보류한다.
 - 프로젝트 문서 `claude/brond-master-guide.md` 등 배포한 사본도 갱신할 수 있을 때 함께 동기화한다.
+- **v1.17(2026.12.12 Paul 지시)**: 중도금 무이자 미분양 TOP5 정기 제작·배포를 종료한다.
 - **v1.16(2026.12.12 Paul 지시)**: 청약 쇼츠는 가격 맞히기와 1분 총정리 두 편. 시네마틱 분양가 총정리 제작·배포 종료. 가격 보기 폭과 자릿수를 다양하게 하고 1분 총정리 기존 애니메이션 흐름을 따른다.
 - **v1.15(2026.12.12 Paul 지시)**: 사용하는 AI와 관계없이 작업 전 GitHub `main`의 최신 통합 지침 확인을 공통 규칙으로 명시.
 - **v1.13(2026.12.11 Paul 지시)**: 교통 지도(정지·쇼츠)는 **네온 위성지도 스타일** — 예상 노선 빨간 네온+흐르는 흰 점선, 기존 노선·도로 흰 네온, 지구 경계 민트 점선, 역 금색 핀·이름표(`scripts/rail/neon.py`, `docs/rail-route-series.md` '지도 스타일'). 이 지도에 한해 빨강·민트 허용.
@@ -99,7 +100,6 @@
 | 공간·브랜드 언박싱·정보 글 | 비정기 | 글 | 원고 | 요청 시 | — |
 | **교통 정보 글**(철도·광역교통·환승센터) | 정부 발표·공청회 때 + **교통 노선 시리즈 하루 2편**(2026.12.10~, 수도권 1·지방 1) | 정보 글(공식 지도·보도자료 캡처·네온 위성지도) | 해요체 원고 | **쇼츠 1편 필수**(2026.12.9 Paul) | — |
 | **주담대 가장 싼 은행**(월간) | 은행연합회 공시 다음 날(매월 하순) | 월간 글 `mortgage-rate-YYYYMM` | 표 원고 | 랭킹 쇼츠 1편 | 7장 |
-| **중도금 무이자 미분양 TOP5**(월간) | 주담대 시리즈와 같은 날 | (줍줍찬스 연계) | — | 랭킹 쇼츠 1편 | 7장 |
 | **시뮬레이터**(옛 계산기) | 규정 바뀔 때 | `/calc/` 청약 가점·당첨 자금·취득세 + `/3d/` 3D 집들이 | 청약 원고에서 링크 | — | — |
 
 세부 표·파일 목록: `docs/content-map.md`.
@@ -137,9 +137,8 @@
 
 ## 5-1. 금리 정기 시리즈 (2026.12.2 Paul 지시)
 - **주담대 가장 싼 은행은?**: 은행연합회 소비자포털 '분할상환방식 주담대' 은행별 평균금리(전월 신규취급분)를 낮은 순 TOP5 + 가장 비싼 은행 + 5대 은행 평균 + 지난달 1위 비교 + 신용점수 951점 이상 최저 은행. 매월 공시 다음 날, 쇼츠·카드뉴스 7장·사이트 월간 글·네이버 원고를 한 번에. 제목·썸네일은 자극적으로, '월간·M월호'는 작은 소제목. 은행 로고·권유 표현 금지, 공시값 그대로. 기준 프로젝트 문서 `claude/mortgage-cheapest-bank-plan.md`.
-- **중도금 무이자 미분양 TOP5**: 미분양 DB(선착순 랭킹 권역 데이터 + 줍줍찬스)에서 선착순 계약 중이고 중도금 무이자인 단지를 **공사기간 3년 동안 아끼는 이자(추정)** 큰 순으로. 식 = 대표 타입 분양가 하단 × 중도금 비율(기본 60%) × 같은 달 5대 은행 주담대 평균 × 3년, '단순 추정(실제는 더 적음)'을 내레이션·화면·설명란에 표기. 무이자 조건은 매달 공식 분양 페이지에서 다시 확인(이자후불제 제외). 주담대 시리즈와 같은 날·같은 호수. 기준 프로젝트 문서 `claude/noint-unsold-top5-plan.md`, 스크립트 `scripts/shorts/rank/noint_rank.py`.
-- **쇼츠 속도(2026.12.3 Paul: '너무 루즈')**: 두 시리즈 쇼츠는 나레이션 1.2배 이상·빠른 전개로, 1분 안팎(12월호 77~83초 → 65~69초로 다시 만들어 재업로드). 생성기에서 나레이션 속도를 +39% 수준으로 올리고 장면 유지 시간을 줄인다 — `docs/shorts-speed-2026-12.md`.
-- 두 시리즈 모두 드라이브 `브동산 랭킹 쇼츠\YYYY-MM-DD <시리즈명> M월호\`. 격일 랭킹 쇼츠와 겹치면 랭킹 쇼츠를 하루 미룬다.
+- **쇼츠 속도(2026.12.3 Paul: '너무 루즈')**: 주담대 시리즈 쇼츠는 나레이션 1.2배 이상·빠른 전개로, 1분 안팎(12월호 77~83초 → 65~69초로 다시 만들어 재업로드). 생성기에서 나레이션 속도를 +39% 수준으로 올리고 장면 유지 시간을 줄인다 — `docs/shorts-speed-2026-12.md`.
+- 주담대 시리즈는 드라이브 `브동산 랭킹 쇼츠\YYYY-MM-DD <시리즈명> M월호\`. 격일 랭킹 쇼츠와 겹치면 랭킹 쇼츠를 하루 미룬다.
 
 ## 6. 랭킹 쇼츠 · 도시이야기
 - **랭킹 쇼츠**: '가장 ○○한 곳' 통계 쇼츠를 **이틀에 1편**(2026.12.2·12.4·12.6 …) 올린다. 일정표에 따라 몇 편씩 미리 만들어 게시일별 폴더에 둔다(데이터 `scripts/shorts/rank/`, 출처·기준일 명시). 이미 만든 주제(일정표 문서의 '만든 주제' 목록)는 다시 만들지 않는다. 카드뉴스는 **매 편** 만든다: 질문 표지 → 10~4위 목록 → 3·2·1위 한 장씩 → 기준·출처 → "다른 랭킹 보기". 12월 일정 `claude/ranking-shorts-plan-2026-12.md`.
@@ -203,7 +202,7 @@ GitHub에는 사이트 글·이미지만 올린다. 네이버 원고·영상·�
 | **suenai 일일 업무보고 대시보드**(4개 사업, 수입·방문자·활동) | 매일 07:30(베트남) | Paul의 브동산 대화(회차가 다음 회차를 예약) — `docs/daily-dashboard.md` |
 | 어사이드 일일보고(어제 수익·조회 숫자) | 매일 07:00까지(베트남) | 어사이드 → 'Aside 작업용 폴더' `일일보고_YYYY-MM-DD.txt` |
 | 지침서 취합(채팅방별 새 결정 → 이 문서·CLAUDE.md) | 매일 23:17(베트남) | Paul의 브동산 대화(회차가 다음 회차를 예약) |
-| 주담대 가장 싼 은행 · 중도금 무이자 TOP5 | 매월 은행연합회 공시 다음 날 | 수동(공시 확인 후 제작) |
+| 주담대 가장 싼 은행 | 매월 은행연합회 공시 다음 날 | 수동(공시 확인 후 제작) |
 | 교통 노선 시리즈 두 편(수도권 1·지방 1, 글·네이버·쇼츠, `docs/rail-route-series.md`) | 매일 02:00(베트남) | Paul의 브동산 대화(회차가 다음 회차를 예약) |
 | 세계 도시 이야기 한 편(본편·쇼츠 3·글·카드뉴스 8장) | 매일 새벽 2:00(베트남) | Paul의 브동산 대화(회차가 다음 도시를 예약) |
 | BRAND INSIGHT 한 편(7건) | 매주 화·토 05:00(베트남, 2026.12.5 Paul: 18:43→05:00, 만들고 바로 배포) | Paul의 BRAND INSIGHT 대화(회차가 다음 편을 예약) |
@@ -224,4 +223,4 @@ GitHub에는 사이트 글·이미지만 올린다. 네이버 원고·영상·�
 - 매일 23:17(베트남) '지침서 취합' 예약 회차가 그날 이 프로젝트의 대화들을 훑어 빠진 결정을 이 문서에 넣고, 바뀐 점을 Paul께 짧게 보고한다(새 결정이 없으면 보고 한 줄). 규칙이 서로 부딪히면 고치지 않고 Paul께 묻는다.
 
 ## 기준 문서 목록 (저장소)
-`CLAUDE.md` · `docs/content-map.md` · `docs/cardnews-plan.md` · `docs/cross-linking.md` · `docs/cheongyak-scheduled-run.md` · `docs/handoff-cheongyak-pipeline.md` · `docs/firstcome-runbook.md` · `docs/handoff-firstcome-ranking.md` · `docs/ad-radar.md` · `docs/unsold-stats-runbook.md` · `docs/gongmae-runbook.md` · `scripts/dosi/RUNBOOK.md` · `scripts/brand-insight/RUNBOOK.md` · `scripts/shorts/README.md` · `docs/shorts-speed-2026-12.md` · `docs/3d-production.md` · `docs/daily-dashboard.md` · 프로젝트 문서 `claude/mortgage-cheapest-bank-plan.md`·`claude/noint-unsold-top5-plan.md` · 스킬 `.claude/skills/beodongsan-*`
+`CLAUDE.md` · `docs/content-map.md` · `docs/cardnews-plan.md` · `docs/cross-linking.md` · `docs/cheongyak-scheduled-run.md` · `docs/handoff-cheongyak-pipeline.md` · `docs/firstcome-runbook.md` · `docs/handoff-firstcome-ranking.md` · `docs/ad-radar.md` · `docs/unsold-stats-runbook.md` · `docs/gongmae-runbook.md` · `scripts/dosi/RUNBOOK.md` · `scripts/brand-insight/RUNBOOK.md` · `scripts/shorts/README.md` · `docs/shorts-speed-2026-12.md` · `docs/3d-production.md` · `docs/daily-dashboard.md` · 프로젝트 문서 `claude/mortgage-cheapest-bank-plan.md` · 스킬 `.claude/skills/beodongsan-*`
