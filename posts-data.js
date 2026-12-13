@@ -22,6 +22,7 @@
 */
 
 const POSTS = [
+  {"id": "siheung-geomo-a10", "category": "realestate", "region": "경기", "tag": "청약 언박싱 No.137", "title": "경기 - 시흥거모 A-10블록 공공분양 본청약 | 59㎡ 평균 분양가 4.63억, 예상 프리미엄 −6,290만", "date": "2026-12-13", "dateLabel": "2026. 12. 13", "url": "posts/siheung-geomo-a10.html", "thumb": "posts/images/siheung-geomo-a10/thumb.jpg", "preview": "<p>총 301세대 중 사전청약 191세대, 신규 특별 83세대, 일반 27세대다. 59형 평균 공급가는 4억 6,258만원, 브동산 적정가는 3억 9,964만원이다.</p>"},
   {"id": "ulsan-station-hillstate-riverfore", "category": "realestate", "region": "울산", "tag": "청약 언박싱 No.136", "title": "울산 - 힐스테이트 울산역리버포레 | 84㎡ 평균 분양가 6.98억, 예상 프리미엄 -2.02억", "date": "2026-12-13", "dateLabel": "2026. 12. 13", "url": "posts/ulsan-station-hillstate-riverfore.html", "thumb": "posts/images/ulsan-station-hillstate-riverfore/thumb.jpg", "preview": "<p>전용 84㎡ 436세대 가중평균 6억 9,800만원. 브동산 적정가 4억 9,651만원, 예상 프리미엄 −2.02억 (고평가). 12월 22일 1순위.</p>"},
   {"id": "centum-riverluce", "category": "realestate", "region": "부산", "tag": "청약 언박싱 No.135", "title": "부산 - e편한세상 센텀 리버루체 | 84㎡ 평균 분양가 8.12억, 예상 프리미엄 +2,930만", "date": "2026-12-12", "dateLabel": "2026. 12. 12", "url": "posts/centum-riverluce.html", "thumb": "posts/images/centum-riverluce/thumb.jpg", "preview": "<p>전용 84㎡ 93세대 가중평균 8억 1,235만원. 브동산 적정가 8억 4,169만원, 예상 프리미엄 +2,930만 (저평가). 12월 22일 1순위.</p>"},
   {
