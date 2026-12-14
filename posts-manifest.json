@@ -10,6 +10,34 @@
   },
   "posts": [
     {
+      "slug": "line8-uijeongbu",
+      "number": 145,
+      "title": "서울 - 8호선 의정부 연장, 우리 동네 지나갈까? | 제5차 광역교통시행계획안 지도로 본 예상 노선",
+      "category": "부동산",
+      "naver_category": "부동산정보",
+      "date": "2026-12-15",
+      "site_url": "https://www.brandongsan.com/posts/line8-uijeongbu.html",
+      "naver_html": "naver-html/line8-uijeongbu.html",
+      "naver_title": "8호선 의정부 연장 노선도, 우리 동네 지나갈까요? | 5차 철도망 예상 노선 위성지도로 봤어요",
+      "naver_tags": [
+        "8호선의정부연장",
+        "8호선연장",
+        "의정부지하철",
+        "민락2지구",
+        "고산지구",
+        "별내별가람역",
+        "5차국가철도망",
+        "광역교통시행계획",
+        "의정부부동산"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/line8-uijeongbu/map-route.jpg"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
+    },
+    {
       "slug": "daesin-haemoro-classium",
       "number": 144,
       "title": "부산 - 대신 해모로 클래시움 | 84㎡ 평균 분양가 7.58억, 예상 프리미엄 −1.24억",
