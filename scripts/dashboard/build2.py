@@ -105,7 +105,7 @@ def daily_chart():
 def deposits():
     if not DEP:
         return ('<div class="empty">입금이 생기면 <b>suenai 입금 장부</b> 시트에 한 줄씩 적어 주세요 — 입금일 · 사업 · 수입원 · 금액 · 메모.'
-                '<div class="mini">다음 날 07:30 보고에 자동으로 들어갑니다.</div></div>')
+                '<div class="mini">다음 날 08:30 보고에 자동으로 들어갑니다.</div></div>')
     rows = sorted(DEP, key=lambda r: r['date'], reverse=True)[:8]
     tr = ''.join(f'<tr><td>{e(r["date"])}</td><td>{e(r["biz"])}</td><td>{e(r["source"])}</td><td class="num">{won(r["amount"])}</td><td>{e(r.get("note", ""))}</td></tr>' for r in rows)
     return f'<div class="tablewrap"><table><thead><tr><th>입금일</th><th>사업</th><th>수입원</th><th class="num">금액</th><th>메모</th></tr></thead><tbody>{tr}</tbody></table></div>'
