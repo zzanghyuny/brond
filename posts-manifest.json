@@ -10,6 +10,32 @@
   },
   "posts": [
     {
+      "slug": "daesin-haemoro-classium",
+      "number": 144,
+      "title": "부산 - 대신 해모로 클래시움 | 84㎡ 평균 분양가 7.58억, 예상 프리미엄 −1.24억",
+      "category": "부동산",
+      "naver_category": "부동산이야기",
+      "date": "2026-12-14",
+      "site_url": "https://www.brandongsan.com/posts/daesin-haemoro-classium.html",
+      "naver_html": null,
+      "naver_title": "대신 해모로 클래시움 | 84㎡ 평균 분양가 7.58억, 예상 프리미엄 -1.24억",
+      "naver_tags": [
+        "대신해모로클래시움",
+        "부산청약",
+        "서대신동",
+        "서대신역",
+        "해모로",
+        "분양가",
+        "브동산"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/daesin-haemoro-classium/location.jpg"
+      ],
+      "naver_published": true,
+      "naver_post_id": "224514364524",
+      "published_at": "2026-12-13T11:38:00+07:00"
+    },
+    {
       "slug": "siheung-geomo-a10",
       "number": 143,
       "title": "경기 - 시흥거모 A-10블록 공공분양 본청약 | 59㎡ 평균 분양가 4.63억, 예상 프리미엄 −6,290만",
@@ -28,20 +54,20 @@
       "cover_candidates": [
         "https://www.brandongsan.com/posts/images/siheung-geomo-a10/map.jpg"
       ],
-      "naver_published": false,
-      "naver_post_id": null,
+      "naver_published": true,
+      "naver_post_id": "224514589111",
       "published_at": null
     },
     {
       "slug": "ulsan-station-hillstate-riverfore",
       "number": 142,
-      "title": "울산 - 힐스테이트 울산역리버포레 | 84㎡ 평균 분양가 6.98억, 예상 프리미엄 -2.02억",
+      "title": "울산 - 힐스테이트 울산역리버포레 | 84㎡ 평균 분양가 6.98억, 예상 프리미엄 −2.01억",
       "category": "부동산",
       "naver_category": "부동산이야기",
       "date": "2026-12-13",
       "site_url": "https://www.brandongsan.com/posts/ulsan-station-hillstate-riverfore.html",
       "naver_html": null,
-      "naver_title": "힐스테이트 울산역리버포레 | 예상 프리미엄 −2.02억, 분양가·청약 일정",
+      "naver_title": "힐스테이트 울산역리버포레 | 예상 프리미엄 −2.01억, 분양가·청약 일정",
       "naver_tags": [
         "힐스테이트울산역리버포레",
         "울산청약",
@@ -49,10 +75,10 @@
         "브동산"
       ],
       "cover_candidates": [
-        "https://www.brandongsan.com/posts/images/ulsan-station-hillstate-riverfore/chart-map-naver.jpg"
+        "https://www.brandongsan.com/posts/images/ulsan-station-hillstate-riverfore/map.jpg"
       ],
-      "naver_published": false,
-      "naver_post_id": null,
+      "naver_published": true,
+      "naver_post_id": "224514709548",
       "published_at": null
     },
     {
