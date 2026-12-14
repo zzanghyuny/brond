@@ -61,25 +61,27 @@
     {
       "slug": "ulsan-station-hillstate-riverfore",
       "number": 142,
-      "title": "울산 - 힐스테이트 울산역리버포레 | 84㎡ 평균 분양가 6.98억, 예상 프리미엄 −2.01억",
+      "title": "울산 - 힐스테이트 울산역리버포레 | 울주군 삼남읍 아파트 436세대, 84㎡ 평균 분양가 6.98억, 예상 프리미엄 −2.09억",
       "category": "부동산",
       "naver_category": "부동산이야기",
-      "date": "2026-12-13",
+      "date": "2026-12-15",
       "site_url": "https://www.brandongsan.com/posts/ulsan-station-hillstate-riverfore.html",
       "naver_html": null,
-      "naver_title": "힐스테이트 울산역리버포레 | 예상 프리미엄 −2.01억, 분양가·청약 일정",
+      "naver_title": "힐스테이트 울산역리버포레 | 예상프리미엄 −2.09억, 분양가 6.98억(12월 11일 입주자모집공고 기준)",
       "naver_tags": [
         "힐스테이트울산역리버포레",
         "울산청약",
+        "울산역분양",
         "분양가",
         "브동산"
       ],
       "cover_candidates": [
-        "https://www.brandongsan.com/posts/images/ulsan-station-hillstate-riverfore/map.jpg"
+        "https://www.brandongsan.com/posts/images/ulsan-station-hillstate-riverfore/chart-map-naver.jpg"
       ],
-      "naver_published": true,
-      "naver_post_id": "224514709548",
-      "published_at": null
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null,
+      "naver_note": "2026-12-15 새로 작성한 글로 교체. 기존 네이버 글 224514709548 삭제 후 새 글 발행 필요(어사이드)."
     },
     {
       "slug": "centum-riverluce",
