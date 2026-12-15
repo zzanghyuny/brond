@@ -22,6 +22,17 @@
 */
 
 const POSTS = [
+  {
+    id: "brand-insight-05-luxury-box",
+    category: "brand",
+    tag: "BRAND INSIGHT EP.05",
+    title: "상자가 더 비싸 보이는 이유? 언박싱은 설계된 경험이다",
+    date: "2026-12-16",
+    dateLabel: "2026. 12. 16",
+    url: "posts/brand-insight-05-luxury-box.html",
+    thumb: "posts/images/brand-insight-05-luxury-box/thumb.jpg",
+    preview: `<p>와인 병이 무거울수록 비싸고 좋다고 믿는 경향은 스페인 소비자 150명 설문으로 확인됐다. 애플의 느린 뚜껑·티파니 블루 상표·에르메스 주황 상자를 감각 마케팅과 감각 전이 이론으로 분석했다.</p>`
+  },
   {"id": "daesin-haemoro-classium", "category": "realestate", "region": "부산", "tag": "청약 언박싱 No.138", "title": "부산 - 대신 해모로 클래시움 | 84㎡ 평균 분양가 7.58억, 예상 프리미엄 −1.24억", "date": "2026-12-14", "dateLabel": "2026. 12. 14", "url": "posts/daesin-haemoro-classium.html", "thumb": "posts/images/daesin-haemoro-classium/thumb.jpg", "preview": "<p>전용 84㎡ 202세대 가중평균 7억 5,781만원. 브동산 적정가 6억 3,378만원, 예상 프리미엄 −1.24억 (고평가). 12월 22일 1순위.</p>"},
   {"id": "siheung-geomo-a10", "category": "realestate", "region": "경기", "tag": "청약 언박싱 No.137", "title": "경기 - 시흥거모 A-10블록 공공분양 본청약 | 59㎡ 평균 분양가 4.63억, 예상 프리미엄 −6,290만", "date": "2026-12-13", "dateLabel": "2026. 12. 13", "url": "posts/siheung-geomo-a10.html", "thumb": "posts/images/siheung-geomo-a10/thumb.jpg", "preview": "<p>총 301세대 중 사전청약 191세대, 신규 특별 83세대, 일반 27세대다. 59형 평균 공급가는 4억 6,258만원, 브동산 적정가는 3억 9,964만원이다.</p>"},
   {"id": "ulsan-station-hillstate-riverfore", "category": "realestate", "region": "울산", "tag": "청약 언박싱 No.136", "title": "울산 - 힐스테이트 울산역리버포레 | 울주군 삼남읍 아파트 436세대, 84㎡ 평균 분양가 6.98억, 예상 프리미엄 −2.09억", "date": "2026-12-15", "dateLabel": "2026. 12. 15", "url": "posts/ulsan-station-hillstate-riverfore.html", "thumb": "posts/images/ulsan-station-hillstate-riverfore/thumb.jpg", "preview": "<p>전용 84㎡ 436세대 가중평균 6억 9,800만원. 브동산 적정가 4억 8,938만원, 예상 프리미엄 −2.09억. 브동산 판정은 고평가다. 12월 22일 1순위.</p>"},
