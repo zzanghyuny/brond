@@ -67,6 +67,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.brandongsan.com/posts/sudogwon-firstcome-20261216.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.brandongsan.com/posts/chungcheong-firstcome-20261208.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -574,11 +580,11 @@
   <url><loc>https://www.brandongsan.com/calc/acquisition-tax.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.brandongsan.com/3d/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.brandongsan.com/finder/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.brandongsan.com/jupjup/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.brandongsan.com/posts/barcelona-city-structure.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://www.brandongsan.com/posts/newyork-city-structure.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://www.brandongsan.com/posts/centum-riverluce.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://www.brandongsan.com/posts/ulsan-station-hillstate-riverfore.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.brandongsan.com/posts/siheung-geomo-a10.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://www.brandongsan.com/posts/daesin-haemoro-classium.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.brandongsan.com/jupjup/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

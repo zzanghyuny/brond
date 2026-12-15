@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-16",
  "regions": [
   {
    "rid": "sudogwon",
    "label": "수도권",
    "areas": "서울·경기·인천",
-   "date": "2026-12-01",
-   "count": 52
+   "date": "2026-12-16",
+   "count": 48
   },
   {
    "rid": "chungcheong",
@@ -61,16 +61,16 @@
     "김포 고촌읍 1,297세대 자이"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/gochon-xi-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/gochon-xi-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/gochon-xi-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/gochon-xi-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -97,16 +97,16 @@
     "인천2호선 왕길역 생활권"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/wanggil-royalpark-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/wanggil-royalpark-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/wanggil-royalpark-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/wanggil-royalpark-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/royalparkcity2/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -167,16 +167,16 @@
     "482세대 힐스테이트"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/hs-parkforet-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/hs-parkforet-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/hs-parkforet-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/hs-parkforet-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -380,16 +380,16 @@
     "84㎡ 1억원 페이백·이자 지원 1천만원 조건"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/omokcheon-thelive-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/omokcheon-thelive-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/omokcheon-thelive-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/omokcheon-thelive-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -485,16 +485,16 @@
     "호원초·호원중 300m 안"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/hoeryong-parkview-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/hoeryong-parkview-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/hoeryong-parkview-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/hoeryong-parkview-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/hoeryongparkview/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -554,16 +554,16 @@
     "885세대 힐스테이트"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/hs-icheon-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/hs-icheon-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/hs-icheon-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/hs-icheon-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -624,16 +624,16 @@
     "2026년 11월 입주, 바로 입주 가능"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/icheon-yemiji-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/icheon-yemiji-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/icheon-yemiji-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/icheon-yemiji-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -824,16 +824,16 @@
     "이마트·CGV·안성병원 1km 안 도심 생활권"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/anseong-honors-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/anseong-honors-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/anseong-honors-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/anseong-honors-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/honorsvillehighest/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -964,16 +964,16 @@
     "안흥동 롯데캐슬 브랜드타운 세 번째 단지"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/icheon-ferraz3-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/icheon-ferraz3-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/icheon-ferraz3-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/icheon-ferraz3-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/ferrazsky/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1029,16 +1029,16 @@
     "중도금 무이자(입주개시 전까지)"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/baekseok-elga-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/baekseok-elga-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/baekseok-elga-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/baekseok-elga-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/elgaagrande/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1231,16 +1231,16 @@
     "회천새봄초 가까운 학세권"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/hoecheon-paragon-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/hoecheon-paragon-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/hoecheon-paragon-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/hoecheon-paragon-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/paragon/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1301,16 +1301,16 @@
     "쌍용건설 더 플래티넘"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/pine-avenue-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/pine-avenue-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/pine-avenue-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/pine-avenue-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1337,16 +1337,16 @@
     "인천2호선 마전역 생활권"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/geomdan-foredu-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/geomdan-foredu-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/geomdan-foredu-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/geomdan-foredu-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/foredu/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1403,16 +1403,16 @@
     "744세대 로제비앙"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/yeoju-rosebien-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/yeoju-rosebien-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/yeoju-rosebien-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/yeoju-rosebien-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1438,16 +1438,16 @@
     "분양가상한제 적용 단지"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/elif-suwon-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/elif-suwon-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/elif-suwon-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/elif-suwon-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1474,16 +1474,16 @@
     "계약금 5%·중도금 이자후불제"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/yp-harrington-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/yp-harrington-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/yp-harrington-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/yp-harrington-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/harringtonyangpyeong/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1544,16 +1544,16 @@
     "대방건설 디에트르"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/imok-dietre2-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/imok-dietre2-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/imok-dietre2-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/imok-dietre2-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1579,13 +1579,16 @@
     "대광 로제비앙·모아엘가 브랜드 단지"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/bc-medis-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/bc-medis-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
-   "location": null,
+   "location": {
+    "url": "/posts/images/sudogwon-firstcome-20261216/bc-medis-location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1641,16 +1644,16 @@
     "브레인시티 선착순 단지 중 84㎡ 분양가가 가장 낮은 편"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/bc-annature-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/bc-annature-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/bc-annature-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/bc-annature-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1691,7 +1694,7 @@
    "rid": "sudogwon",
    "rlabel": "수도권",
    "sido": "인천",
-   "area": "인천 영종하늘도시 운남동",
+   "area": "인천 영종 운남동",
    "n": 960,
    "builder": "신일",
    "yr": 2028,
@@ -1709,15 +1712,14 @@
     "2028년 8월 입주 예정"
    ],
    "aerial": {
-    "url": "/jupjup/images/yeongjong-biaf-aerial.jpg",
-    "src": "신일 비아프 크레스트 분양 홈페이지(CG)"
+    "url": "/posts/images/sudogwon-firstcome-20261216/yeongjong-biaf-aerial.jpg",
+    "src": "분양 홈페이지(CG)"
    },
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000634&pblancNo=2025000634&atchmnflSeqNo=1645406&atchmnflSn=5",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-09",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-16",
+   "status": "open"
   },
   {
    "key": "geomo-elium",
@@ -1743,16 +1745,16 @@
     "도일초 약 400m"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/geomo-elium-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/geomo-elium-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/geomo-elium-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/geomo-elium-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/eliumluce/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1779,16 +1781,16 @@
     "세대당 주차 2대"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/sws-centralmark-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/sws-centralmark-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/sws-centralmark-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/sws-centralmark-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/centralmark/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1920,16 +1922,16 @@
     "계약금 1차 1,000만원 정액"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/gorim-dongmoon-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/gorim-dongmoon-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/gorim-dongmoon-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/gorim-dongmoon-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/gorim/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -1938,7 +1940,7 @@
    "rid": "sudogwon",
    "rlabel": "수도권",
    "sido": "이천",
-   "area": "이천 증포동(증포5지구)",
+   "area": "이천 증포동",
    "n": 355,
    "builder": "디더블유대원",
    "yr": 2028,
@@ -1958,10 +1960,9 @@
    "aerial": null,
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000545&pblancNo=2025000545&atchmnflSeqNo=1631069&atchmnflSn=5",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-09",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-16",
+   "status": "open"
   },
   {
    "key": "onam1",
@@ -1986,51 +1987,16 @@
     "1,308세대 대단지"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/onam1-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/onam1-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/onam1-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/onam1-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
-   "status": "open"
-  },
-  {
-   "key": "godeok-woomi",
-   "name": "평택 고덕 우미린 프레스티지",
-   "rid": "sudogwon",
-   "rlabel": "수도권",
-   "sido": "평택",
-   "area": "평택 고덕(Abc-36BL)",
-   "n": 743,
-   "builder": "우미건설 외",
-   "yr": 2028,
-   "mo": 12,
-   "done": false,
-   "badge": "2028.12 입주",
-   "movein": "2028년 12월 입주 예정",
-   "size": "84",
-   "price": 5.873,
-   "range": "84A 5.29~5.87억",
-   "benefit": "",
-   "points": [
-    "고덕국제신도시 Abc-36블록",
-    "743세대 우미린 프레스티지"
-   ],
-   "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/godeok-woomi-aerial.jpg",
-    "src": "분양 홍보 페이지(아파트투유)"
-   },
-   "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/godeok-woomi-location.jpg",
-    "src": "분양 홍보 페이지(아파트투유)"
-   },
-   "psrc": "",
-   "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -2074,7 +2040,7 @@
    "rid": "sudogwon",
    "rlabel": "수도권",
    "sido": "파주",
-   "area": "파주 서패동(파주메디컬클러스터)",
+   "area": "파주 서패동(메디컬클러스터)",
    "n": 3250,
    "builder": "HDC현대산업개발",
    "yr": 2028,
@@ -2094,10 +2060,9 @@
    "aerial": null,
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000487&pblancNo=2025000487&atchmnflSeqNo=1608176&atchmnflSn=4",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-09",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-16",
+   "status": "open"
   },
   {
    "key": "godeok-sujain",
@@ -2122,16 +2087,16 @@
     "1·2단지 합계 1,126세대"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/godeok-sujain-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/godeok-sujain-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/godeok-sujain-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/godeok-sujain-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -2157,16 +2122,16 @@
     "1,056세대 서희스타힐스"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/onam3-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/onam3-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/onam3-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/onam3-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -2360,16 +2325,16 @@
     "403세대 아담한 단지"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/godeok-housed-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/godeok-housed-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/godeok-housed-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/godeok-housed-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -2527,16 +2492,16 @@
     "1,199세대 수자인"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/inha-roicent-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/inha-roicent-aerial.jpg",
     "src": "분양 홍보 페이지(분양홈)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/inha-roicent-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/inha-roicent-location.jpg",
     "src": "분양 홍보 페이지(분양홈)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -2668,16 +2633,16 @@
     "김포시청·사우동 학원가 생활권"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/sau-zienheim-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/sau-zienheim-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/sau-zienheim-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/sau-zienheim-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/sauzienheim/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -2833,16 +2798,16 @@
     "333세대 쌍용 더 플래티넘"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/ssy-hangang-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/ssy-hangang-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/ssy-hangang-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/ssy-hangang-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -3002,16 +2967,16 @@
     "933세대 KCC건설 스위첸"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/hyangnam-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/hyangnam-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/hyangnam-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/hyangnam-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -3227,7 +3192,7 @@
    "rid": "sudogwon",
    "rlabel": "수도권",
    "sido": "시흥",
-   "area": "시흥 거모지구",
+   "area": "시흥 거모동",
    "n": 338,
    "builder": "계룡건설",
    "yr": 2029,
@@ -3245,15 +3210,17 @@
     "계룡건설 엘리프 338세대"
    ],
    "aerial": {
-    "url": "/jupjup/images/siheung-elif-aerial.jpg",
-    "src": "엘리프 시흥 더프라임 분양 홈페이지(CG)"
+    "url": "/posts/images/sudogwon-firstcome-20261216/siheung-elif-aerial.jpg",
+    "src": "분양 홈페이지(CG)·분양 홍보 페이지(아파트투유)"
    },
-   "location": null,
+   "location": {
+    "url": "/posts/images/sudogwon-firstcome-20261216/siheung-elif-location.jpg",
+    "src": "분양 홈페이지(CG)·분양 홍보 페이지(아파트투유)"
+   },
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000525&pblancNo=2026000525&atchmnflSeqNo=2006172&atchmnflSn=6",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-02",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-16",
+   "status": "open"
   },
   {
    "key": "cheomdan3-jeil",
@@ -3285,74 +3252,6 @@
    "date": "2026-12-02",
    "status": "open",
    "extra": true
-  },
-  {
-   "key": "forena-sicheong",
-   "name": "포레나더샵 인천시청역",
-   "rid": "sudogwon",
-   "rlabel": "수도권",
-   "sido": "인천",
-   "area": "인천 간석동",
-   "n": 2568,
-   "builder": "한화·포스코이앤씨",
-   "yr": 2029,
-   "mo": 9,
-   "done": false,
-   "badge": "2029.09 입주",
-   "movein": "2029년 9월 입주 예정",
-   "size": "59",
-   "price": 6.656,
-   "range": "59A 5.78~6.66억",
-   "benefit": "",
-   "points": [
-    "인천1·2호선 인천시청역 더블역세권",
-    "2,568세대 대단지",
-    "59㎡ 단일 구성"
-   ],
-   "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/forena-sicheong-aerial.jpg",
-    "src": "분양 홍보 페이지(분양홈)"
-   },
-   "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/forena-sicheong-location.jpg",
-    "src": "분양 홍보 페이지(분양홈)"
-   },
-   "psrc": "",
-   "psrc_label": "",
-   "date": "2026-12-01",
-   "status": "open"
-  },
-  {
-   "key": "osan-heritage",
-   "name": "오산헤리티지자이",
-   "rid": "sudogwon",
-   "rlabel": "수도권",
-   "sido": "오산",
-   "area": "오산 양산동",
-   "n": 1783,
-   "builder": "GS건설",
-   "yr": 2029,
-   "mo": 9,
-   "done": false,
-   "badge": "2029.09 입주",
-   "movein": "2029년 9월 입주 예정",
-   "size": "84",
-   "price": 7.83,
-   "range": "84 7.12~7.83억",
-   "benefit": "",
-   "points": [
-    "1호선 병점역 생활권",
-    "1·2블록 합계 1,783세대 자이"
-   ],
-   "aerial": null,
-   "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/osan-heritage-location.jpg",
-    "src": "분양 홍보 페이지(아파트투유)"
-   },
-   "psrc": "",
-   "psrc_label": "",
-   "date": "2026-12-01",
-   "status": "open"
   },
   {
    "key": "eopseong-lake1",
@@ -3484,15 +3383,17 @@
     "지상 최고 26층 8개동"
    ],
    "aerial": {
-    "url": "/jupjup/images/icheon-humanvill-aerial.jpg",
-    "src": "이천 휴먼빌 클래스원 분양 홈페이지(CG)"
+    "url": "/posts/images/sudogwon-firstcome-20261216/icheon-humanvill-aerial.jpg",
+    "src": "분양 홈페이지(CG)·분양 홍보 페이지(아파트투유)"
    },
-   "location": null,
+   "location": {
+    "url": "/posts/images/sudogwon-firstcome-20261216/icheon-humanvill-location.jpg",
+    "src": "분양 홈페이지(CG)·분양 홍보 페이지(아파트투유)"
+   },
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000291&pblancNo=2026000291&atchmnflSeqNo=1858157&atchmnflSn=3",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-02",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-16",
+   "status": "open"
   },
   {
    "key": "eopseong-lake2",
@@ -3587,16 +3488,16 @@
     "GS건설 자이"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/bukosan-deforet-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/bukosan-deforet-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/bukosan-deforet-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/bukosan-deforet-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -3622,16 +3523,16 @@
     "잔여세대 선착순 동·호 지정 중"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/yeongjong-dietre-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/yeongjong-dietre-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/yeongjong-dietre-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/yeongjong-dietre-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -3657,16 +3558,16 @@
     "476세대 아너스빌"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/hwaseo-honors-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/hwaseo-honors-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/hwaseo-honors-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/hwaseo-honors-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -3725,15 +3626,17 @@
     "2029년 11월 입주 예정"
    ],
    "aerial": {
-    "url": "/jupjup/images/pyeongtaek-forena-jije-aerial.jpg",
-    "src": "한화포레나 지제역 분양 홈페이지(CG)"
+    "url": "/posts/images/sudogwon-firstcome-20261216/pyeongtaek-forena-jije-aerial.jpg",
+    "src": "분양 홈페이지(CG)·분양 홍보 페이지(아파트투유)"
    },
-   "location": null,
+   "location": {
+    "url": "/posts/images/sudogwon-firstcome-20261216/pyeongtaek-forena-jije-location.jpg",
+    "src": "분양 홈페이지(CG)·분양 홍보 페이지(아파트투유)"
+   },
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000499&pblancNo=2026000499&atchmnflSeqNo=2008162&atchmnflSn=4",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-09",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-16",
+   "status": "open"
   },
   {
    "key": "geoje-marinepiece",
@@ -3777,7 +3680,7 @@
    "rid": "sudogwon",
    "rlabel": "수도권",
    "sido": "인천",
-   "area": "인천 부평구 산곡동",
+   "area": "인천 부평 산곡동",
    "n": 2706,
    "builder": "GS건설·현대건설·코오롱글로벌",
    "yr": 2029,
@@ -3795,15 +3698,17 @@
     "GS건설·현대건설·코오롱글로벌 공동 시공"
    ],
    "aerial": {
-    "url": "/jupjup/images/sangok-xi-aerial.jpg",
-    "src": "산곡역자이힐스테이트앤하늘채 분양 홈페이지(CG)"
+    "url": "/posts/images/sudogwon-firstcome-20261216/sangok-xi-aerial.jpg",
+    "src": "분양 홈페이지(CG)·분양 홍보 페이지(아파트투유)"
    },
-   "location": null,
+   "location": {
+    "url": "/posts/images/sudogwon-firstcome-20261216/sangok-xi-location.jpg",
+    "src": "분양 홈페이지(CG)·분양 홍보 페이지(아파트투유)"
+   },
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000458&pblancNo=2026000458&atchmnflSeqNo=1995089&atchmnflSn=2",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-02",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-16",
+   "status": "open"
   },
   {
    "key": "hyangnam-lottecastle",
@@ -3811,7 +3716,7 @@
    "rid": "sudogwon",
    "rlabel": "수도권",
    "sido": "화성",
-   "area": "화성 향남읍",
+   "area": "화성 향남읍 상신리",
    "n": 1542,
    "builder": "롯데건설",
    "yr": 2029,
@@ -3829,15 +3734,17 @@
     "지상 최고 29층 17개동"
    ],
    "aerial": {
-    "url": "/jupjup/images/hyangnam-lottecastle-aerial.jpg",
-    "src": "화성 향남 롯데캐슬 시그니처 분양 홈페이지(CG)"
+    "url": "/posts/images/sudogwon-firstcome-20261216/hyangnam-lottecastle-aerial.jpg",
+    "src": "분양 홈페이지(CG)·분양 홍보 페이지(아파트투유)"
    },
-   "location": null,
+   "location": {
+    "url": "/posts/images/sudogwon-firstcome-20261216/hyangnam-lottecastle-location.jpg",
+    "src": "분양 홈페이지(CG)·분양 홍보 페이지(아파트투유)"
+   },
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000502&pblancNo=2026000502&atchmnflSeqNo=2001080&atchmnflSn=4",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-02",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-16",
+   "status": "open"
   },
   {
    "key": "gimpo-kantavil-edition",
@@ -3862,13 +3769,18 @@
     "대원 칸타빌 시공",
     "2029년 12월 입주 예정"
    ],
-   "aerial": null,
-   "location": null,
+   "aerial": {
+    "url": "/posts/images/sudogwon-firstcome-20261216/gimpo-kantavil-edition-aerial.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "location": {
+    "url": "/posts/images/sudogwon-firstcome-20261216/gimpo-kantavil-edition-location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000573&pblancNo=2025000573&atchmnflSeqNo=1621189&atchmnflSn=5",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-09",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-16",
+   "status": "open"
   },
   {
    "key": "daeheung-centumsky",
@@ -3999,16 +3911,16 @@
     "최고 49층 1,949세대 대단지"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/cityociel9-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/cityociel9-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/cityociel9-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/cityociel9-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -4087,7 +3999,7 @@
    "rid": "sudogwon",
    "rlabel": "수도권",
    "sido": "양주",
-   "area": "양주 옥정동(옥정지구)",
+   "area": "양주 옥정동",
    "n": 2807,
    "builder": "대방건설",
    "yr": 2030,
@@ -4107,10 +4019,9 @@
    "aerial": null,
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000049&pblancNo=2026000049&atchmnflSeqNo=1749022&atchmnflSn=6",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-09",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-16",
+   "status": "open"
   },
   {
    "key": "zenith-daeyeon",
@@ -4170,16 +4081,16 @@
     "반도체 클러스터 배후 용인 처인구"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/yangji-seohee-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/yangji-seohee-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/yangji-seohee-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/yangji-seohee-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/yangji/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -4239,16 +4150,16 @@
     "496세대 힐스테이트"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/guwol-artpark-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/guwol-artpark-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/guwol-artpark-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/guwol-artpark-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
-   "date": "2026-12-01",
+   "date": "2026-12-16",
    "status": "open"
   },
   {
@@ -4292,7 +4203,7 @@
    "rid": "sudogwon",
    "rlabel": "수도권",
    "sido": "김포",
-   "area": "김포 고촌읍",
+   "area": "김포 고촌읍 향산리",
    "n": 2432,
    "builder": "대우건설",
    "yr": 2031,
@@ -4309,13 +4220,18 @@
     "대우건설 푸르지오",
     "분양가상한제 적용 단지"
    ],
-   "aerial": null,
-   "location": null,
+   "aerial": {
+    "url": "/posts/images/sudogwon-firstcome-20261216/hangang-riverfront-aerial.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "location": {
+    "url": "/posts/images/sudogwon-firstcome-20261216/hangang-riverfront-location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000367&pblancNo=2026000367&atchmnflSeqNo=1929413&atchmnflSn=4",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-02",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-16",
+   "status": "open"
   },
   {
    "key": "trivn-centum",
@@ -4374,17 +4290,123 @@
     "1,728세대 두산위브더제니스"
    ],
    "aerial": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/doosan-bucheon-aerial.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/doosan-bucheon-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/sudogwon-firstcome-20261201/doosan-bucheon-location.jpg",
+    "url": "/posts/images/sudogwon-firstcome-20261216/doosan-bucheon-location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "psrc": "",
+   "psrc_label": "",
+   "date": "2026-12-16",
+   "status": "open"
+  },
+  {
+   "key": "godeok-woomi",
+   "name": "평택 고덕 우미린 프레스티지",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "평택",
+   "area": "평택 고덕(Abc-36BL)",
+   "n": 743,
+   "builder": "우미건설 외",
+   "yr": 2028,
+   "mo": 12,
+   "done": false,
+   "badge": "2028.12 입주",
+   "movein": "2028년 12월 입주 예정",
+   "size": "84",
+   "price": 5.873,
+   "range": "84A 5.29~5.87억",
+   "benefit": "",
+   "points": [
+    "고덕국제신도시 Abc-36블록",
+    "743세대 우미린 프레스티지"
+   ],
+   "aerial": {
+    "url": "/posts/images/sudogwon-firstcome-20261201/godeok-woomi-aerial.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "location": {
+    "url": "/posts/images/sudogwon-firstcome-20261201/godeok-woomi-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "",
    "psrc_label": "",
    "date": "2026-12-01",
-   "status": "open"
+   "status": "closed",
+   "closed": "2026-12-16"
+  },
+  {
+   "key": "forena-sicheong",
+   "name": "포레나더샵 인천시청역",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "인천",
+   "area": "인천 간석동",
+   "n": 2568,
+   "builder": "한화·포스코이앤씨",
+   "yr": 2029,
+   "mo": 9,
+   "done": false,
+   "badge": "2029.09 입주",
+   "movein": "2029년 9월 입주 예정",
+   "size": "59",
+   "price": 6.656,
+   "range": "59A 5.78~6.66억",
+   "benefit": "",
+   "points": [
+    "인천1·2호선 인천시청역 더블역세권",
+    "2,568세대 대단지",
+    "59㎡ 단일 구성"
+   ],
+   "aerial": {
+    "url": "/posts/images/sudogwon-firstcome-20261201/forena-sicheong-aerial.jpg",
+    "src": "분양 홍보 페이지(분양홈)"
+   },
+   "location": {
+    "url": "/posts/images/sudogwon-firstcome-20261201/forena-sicheong-location.jpg",
+    "src": "분양 홍보 페이지(분양홈)"
+   },
+   "psrc": "",
+   "psrc_label": "",
+   "date": "2026-12-01",
+   "status": "closed",
+   "closed": "2026-12-16"
+  },
+  {
+   "key": "osan-heritage",
+   "name": "오산헤리티지자이",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "오산",
+   "area": "오산 양산동",
+   "n": 1783,
+   "builder": "GS건설",
+   "yr": 2029,
+   "mo": 9,
+   "done": false,
+   "badge": "2029.09 입주",
+   "movein": "2029년 9월 입주 예정",
+   "size": "84",
+   "price": 7.83,
+   "range": "84 7.12~7.83억",
+   "benefit": "",
+   "points": [
+    "1호선 병점역 생활권",
+    "1·2블록 합계 1,783세대 자이"
+   ],
+   "aerial": null,
+   "location": {
+    "url": "/posts/images/sudogwon-firstcome-20261201/osan-heritage-location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "psrc": "",
+   "psrc_label": "",
+   "date": "2026-12-01",
+   "status": "closed",
+   "closed": "2026-12-16"
   },
   {
    "key": "sangdong-lotte",
@@ -4420,7 +4442,8 @@
    "psrc": "",
    "psrc_label": "",
    "date": "2026-12-01",
-   "status": "open"
+   "status": "closed",
+   "closed": "2026-12-16"
   },
   {
    "key": "eumseong-markverre",

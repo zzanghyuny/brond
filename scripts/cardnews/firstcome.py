@@ -97,14 +97,14 @@ def compare_card():
     y = text(d, (M, y), names, font('m', 30), C['ink_soft'], maxw=W - 2 * M, lh=1.5) + 26
     hline(d, y); y += 30
     d.text((M, y), f'빠진 단지 {len(gone)}곳', font=font('xb', 40), fill=C['ink'], anchor='lt'); y += 64
-    y = text(d, (M, y), (' · '.join(o['name'] for o in gone) or '없음') + ' (선착순 진행 확인 못 함·청약홈 공급 전환)', font('m', 30), C['ink_soft'], maxw=W - 2 * M, lh=1.5) + 26
+    y = text(d, (M, y), (' · '.join(o['name'] for o in gone) or '없음') + ' (' + META.get('dropped_note', '선착순 종료·조건 미확인') + ')', font('m', 30), C['ink_soft'], maxw=W - 2 * M, lh=1.5) + 26
     mv = sorted([(o, pk[o['key']]) for o in D if o['key'] in pk], key=lambda x: -abs(x[0]['rank'] - x[1]['rank']))[:3]
     hline(d, y); y += 30
     d.text((M, y), '순위가 크게 바뀐 곳', font=font('xb', 40), fill=C['ink'], anchor='lt'); y += 64
     for o, p in mv:
         d.text((M, y), f"{o['name']}", font=font('sb', 30), fill=C['ink'], anchor='lt')
         d.text((W - M, y), f"{p['rank']}위 → {o['rank']}위", font=font('b', 30), fill=C['brass'], anchor='rt'); y += 50
-    text(d, (M, H - 160), '이번 회차부터 비교단지 가격을 KB 일반거래가로 맞췄습니다.', font('r', 26), C['faint'], maxw=W - 2 * M)
+    text(d, (M, H - 160), META.get('card_note', '비교단지 가격은 KB 일반거래가 기준입니다.'), font('r', 26), C['faint'], maxw=W - 2 * M)
     return im
 
 def check_card():
