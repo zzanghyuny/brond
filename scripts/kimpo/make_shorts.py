@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""김포 2호선(신정지선) 연장 쇼츠 1편 (1080×1920, 남자 나레이션 InJoon +39%, 음악·효과음).
+"""김포 2호선(신정지선) 연장 쇼츠 1편 (1080×1920, 남자 나레이션 InJoon +25%, 음악·효과음).
 
   python3 make_shorts.py tts|render|thumb|still <초...>
   재료: posts/images/kimpo-2-line-extension/*, 위성 비행 프레임 /tmp/kimpo-fly/%04d.jpg (flyover.mp4에서 1080×1080 추출)
@@ -53,7 +53,7 @@ if MODE == 'tts':
     ca = '/root/.ccr/ca-bundle.crt'
     if os.path.exists(ca): EC._SSL_CTX = EC.SSL_CTX = ssl.create_default_context(cafile=ca)
     for S in SC:
-        asyncio.run(edge_tts.Communicate(S['narr'], 'ko-KR-InJoonNeural', rate='+39%', pitch='-3Hz').save(TTS + S['id'] + '.mp3'))
+        asyncio.run(edge_tts.Communicate(S['narr'], 'ko-KR-InJoonNeural', rate='+25%', pitch='-3Hz').save(TTS + S['id'] + '.mp3'))
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', TTS + S['id'] + '.mp3', '-af',
                         'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse',
                         '-ar', str(SR), '-ac', '1', TTS + S['id'] + '.wav'], check=True)
