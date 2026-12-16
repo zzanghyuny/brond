@@ -6,7 +6,7 @@
    "label": "수도권",
    "areas": "서울·경기·인천",
    "date": "2026-12-16",
-   "count": 48
+   "count": 55
   },
   {
    "rid": "chungcheong",
@@ -20,21 +20,21 @@
    "label": "부산·울산",
    "areas": "부산·울산",
    "date": "2026-11-17",
-   "count": 24
+   "count": 25
   },
   {
    "rid": "daegu-gyeongbuk-gangwon",
    "label": "대구·경북·강원",
    "areas": "대구·경북·강원",
    "date": "2026-11-17",
-   "count": 7
+   "count": 8
   },
   {
    "rid": "gyeongnam-honam-jeju",
    "label": "경남·호남·제주",
    "areas": "경남·광주·전북·전남·제주",
    "date": "2026-11-17",
-   "count": 21
+   "count": 22
   }
  ],
  "sites": [
@@ -72,6 +72,37 @@
    "psrc_label": "",
    "date": "2026-12-16",
    "status": "open"
+  },
+  {
+   "key": "anseong-centralcounty",
+   "name": "안성 공도 센트럴카운티 에듀파크",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "안성",
+   "area": "안성 공도읍 용두리",
+   "n": 433,
+   "builder": "한토건설",
+   "yr": 2024,
+   "mo": 7,
+   "done": true,
+   "badge": "바로 입주",
+   "movein": "2024년 7월 준공 · 바로 입주",
+   "size": "84",
+   "price": 4.372,
+   "range": "84A~84D 4.02~4.37억(2022년 입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "안성 공도읍 433세대, 지상 최고 27층 5개동",
+    "84㎡ 단일 면적 A~D 4개 타입",
+    "2024년 7월 사용검사, 바로 입주"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2022000207&pblancNo=2022000207&atchmnflSeqNo=686098&atchmnflSn=1",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-16",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "wanggil-royalpark",
@@ -244,7 +275,41 @@
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000075&pblancNo=2024000075&atchmnflSeqNo=1204007&atchmnflSn=4",
    "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-02",
+   "date": "2026-12-16",
+   "status": "open",
+   "extra": true
+  },
+  {
+   "key": "uijeongbu-dachaeroum",
+   "name": "의정부역 다채로움",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "의정부",
+   "area": "의정부 의정부동",
+   "n": 92,
+   "builder": "부성종합건설",
+   "yr": 2025,
+   "mo": 3,
+   "done": true,
+   "badge": "바로 입주",
+   "movein": "2025년 3월 준공 · 바로 입주",
+   "size": "84",
+   "price": 5.869,
+   "range": "84A 5.34~5.83억 · 84B 5.12~5.87억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "의정부역 생활권 1개동 92세대",
+    "84㎡ A·B 타입",
+    "준공 완료, 계약 후 바로 입주"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/uijeongbu-dachaeroum-aerial.jpg",
+    "src": "의정부역 다채로움 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000712&pblancNo=2024000712&atchmnflSeqNo=1405010&atchmnflSn=4",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-16",
    "status": "open",
    "extra": true
   },
@@ -283,6 +348,40 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-12-08",
    "status": "open"
+  },
+  {
+   "key": "dalseo-lotte-centralsky",
+   "name": "달서 롯데캐슬 센트럴스카이",
+   "rid": "daegu-gyeongbuk-gangwon",
+   "rlabel": "대구·경북·강원",
+   "sido": "대구",
+   "area": "대구 달서구 본동",
+   "n": 481,
+   "builder": "롯데건설",
+   "yr": 2025,
+   "mo": 12,
+   "done": true,
+   "badge": "바로 입주",
+   "movein": "2025년 12월 준공 · 바로 입주",
+   "size": "84",
+   "price": 6.51,
+   "range": "84A·84B 5.37~6.51억 · 84C 5.20~6.30억 · 84D 5.36~6.50억(2021년 입주자모집공고 공급금액, 할인 전)",
+   "benefit": "분양 홈페이지 공지: 16% 할인 분양(약 1억 원)·잔금 유예",
+   "points": [
+    "대구 달서구 본동 481세대, 지상 최고 48층 3개동",
+    "롯데건설 롯데캐슬 브랜드",
+    "준공된 단지라 실제 세대를 보고 계약"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/dalseo-lotte-centralsky-aerial.jpg",
+    "src": "달서 롯데캐슬 센트럴스카이 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2021000959&pblancNo=2021000959&atchmnflSeqNo=619175&atchmnflSn=2",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-16",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "asan-belcore",
@@ -422,7 +521,7 @@
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2022000774&pblancNo=2022000774&atchmnflSeqNo=803052&atchmnflSn=6",
    "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-09",
+   "date": "2026-12-16",
    "status": "open",
    "extra": true
   },
@@ -496,6 +595,37 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-12-16",
    "status": "open"
+  },
+  {
+   "key": "forena-hagik",
+   "name": "포레나 인천학익",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "인천",
+   "area": "인천 미추홀구 학익동",
+   "n": 562,
+   "builder": "한화",
+   "yr": 2026,
+   "mo": 4,
+   "done": true,
+   "badge": "바로 입주",
+   "movein": "2026년 4월 준공 · 바로 입주",
+   "size": "59",
+   "price": 4.61,
+   "range": "59A 4.07~4.57억 · 59B 4.08~4.44억 · 59C 4.07~4.61억(2023년 입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "인천 미추홀구 학익동 562세대, 지상 최고 29층 5개동",
+    "49·59·74㎡ 중소형 구성",
+    "2026년 4월 준공, 바로 입주"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2023000340&pblancNo=2023000340&atchmnflSeqNo=1038006&atchmnflSn=3",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-16",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "beomil-queens",
@@ -797,7 +927,7 @@
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000085&pblancNo=2024000085&atchmnflSeqNo=1209021&atchmnflSn=5",
    "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-09",
+   "date": "2026-12-16",
    "status": "open",
    "extra": true
   },
@@ -975,6 +1105,40 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-12-16",
    "status": "open"
+  },
+  {
+   "key": "gimhae-gusan-lotte",
+   "name": "김해 구산 롯데캐슬 시그니처",
+   "rid": "gyeongnam-honam-jeju",
+   "rlabel": "경남·호남·제주",
+   "sido": "경남",
+   "area": "김해 구산동",
+   "n": 714,
+   "builder": "롯데건설",
+   "yr": 2027,
+   "mo": 9,
+   "done": false,
+   "badge": "2027.09 입주",
+   "movein": "2027년 9월 입주 예정",
+   "size": "84",
+   "price": 6.223,
+   "range": "84A~84E 5.59~6.22억(입주자모집공고 공급금액)",
+   "benefit": "분양 홈페이지 공지: 계약금 500만 원·중도금(60%) 전액 무이자·시스템에어컨 무상 제공",
+   "points": [
+    "김해 구산동 714세대, 지상 최고 29층 6개동",
+    "84㎡ 단일 면적 A~E 5개 타입",
+    "롯데건설 롯데캐슬 브랜드"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/gimhae-gusan-lotte-aerial.jpg",
+    "src": "김해 구산 롯데캐슬 시그니처 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000113&pblancNo=2024000113&atchmnflSeqNo=1225009&atchmnflSn=5",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-16",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "suncheon-greenwell",
@@ -1376,7 +1540,7 @@
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000281&pblancNo=2025000281&atchmnflSeqNo=1557247&atchmnflSn=4",
    "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-02",
+   "date": "2026-12-16",
    "status": "open",
    "extra": true
   },
@@ -1590,6 +1754,37 @@
    "psrc_label": "",
    "date": "2026-12-16",
    "status": "open"
+  },
+  {
+   "key": "bubal-epit",
+   "name": "이천 부발역 에피트",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "이천",
+   "area": "이천 부발읍 아미리",
+   "n": 671,
+   "builder": "HL디앤아이한라",
+   "yr": 2028,
+   "mo": 5,
+   "done": false,
+   "badge": "2028.05 입주",
+   "movein": "2028년 5월 입주 예정",
+   "size": "84",
+   "price": 6.256,
+   "range": "84A 5.82~6.20억 · 84B 5.71~6.08억 · 84C 5.88~6.26억 · 84D 5.77~6.14억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "이천 부발읍 671세대, 지상 최고 35층 7개동",
+    "84㎡ 단일 면적 A~D 4개 타입",
+    "HL디앤아이한라 에피트 브랜드, 2028년 5월 입주 예정"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000313&pblancNo=2024000313&atchmnflSeqNo=1329036&atchmnflSn=2",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-16",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "edc-eduriver",
@@ -2303,6 +2498,37 @@
    "status": "open"
   },
   {
+   "key": "munsuro-koaru",
+   "name": "문수로 코아루 에듀스카이",
+   "rid": "busan-ulsan",
+   "rlabel": "부산·울산",
+   "sido": "울산",
+   "area": "울산 남구 신정동",
+   "n": 123,
+   "builder": "금강종합건설",
+   "yr": 2029,
+   "mo": 1,
+   "done": false,
+   "badge": "2029.01 입주",
+   "movein": "2029년 1월 입주 예정",
+   "size": "84",
+   "price": 8.398,
+   "range": "84A 8.03~8.30억 · 84B 8.13~8.40억 · 84C 7.98~8.25억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "울산 남구 신정동 123세대, 지상 최고 38층 2개동",
+    "84㎡ 단일 면적 A·B·C 3개 타입",
+    "2029년 1월 입주 예정"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000515&pblancNo=2025000515&atchmnflSeqNo=1616037&atchmnflSn=4",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-16",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "godeok-housed",
    "name": "고덕 수자인하우스디",
    "rid": "sudogwon",
@@ -2846,6 +3072,37 @@
    "status": "open"
   },
   {
+   "key": "godeok-woomi-premier",
+   "name": "평택 고덕 우미린 더 프리미어",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "평택",
+   "area": "평택 고덕국제신도시 Abc-33BL",
+   "n": 623,
+   "builder": "우미건설·GS건설·이에스아이",
+   "yr": 2029,
+   "mo": 5,
+   "done": false,
+   "badge": "2029.05 입주",
+   "movein": "2029년 5월 입주 예정",
+   "size": "84",
+   "price": 5.913,
+   "range": "84A·84B 5.32~5.91억 · 84D 5.56~5.79억(입주자모집공고 공급금액, 분양가상한제)",
+   "benefit": "",
+   "points": [
+    "평택 고덕국제신도시 Abc-33블록 623세대",
+    "84·94·101·111㎡ 면적 구성, 지상 최고 23층 8개동",
+    "분양가상한제 적용 공공택지 단지"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000515&pblancNo=2026000515&atchmnflSeqNo=2008103&atchmnflSn=8",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-16",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "edc-rivercity",
    "name": "에코델타시티 중흥S-클래스 리버시티",
    "rid": "busan-ulsan",
@@ -3187,6 +3444,40 @@
    "status": "open"
   },
   {
+   "key": "yeoju-thesharp",
+   "name": "더샵 여주역 더퍼스트",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "여주",
+   "area": "여주 홍문동",
+   "n": 696,
+   "builder": "포스코이앤씨",
+   "yr": 2029,
+   "mo": 8,
+   "done": false,
+   "badge": "2029.08 입주",
+   "movein": "2029년 8월 입주 예정",
+   "size": "84",
+   "price": 5.197,
+   "range": "84A 4.88~5.20억 · 84B 4.87~5.19억 · 84C 4.77~5.08억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "여주 홍문동 696세대, 지상 최고 29층 7개동",
+    "84㎡ 단일 면적 A·B·C 3개 타입",
+    "포스코이앤씨 더샵 브랜드"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/yeoju-thesharp-aerial.jpg",
+    "src": "더샵 여주역 더퍼스트 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000394&pblancNo=2026000394&atchmnflSeqNo=1968026&atchmnflSn=3",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-16",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "siheung-elif",
    "name": "엘리프 시흥 더프라임",
    "rid": "sudogwon",
@@ -3249,7 +3540,7 @@
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000342&pblancNo=2026000342&atchmnflSeqNo=1951273&atchmnflSn=7",
    "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-02",
+   "date": "2026-12-16",
    "status": "open",
    "extra": true
   },
@@ -3675,6 +3966,37 @@
    "status": "open"
   },
   {
+   "key": "jeil-poedu",
+   "name": "제일풍경채 광주 포에듀",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "경기 광주",
+   "area": "경기 광주 탄벌동",
+   "n": 572,
+   "builder": "제일건설",
+   "yr": 2029,
+   "mo": 11,
+   "done": false,
+   "badge": "2029.11 입주",
+   "movein": "2029년 11월 입주 예정",
+   "size": "84",
+   "price": 6.91,
+   "range": "84A·84B 6.03~6.91억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "경기 광주 탄벌동 탄벌A지구 572세대",
+    "84㎡ 단일 면적 A·B 2개 타입",
+    "지상 최고 29층 6개동, 2029년 11월 입주 예정"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000557&pblancNo=2026000557&atchmnflSeqNo=2013018&atchmnflSn=3",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-16",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "sangok-xi",
    "name": "산곡역자이힐스테이트앤하늘채",
    "rid": "sudogwon",
@@ -3953,7 +4275,7 @@
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000075&pblancNo=2026000075&atchmnflSeqNo=1763127&atchmnflSn=3",
    "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-09",
+   "date": "2026-12-16",
    "status": "open",
    "extra": true
   },
@@ -4123,7 +4445,7 @@
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000469&pblancNo=2026000469&atchmnflSeqNo=1995111&atchmnflSn=1",
    "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-02",
+   "date": "2026-12-16",
    "status": "open",
    "extra": true
   },
@@ -4263,7 +4585,7 @@
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000513&pblancNo=2026000513&atchmnflSeqNo=2000120&atchmnflSn=4",
    "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-02",
+   "date": "2026-12-16",
    "status": "open",
    "extra": true
   },

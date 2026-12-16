@@ -1433,5 +1433,115 @@
    }
   ],
   "home": "https://jije.forena.co.kr/"
+ },
+ "jeil-poedu": {
+  "notices": [
+   {
+    "label": "",
+    "name": "제일풍경채 광주 포에듀",
+    "pblancNo": "2026000557",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000557&pblancNo=2026000557&atchmnflSeqNo=2013018&atchmnflSn=3"
+   }
+  ],
+  "home": "http://jeil-foredu.co.kr"
+ },
+ "godeok-woomi-premier": {
+  "notices": [
+   {
+    "label": "",
+    "name": "평택 고덕 우미 린 더 프리미어",
+    "pblancNo": "2026000515",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000515&pblancNo=2026000515&atchmnflSeqNo=2008103&atchmnflSn=8"
+   }
+  ],
+  "home": "https://pg2.lynn.co.kr/"
+ },
+ "dalseo-lotte-centralsky": {
+  "notices": [
+   {
+    "label": "",
+    "name": "달서 롯데캐슬 센트럴스카이",
+    "pblancNo": "2021000959",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2021000959&pblancNo=2021000959&atchmnflSeqNo=619175&atchmnflSn=2"
+   }
+  ],
+  "home": "https://www.lottecastle.co.kr/APT/AT00374/main/index.do"
+ },
+ "bubal-epit": {
+  "notices": [
+   {
+    "label": "",
+    "name": "이천 부발역 에피트",
+    "pblancNo": "2024000313",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000313&pblancNo=2024000313&atchmnflSeqNo=1329036&atchmnflSn=2"
+   }
+  ],
+  "home": "https://brand.hldni.com/icheonbubal/"
+ },
+ "uijeongbu-dachaeroum": {
+  "notices": [
+   {
+    "label": "",
+    "name": "의정부역 다채로움",
+    "pblancNo": "2024000712",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000712&pblancNo=2024000712&atchmnflSeqNo=1405010&atchmnflSn=4"
+   }
+  ],
+  "home": "https://uijeongbu-dachaeroum.co.kr"
+ },
+ "forena-hagik": {
+  "notices": [
+   {
+    "label": "",
+    "name": "포레나 인천학익",
+    "pblancNo": "2023000340",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2023000340&pblancNo=2023000340&atchmnflSeqNo=1038006&atchmnflSn=3"
+   }
+  ],
+  "home": "https://forena-hagik.com"
+ },
+ "yeoju-thesharp": {
+  "notices": [
+   {
+    "label": "",
+    "name": "더샵 여주역더퍼스트",
+    "pblancNo": "2026000394",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000394&pblancNo=2026000394&atchmnflSeqNo=1968026&atchmnflSn=3"
+   }
+  ],
+  "home": "https://더샵여주역더퍼스트.kr"
+ },
+ "anseong-centralcounty": {
+  "notices": [
+   {
+    "label": "",
+    "name": "안성 공도 센트럴카운티 에듀파크",
+    "pblancNo": "2022000207",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2022000207&pblancNo=2022000207&atchmnflSeqNo=686098&atchmnflSn=1"
+   }
+  ],
+  "home": "http://센트럴카운티에듀파크.com"
+ },
+ "munsuro-koaru": {
+  "notices": [
+   {
+    "label": "",
+    "name": "문수로 코아루 에듀스카이",
+    "pblancNo": "2025000515",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000515&pblancNo=2025000515&atchmnflSeqNo=1616037&atchmnflSn=4"
+   }
+  ],
+  "home": "https://문수로코아루에듀스카이.com"
+ },
+ "gimhae-gusan-lotte": {
+  "notices": [
+   {
+    "label": "",
+    "name": "김해 구산 롯데캐슬 시그니처",
+    "pblancNo": "2024000113",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000113&pblancNo=2024000113&atchmnflSeqNo=1225009&atchmnflSn=5"
+   }
+  ],
+  "home": "https://www.lottecastle.co.kr/APT/AT00408/main/index.do"
  }
 }
