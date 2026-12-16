@@ -894,9 +894,27 @@ def thumb_i(path):
     bx = bx.filter(ImageFilter.GaussianBlur(5)); im.paste(bx, (int(cx - 280), 825), bx)
     im.save(path)
 
+def _bk_thumb(path, big, bigpx, caption):
+    """도시이야기 썸네일 문법: 검정 바탕 · 상단 작은 라벨 · 큰 흰 제목 2줄 · 풀폭 사진 띠 · 하단 큰 황동 숫자 + 작은 캡션."""
+    im = Image.new('RGB', (W, H), (8, 8, 9)); cx = W / 2
+    ph = load('aerial.jpg'); pw0, ph0 = ph.size; sc = max(W / pw0, 700 / ph0)
+    ph = ph.resize((int(pw0 * sc) + 1, int(ph0 * sc) + 1), Image.LANCZOS)
+    x0 = max(0, int(ph.size[0] * 0.47 - W / 2)); y0 = max(0, (ph.size[1] - 700) // 2)
+    im.paste(ph.crop((x0, y0, x0 + W, y0 + 700)), (0, 640))
+    text(im, (cx, 300), '경기 성남 · 12월 21일 청약접수', 38, SOFT, 'B', 'c', track=1)
+    _tt(im, (cx, 405), C['name1'], 100, INK, 'K', 'c', 0)
+    _tt(im, (cx, 525), C['name2'], 100, INK, 'K', 'c', 0)
+    _tt(im, (cx, 1490), big, bigpx, BR_INK, 'K', 'c', 0)
+    text(im, (cx, 1690), caption, 40, SOFT, 'B', 'c', track=1)
+    im.save(path)
+
+def thumb_j(path): _bk_thumb(path, '?,???만', 230, '남한산성입구역 · 예상 프리미엄 공개')
+def thumb_l(path): _bk_thumb(path, '예상 프리미엄 공개', 132, '84㎡ 분양가 13.78억, 적정할까?')
+def thumb_k(path): _bk_thumb(path, '얼마일까?', 190, '예상 프리미엄 · 화면 두 번 터치하면 공개')
+
 def thumbs():
     os.makedirs(OUT, exist_ok=True)
-    for tag, fn in (('A', thumb_a), ('B', thumb_b), ('C', thumb_c), ('D', thumb_d), ('E', thumb_e), ('F', thumb_f), ('G', thumb_g), ('H', thumb_h), ('I', thumb_i)):
+    for tag, fn in (('A', thumb_a), ('B', thumb_b), ('C', thumb_c), ('D', thumb_d), ('E', thumb_e), ('F', thumb_f), ('G', thumb_g), ('H', thumb_h), ('I', thumb_i), ('J', thumb_j), ('K', thumb_k), ('L', thumb_l)):
         fn(OUT + f"{C['out']}-thumbnail-{tag}.png")
 
 def render():
