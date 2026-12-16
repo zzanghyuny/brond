@@ -60,7 +60,7 @@ elif not RID and os.path.exists(os.path.join(HERE, 'images.json')):
 else:
     IMGJ = {}
 
-CYCLE = '보름마다' if (not RID or RID == 'sudogwon') else '매월'
+CYCLE = '매월'
 
 def prev_result():
     """직전 회차 결과(history/<rid>/YYYY-MM-DD.json 중 이번 기준일보다 앞선 가장 최근 것) → (날짜, 리스트) 또는 (None, None)"""
