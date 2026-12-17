@@ -23,6 +23,18 @@
 
 const POSTS = [
   {
+    id: "iksan-yeongdeung-haemoro-eclime",
+    category: "realestate",
+    region: "전북",
+    tag: "청약 언박싱 No.141",
+    title: "익산 - 영등 해모로 에클라임 | 일반분양 393세대, 84㎡ 평균 분양가 5.01억, 예상 프리미엄 -2,460만",
+    date: "2026-12-18",
+    dateLabel: "2026. 12. 18",
+    url: "posts/iksan-yeongdeung-haemoro-eclime.html",
+    thumb: "posts/images/iksan-yeongdeung-haemoro-eclime/thumb.jpg",
+    preview: `<p>익산 영등동 영등주공1단지 재건축, 총 607세대 중 일반분양 393세대(84㎡ 206세대). 가중평균 분양가 5.01억, 브동산 적정가 4.77억, 예상 프리미엄은 -2,460만이다. 브동산 판정은 고평가다. 1순위 12월 22일.</p>`
+  },
+  {
     id: "pyeongtaek-godeok-hillstate-elist-a31-a34-a35",
     category: "realestate",
     region: "경기",

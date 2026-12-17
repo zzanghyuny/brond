@@ -119,7 +119,7 @@ d.rectangle((M, yy + 16, W - M, yy + 236), fill=C['brass_tint'], outline=C['bras
 d.text((M + 40, yy + 46), '예상 프리미엄', font=font('b', 34), fill=C['brass_ink'], anchor='lt')
 d.text((W - M - 40, yy + 30), BR['prem'], font=font('xb', 100), fill='#F08A66' if BR['kind'] == 'minus' else C['brass'], anchor='rt')
 d.text((M + 40, yy + 132), '브동산 판정은 ' + BR['judge'].strip('()') + ('예요' if BR['judge'].strip('()')[-1] in '가다나' else '이에요'), font=font('xb', 44), fill=C['ink'], anchor='lt')
-d.text((M, yy + 262), '평점 차이만큼 비교단지 시세를 깎고, 연식 차이만큼 올려서 평균', font=font('r', 25), fill=C['faint'], anchor='lt')
+d.text((M, yy + 262), '평점·연식 차이만큼 비교단지 시세를 보정한 뒤 평균', font=font('r', 25), fill=C['faint'], anchor='lt')
 save(im, 5)
 
 # 6 현금
@@ -143,7 +143,7 @@ save(im, 6)
 
 # 7 유의사항
 T = B['trap']
-im, d, y = base(7, '06 · 모집공고 속 유의사항', '공고문에서 눈여겨볼 것', '출처: 입주자모집공고(2026.12.17)')
+im, d, y = base(7, '06 · 모집공고 속 유의사항', '공고문에서 눈여겨볼 것', CN.get('trap_src','출처: 입주자모집공고(2026.12.17)'))
 q = T['quotes'][0]
 d.rectangle((M, y + 30, W - M, y + 230), fill=C['soft_bg']); d.rectangle((M, y + 30, M + 8, y + 230), fill=C['brass'])
 text(d, (M + 40, y + 60), '“' + q['q'] + '”', font('b', 32), C['ink'], maxw=W - 2 * M - 80, lh=1.45)
