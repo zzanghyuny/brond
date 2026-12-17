@@ -225,6 +225,20 @@ def shorts_script(slug):
     s = s.replace("OUT = os.environ.get('HUB_OUT', '/tmp/hub-out/'); TTS = '/tmp/hub-tts/'", f"OUT = os.environ.get('HUB_OUT', '/home/claude/rail/{slug}/out/'); TTS = '/tmp/{tag}-tts/'")
     s = s.replace("FLY = '/tmp/hub-fly/'; IMG = os.path.join(ROOT, 'posts/images/transfer-centers-5th-plan/')", f"FLY = '/tmp/rail-fly-{slug}/'; IMG = os.path.join(ROOT, 'posts/images/{slug}/')")
     s = s.replace("    if src[0] == 'fit':", f"    if src[0] == 'neon':  # ('neon', 이름, 시작프레임, 끝프레임) 24fps 실시간 재생\n        d_ = '/tmp/rail-neon-{slug}/' + src[1] + '/'; n_ = len(os.listdir(d_)); i = min(src[3], src[2] + int(lt * 24))\n        return Image.open(d_ + '%04d.jpg' % max(1, min(n_, i))).convert('RGB')\n    if src[0] == 'fit':", 1)
+    if EP.get('skycam'):  # 2026.12.17: 위성 이동 장면은 skycam(연속 카메라 + 위치 표기)으로
+        s = s.replace("SC = ", f"SKYSPEC = {EP['skycam']!r}\nSC = ", 1)
+        s = s.replace("        i = int(src[1] + (src[2] - src[1]) * p); return Image.open(FLY + '%04d.jpg' % max(1, min(N_FLY, i))).convert('RGB')",
+            f"        return sky_frame(S, lt)")
+        s = s.replace("def visual(S, lt):", f"""_sky = {{}}
+def sky_frame(S, lt):
+    if 'c' not in _sky:
+        sys.path.insert(0, os.path.join(HERE, '..')); import skycam
+        _sky['c'] = skycam.SkyCam(SKYSPEC, {slug!r}); fl = [x for x in SC if x['src'][0] == 'fly']; a = 0.0
+        for x in fl: x['_f0'] = a; a += x['_dur']
+        _sky['T'] = a
+    return _sky['c'].frame(min(1.0, (S['_f0'] + lt) / _sky['T']), S['_t0'] + lt)
+
+def visual(S, lt):""", 1)
     s = s.replace('_hub_', f'_{tag}_').replace('/tmp/hub-still-', f'/tmp/{tag}-still-')
     p = os.path.join(HERE, slug, 'make_shorts.py'); open(p, 'w', encoding='utf-8').write(s)
     os.makedirs(f'/home/claude/rail/{slug}/out', exist_ok=True); print('shorts script', p)

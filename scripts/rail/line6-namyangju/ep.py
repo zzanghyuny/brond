@@ -52,3 +52,18 @@ EP = dict(
             dict(id='end', src=('img', 'map-route.jpg', 1.15, 1.0, 0.5, 0.45), big='아직 추정 · 확정 전', small='예상 경로 지도는 브동산 홈페이지 글에',
                  cred='지도: 브동산 추정 · © Mapbox © OpenStreetMap © Maxar', narr='예상 경로 지도와 위성 영상은 브동산 홈페이지에 정리해 뒀습니다.', end=True)]),
 )
+
+# 위성 이동 장면(skycam.py, 2026.12.17 표준): 좌표는 Mapbox Search 공개 POI에서 확인한 실제 위치, 노선(빨간 선)은 브동산 추정
+_SN = (127.10325, 37.61268); _GR = (127.14326, 37.60333); _DO = (127.16128, 37.60826); _YJ = (127.19475, 37.60399); _DS = (127.20937, 37.58647)
+SKY = dict(keys=[(*_SN, 0.8, '신내역 · 6호선 현재 종점', '신내'), (*_GR, 0.8, '구리역 일대 · 구리시', '구리'), (*_DO, 0.8, '도농역 일대 · 다산신도시 남쪽', '다산'),
+                 (*_YJ, 0.8, '양정역 일대 · 남양주', '양정'), (*_DS, 0.8, '덕소역 · 와부 일대', '와부')],
+    route=ROUTE, route_note='빨간 선 = 브동산 추정 경로 · 실제 노선 아님 · 위치 개략',
+    landmarks=[dict(name='신내역', at=_SN, kind='station', sub='6호선'), dict(name='구리역', at=_GR, kind='station', sub='경의중앙선'),
+               dict(name='도농역', at=_DO, kind='station', sub='경의중앙선'), dict(name='양정역', at=_YJ, kind='station', sub='경의중앙선'), dict(name='덕소역', at=_DS, kind='station', sub='경의중앙선'),
+               dict(name='다산신도시', at=(127.152, 37.623), kind='town', r=230),
+               dict(name='신내 데시앙 포레', at=(127.11004, 37.61525), kind='apt', sub='아파트'),
+               dict(name='다산자이 아이비플레이스', at=(127.15086, 37.62715), kind='apt', sub='아파트'),
+               dict(name='다산 한양수자인 리버팰리스', at=(127.14634, 37.62534), kind='apt', sub='아파트'),
+               dict(name='롯데백화점 구리점', at=(127.14377, 37.60264), kind='mart'), dict(name='이마트 다산점', at=(127.15804, 37.60851), kind='mart'),
+               dict(name='신내차량기지', at=(127.111, 37.611), kind='poi', sub='이전 연계(개략)')])
+EP['skycam'] = SKY

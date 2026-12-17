@@ -45,3 +45,9 @@
 ## 운영
 - 매일 02:00(베트남) Paul의 브동산 대화에서 예약 회차가 두 편(수도권 1·지방 1)을 만들어 04:05 묶음 배포 전에 한 번에 push하고 다음 날 회차를 예약한다. 묻지 않고 push·드라이브·어사이드 지시까지.
 - 공식 자료로 노선이 확인되지 않거나 자료가 너무 적으면 그 노선은 건너뛰고 다음 노선을 만든 뒤 보고한다.
+
+
+## 위성 이동 장면 — 스카이캠 (2026.12.17 Paul, 항상 적용)
+- 쇼츠의 '위성 비행 영상'은 `scripts/rail/skycam.py`로 만든다: 연속 카메라(30fps, 끊김 없음) + 위치 표기(역·신도시·대단지·마트·백화점, 상단 '지금 보는 곳', 하단 출발→도착 진행 막대). 노선별 `ep.py`에 `SKY = dict(keys=[(lon,lat,줌0.8,'지금 보는 곳','짧은 이름'),...], route=ROUTE, route_note='빨간 선 = 브동산 추정 경로 · 실제 노선 아님 · 위치 개략', landmarks=[dict(name,at,kind='station|town|apt|mart|poi',sub)])`를 쓰고 `EP['skycam']=SKY`를 넣은 뒤 `rail.py <slug> shorts-script`.
+- 표기 지명·좌표는 Mapbox Search(공개 POI) 등으로 확인한 것만. 확인 못 한 시설은 넣지 않는다. 역 사이 구간에 주요 단지·마트가 없으면 신도시·지구 이름으로 대신한다. 예: `line6-namyangju/ep.py`.
+- 렌더 전 `rail.py <slug> neon`으로 네온 프레임을 먼저 만든다(저장소의 neon-route.mp4가 바뀌면 되돌린다).
