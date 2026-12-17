@@ -27,6 +27,7 @@ def ease(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
 HEAD = '교통 리포트 · 위례과천선 의왕 연장'; T1 = '위례과천선 의왕 연장'; T2 = '우리 동네 지나가나?'
 FOOT = '공청회안 반영 · 예상 경로는 브동산 추정 · 과천시 발표·보도 기준'; OUTNAME = 'wirye-gwacheon-uiwang'
 THUMB = ('위례과천선, 의왕까지?', '청사 → 지정타 → 의왕 · 추정', 3)
+SKYSPEC = {'keys': [(126.98992, 37.42647, 0.8, '정부과천청사역 · 위례과천선 종점', '청사'), (126.9776, 37.4073, 0.8, '과천지식정보타운 일대 · 과천시', '지정타'), (126.964, 37.364, 0.6, '의왕 북부 일대(경유지 미확인)', '의왕북'), (126.94833, 37.32111, 0.8, '의왕역 일대 · 의왕시', '의왕')], 'route': [(126.9899, 37.4265), (126.9776, 37.4073), (126.964, 37.364), (126.956, 37.343), (126.9483, 37.3211)], 'route_note': '빨간 선 = 브동산 추정 경로 · 실제 노선 아님 · 위치 개략', 'landmarks': [{'name': '정부과천청사역', 'at': (126.98992, 37.42647), 'kind': 'station', 'sub': '4호선'}, {'name': '의왕역', 'at': (126.94833, 37.32111), 'kind': 'station', 'sub': '1호선'}, {'name': '과천지식정보타운', 'at': (126.9776, 37.4073), 'kind': 'town', 'r': 300}, {'name': '의왕역 푸르지오 라포레', 'at': (126.96361, 37.31897), 'kind': 'apt', 'sub': '아파트'}]}
 SC = [{'id': 's1', 'src': ('fly', 0, 70), 'big': '위례과천선, 의왕까지?', 'small': '과천에서 의왕 방면으로', 'cred': '위성 비행 영상(드론 시점 재현) · © Mapbox © Maxar', 'narr': '위례과천선이 의왕까지 온다고요? 우리 동네 지나가는지 볼게요.'}, {'id': 's2', 'src': ('neon', 'route', 0, 999), 'big': '청사 → 지정타 → 의왕', 'small': '경로는 브동산 추정', 'cred': '지도: 브동산 추정 · © Mapbox © OpenStreetMap © Maxar · 실제 노선 아님', 'narr': '과천시가 밝힌 반영 구간은 정부과천청사에서 과천지식정보타운을 거쳐 의왕 방면이에요.'}, {'id': 's3', 'src': ('fly', 70, 210), 'big': '연장·정거장·사업비 미공개', 'small': '확인되지 않은 값은 미정', 'cred': '위성 비행 영상(드론 시점 재현) · © Mapbox © Maxar', 'narr': '연장 길이와 정거장, 사업비는 확인되지 않았어요. 위성지도의 선은 브동산 추정입니다.'}, {'id': 's4', 'src': ('img', 'map-route.jpg', 1.0, 1.1, 0.5, 0.5), 'big': '의왕시 구상 · 반월역까지 20.79km', 'small': '2024년 경기도 철도기본계획 기준', 'cred': '경기일보 보도 기준 · 이번 계획안과 별개 구상', 'narr': '의왕시는 2024년 경기도 철도기본계획에 오른 반월역까지 약 20.8킬로미터 안을 내세워 왔어요.'}, {'id': 's5', 'src': ('fly', 210, 285), 'big': '의왕 구간 선형은 미확인', 'small': '경유지·정거장 공개 전', 'cred': '위성 비행 영상(드론 시점 재현) · © Mapbox © Maxar', 'narr': '이번 계획안에서 의왕 구간의 최종 선형은 확인되지 않았어요.'}, {'id': 's6', 'src': ('img', 'map-route.jpg', 1.3, 1.4, 0.5, 0.5), 'big': '예타 통과가 관건', 'small': '반영 = 확정 아님', 'cred': '보도 기준 · 확정 아님', 'narr': '반영이 곧 확정은 아니에요. 연말 고시 뒤 예비타당성조사를 통과해야 합니다.'}, {'id': 'end', 'src': ('img', 'map-route.jpg', 1.15, 1.0, 0.5, 0.45), 'big': '아직 추정 · 확정 전', 'small': '예상 경로 지도는 브동산 홈페이지 글에', 'cred': '지도: 브동산 추정 · © Mapbox © OpenStreetMap © Maxar', 'narr': '예상 경로 지도와 위성 영상은 브동산 홈페이지에 정리해 뒀습니다.', 'end': True}]
 
 if MODE == 'tts':
@@ -56,10 +57,19 @@ def load(name):
         _cache[name] = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
     return _cache[name]
 
+_sky = {}
+def sky_frame(S, lt):
+    if 'c' not in _sky:
+        sys.path.insert(0, os.path.join(HERE, '..')); import skycam
+        _sky['c'] = skycam.SkyCam(SKYSPEC, 'wirye-gwacheon-uiwang'); fl = [x for x in SC if x['src'][0] == 'fly']; a = 0.0
+        for x in fl: x['_f0'] = a; a += x['_dur']
+        _sky['T'] = a
+    return _sky['c'].frame(min(1.0, (S['_f0'] + lt) / _sky['T']), S['_t0'] + lt)
+
 def visual(S, lt):
     src = S['src']; p = lt / S['_dur']
     if src[0] == 'fly':
-        i = int(src[1] + (src[2] - src[1]) * p); return Image.open(FLY + '%04d.jpg' % max(1, min(N_FLY, i))).convert('RGB')
+        return sky_frame(S, lt)
     if src[0] == 'neon':  # ('neon', 이름, 시작프레임, 끝프레임) 24fps 실시간 재생
         d_ = '/tmp/rail-neon-wirye-gwacheon-uiwang/' + src[1] + '/'; n_ = len(os.listdir(d_)); i = min(src[3], src[2] + int(lt * 24))
         return Image.open(d_ + '%04d.jpg' % max(1, min(n_, i))).convert('RGB')

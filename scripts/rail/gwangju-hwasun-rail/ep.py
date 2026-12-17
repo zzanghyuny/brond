@@ -49,3 +49,12 @@ EP = dict(
             dict(id='end', src=('img', 'map-route.jpg', 1.15, 1.0, 0.5, 0.45), big='아직 추정 · 확정 전', small='예상 경로 지도는 브동산 홈페이지 글에',
                  cred='지도: 브동산 추정 · © Mapbox © OpenStreetMap © Maxar', narr='예상 경로 지도와 위성 영상은 브동산 홈페이지에 정리해 뒀습니다.', end=True)]),
 )
+
+# 스카이캠(v1.29): 좌표는 Mapbox Search 공개 POI 확인값, 노선은 브동산 추정
+_ST = (126.93220, 35.12447); _HH = (127.00258, 35.05948)
+SKY = dict(keys=[(*_ST, 0.8, '소태역 · 광주 1호선 종점 일대', '소태'), (126.9587, 35.0770, 0.6, '너릿재 일대(과거 기본계획 경유지)', '너릿재'),
+                 (126.9913, 35.0604, 0.8, '화순읍 일대 · 화순군', '화순'), (*_HH, 0.8, '화순전남대학교병원 일대', '병원')],
+    route=ROUTE, route_note='빨간 선 = 브동산 추정 경로 · 실제 노선 아님 · 위치 개략',
+    landmarks=[dict(name='소태역', at=_ST, kind='station', sub='1호선'),
+               dict(name='화순전남대학교병원', at=_HH, kind='poi', sub='종점(개략)')])
+EP['skycam'] = SKY

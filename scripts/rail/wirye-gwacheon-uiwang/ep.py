@@ -49,3 +49,13 @@ EP = dict(
             dict(id='end', src=('img', 'map-route.jpg', 1.15, 1.0, 0.5, 0.45), big='아직 추정 · 확정 전', small='예상 경로 지도는 브동산 홈페이지 글에',
                  cred='지도: 브동산 추정 · © Mapbox © OpenStreetMap © Maxar', narr='예상 경로 지도와 위성 영상은 브동산 홈페이지에 정리해 뒀습니다.', end=True)]),
 )
+
+# 스카이캠(v1.29): 좌표는 Mapbox Search 공개 POI 확인값, 노선은 브동산 추정
+_CS = (126.98992, 37.42647); _UW = (126.94833, 37.32111); _JT = (126.9776, 37.4073)
+SKY = dict(keys=[(*_CS, 0.8, '정부과천청사역 · 위례과천선 종점', '청사'), (*_JT, 0.8, '과천지식정보타운 일대 · 과천시', '지정타'),
+                 (126.9640, 37.3640, 0.6, '의왕 북부 일대(경유지 미확인)', '의왕북'), (*_UW, 0.8, '의왕역 일대 · 의왕시', '의왕')],
+    route=ROUTE, route_note='빨간 선 = 브동산 추정 경로 · 실제 노선 아님 · 위치 개략',
+    landmarks=[dict(name='정부과천청사역', at=_CS, kind='station', sub='4호선'), dict(name='의왕역', at=_UW, kind='station', sub='1호선'),
+               dict(name='과천지식정보타운', at=_JT, kind='town', r=300),
+               dict(name='의왕역 푸르지오 라포레', at=(126.96361, 37.31897), kind='apt', sub='아파트')])
+EP['skycam'] = SKY

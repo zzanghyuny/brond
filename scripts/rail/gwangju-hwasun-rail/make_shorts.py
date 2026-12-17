@@ -27,6 +27,7 @@ def ease(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
 HEAD = '교통 리포트 · 광주~화순 광역철도'; T1 = '광주~화순 광역철도'; T2 = '우리 동네 지나가나?'
 FOOT = '계획안 반영 · 예상 경로는 브동산 추정 · 광주시·언론 보도 기준'; OUTNAME = 'gwangju-hwasun-rail'
 THUMB = ('광주에서 화순까지?', '소태 → 화순 약 11.6km · 추정', 3)
+SKYSPEC = {'keys': [(126.9322, 35.12447, 0.8, '소태역 · 광주 1호선 종점 일대', '소태'), (126.9587, 35.077, 0.6, '너릿재 일대(과거 기본계획 경유지)', '너릿재'), (126.9913, 35.0604, 0.8, '화순읍 일대 · 화순군', '화순'), (127.00258, 35.05948, 0.8, '화순전남대학교병원 일대', '병원')], 'route': [(126.9322, 35.1245), (126.945, 35.1), (126.9587, 35.077), (126.9913, 35.0604), (127.0024, 35.0597)], 'route_note': '빨간 선 = 브동산 추정 경로 · 실제 노선 아님 · 위치 개략', 'landmarks': [{'name': '소태역', 'at': (126.9322, 35.12447), 'kind': 'station', 'sub': '1호선'}, {'name': '화순전남대학교병원', 'at': (127.00258, 35.05948), 'kind': 'poi', 'sub': '종점(개략)'}]}
 SC = [{'id': 's1', 'src': ('fly', 0, 70), 'big': '광주에서 화순까지?', 'small': '소태역에서 화순으로', 'cred': '위성 비행 영상(드론 시점 재현) · © Mapbox © Maxar', 'narr': '광주에서 화순까지 광역철도가 놓일 수 있대요. 우리 동네 지나가는지 볼게요.'}, {'id': 's2', 'src': ('neon', 'route', 0, 999), 'big': '소태 → 화순 약 11.6km', 'small': '경로는 브동산 추정', 'cred': '지도: 브동산 추정 · © Mapbox © OpenStreetMap © Maxar · 실제 노선 아님', 'narr': '광주시가 밝힌 구간은 소태역에서 화순전남대병원까지, 약 11.6킬로미터예요.'}, {'id': 's3', 'src': ('fly', 70, 210), 'big': '정거장 위치는 미공개', 'small': '사업비는 2025년 광주시 추정 약 4,600억', 'cred': '위성 비행 영상(드론 시점 재현) · © Mapbox © Maxar', 'narr': '정거장 위치는 아직 공개되지 않았고, 사업비는 작년 광주시 추정으로 약 4천6백억 원이에요.'}, {'id': 's4', 'src': ('img', 'map-route.jpg', 1.0, 1.1, 0.5, 0.5), 'big': '2008년부터 도전', 'small': '경제성 낮아 2·3·4차 탈락', 'cred': '뉴시스 보도 기준 · 당시 B/C 0.41', 'narr': '이 사업은 2008년부터 도전했지만 경제성이 낮아 2차부터 4차 계획에는 들지 못했어요.'}, {'id': 's5', 'src': ('fly', 210, 285), 'big': '너릿재를 넘는 경로?', 'small': '2010년 기본계획 기준 경유지', 'cred': '위성 비행 영상(드론 시점 재현) · © Mapbox © Maxar', 'narr': '2010년 기본계획에서는 너릿재 터널을 지나 화순읍으로 들어가는 경로였어요.'}, {'id': 's6', 'src': ('img', 'map-route.jpg', 1.3, 1.4, 0.5, 0.5), 'big': '예타 통과가 관건', 'small': '반영 = 확정 아님', 'cred': '보도 기준 · 확정 아님', 'narr': '다만 반영이 곧 확정은 아니에요. 연말 고시 뒤 예비타당성조사를 통과해야 합니다.'}, {'id': 'end', 'src': ('img', 'map-route.jpg', 1.15, 1.0, 0.5, 0.45), 'big': '아직 추정 · 확정 전', 'small': '예상 경로 지도는 브동산 홈페이지 글에', 'cred': '지도: 브동산 추정 · © Mapbox © OpenStreetMap © Maxar', 'narr': '예상 경로 지도와 위성 영상은 브동산 홈페이지에 정리해 뒀습니다.', 'end': True}]
 
 if MODE == 'tts':
@@ -56,10 +57,19 @@ def load(name):
         _cache[name] = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
     return _cache[name]
 
+_sky = {}
+def sky_frame(S, lt):
+    if 'c' not in _sky:
+        sys.path.insert(0, os.path.join(HERE, '..')); import skycam
+        _sky['c'] = skycam.SkyCam(SKYSPEC, 'gwangju-hwasun-rail'); fl = [x for x in SC if x['src'][0] == 'fly']; a = 0.0
+        for x in fl: x['_f0'] = a; a += x['_dur']
+        _sky['T'] = a
+    return _sky['c'].frame(min(1.0, (S['_f0'] + lt) / _sky['T']), S['_t0'] + lt)
+
 def visual(S, lt):
     src = S['src']; p = lt / S['_dur']
     if src[0] == 'fly':
-        i = int(src[1] + (src[2] - src[1]) * p); return Image.open(FLY + '%04d.jpg' % max(1, min(N_FLY, i))).convert('RGB')
+        return sky_frame(S, lt)
     if src[0] == 'neon':  # ('neon', 이름, 시작프레임, 끝프레임) 24fps 실시간 재생
         d_ = '/tmp/rail-neon-gwangju-hwasun-rail/' + src[1] + '/'; n_ = len(os.listdir(d_)); i = min(src[3], src[2] + int(lt * 24))
         return Image.open(d_ + '%04d.jpg' % max(1, min(n_, i))).convert('RGB')
