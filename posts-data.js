@@ -23,6 +23,18 @@
 
 const POSTS = [
   {
+    id: "pyeongtaek-godeok-hillstate-elist-a31-a34-a35",
+    category: "realestate",
+    region: "경기",
+    tag: "청약 언박싱 No.140",
+    title: "평택 - 힐스테이트 고덕엘리스트 A31·A34·A35BL | 2,122세대 3개 블록, 84㎡ 평균 분양가 5.61억, 예상 프리미엄 +1.42억",
+    date: "2026-12-18",
+    dateLabel: "2026. 12. 18",
+    url: "posts/pyeongtaek-godeok-hillstate-elist-a31-a34-a35.html",
+    thumb: "posts/images/pyeongtaek-godeok-hillstate-elist-a31-a34-a35/thumb.jpg",
+    preview: `<p>평택 고덕국제신도시, A31·A34·A35BL 총 2,122세대(84㎡는 A31·A35 1,443세대, 일반분양 368세대). 가중평균 분양가 5.61억, 브동산 적정가 7.03억, 예상 프리미엄 +1.42억 (저평가).</p><p>특별공급 12월 22일 · 1순위 12월 23일 · 당첨 발표 2027년 1월 6일.</p>`
+  },
+  {
     id: "daejeon-doan-raon-private",
     category: "realestate",
     region: "대전",

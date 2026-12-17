@@ -82,7 +82,7 @@ for p_ in CN['map']['pts']:
         md.text((px, py - r - 14), p_['name'], font=font('xb', 28), fill='#FFFFFF', anchor='mb', stroke_width=5, stroke_fill='#111')
 im.paste(m, (M, y + 24)); d = ImageDraw.Draw(im)
 yy = y + 24 + MH + 30
-for s in ['★ SITE 도안동 · 도솔초 바로 옆', 'A 트리풀시티 레이크포레 · 같은 도안동 · 1,762세대 · 2021.10', 'B 도안우미린 트리쉐이드 · 용계동 신축 · 1,754세대 · 2026.06']:
+for s in CN.get('map_notes', ['★ SITE 도안동 · 도솔초 바로 옆', 'A 트리풀시티 레이크포레 · 같은 도안동 · 1,762세대 · 2021.10', 'B 도안우미린 트리쉐이드 · 용계동 신축 · 1,754세대 · 2026.06']):
     d.text((M, yy), s, font=font('b', 31), fill=C['ink'], anchor='lt'); yy += 50
 d.text((M, yy + 6), '기준: 2016년 이후 준공 · 500세대 이상 · 연식·규모·브랜드가 가까운 순 (가격으로 고르지 않음)', font=font('r', 24), fill=C['faint'], anchor='lt')
 save(im, 2)
@@ -90,7 +90,7 @@ save(im, 2)
 # 3 입지·교통 비교
 im, d, y = base(3, '02 · 위치·교통 비교', '위치·교통은 이렇게 달라요', SRC)
 yy = table(d, y + 30, ['항목'] + CN['cols'], CN['loc_rows'], wcols=(280, 270, 200, 200), hi_last=True)
-for s in ['세 단지 모두 개통한 지하철역은 없어요 (도시철도 2호선 트램 예정)', 'SITE는 도솔초가 바로 옆(약 0.2km), 관저중 0.85km', '입지 점수 SITE 15 · A 13 · B 14 (40점 만점)']:
+for s in CN.get('loc_notes', ['세 단지 모두 개통한 지하철역은 없어요 (도시철도 2호선 트램 예정)', 'SITE는 도솔초가 바로 옆(약 0.2km), 관저중 0.85km', '입지 점수 SITE 15 · A 13 · B 14 (40점 만점)']):
     yy += 14; d.ellipse((M, yy + 14, M + 14, yy + 28), fill=C['brass']); yy = text(d, (M + 34, yy), s, font('b', 33), C['ink'], maxw=W - 2 * M - 40, lh=1.3)
 save(im, 3)
 
@@ -99,7 +99,7 @@ im, d, y = base(4, '03 · 상품 비교', '상품은 이렇게 달라요', SRC)
 yy = table(d, y + 30, ['항목'] + CN['cols'], CN['prod_rows'], wcols=(280, 270, 200, 200), h=80, hi_last=True)
 ph1 = fit(IMG + 'overview.jpg', 470, 240, 0.5, 0.5); ph2 = fit(IMG + 'sizeup.jpg', 470, 240, 0.5, 0.5)
 im.paste(ph1, (M, yy + 26)); im.paste(ph2, (M + 482, yy + 26)); d = ImageDraw.Draw(im)
-d.text((M, yy + 280), '이미지: 공식 분양 홈페이지(단지 개요·실사용면적). 조감도·배치도·평면은 공개 전(2026.12.18 확인)', font=font('r', 23), fill=C['faint'], anchor='lt')
+d.text((M, yy + 280), CN.get('prod_caption','이미지: 공식 분양 홈페이지(단지 개요·실사용면적). 조감도·배치도·평면은 공개 전(2026.12.18 확인)'), font=font('r', 23), fill=C['faint'], anchor='lt')
 save(im, 4)
 
 # 5 계산 → 예상프리미엄
@@ -118,7 +118,7 @@ for lab, v, col in [(BR['fair_label'], f"{BR['fair']:.2f}억", C['brass']), (BR[
 d.rectangle((M, yy + 16, W - M, yy + 236), fill=C['brass_tint'], outline=C['brass'], width=3)
 d.text((M + 40, yy + 46), '예상 프리미엄', font=font('b', 34), fill=C['brass_ink'], anchor='lt')
 d.text((W - M - 40, yy + 30), BR['prem'], font=font('xb', 100), fill='#F08A66' if BR['kind'] == 'minus' else C['brass'], anchor='rt')
-d.text((M + 40, yy + 132), '브동산 판정은 ' + BR['judge'].strip('()') + '이에요', font=font('xb', 44), fill=C['ink'], anchor='lt')
+d.text((M + 40, yy + 132), '브동산 판정은 ' + BR['judge'].strip('()') + ('예요' if BR['judge'].strip('()')[-1] in '가다나' else '이에요'), font=font('xb', 44), fill=C['ink'], anchor='lt')
 d.text((M, yy + 262), '평점 차이만큼 비교단지 시세를 깎고, 연식 차이만큼 올려서 평균', font=font('r', 25), fill=C['faint'], anchor='lt')
 save(im, 5)
 
