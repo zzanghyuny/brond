@@ -4545,6 +4545,33 @@
       "naver_published": false,
       "naver_post_id": null,
       "published_at": null
+    },
+    {
+      "slug": "daejeon-doan-raon-private",
+      "number": 150,
+      "title": "대전 - 대전도안 라온프라이빗 | 도솔초 옆 264세대 전부 84㎡, 84㎡ 평균 분양가 6.95억, 예상 프리미엄 -1,960만",
+      "category": "부동산",
+      "naver_category": "부동산이야기",
+      "date": "2026-12-18",
+      "site_url": "https://www.brandongsan.com/posts/daejeon-doan-raon-private.html",
+      "naver_html": null,
+      "naver_title": "대전도안 라온프라이빗 | 예상 프리미엄 -1,960만, 분양가·청약 일정",
+      "naver_tags": [
+        "대전도안라온프라이빗",
+        "대전도안",
+        "도안신도시",
+        "대전청약",
+        "도안동",
+        "대전분양",
+        "청약일정",
+        "브동산"
+      ],
+      "cover_candidates": [
+        "https://www.brandongsan.com/posts/images/daejeon-doan-raon-private/chart-map-naver.png"
+      ],
+      "naver_published": false,
+      "naver_post_id": null,
+      "published_at": null
     }
   ]
 }

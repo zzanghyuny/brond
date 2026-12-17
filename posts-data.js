@@ -22,6 +22,18 @@
 */
 
 const POSTS = [
+  {
+    id: "daejeon-doan-raon-private",
+    category: "realestate",
+    region: "대전",
+    tag: "청약 언박싱 No.139",
+    title: "대전 - 대전도안 라온프라이빗 | 도솔초 옆 264세대 전부 84㎡, 84㎡ 평균 분양가 6.95억, 예상 프리미엄 -1,960만",
+    date: "2026-12-18",
+    dateLabel: "2026. 12. 18",
+    url: "posts/daejeon-doan-raon-private.html",
+    thumb: "posts/images/daejeon-doan-raon-private/thumb.jpg",
+    preview: `<p>대전 서구 도안동, 총 264세대 전부 전용 84㎡(일반분양 122세대). 가중평균 분양가 6.95억, 브동산 적정가 6.75억, 예상 프리미엄 -1,960만 (적정).</p><p>특별공급 12월 28일 · 1순위 12월 29일 · 당첨 발표 2027년 1월 6일.</p>`
+  },
   { id: "sudogwon-firstcome-20261216", category: "realestate", region: "수도권", tag: "미분양 랭킹 No.001", title: "수도권 - 미분양 선착순 단지 TOP48 | 지금 해볼 만한 단지가 있을까?, 1위 엘리프 검단 포레듀 예상 프리미엄은 +6,090만", date: "2026-12-16", dateLabel: "2026. 12. 16", url: "posts/sudogwon-firstcome-20261216.html", thumb: "posts/images/sudogwon-firstcome-20261216/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 서울·경기·인천 미분양 선착순 단지 48곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 엘리프 검단 포레듀(+10.0%, +6,090만)다.</p>` },
   {
     id: "brand-insight-05-luxury-box",
