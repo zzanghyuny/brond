@@ -716,6 +716,47 @@ def thumbnail(path):
     d.text((bx, 1820), '브', font=F(40, 'K'), fill=INKc, anchor='lm'); d.text((bx + tw('브', 40, 'K'), 1820), '동산', font=F(40, 'M'), fill=SOFTc, anchor='lm')
     im.convert('RGB').save(path)
 
+def _split2(name):
+    """단지명을 두 줄로 나눈다(공백 기준, 길이 균형)."""
+    p = name.split()
+    if len(p) < 2: return name, ''
+    best = min(range(1, len(p)), key=lambda i: abs(len(' '.join(p[:i])) - len(' '.join(p[i:]))))
+    return ' '.join(p[:best]), ' '.join(p[best:])
+
+def thumbnail_city(path, variant='M'):
+    """2026.12.18 Paul: 도시이야기 썸네일 문법(검정 바탕 · 상단 작은 라벨 · 큰 흰 단지명 2줄 · 풀폭 사진 띠 · 하단 큰 황동 문구 · 작은 캡션)
+    으로 '1분 총정리'와 '예상 프리미엄 알려줄게'를 담는다. M=1분 총정리 크게 / N=예상 프리미엄 알려줄게 크게 / O=두 줄 모두 크게.
+    숫자(예상 프리미엄 금액)는 넣지 않는다."""
+    th = C.get('thumb', {})
+    im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im); cx = W / 2
+    ph = Image.open(C['img'] + th.get('photo', 'aerial.jpg')).convert('RGB'); pw0, ph0 = ph.size; sc = max(W / pw0, 700 / ph0)
+    ph = ph.resize((int(pw0 * sc) + 1, int(ph0 * sc) + 1), Image.LANCZOS)
+    fx = th.get('focus', [0.47, 0.5])
+    x0 = max(0, int((ph.size[0] - W) * fx[0])); y0 = max(0, int((ph.size[1] - 700) * fx[1]))
+    im.paste(ph.crop((x0, y0, x0 + W, y0 + 700)), (0, 640))
+    def T(xy, t, px, fill, w, maxw=980, stroke=0):
+        while px > 20 and F(px, w).getlength(t) > maxw: px -= 2
+        d.text(xy, t, font=F(px, w), fill=fill, anchor='mm', stroke_width=stroke, stroke_fill=BG)
+    T((cx, 300), C['region'], 38, SOFT, 'B')
+    n1, n2 = _split2(C['name'])
+    T((cx, 405), n1, 100, INK, 'K', stroke=0)
+    if n2: T((cx, 525), n2, 100, INK, 'K', stroke=0)
+    cap = th.get('caption', '84㎡ 분양가, 적정할까?')
+    if variant == 'M':
+        T((cx, 1490), '1분 총정리', 230, BR_INK, 'K')
+        T((cx, 1690), '예상 프리미엄 알려줄게 · ' + cap, 40, SOFT, 'B')
+    elif variant == 'N':
+        T((cx, 1490), '예상 프리미엄 알려줄게', 132, BR_INK, 'K')
+        T((cx, 1690), '1분 총정리 · ' + cap, 40, SOFT, 'B')
+    else:
+        T((cx, 1470), '1분 총정리', 190, BR_INK, 'K')
+        T((cx, 1640), '예상 프리미엄 알려줄게', 96, INK, 'K')
+        T((cx, 1775), cap, 40, SOFT, 'B')
+    im.save(path)
+
+def thumbnails_city():
+    for v in 'MNO': thumbnail_city(OUT + f"{C['out']}-thumbnail-{v}.png", v)
+
 def render():
     name = C['out']; os.makedirs(OUT, exist_ok=True)
     vtmp = OUT + f'_{name}_v.tmp.mp4'
@@ -743,5 +784,7 @@ if __name__ == '__main__':
             t = float(a); Image.fromarray(finish(frame(t), 0)).save(OUT + f'still_{float(a):06.2f}.png')
     elif cmd == 'thumb':
         thumbnail(OUT + f"{C['out']}-thumbnail.png")
+    elif cmd == 'thumb3':
+        thumbnails_city()
     else:
         render()
