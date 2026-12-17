@@ -737,6 +737,11 @@ def thumbnail_city(path, variant='M'):
     def T(xy, t, px, fill, w, maxw=980, stroke=0):
         while px > 20 and F(px, w).getlength(t) > maxw: px -= 2
         d.text(xy, t, font=F(px, w), fill=fill, anchor='mm', stroke_width=stroke, stroke_fill=BG)
+    # 브랜드명: 위쪽 가운데(유튜브 쇼츠 하단 제목·우측 버튼에 가리지 않는 곳)
+    bw1, bw2 = F(46, 'K').getlength('브'), F(46, 'M').getlength('동산')
+    bx = cx - (bw1 + bw2 + 6) / 2
+    d.text((bx, 150), '브', font=F(46, 'K'), fill=INK, anchor='lm'); d.text((bx + bw1 + 6, 150), '동산', font=F(46, 'M'), fill=SOFT, anchor='lm')
+    d.line([(cx - 36, 196), (cx + 36, 196)], fill=BR, width=3)
     T((cx, 300), C['region'], 38, SOFT, 'B')
     n1, n2 = _split2(C['name'])
     T((cx, 405), n1, 100, INK, 'K', stroke=0)
@@ -772,7 +777,7 @@ def render():
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vtmp, '-i', OUT + f'_{name}.wav', '-map', '0:v', '-map', '1:a',
                     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', tmp], check=True)
     os.replace(tmp, OUT + f'{name}.mp4'); os.remove(vtmp)
-    thumbnail(OUT + f'{name}-thumbnail.png')
+    thumbnail_city(OUT + f'{name}-thumbnail.png', 'N')
     print('done', OUT + f'{name}.mp4', round(DUR, 2))
 
 if __name__ == '__main__':
@@ -782,8 +787,8 @@ if __name__ == '__main__':
         print([(k, round(s, 2), round(d, 2)) for k, _, s, d, _ in SC], round(DUR, 2))
         for a in sys.argv[3:]:
             t = float(a); Image.fromarray(finish(frame(t), 0)).save(OUT + f'still_{float(a):06.2f}.png')
-    elif cmd == 'thumb':
-        thumbnail(OUT + f"{C['out']}-thumbnail.png")
+    elif cmd == 'thumb':     # 2026.12.18 Paul 확정: 도시이야기식 N안('예상 프리미엄 알려줄게' 크게 + 브동산 표기)
+        thumbnail_city(OUT + f"{C['out']}-thumbnail.png", 'N')
     elif cmd == 'thumb3':
         thumbnails_city()
     else:
