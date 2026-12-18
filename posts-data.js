@@ -23,6 +23,18 @@
 
 const POSTS = [
   {
+    id: "incheon-yeongjong-aether-xirene",
+    category: "realestate",
+    region: "인천",
+    tag: "청약 언박싱 No.142",
+    title: "인천 영종 - 영종 에테르자이 르네 | 438세대 공급, 84㎡ 평균 분양가 5.78억, 예상 프리미엄 -8,030만",
+    date: "2026-12-18",
+    dateLabel: "2026. 12. 18",
+    url: "posts/incheon-yeongjong-aether-xirene.html",
+    thumb: "posts/images/incheon-yeongjong-aether-xirene/thumb.jpg",
+    preview: `<p>인천 영종구 운남동 영종하늘도시 A18블록, 총 438세대(특별 280·일반 158). 84㎡ 4개 타입 358세대 가중평균 분양가 5.78억, 브동산 적정가 4.98억, 예상 프리미엄은 -8,030만이다. 브동산 판정은 고평가다. 1순위 12월 29일.</p>`
+  },
+  {
     id: "iksan-yeongdeung-haemoro-eclime",
     category: "realestate",
     region: "전북",
