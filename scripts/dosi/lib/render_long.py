@@ -185,7 +185,7 @@ def render_scene(k):
         inputs.extend(['-loop', '1', '-framerate', str(FPS), '-i', p])
         filt.append(f"[{idx}:v]format=rgba[i{idx}];[{cur}][i{idx}]overlay=x='if(lt(t,{t0:.2f}),-W,min(0,-W+(t-{t0:.2f})*W/0.9))':y=0:shortest=1[o{idx}]"); cur = f'o{idx}'; idx += 1
     if s.get('caption'):
-        cp = s['caption']; p = f'{OUT}cap_{k}.png'; caption_img(cp['t1'], cp['t2'], p, 380 if (s.get('here') is not None and s.get('chapter') and tl['subs'][cp['line']]['t0'] < 4.2) else 120); t0 = tl['subs'][cp['line']]['t0'] + 0.5
+        cp = s['caption']; p = f'{OUT}cap_{k}.png'; caption_img(cp['t1'], cp['t2'], p, 380 if (s.get('here') is not None and (s.get('chapter') or s.get('mm')) and tl['subs'][cp['line']]['t0'] < 4.2) else 120); t0 = tl['subs'][cp['line']]['t0'] + 0.5
         add_img(p, f',fade=t=in:st={t0:.2f}:d=0.8:alpha=1')
     for q, sb in enumerate(tl['subs']):
         p = f'{OUT}sub_{k}_{q}.png'; sub_img(sb['text'], p)
