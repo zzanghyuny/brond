@@ -301,6 +301,27 @@ def anim_map(W, H, D, cues, o, geo, short=False):
         for tx in o.get('texts', []):
             a = fade(t, cue(cues, tx.get('at', 0)) + tx.get('d', 0.0), 0.45)
             put_text(cr, tx['s'], *pj(*ll(tx['p'])), tx.get('font', 'se6'), tx.get('size', 30) * s, col(tx.get('color', 'soft')), a * tx.get('alpha', 1.0), 'mm')
+        for pl in o.get('planes', []):   # 선(LineString)을 따라 움직이는 비행기 — 구룡성채 다시 만든 판(2026.12.18)
+            pts = [pj(*c) for c in geo[pl['g']]['coordinates']]; segl = [math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) for i in range(len(pts) - 1)]
+            tot = sum(segl); t0 = cue(cues, pl.get('at', 0)) + pl.get('d', 0.0); sp = pl.get('span', 2.6)
+            reps = pl.get('repeat', 2)
+            for r in range(reps):
+                p = (t - t0 - r * (sp + 0.6)) / sp
+                if not (0 <= p <= 1): continue
+                p = ease(p); dist = p * tot; i = 0
+                while i < len(segl) - 1 and dist > segl[i]: dist -= segl[i]; i += 1
+                f = dist / max(1e-6, segl[i]); x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f; y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f
+                ang = math.atan2(pts[i + 1][1] - pts[i][1], pts[i + 1][0] - pts[i][0]); a = min(1.0, p * 6, (1 - p) * 6 + 0.3)
+                # 꼬리 빛(지나온 길 위 옅은 황동)
+                trail = []; dd = p * tot; acc = 0
+                for k in range(len(segl)):
+                    if acc + segl[k] <= dd: trail.append(pts[k]); acc += segl[k]
+                    else: trail.append(pts[k]); trail.append((x, y)); break
+                polyline(cr, trail[-6:], BRASS, 0.35 * a, 7 * s)
+                cr.save(); cr.translate(x, y); cr.rotate(ang); z = pl.get('size', 1.0) * s
+                cr.move_to(26 * z, 0); cr.line_to(-14 * z, -9 * z); cr.line_to(-8 * z, 0); cr.line_to(-14 * z, 9 * z); cr.close_path()
+                cr.move_to(4 * z, 0); cr.line_to(-6 * z, -24 * z); cr.line_to(-12 * z, -24 * z); cr.line_to(-6 * z, 0); cr.line_to(-12 * z, 24 * z); cr.line_to(-6 * z, 24 * z); cr.close_path()
+                cr.set_source_rgba(*rgb(INK, a)); cr.fill(); cr.restore()
         if o.get('stage'):
             n, name, when = o['stage']; a = fade(t, 0.0, 0.35)
             if short: put_text(cr, f'{n}  {name}', W / 2, H * 0.075, 'b', 44 * s, INK, a, 'mm'); put_text(cr, when, W / 2, H * 0.115, 'm', 30 * s, FAINT, a, 'mm')
