@@ -1570,3 +1570,6 @@ const POSTS = [
     `
   }
 ];
+
+/* lockdown-cheongyak-only */
+POSTS.splice(0, POSTS.length, ...POSTS.filter(p => /청약 언박싱/.test(p.tag || "")));

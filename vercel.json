@@ -1,69 +1,670 @@
 {
   "redirects": [
     {
+      "source": "/brand.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/space-story.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/city-story.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
       "source": "/vietnam-story.html",
-      "destination": "/space-story.html",
-      "permanent": false
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
     },
     {
-      "source": "/posts/hcmc-meat-and-meet-buffet.html",
-      "destination": "/space-story.html",
-      "permanent": false
+      "source": "/calc",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
     },
     {
-      "source": "/posts/hcmc-lime-photodermatitis.html",
-      "destination": "/space-story.html",
-      "permanent": false
+      "source": "/calc/:path*",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
     },
     {
-      "source": "/posts/hcmc-taodien-thuthiem-commute.html",
-      "destination": "/space-story.html",
-      "permanent": false
+      "source": "/jupjup",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/jupjup/:path*",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/finder",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/finder/:path*",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/3d",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/3d/:path*",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/2026-jongbuse-payment-options.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/2026-small-residential-building-regularization.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/2027-capital-public-housing-recruitment.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/2027-rural-admissions-gyeonggi.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/2027-youth-rent-support-budget.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
     },
     {
       "source": "/posts/allnew-champions-city-1cha.html",
-      "destination": "https://www.brandongsan.com/jupjup/gwangju-champions.html",
-      "permanent": true
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/apartment-move-in-outlook-dec-2026.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/baku-city-structure.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/balcony-story.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/barcelona-city-structure.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/bok-2027-growth-construction-outlook.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/bok-november-2026-mortgage-sensitivity.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/brand-insight-01-why-expensive-sells.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/brand-insight-02-store-as-museum.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/brand-insight-03-quiet-logo.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/brand-insight-04-ten-times-price.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/brand-insight-05-luxury-box.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/brand-is-not-the-hero.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/brasilia-city-structure.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/bunsangje-price-history.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/busan-ulsan-firstcome-20261117.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/centum-riverluce.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/chongqing-city-structure.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/chungcheong-firstcome-20261117.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/chungcheong-firstcome-20261208.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/crypto-realestate-2026-12.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/ctx-seodaejeon.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/daegu-gyeongbuk-gangwon-firstcome-20261117.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/daegu-line1-yeongcheon.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/daesin-haemoro-classium.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
     },
     {
       "source": "/posts/dalseo-xi-zenic.html",
-      "destination": "https://www.brandongsan.com/jupjup/dalseo-xi-zenik.html",
-      "permanent": true
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/dec-2026-move-in.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/december-2026-apartment-move-in-gyeyang.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/dongtan-geumgang-penterium-7-musunwi.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/doosan-weve-signature-gwangyang.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
     },
     {
       "source": "/posts/doosan-weve-the-zenith-daeyeon.html",
-      "destination": "https://www.brandongsan.com/jupjup/zenith-daeyeon.html",
-      "permanent": true
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/dubai-city-structure.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
     },
     {
       "source": "/posts/eco-delta-city-geumgang-penterium-ecoriver.html",
-      "destination": "https://www.brandongsan.com/jupjup/edc-ecoriver.html",
-      "permanent": true
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/elementary-enrollment-30man.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/gadeok-ulsan-rail.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/gangnam-drop-2026-12.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/gochang-desian.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/gongmae-2026-w50.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/gongmae-2026-w51.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/gtx-def-5th-plan.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/gwangju-hwasun-rail.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/gyeonggi-nambu-railway-5th-plan.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/gyeonggi-residency-verification-december-2026.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/gyeongnam-honam-jeju-firstcome-20261117.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/hcmc-city-structure.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/hcmc-lime-photodermatitis.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/hcmc-meat-and-meet-buffet.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/hcmc-taodien-thuthiem-commute.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/housing-price-expectations-csi-november-2026.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
     },
     {
       "source": "/posts/hyangnam-station-grove-switzen.html",
-      "destination": "https://www.brandongsan.com/jupjup/hyangnam.html",
-      "permanent": true
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
     },
     {
       "source": "/posts/incheon-guwol-artpark.html",
-      "destination": "https://www.brandongsan.com/jupjup/guwol-artpark.html",
-      "permanent": true
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/jeongja-thesharp-bundanghighest-musunwi.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/kathmandu-city-structure.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/kimpo-2-line-extension.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/kowloon-walled-city-structure.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/las-vegas-city-structure.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/line6-namyangju.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/line8-uijeongbu.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/marketing-is-brand-management.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/mexico-city-city-structure.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/mortgage-risk-weights-2027.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/newyork-city-structure.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/november-2026-cpi-housing-cost.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/october-2026-capital-area-net-migration.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/october-2026-new-mortgage-rate-498.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/october-2026-unsold-housing-completion.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
     },
     {
       "source": "/posts/osan-heritage-xi-2danji.html",
-      "destination": "https://www.brandongsan.com/jupjup/osan-heritage.html",
-      "permanent": true
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/q3-2026-construction-investment.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/rail-plan-5th-new-lines.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/reb-rtech-price-management-fees.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/same-84-different-space.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/sangok-xi-hillstate-haneulchae-musunwi.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/seoul-apartment-district-divergence-20261123.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/seoul-apartment-first-weekly-decline-20261130.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/seoul-apartment-jeonse-sale-20261116.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/siheung-geomo-a10.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/singapore-city-structure.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/sosa-humanville.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/sudogwon-firstcome-20261201.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/sudogwon-firstcome-20261216.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/sudogwon-firstcome-top30-202611.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/switzen-civilization-clash.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/tokyo-city-structure.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/transfer-centers-5th-plan.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/ulsan-station-hillstate-riverfore.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/unsold-stats-2026-10.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/weekly-cheongyak-20261123-27.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/why-84-and-59-sqm.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/wirye-gwacheon-uiwang.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/wirye-sinsa-hanam.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/xi-beyond-living.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
     },
     {
       "source": "/posts/yangpyeong-ssangyong-platinum-hangang.html",
-      "destination": "https://www.brandongsan.com/jupjup/ssy-hangang.html",
-      "permanent": true
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
     },
     {
       "source": "/posts/yeongju-hyosung-harrington-place.html",
-      "destination": "https://www.brandongsan.com/jupjup/yeongju-harrington.html",
-      "permanent": true
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/yeonsan-sujain-centrio.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
     },
     {
       "source": "/((?!ads\\.txt$).*)",
