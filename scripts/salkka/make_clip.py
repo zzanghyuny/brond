@@ -15,9 +15,9 @@ def bars(items,col): return ''.join(f'<div class=bl>{t}</div><div class=bw><div 
 S=[]
 S.append(f"""{HD}<div class=c style="top:220px"><span class=pill>에어메이드 가습기 9002</span></div>
 <div class=c style="top:330px;font-size:120px;font-weight:900;line-height:1.18">리뷰 <span style="color:{BR};font-size:200px;vertical-align:-14px">20</span>개<br>장단점 요약</div>
-<div class=c style="top:800px"><span style="font-size:60px;font-weight:700;color:#777;text-decoration:line-through">27.9만 원</span><span style="font-size:60px;color:#777;margin:0 18px">→</span><span style="font-size:110px;font-weight:900">14만 원대</span></div>
+<div class=c style="top:800px"><span style="font-size:60px;font-weight:700;color:#777;text-decoration:line-through">27.9만 원</span><span style="font-size:60px;color:#777;margin:0 18px">→</span><span style="font-size:110px;font-weight:900">13만 원대~</span></div>
 <div class=ph style="top:990px;bottom:330px;left:150px;right:150px;background-image:url({b('p1_제품.jpg')});background-position:55% 50%"></div>
-<div class="c foot">12/18 기준 · 변동 가능 · 쇼핑커넥트 수수료 · 직접 사용 아님</div>""")
+<div class="c foot">12/19 기준 · 변동 가능 · 쇼핑커넥트 수수료 · 직접 사용 아님</div>""")
 S.append(f"""{HD}<div class=c style="top:230px;font-size:64px;font-weight:700;color:#aaa">구매자 리뷰 20개로 본 판정은</div>
 <div class=c style="top:340px"><span style="display:inline-block;font-size:110px;font-weight:900;background:#fff;color:#111;padding:20px 64px;border-radius:999px">따져 보고 사요</span></div>
 <div class=c style="top:560px;font-size:58px;font-weight:700;line-height:1.45;padding:0 90px">거실 한 대로 넉넉해요<br><span style="color:{BR}">다만 9L 통은 무겁고<br>바퀴는 따로 사야 해요</span></div>
@@ -36,13 +36,12 @@ S.append(f"""{HD}<div class=c style="top:220px;font-size:96px;font-weight:900">�
 S.append(f"""<div style="position:absolute;inset:0;background:#fff"></div><div class="c hd" style="color:#111"><b>브</b>동산 · 살까말까</div>
 <div class=c style="top:230px;font-size:96px;font-weight:900;color:#111">가격은 지금</div>
 <div class=c style="top:400px;font-size:64px;font-weight:700;color:#999;text-decoration:line-through">정가 279,000원</div>
-<div class=c style="top:500px;font-size:64px;font-weight:700;color:#111">할인가 159,000원</div>
-<div class=c style="top:620px;font-size:52px;font-weight:700;color:#666">쿠폰까지 받으면</div>
-<div class=c style="top:700px;font-size:150px;font-weight:900;color:#111">147,870원</div>
-<div class=c style="top:900px"><span class=pill style="font-size:48px">홀리데이+세일 12/24까지</span></div>
-<div class=c style="top:1010px;font-size:44px;color:#555">선착순 쿠폰 매일 0시 · 10시 · 18시</div>
-<div class=ph style="top:1110px;bottom:330px;left:300px;right:300px;background-image:url({b('p12_제품단독.jpg')});background-size:contain;background-repeat:no-repeat"></div>
-<div class="c foot" style="color:#888">네이버 쇼핑 12/18 기준 · 변동될 수 있어요</div>""")
+<div class=c style="top:500px;font-size:64px;font-weight:700;color:#111">공식몰 158,000원</div>
+<div class=c style="top:620px;font-size:52px;font-weight:700;color:#666">네이버 가격비교 최저가</div>
+<div class=c style="top:700px;font-size:150px;font-weight:900;color:#111">138,570원</div>
+<div class=c style="top:900px"><span class=pill style="font-size:48px">판매처마다 달라요</span></div>
+<div class=ph style="top:1040px;bottom:330px;left:300px;right:300px;background-image:url({b('p12_제품단독.jpg')});background-size:contain;background-repeat:no-repeat"></div>
+<div class="c foot" style="color:#888">12/19 기준 · 변동될 수 있어요</div>""")
 S.append(f"""{HD}<div class=c style="top:240px;font-size:84px;font-weight:900;line-height:1.35">리뷰 20개<br>자세한 정리는<br><span style="color:{BR}">블로그에서</span></div>
 <div class=c style="top:640px;font-size:52px;font-weight:700;color:#ccc">상품은 아래 링크에 있어요</div>
 <div class=ph style="top:780px;bottom:330px;background-image:url({b('p5_무드등.jpg')})"></div>
