@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-20",
  "regions": [
   {
    "rid": "sudogwon",
@@ -26,8 +26,8 @@
    "rid": "daegu-gyeongbuk-gangwon",
    "label": "대구·경북·강원",
    "areas": "대구·경북·강원",
-   "date": "2026-11-17",
-   "count": 8
+   "date": "2026-12-20",
+   "count": 13
   },
   {
    "rid": "gyeongnam-honam-jeju",
@@ -365,23 +365,25 @@
    "movein": "2025년 12월 준공 · 바로 입주",
    "size": "84",
    "price": 6.51,
-   "range": "84A·84B 5.37~6.51억 · 84C 5.20~6.30억 · 84D 5.36~6.50억(2021년 입주자모집공고 공급금액, 할인 전)",
-   "benefit": "분양 홈페이지 공지: 16% 할인 분양(약 1억 원)·잔금 유예",
+   "range": "84A·B 5.37~6.51억 · 84C 5.20~6.30억 · 84D 5.36~6.50억(2021년 공고가) · 공식 홈페이지 16%(약 1억) 할인·잔금 유예 안내",
+   "benefit": "",
    "points": [
     "대구 달서구 본동 481세대, 지상 최고 48층 3개동",
     "롯데건설 롯데캐슬 브랜드",
     "준공된 단지라 실제 세대를 보고 계약"
    ],
    "aerial": {
-    "url": "/jupjup/images/dalseo-lotte-centralsky-aerial.jpg",
-    "src": "달서 롯데캐슬 센트럴스카이 분양 홈페이지(CG)"
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/dalseo-lotte-centralsky-aerial.jpg",
+    "src": "롯데캐슬 공식 홈페이지"
    },
-   "location": null,
+   "location": {
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/dalseo-lotte-centralsky-location.jpg",
+    "src": "롯데캐슬 공식 홈페이지"
+   },
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2021000959&pblancNo=2021000959&atchmnflSeqNo=619175&atchmnflSn=2",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-16",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-20",
+   "status": "open"
   },
   {
    "key": "asan-belcore",
@@ -548,16 +550,16 @@
     "본리네거리 최고 49층 993세대 푸르지오"
    ],
    "aerial": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/dalseo-prugio-aerial.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/dalseo-prugio-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/dalseo-prugio-location.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/dalseo-prugio-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/dalseoprugio/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-20",
    "status": "open"
   },
   {
@@ -594,6 +596,42 @@
    "psrc": "https://apttoyou.kr/hoeryongparkview/",
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-12-16",
+   "status": "open"
+  },
+  {
+   "key": "daeguyeok-centreville-opera",
+   "name": "대구역 센트레빌 더 오페라",
+   "rid": "daegu-gyeongbuk-gangwon",
+   "rlabel": "대구·경북·강원",
+   "sido": "대구",
+   "area": "대구 북구 칠성동2가",
+   "n": 245,
+   "builder": "동부건설",
+   "yr": 2026,
+   "mo": 4,
+   "done": true,
+   "badge": "바로 입주",
+   "movein": "2026년 4월 준공 · 바로 입주",
+   "size": "84",
+   "price": 6.21,
+   "range": "84A 5.99~6.19억 · 84B 6.01~6.21억 · 84C 5.95~6.15억 · 84D 5.97~6.07억(2022년 공고가, 확장비 3,500만원 별도) · 홍보 사이트 할인가 확장 포함 4.94~5.53억",
+   "benefit": "",
+   "points": [
+    "대구 북구 칠성동2가 245세대, 동부건설 센트레빌",
+    "대구역(1호선·대경선) 약 530m",
+    "2026년 준공 단지라 바로 입주"
+   ],
+   "aerial": {
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/daeguyeok-centreville-opera-aerial.jpg",
+    "src": "분양 홍보 사이트"
+   },
+   "location": {
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/daeguyeok-centreville-opera-location.jpg",
+    "src": "분양 홍보 사이트"
+   },
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2022000656&pblancNo=2022000656&atchmnflSeqNo=786523&atchmnflSn=4",
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-20",
    "status": "open"
   },
   {
@@ -877,7 +915,7 @@
    "movein": "2027년 2월 입주 예정",
    "size": "84",
    "price": 5.973,
-   "range": "84A 4.63~5.87억 · 84B 4.84~5.97억",
+   "range": "84A 4.63~5.87억(마감) · 84B 4.84~5.97억(잔여)",
    "benefit": "",
    "points": [
     "본리네거리 최고 49층 자이",
@@ -885,16 +923,16 @@
     "2027년 2월 입주 후분양"
    ],
    "aerial": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/dalseo-xi-zenik-aerial.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/dalseo-xi-zenik-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/dalseo-xi-zenik-location.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/dalseo-xi-zenik-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/dalseoxizenik/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-20",
    "status": "open"
   },
   {
@@ -964,6 +1002,42 @@
    "psrc": "https://apttoyou.kr/honorsvillehighest/",
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-12-16",
+   "status": "open"
+  },
+  {
+   "key": "hillstate-gumi-thefirst",
+   "name": "힐스테이트 구미더퍼스트",
+   "rid": "daegu-gyeongbuk-gangwon",
+   "rlabel": "대구·경북·강원",
+   "sido": "경북",
+   "area": "경북 구미 봉곡동",
+   "n": 491,
+   "builder": "현대건설",
+   "yr": 2027,
+   "mo": 4,
+   "done": false,
+   "badge": "2027.04 입주",
+   "movein": "2027년 4월 입주 예정",
+   "size": "84",
+   "price": 5.1,
+   "range": "84A 4.85~5.10억 · 84B 4.82~5.05억(2024.07 공고)",
+   "benefit": "",
+   "points": [
+    "구미 봉곡동 491세대, 현대건설 힐스테이트, 2027년 4월 입주 예정",
+    "도봉초 약 480m, 선주중·선주고가 단지 앞",
+    "공고 조건: 계약금 5%, 중도금 60% 무이자"
+   ],
+   "aerial": {
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/hillstate-gumi-thefirst-aerial.jpg",
+    "src": "힐스테이트 공식 홈페이지"
+   },
+   "location": {
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/hillstate-gumi-thefirst-location.jpg",
+    "src": "힐스테이트 공식 홈페이지"
+   },
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000304&pblancNo=2024000304&atchmnflSeqNo=1310169&atchmnflSn=7",
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-20",
    "status": "open"
   },
   {
@@ -1787,6 +1861,42 @@
    "extra": true
   },
   {
+   "key": "dongin-thesharp",
+   "name": "더샵 동인센트리체",
+   "rid": "daegu-gyeongbuk-gangwon",
+   "rlabel": "대구·경북·강원",
+   "sido": "대구",
+   "area": "대구 중구 동인동1가",
+   "n": 314,
+   "builder": "포스코이앤씨",
+   "yr": 2028,
+   "mo": 6,
+   "done": false,
+   "badge": "2028.06 입주",
+   "movein": "2028년 6월 입주 예정",
+   "size": "84",
+   "price": 8.688,
+   "range": "84A 8.07~8.44억 · 84B 8.13~8.69억 · 84C 7.93~8.26억 · 84D 8.09~8.65억(발코니 확장 포함)",
+   "benefit": "",
+   "points": [
+    "대구 중구 동인동1가 최고 49층 314세대, 포스코이앤씨 더샵",
+    "대구역(1호선·대경선) 약 680m, 칠성시장역 약 550m",
+    "공고 조건: 1차 계약금 1,000만원, 중도금 60% 무이자, 발코니 확장 무상"
+   ],
+   "aerial": {
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/dongin-thesharp-aerial.jpg",
+    "src": "공식 홈페이지·분양 홍보 페이지(아파트투유)"
+   },
+   "location": {
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/dongin-thesharp-location.jpg",
+    "src": "공식 홈페이지·분양 홍보 페이지(아파트투유)"
+   },
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000494&pblancNo=2026000494&atchmnflSeqNo=1988347&atchmnflSn=2",
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-20",
+   "status": "open"
+  },
+  {
    "key": "edc-eduriver",
    "name": "에코델타시티 중흥S-클래스 에듀리버",
    "rid": "busan-ulsan",
@@ -2011,16 +2121,16 @@
     "445세대 해링턴 플레이스"
    ],
    "aerial": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/yeongju-harrington-aerial.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/yeongju-harrington-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/yeongju-harrington-location.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/yeongju-harrington-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/harringtonriver/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-20",
    "status": "open"
   },
   {
@@ -2074,23 +2184,23 @@
    "movein": "2028년 10월 입주 예정",
    "size": "84",
    "price": 5.66,
-   "range": "84A 4.83~5.66억 · 59㎡ 3.59~3.95억",
+   "range": "84A 4.83~5.66억 · 59㎡ 완판",
    "benefit": "",
    "points": [
     "춘천 동면 만천리 569세대",
     "84㎡가 536세대"
    ],
    "aerial": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/chuncheon-urbanforet-aerial.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/chuncheon-urbanforet-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/chuncheon-urbanforet-location.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/chuncheon-urbanforet-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/urbanforet/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-20",
    "status": "open"
   },
   {
@@ -2353,16 +2463,16 @@
     "1,004세대 호반써밋"
    ],
    "aerial": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/gyeongsan-hoban-aerial.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/gyeongsan-hoban-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/gyeongsan-hoban-location.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/gyeongsan-hoban-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/hobansummitpark/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-20",
    "status": "open"
   },
   {
@@ -2667,6 +2777,42 @@
    "status": "open"
   },
   {
+   "key": "goseong-reneocean-firstview",
+   "name": "르네오션 고성 퍼스트뷰",
+   "rid": "daegu-gyeongbuk-gangwon",
+   "rlabel": "대구·경북·강원",
+   "sido": "강원",
+   "area": "강원 고성 토성면 청간리",
+   "n": 263,
+   "builder": "금강종합건설",
+   "yr": 2029,
+   "mo": 3,
+   "done": false,
+   "badge": "2029.03 입주",
+   "movein": "2029년 3월 입주 예정",
+   "size": "84",
+   "price": 4.83,
+   "range": "84A·B 4.38~4.83억 · 84C 4.38~4.76억 · 발코니 확장 2,500만원 별도",
+   "benefit": "",
+   "points": [
+    "강원 고성 토성면 청간해변 앞 최고 29층 3개동 263세대",
+    "대부분 세대가 바다를 바라보는 배치(공식 홈페이지 안내)",
+    "공고 조건: 1차 계약금 500만원, 전매제한 없음"
+   ],
+   "aerial": {
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/goseong-reneocean-firstview-aerial.jpg",
+    "src": "르네오션 고성 퍼스트뷰 공식 홈페이지"
+   },
+   "location": {
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/goseong-reneocean-firstview-location.jpg",
+    "src": "르네오션 고성 퍼스트뷰 공식 홈페이지"
+   },
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000071&pblancNo=2026000071&atchmnflSeqNo=1772030&atchmnflSn=3",
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-20",
+   "status": "open"
+  },
+  {
    "key": "elif-seongseong",
    "name": "엘리프 성성호수공원",
    "rid": "chungcheong",
@@ -2789,16 +2935,16 @@
     "772세대 우미린"
    ],
    "aerial": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/gangneung-umirin-aerial.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/gangneung-umirin-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/gangneung-umirin-location.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/gangneung-umirin-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/umirinpremier/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-20",
    "status": "open"
   },
   {
@@ -3294,16 +3440,16 @@
     "전 세대 84㎡ 178세대"
    ],
    "aerial": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/richmond-soyang-aerial.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/richmond-soyang-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261117/richmond-soyang-location.jpg",
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/richmond-soyang-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/richmondrivercent/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-20",
    "status": "open"
   },
   {
@@ -4173,6 +4319,42 @@
    "psrc": "https://apttoyou.kr/travis/",
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-11-17",
+   "status": "open"
+  },
+  {
+   "key": "gumi-parkone-desian",
+   "name": "구미 파크원 데시앙",
+   "rid": "daegu-gyeongbuk-gangwon",
+   "rlabel": "대구·경북·강원",
+   "sido": "경북",
+   "area": "경북 구미 도량동",
+   "n": 1355,
+   "builder": "태영건설",
+   "yr": 2030,
+   "mo": 2,
+   "done": false,
+   "badge": "2030.02 입주",
+   "movein": "2030년 2월 입주 예정",
+   "size": "84",
+   "price": 5.26,
+   "range": "84A 4.96~5.26억 · 84B 4.91~5.21억(1단지, 2026.11 공고)",
+   "benefit": "",
+   "points": [
+    "구미 도량동 3개 단지 2,648세대 중 1단지 1,355세대, 태영건설 데시앙",
+    "꽃동산공원과 맞닿은 공원 단지, 문장초 약 320m",
+    "공고 조건: 1차 계약금 1,000만원, 중도금 60% 무이자, 전매제한 없음"
+   ],
+   "aerial": {
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/gumi-parkone-desian-aerial.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "location": {
+    "url": "/posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/gumi-parkone-desian-location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000536&pblancNo=2026000536&atchmnflSeqNo=1999131&atchmnflSn=6",
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-20",
    "status": "open"
   },
   {

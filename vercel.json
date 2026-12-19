@@ -241,6 +241,12 @@
       "_lockdown": true
     },
     {
+      "source": "/posts/daegu-gyeongbuk-gangwon-firstcome-20261220.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
       "source": "/posts/daegu-line1-yeongcheon.html",
       "destination": "/",
       "permanent": false,
