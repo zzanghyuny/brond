@@ -170,7 +170,7 @@ def _line_names(spec, P, paths, scale=1.0):
         (x1, y1), (x2, y2) = p[i - 1], p[i]; ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
         if ang > 90: ang -= 180
         if ang < -90: ang += 180
-        col = {'route': (255, 70, 95), 'exist': (255, 255, 255), 'area': (60, 240, 180)}[ln.get('kind', 'exist')]
+        col = ln.get('name_color') or ln.get('color') or {'route': (255, 70, 95), 'exist': (255, 255, 255), 'area': (60, 240, 180)}[ln.get('kind', 'exist')]
         f = FB(int(ln.get('fs', 34) * scale)); tw = int(f.getlength(ln['name'])) + 20
         t = Image.new('RGBA', (tw, int(60 * scale))); td = ImageDraw.Draw(t)
         td.text((10, 4), ln['name'], font=f, fill=col + (255,), stroke_width=3, stroke_fill=(0, 0, 0, 200))
@@ -204,10 +204,11 @@ class Scene:
         s.paths = [(_catmull([P(*q) for q in ln['pts']]) if ln.get('smooth', True) else [P(*q) for q in ln['pts']]) for ln in spec.get('lines', [])]
         s.L = [_cum(p) for p in s.paths]
         # 고정 층: 기존 노선(흰 네온)
-        sc = s.scale; ex = [p for ln, p in zip(spec.get('lines', []), s.paths) if ln.get('kind') == 'exist']
-        def dex(cv):
-            for p in ex:
-                cv.poly(p); cv.c.set_source_rgba(1, 1, 1, .95); cv.c.set_line_width(9 * sc); cv.c.stroke()
+        sc = s.scale; ex = [(ln, p) for ln, p in zip(spec.get('lines', []), s.paths) if ln.get('kind') == 'exist']
+        def dex(cv):  # v1.34: 기존 노선은 실제 노선 색(ln['color'] = (r,g,b) 0~255), 없으면 흰색
+            for ln, p in ex:
+                c = ln.get('color', (255, 255, 255)); cv.poly(p); cv.c.set_source_rgba(c[0] / 255, c[1] / 255, c[2] / 255, .95)
+                cv.c.set_line_width(ln.get('width', 9) * sc); cv.c.stroke()
         s.base = _neon(s.base, dex, w, h, 6, 2, .55, .45) if ex else s.base
         s.names = _line_names(spec, P, s.paths, sc); s.texts = _texts(spec, sc)
         # 역이 노선 위 어디쯤인지(팝업 순서용)

@@ -337,6 +337,12 @@
       "_lockdown": true
     },
     {
+      "source": "/posts/goyang-eunpyeong-ilsan.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
       "source": "/posts/gtx-def-5th-plan.html",
       "destination": "/",
       "permanent": false,
@@ -590,6 +596,12 @@
     },
     {
       "source": "/posts/switzen-civilization-clash.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/tk-airport-andong.html",
       "destination": "/",
       "permanent": false,
       "_lockdown": true
