@@ -156,7 +156,8 @@ def credit(W, H, text, vertical=False):
     return im
 
 # ---------------- 숏폼 속도 (2026.12.02 Paul: 나레이션 1.2배 + 전개 빠르게)
-SHORTS_RATE = '+39%'                                  # 이전 숏폼 +16%의 1.2배(1.16×1.2 ≈ 1.39)
+SHORTS_RATE = '+53%'                                  # 2026.12.19 Paul: +39%의 1.1배(1.39×1.1 ≈ 1.53), EP.06부터
+MAIN_RATE = '+19%'                                    # 메인 영상, 이전 +8%의 1.1배(1.08×1.1 ≈ 1.19), EP.06부터
 SHORTS_TL = dict(lead=0.15, gap=0.12, tail=0.25)      # 이전 lead 0.3 · gap 0.25 · tail 0.4
 def fast_shorts(scenes, k=0.55):
     """장면별 lead·tail(머무름)을 k배로 줄이고 최소 길이도 0.8배로. 숏폼 스크립트에서 prepare 전에 한 번 부른다."""
