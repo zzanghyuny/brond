@@ -581,6 +581,312 @@ def minimap_png(path, geo, bounds, stops, cur, w=400, h=262, layers=()):
     cr.set_source_rgba(*rgb((0x5A, 0x58, 0x54))); cr.set_line_width(2); cr.rectangle(1, 1, w - 2, h - 2); cr.stroke()
     a = np.ndarray((h, w, 4), np.uint8, surf.get_data()); Image.fromarray(np.ascontiguousarray(a[..., [2, 1, 0]])).save(path)
 
-ANIMS = dict(series=anim_series, recap=anim_recap, overlay=anim_overlay, numbers=anim_numbers, map=anim_map, route=anim_route, flight=anim_flight, card=anim_card, stack=anim_stack)
+
+# 블록 도식(바르셀로나 새 형식, 2026.12.20): 위에서 본 에이샴플라 블록 3×3
+#   mode='cut'   : 네모 블록 → 모서리를 45도로 자름 → 탈것이 모서리를 돌며 지나감
+#   mode='garden': 두 면만 짓고 가운데는 정원(세르다 계획) → 네 면을 다 채운 지금
+#   mode='super' : 모든 길에 차 → 가운데 십자 길에서 차를 빼고 교차로가 광장으로(슈퍼블록)
+def anim_block(W, H, D, cues, o, geo, short=False):
+    s = (W / 1080) if short else H / 803
+    if short: ox, oy, side_px = W * 0.08, H * 0.12, W * 0.84
+    else: ox, oy, side_px = (60 * s, 40 * s, H - 80 * s) if o.get('side') else ((W - (H - 80 * s)) / 2, 40 * s, H - 80 * s)
+    N = 3; blk = side_px / (N + (N + 1) * 0.177); st = blk * 0.177; c = blk * 0.125
+    mode = o.get('mode', 'cut'); at = o.get('at', [0, 1, 2])
+    BLK = (0x3A, 0x38, 0x34); GARDEN = (0x2B, 0x40, 0x2C); ROAD = (0x12, 0x12, 0x14)
+    def bx(i): return ox + st + i * (blk + st)
+    def octagon(x, y, k):
+        cc = c * k
+        cr.move_to(x + cc, y); cr.line_to(x + blk - cc, y); cr.line_to(x + blk, y + cc); cr.line_to(x + blk, y + blk - cc)
+        cr.line_to(x + blk - cc, y + blk); cr.line_to(x + cc, y + blk); cr.line_to(x, y + blk - cc); cr.line_to(x, y + cc); cr.close_path()
+    def mover(t0, path, span, reps, color, size):
+        segl = [math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]) for i in range(len(path) - 1)]; tot = sum(segl)
+        for r in range(reps):
+            p = (t - t0 - r * span * 0.55) / span
+            if not (0 <= p <= 1): continue
+            dist = p * tot; i = 0
+            while i < len(segl) - 1 and dist > segl[i]: dist -= segl[i]; i += 1
+            f = dist / max(1e-6, segl[i]); x = path[i][0] + (path[i + 1][0] - path[i][0]) * f; y = path[i][1] + (path[i + 1][1] - path[i][1]) * f
+            a = min(1.0, p * 8, (1 - p) * 8); ang = math.atan2(path[i + 1][1] - path[i][1], path[i + 1][0] - path[i][0])
+            cr.save(); cr.translate(x, y); cr.rotate(ang); cr.rectangle(-size, -size * 0.55, size * 2, size * 1.1)
+            cr.set_source_rgba(*rgb(col(color), a)); cr.fill(); cr.restore()
+    def turn_path(i, j, n=16):
+        yrow = bx(j) + blk + st * 0.5; xcol = bx(i) + blk + st * 0.5; R = st * 0.5 + c * 0.9; cxp, cyp = xcol - R, yrow + R
+        pts = [(ox, yrow)] + [(cxp + R * math.cos(-math.pi / 2 + (math.pi / 2) * k / n), cyp + R * math.sin(-math.pi / 2 + (math.pi / 2) * k / n)) for k in range(n + 1)]
+        return pts + [(xcol, ox + side_px)]
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H); cr.save(); cr.translate(0, oy - ox)
+        cr.set_source_rgba(*rgb(ROAD)); cr.rectangle(ox, ox, side_px, side_px); cr.fill()
+        a0 = fade(t, cue(cues, at[0]), 0.5)
+        if mode == 'cut':
+            k = ease((t - cue(cues, at[1])) / 1.1) if len(at) > 1 else 0
+            for i in range(N):
+                for j in range(N):
+                    x, y = bx(i), bx(j); octagon(x, y, k); cr.set_source_rgba(*rgb(BLK, a0)); cr.fill_preserve()
+                    cr.set_source_rgba(*rgb(BRASS if (i, j) == (1, 1) else FAINT, a0 * (1.0 if (i, j) == (1, 1) else 0.5))); cr.set_line_width((3 if (i, j) == (1, 1) else 1.4) * s); cr.stroke()
+            if k > 0.05:   # 잘려 나간 모서리 자리를 황동 점선 삼각형으로 잠깐 보여 준다
+                x, y = bx(1), bx(1); ga = k * (1 - fade(t, cue(cues, at[1]) + 2.6, 0.6))
+                cr.set_source_rgba(*rgb(BRASS, 0.9 * ga)); cr.set_line_width(2 * s); cr.set_dash([6 * s, 5 * s])
+                for (px, py, dx, dy) in ((x, y, 1, 1), (x + blk, y, -1, 1), (x + blk, y + blk, -1, -1), (x, y + blk, 1, -1)):
+                    cr.move_to(px, py); cr.line_to(px + dx * c, py); cr.line_to(px, py + dy * c); cr.close_path(); cr.stroke()
+                cr.set_dash([])
+            if len(at) > 2:   # 교차로가 팔각형 광장처럼 열리고, 탈것이 모서리를 돌아 나간다
+                t2 = cue(cues, at[2]); xa = bx(1) + blk + st * 0.5; ya = bx(1) + blk + st * 0.5; ra = st * 0.5 + c * 0.7
+                ga = fade(t, t2, 0.5); cr.arc(xa, ya, ra * (0.6 + 0.4 * ease((t - t2) / 0.8)), 0, 2 * math.pi); cr.set_source_rgba(*rgb(BRASS, 0.30 * ga)); cr.fill()
+                mover(t2 + 0.3, turn_path(1, 1), 2.4, 3, 'brass', 14 * s)
+        elif mode == 'garden':
+            k2 = fade(t, cue(cues, at[1]), 1.2) if len(at) > 1 else 0
+            for i in range(N):
+                for j in range(N):
+                    x, y = bx(i), bx(j); octagon(x, y, 1.0); cr.set_source_rgba(*rgb(GARDEN, a0)); cr.fill()
+                    d = blk * 0.22   # 건물 깊이
+                    cr.save(); octagon(x, y, 1.0); cr.clip()
+                    cr.set_source_rgba(*rgb(BLK, a0)); cr.rectangle(x, y, blk, d); cr.rectangle(x, y + blk - d, blk, d); cr.fill()
+                    if k2 > 0:   # 나머지 두 면과 안뜰까지 채운 지금
+                        cr.set_source_rgba(*rgb(BLK, k2)); cr.rectangle(x, y, d, blk); cr.rectangle(x + blk - d, y, d, blk); cr.fill()
+                        cr.set_source_rgba(*rgb((0x23, 0x22, 0x21), k2 * 0.85)); cr.rectangle(x + d, y + d, blk - 2 * d, blk - 2 * d); cr.fill()
+                    cr.restore()
+                    for (tx, ty) in ((0.35, 0.42), (0.6, 0.55), (0.45, 0.62), (0.68, 0.38)):   # 안뜰 나무
+                        cr.arc(x + blk * tx, y + blk * ty, blk * 0.035, 0, 2 * math.pi); cr.set_source_rgba(*rgb((0x6E, 0x86, 0x62), a0 * (1 - k2))); cr.fill()
+                    octagon(x, y, 1.0); cr.set_source_rgba(*rgb(BRASS if (i, j) == (1, 1) else FAINT, a0 * (1.0 if (i, j) == (1, 1) else 0.45))); cr.set_line_width((3 if (i, j) == (1, 1) else 1.2) * s); cr.stroke()
+            if o.get('sun') and len(at) > 2:   # 햇빛 줄기: 열린 안뜰로 비스듬히 들어오는 빛
+                ga = fade(t, cue(cues, at[2]), 0.6) * (1 - k2); cr.save(); cr.rectangle(ox, ox, side_px, side_px); cr.clip()
+                for q in range(6):
+                    x0 = ox + side_px * (0.1 + q * 0.16); cr.move_to(x0, ox); cr.line_to(x0 + side_px * 0.25, ox + side_px)
+                cr.set_source_rgba(*rgb(GOLD, 0.18 * ga)); cr.set_line_width(14 * s); cr.stroke(); cr.restore()
+        else:   # super
+            k3 = fade(t, cue(cues, at[1]), 1.0) if len(at) > 1 else 0
+            for i in range(N):
+                for j in range(N):
+                    x, y = bx(i), bx(j); octagon(x, y, 1.0); cr.set_source_rgba(*rgb(BLK, a0)); cr.fill()
+            # 가운데 십자 두 길(블록 사이 안쪽 길)을 녹색 거리로
+            if k3 > 0:
+                for q in (1, 2):
+                    xr = bx(q) - st; cr.rectangle(xr, bx(0), st, bx(2) + blk - bx(0)); cr.rectangle(bx(0), xr, bx(2) + blk - bx(0), st)
+                cr.set_source_rgba(*rgb(GARDEN, k3)); cr.fill()
+                for q in (1, 2):
+                    for r in (1, 2):
+                        xa, ya = bx(q) - st * 0.5, bx(r) - st * 0.5; cr.arc(xa, ya, st * 0.5 + c * 0.75, 0, 2 * math.pi)
+                        cr.set_source_rgba(*rgb(BRASS, 0.55 * k3)); cr.fill()
+            # 차: 바깥 테두리 길은 계속, 안쪽 십자 길은 k3가 오르면 사라짐
+            outer = [(ox + st * 0.5, ox + st * 0.5), (ox + side_px - st * 0.5, ox + st * 0.5), (ox + side_px - st * 0.5, ox + side_px - st * 0.5), (ox + st * 0.5, ox + side_px - st * 0.5), (ox + st * 0.5, ox + st * 0.5)]
+            mover(cue(cues, at[0]) + 0.2, outer, 6.0, 6, 'soft', 7 * s)
+            if k3 < 0.3:
+                for q in (1, 2):
+                    yy = bx(q) - st * 0.5
+                    mover(cue(cues, at[0]) + 0.4 * q, [(ox, yy), (ox + side_px, yy)], 2.2, 6, 'soft', 7 * s)
+                    mover(cue(cues, at[0]) + 0.7 * q, [(yy, ox), (yy, ox + side_px)], 2.2, 6, 'soft', 7 * s)
+            for (xa, ya) in [(bx(q) - st * 0.5, bx(r) - st * 0.5) for q in (1, 2) for r in (1, 2)]:
+                if k3 > 0.5:
+                    for m in range(3):   # 광장에 모인 사람(작은 점)
+                        ang = m * 2.1 + t * 0.4; dot(cr, xa + math.cos(ang) * c * 0.5, ya + math.sin(ang) * c * 0.5, 3.2 * s, 'ink', (k3 - 0.5) * 2)
+        if o.get('labels'):
+            pass
+        if o.get('labels'):
+            for (txt, (fx, fy), a_at) in o['labels']:
+                label(cr, txt, ox + side_px * fx, ox + side_px * fy, 24 * s, INK, fade(t, cue(cues, a_at), 0.4), 'mm')
+        cr.restore()
+        if short: side_text(cr, o.get('side'), t, cues, W / 2, oy + side_px + 50 * s, s, True)
+        else: side_text(cr, o.get('side'), t, cues, W * 0.68, H * 0.24, s)
+        if o.get('note'):
+            put_text(cr, o['note'], (W / 2 if short else W * 0.68), (H * 0.93 if short else H - 46 * s), 'm', 20 * s, FAINT, 1.0, 'mm' if short else 'lm')
+        yield to_bytes(surf, W, H)
+
+
+# 건물 옆모습 도식(뉴욕 새 형식, 2026.12.20): 거리와 빌딩을 옆에서 본다
+#   mode='box'    : 상자 빌딩이 솟고, 그림자가 거리와 이웃을 덮는다(에퀴터블 1915)
+#   mode='wedding': 길 가운데서 올라가는 경사선 안에 층층이 물러나고, 땅의 1/4 위로만 탑(1916 조닝)
+#   mode='pencil' : 이웃 낮은 건물의 남은 하늘(공중권)을 모아 가는 탑 + 앞 광장, 긴 그림자가 공원으로
+#   mode='korea'  : 북쪽 땅 경계에서 10m까지 1.5m, 그 위는 높이의 1/2 — 빌라 윗층이 비스듬히 깎임
+def anim_setback(W, H, D, cues, o, geo, short=False):
+    s = (W / 1080) if short else H / 803
+    if short: x0, x1, top, G = W * 0.06, W * 0.94, H * 0.08, H * 0.62
+    elif o.get('side'): x0, x1, top, G = 50 * s, W * 0.62, 40 * s, H - 90 * s
+    else: x0, x1, top, G = 80 * s, W - 80 * s, 40 * s, H - 90 * s
+    mode = o.get('mode', 'box'); at = o.get('at', [0, 1, 2]); WD = x1 - x0; HT = G - top
+    BLD = (0x3A, 0x38, 0x34); BLD2 = (0x2C, 0x2B, 0x29); SKY = (0x10, 0x12, 0x17); PARK = (0x2B, 0x40, 0x2C)
+    def box(x, y_top, w, color, a, outline=None):
+        if a <= 0: return
+        cr.rectangle(x, y_top, w, G - y_top); cr.set_source_rgba(*rgb(color, a)); cr.fill()
+        if outline: cr.rectangle(x, y_top, w, G - y_top); cr.set_source_rgba(*rgb(outline, a)); cr.set_line_width(2.2 * s); cr.stroke()
+    def windows(x, y_top, w, a, step=18):
+        if a <= 0: return
+        cr.set_source_rgba(*rgb(GOLD, 0.22 * a)); yy = y_top + 10 * s
+        while yy < G - 10 * s:
+            xx = x + 7 * s
+            while xx < x + w - 10 * s: cr.rectangle(xx, yy, 5 * s, 6 * s); xx += 13 * s
+            yy += step * s
+        cr.fill()
+    def sunrays(a, end_x=None, right=False):
+        if a <= 0: return
+        sx, sy = (x1 - WD * 0.05 if right else x0 + WD * 0.05), top + HT * 0.05; cr.arc(sx, sy, 26 * s, 0, 2 * math.pi); cr.set_source_rgba(*rgb(GOLD, 0.9 * a)); cr.fill()
+        for q in range(5):
+            ex = (end_x if end_x else x0 + WD * 0.30) + q * 18 * s; cr.move_to(sx, sy); cr.line_to(ex, G)
+        cr.set_source_rgba(*rgb(GOLD, 0.25 * a)); cr.set_line_width(3 * s); cr.stroke()
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H)
+        cr.rectangle(x0, top, WD, HT); cr.set_source_rgba(*rgb(SKY)); cr.fill()
+        a0 = fade(t, cue(cues, at[0]), 0.5)
+        k1 = ease((t - cue(cues, at[1])) / 1.4) if len(at) > 1 else 0
+        k2 = ease((t - cue(cues, at[2])) / 1.2) if len(at) > 2 else 0
+        if mode == 'box':
+            bx_ = x0 + WD * 0.16; bw = WD * 0.30; sx0 = bx_ + bw; sw = WD * 0.14   # 빌딩 오른쪽이 거리
+            box(x0 + WD * 0.02, G - HT * 0.14, WD * 0.12, BLD2, a0); box(sx0 + sw + WD * 0.02, G - HT * 0.16, WD * 0.18, BLD2, a0); box(sx0 + sw + WD * 0.22, G - HT * 0.12, WD * 0.14, BLD2, a0)
+            h = HT * 0.86 * ease((t - cue(cues, at[0])) / 1.6)
+            sunrays(a0 * (1 - k1), sx0 + sw * 0.2)
+            box(bx_, G - h, bw, BLD, a0, BRASS); windows(bx_, G - h, bw, a0)
+            if k1 > 0:   # 왼쪽 위 해 — 그림자가 오른쪽 거리와 이웃을 덮는다
+                cr.save(); cr.rectangle(x0, top, WD, HT + 4 * s); cr.clip()
+                cr.move_to(sx0, G - h); cr.line_to(sx0 + WD * 0.62 * k1, G); cr.line_to(sx0, G); cr.close_path()
+                cr.set_source_rgba(0, 0, 0, 0.6 * k1); cr.fill()
+                cr.rectangle(sx0, G - 3 * s, WD * 0.62 * k1, 6 * s); cr.set_source_rgba(0, 0, 0, 0.6 * k1); cr.fill(); cr.restore()
+            else:
+                cr.rectangle(sx0, G - 4 * s, sw, 8 * s); cr.set_source_rgba(*rgb(GOLD, 0.5 * a0)); cr.fill()
+            label(cr, '거리', sx0 + sw / 2, G + 26 * s, 22 * s, SOFT, a0, 'mm')
+        elif mode == 'wedding':
+            sw = WD * 0.12; sxL = x0 + WD * 0.04; sxR = x1 - WD * 0.04 - sw; bx_ = sxL + sw; bw = sxR - bx_
+            cL, cR = sxL + sw / 2, sxR + sw / 2; base = HT * 0.30; slope = 0.5
+            ea = fade(t, cue(cues, at[0]), 0.6)
+            for (cx_, sg) in ((cL, 1), (cR, -1)):   # 양쪽 길 가운데에서 올라가는 경사선
+                cr.move_to(cx_, G); cr.line_to(cx_, G - base); cr.line_to(cx_ + sg * (HT * 0.68) * slope, G - base - HT * 0.68)
+                cr.set_source_rgba(*rgb(BRASS, 0.9 * ea)); cr.set_line_width(2.4 * s); cr.set_dash([8 * s, 6 * s]); cr.stroke(); cr.set_dash([])
+            tiers = [0.30, 0.42, 0.54, 0.66]
+            for n, hh in enumerate(tiers):
+                kk = ease((t - cue(cues, at[0]) - 0.5 - n * 0.45) / 0.6)
+                if kk <= 0: continue
+                ins = max(0.0, (hh * HT - base) * slope); xl = max(bx_, cL + ins); xr = min(bx_ + bw, cR - ins)
+                yt = G - HT * hh * kk; box(xl, yt, xr - xl, BLD, 1.0, None); windows(xl, yt, xr - xl, kk)
+            if k1 > 0:   # 땅의 1/4 위로만 높이 제한 없이 탑
+                tw = bw * 0.25; tx = bx_ + (bw - tw) / 2; yt = G - HT * (0.66 + 0.30 * k1)
+                box(tx, yt, tw, BLD, 1.0, BRASS); windows(tx, yt, tw, k1)
+                label(cr, '땅의 1/4', tx + tw / 2, yt - 22 * s, 22 * s, BRASS, k1, 'mm')
+            sunrays(a0, sxL + sw * 0.15)
+            for sx_ in (sxL, sxR):
+                cr.rectangle(sx_, G - 4 * s, sw, 8 * s); cr.set_source_rgba(*rgb(GOLD, 0.55 * a0)); cr.fill()
+                label(cr, '거리', sx_ + sw / 2, G + 26 * s, 22 * s, SOFT, a0, 'mm')
+        elif mode == 'pencil':
+            # 왼쪽 앞 광장, 가운데 연필 탑, 오른쪽 낮은 이웃 둘(남은 하늘 점선), 맨 왼쪽 공원
+            pk0, pk1 = x0, x0 + WD * 0.28; px0, px1 = x0 + WD * 0.34, x0 + WD * 0.46; tw = WD * 0.06; tx = px1
+            nb = [(x0 + WD * 0.56, WD * 0.17, 0.16), (x0 + WD * 0.76, WD * 0.17, 0.12)]
+            cr.rectangle(pk0, G - 6 * s, pk1 - pk0, 6 * s); cr.set_source_rgba(*rgb(PARK, a0)); cr.fill()
+            label(cr, '공원', (pk0 + pk1) / 2, G + 26 * s, 22 * s, SOFT, a0, 'mm')
+            for (nx, nw, nh) in nb:
+                box(nx, G - HT * nh, nw, BLD2, a0); windows(nx, G - HT * nh, nw, a0)
+                if 1 - k1 > 0.02:   # 남은 하늘(공중권) 점선 상자
+                    hh = HT * 0.55 * (1 - k1); cr.rectangle(nx + (tx - nx) * k1 * 0.0, G - HT * nh - hh, nw, hh)
+                    cr.set_source_rgba(*rgb(BRASS, 0.8 * a0 * (1 - k1))); cr.set_line_width(2 * s); cr.set_dash([6 * s, 5 * s]); cr.stroke(); cr.set_dash([])
+                    if k1 > 0:   # 점선 상자에서 탑 쪽으로 흐르는 화살
+                        ax = nx + nw / 2 + (tx + tw / 2 - nx - nw / 2) * k1; ay = G - HT * nh - HT * 0.2
+                        dot(cr, ax, ay, 6 * s, 'brass', 1 - k1 * 0.5)
+            th = HT * (0.25 + 0.72 * k1)
+            box(tx, G - th, tw, BLD, a0, BRASS); windows(tx, G - th, tw, a0)
+            if a0 > 0: label(cr, '남은 하늘', nb[0][0] + nb[0][1] / 2, G - HT * 0.16 - HT * 0.28, 22 * s, BRASS, a0 * (1 - k1), 'mm')
+            cr.rectangle(px0, G - 6 * s, px1 - px0, 6 * s); cr.set_source_rgba(*rgb(BRASS, 0.7 * a0)); cr.fill()
+            label(cr, '광장', (px0 + px1) / 2, G + 26 * s, 22 * s, BRASS, a0, 'mm')
+            if k2 > 0:   # 탑 그림자가 공원 쪽으로 길게
+                cr.move_to(tx, G - th); cr.line_to(tx - WD * 0.42 * k2, G); cr.line_to(tx, G); cr.close_path(); cr.set_source_rgba(0, 0, 0, 0.5 * k2); cr.fill()
+                cr.rectangle(tx - WD * 0.42 * k2, G - 7 * s, WD * 0.42 * k2, 8 * s); cr.set_source_rgba(0, 0, 0, 0.6 * k2); cr.fill()
+            sunrays(a0, x1 - WD * 0.12, right=True)
+        else:   # korea
+            bnd = x0 + WD * 0.30   # 북쪽 땅 경계
+            cr.move_to(bnd, top + HT * 0.1); cr.line_to(bnd, G); cr.set_source_rgba(*rgb(SOFT, a0)); cr.set_line_width(2 * s); cr.set_dash([6 * s, 5 * s]); cr.stroke(); cr.set_dash([])
+            label(cr, '북쪽 이웃 땅', (x0 + bnd) / 2, G + 26 * s, 22 * s, SOFT, a0, 'mm'); label(cr, '우리 땅', bnd + WD * 0.30, G + 26 * s, 22 * s, SOFT, a0, 'mm')
+            fh = HT * 0.085; m10 = 3 * fh   # 3개 층 ≈ 10m
+            px_per_m = m10 / 10.0
+            lim = lambda y_h: (1.5 * px_per_m) if y_h <= m10 else (y_h / 2.0 / px_per_m) * px_per_m   # 경계에서 물러날 거리(px)
+            ea = fade(t, cue(cues, at[0]) + 0.3, 0.6)
+            # 사선 한계선: 10m까지 1.5m 세로선, 그 위로는 높이의 1/2
+            cr.move_to(bnd + 1.5 * px_per_m, G); cr.line_to(bnd + 1.5 * px_per_m, G - m10); cr.line_to(bnd + m10 / 2, G - m10)
+            cr.line_to(bnd + HT * 0.9 / 2, G - HT * 0.9); cr.set_source_rgba(*rgb(BRASS, ea)); cr.set_line_width(2.4 * s); cr.set_dash([8 * s, 6 * s]); cr.stroke(); cr.set_dash([])
+            right = bnd + WD * 0.62
+            for n in range(7):
+                kk = ease((t - cue(cues, at[0]) - 0.4 - n * 0.35) / 0.5)
+                if kk <= 0: continue
+                yb = G - n * fh; yt = yb - fh * kk
+                xl = bnd + max(lim(n * fh + fh), 1.5 * px_per_m) if k1 > 0 else bnd + 1.5 * px_per_m
+                xl = bnd + 1.5 * px_per_m + (xl - bnd - 1.5 * px_per_m) * k1 if k1 > 0 else xl
+                cr.rectangle(xl, yt, right - xl, yb - yt - 2 * s); cr.set_source_rgba(*rgb(BLD, 1.0)); cr.fill()
+                windows(xl, yt, right - xl, kk, step=30)
+            sunrays(a0, bnd + WD * 0.62, right=True)
+            label(cr, '남', x1 - WD * 0.05, top + HT * 0.13, 22 * s, GOLD, a0, 'mm'); label(cr, '북', x0 + WD * 0.05, top + HT * 0.13, 22 * s, SOFT, a0, 'mm')
+        if o.get('labels'):
+            for (txt, (fx, fy), a_at) in o['labels']: label(cr, txt, x0 + WD * fx, top + HT * fy, 24 * s, INK, fade(t, cue(cues, a_at), 0.4), 'mm')
+        if short: side_text(cr, o.get('side'), t, cues, W / 2, G + 80 * s, s, True)
+        else: side_text(cr, o.get('side'), t, cues, W * 0.68, H * 0.24, s)
+        yield to_bytes(surf, W, H)
+
+
+# 단면 도식(모나코 새 형식, 2026.12.20): 절벽 — 좁은 평지 — 바다를 옆에서 자른 그림
+#   steps = {'towers': cue, 'under': cue, 'lift': cue, 'fill': cue} 중 원하는 것만. 값은 자막 번호(cue)
+def anim_section(W, H, D, cues, o, geo, short=False):
+    s = (W / 1080) if short else H / 803
+    if short: x0, x1, top, bot = W * 0.04, W * 0.96, H * 0.10, H * 0.64
+    elif o.get('side'): x0, x1, top, bot = 40 * s, W * 0.63, 40 * s, H - 50 * s
+    else: x0, x1, top, bot = 70 * s, W - 70 * s, 40 * s, H - 50 * s
+    WD = x1 - x0; HT = bot - top; G = top + HT * 0.62   # 평지(땅) 높이
+    ST = o.get('steps', {}); SKY = (0x10, 0x12, 0x17); ROCK = (0x34, 0x30, 0x2A); SEA = (0x17, 0x25, 0x33); EARTH = (0x2A, 0x26, 0x20)
+    BLD = (0x3A, 0x38, 0x34); NEW = (0x4A, 0x40, 0x2E)
+    cliff_x = x0 + WD * 0.20; shore = x0 + WD * 0.52; fill_to = x0 + WD * 0.72
+    def kt(key, dur=1.3, d=0.0):
+        return ease((t - cue(cues, ST[key]) - d) / dur) if key in ST else 0.0
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H)
+        cr.rectangle(x0, top, WD, HT); cr.set_source_rgba(*rgb(SKY)); cr.fill()
+        kf = kt('fill', 2.2); edge = shore + (fill_to - shore) * kf
+        # 땅속(평지 아래)
+        cr.rectangle(x0, G, edge - x0, bot - G); cr.set_source_rgba(*rgb(EARTH)); cr.fill()
+        # 바다
+        cr.rectangle(edge, G + 6 * s, x1 - edge, bot - G - 6 * s); cr.set_source_rgba(*rgb(SEA)); cr.fill()
+        cr.move_to(edge, G + 6 * s); cr.line_to(x1, G + 6 * s); cr.set_source_rgba(*rgb((0x4A, 0x66, 0x80))); cr.set_line_width(2 * s); cr.stroke()
+        # 절벽(왼쪽 위로 솟은 바위)
+        cr.move_to(x0, top + HT * 0.08); cr.line_to(cliff_x - WD * 0.06, top + HT * 0.10); cr.line_to(cliff_x, top + HT * 0.30)
+        cr.line_to(cliff_x + WD * 0.02, G); cr.line_to(x0, G); cr.close_path(); cr.set_source_rgba(*rgb(ROCK)); cr.fill()
+        # 메운 땅: 케이슨(네모 상자)을 먼저 놓고 그 사이를 채운다
+        if 'fill' in ST:
+            kc = kt('fill', 0.9); nC = 6; cw = (fill_to - shore) / nC
+            cr.rectangle(shore, G, edge - shore, bot - G); cr.set_source_rgba(*rgb(NEW, 1.0)); cr.fill()
+            cr.move_to(shore, G); cr.line_to(edge, G); cr.set_source_rgba(*rgb(BRASS, kf)); cr.set_line_width(4 * s); cr.stroke()
+            for q in range(5):   # 바깥 둘레 콘크리트 케이슨(먼저 놓이고, 안쪽이 채워진다)
+                yy = G + 8 * s + q * (bot - G - 12 * s) / 5
+                cr.rectangle(fill_to - cw * 0.6, yy, cw * 0.55, (bot - G - 12 * s) / 5 - 3 * s)
+            cr.set_source_rgba(*rgb(BRASS, 0.9 * kc)); cr.set_line_width(2.2 * s); cr.stroke()
+            kb = kt('fill', 1.0, 2.2)
+            for q, (fx, fw, fh) in enumerate(((0.56, 0.05, 0.10), (0.62, 0.04, 0.16), (0.67, 0.035, 0.08))):
+                h_ = HT * fh * kb; cr.rectangle(x0 + WD * fx, G - h_, WD * fw, h_); cr.set_source_rgba(*rgb(NEW, 1)); cr.fill()
+        # 원래 평지 위 집들
+        for (fx, fw, fh) in ((0.24, 0.05, 0.10), (0.30, 0.04, 0.14), (0.45, 0.05, 0.09)):
+            cr.rectangle(x0 + WD * fx, G - HT * fh, WD * fw, HT * fh); cr.set_source_rgba(*rgb(BLD)); cr.fill()
+        # 위로: 탑
+        if 'towers' in ST:
+            k = kt('towers', 1.8); tx = x0 + WD * 0.36; tw = WD * 0.07; th = HT * 0.58 * k
+            cr.rectangle(tx, G - th, tw, th); cr.set_source_rgba(*rgb(BLD)); cr.fill_preserve(); cr.set_source_rgba(*rgb(BRASS)); cr.set_line_width(2.4 * s); cr.stroke()
+            cr.set_source_rgba(*rgb(GOLD, 0.25)); yy = G - th + 8 * s
+            while yy < G - 6 * s:
+                cr.rectangle(tx + 6 * s, yy, tw - 12 * s, 3 * s); yy += 11 * s
+            cr.fill()
+        # 아래로: 땅속 층(10층)
+        if 'under' in ST:
+            k = kt('under', 1.6); tx = x0 + WD * 0.36; tw = WD * 0.07; uh = (bot - G - 8 * s) * k
+            cr.rectangle(tx - WD * 0.02, G, tw + WD * 0.04, uh); cr.set_source_rgba(*rgb((0x22, 0x20, 0x1C))); cr.fill_preserve()
+            cr.set_source_rgba(*rgb(BRASS, 0.9)); cr.set_line_width(2 * s); cr.set_dash([6 * s, 4 * s]); cr.stroke(); cr.set_dash([])
+            for q in range(1, 10):
+                yy = G + (bot - G - 8 * s) * q / 10
+                if yy < G + uh: cr.move_to(tx - WD * 0.02, yy); cr.line_to(tx + tw + WD * 0.02, yy)
+            cr.set_source_rgba(*rgb(BRASS, 0.45)); cr.set_line_width(1.2 * s); cr.stroke()
+        # 절벽 엘리베이터: 절벽 속 세로 통로 + 오르내리는 칸
+        if 'lift' in ST:
+            a = kt('lift', 0.5); lx = cliff_x - WD * 0.05; ly0, ly1 = G - 8 * s, top + HT * 0.12
+            cr.rectangle(lx - 9 * s, ly1, 18 * s, ly0 - ly1); cr.set_source_rgba(*rgb((0x14, 0x13, 0x12), a)); cr.fill()
+            ph = (t - cue(cues, ST['lift'])) / 3.0; ph = ph - math.floor(ph); pos = ease(1 - abs(1 - 2 * ph))
+            cy_ = ly0 - (ly0 - ly1) * pos; cr.rectangle(lx - 8 * s, cy_ - 16 * s, 16 * s, 16 * s); cr.set_source_rgba(*rgb(BRASS, a)); cr.fill()
+            # 계단처럼 오르는 에스컬레이터(절벽 비탈)
+            cr.move_to(cliff_x + WD * 0.02, G - 4 * s); cr.line_to(cliff_x - WD * 0.01, top + HT * 0.32)
+            cr.set_source_rgba(*rgb(GOLD, 0.6 * a)); cr.set_line_width(3 * s); cr.set_dash([5 * s, 4 * s]); cr.stroke(); cr.set_dash([])
+        if o.get('labels'):
+            for (txt, (fx, fy), a_at) in o['labels']: label(cr, txt, x0 + WD * fx, top + HT * fy, 22 * s, SOFT, fade(t, cue(cues, a_at), 0.4), 'mm')
+        if short: side_text(cr, o.get('side'), t, cues, W / 2, bot + 60 * s, s, True)
+        else: side_text(cr, o.get('side'), t, cues, W * 0.68, H * 0.24, s)
+        yield to_bytes(surf, W, H)
+
+ANIMS = dict(section=anim_section, setback=anim_setback, block=anim_block, series=anim_series, recap=anim_recap, overlay=anim_overlay, numbers=anim_numbers, map=anim_map, route=anim_route, flight=anim_flight, card=anim_card, stack=anim_stack)
 def frames(name, W, H, D, cues, opts, geo, short=False):
     return ANIMS[name](W, H, D, cues, opts, geo, short)
