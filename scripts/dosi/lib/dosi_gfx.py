@@ -685,7 +685,7 @@ def anim_block(W, H, D, cues, o, geo, short=False):
             for (txt, (fx, fy), a_at) in o['labels']:
                 label(cr, txt, ox + side_px * fx, ox + side_px * fy, 24 * s, INK, fade(t, cue(cues, a_at), 0.4), 'mm')
         cr.restore()
-        if short: side_text(cr, o.get('side'), t, cues, W / 2, oy + side_px + 50 * s, s, True)
+        if short: pass   # 쇼츠는 자막이 같은 말을 하므로 옆 글씨를 쓰지 않는다
         else: side_text(cr, o.get('side'), t, cues, W * 0.68, H * 0.24, s)
         if o.get('note'):
             put_text(cr, o['note'], (W / 2 if short else W * 0.68), (H * 0.93 if short else H - 46 * s), 'm', 20 * s, FAINT, 1.0, 'mm' if short else 'lm')
@@ -810,7 +810,7 @@ def anim_setback(W, H, D, cues, o, geo, short=False):
             label(cr, '남', x1 - WD * 0.05, top + HT * 0.13, 22 * s, GOLD, a0, 'mm'); label(cr, '북', x0 + WD * 0.05, top + HT * 0.13, 22 * s, SOFT, a0, 'mm')
         if o.get('labels'):
             for (txt, (fx, fy), a_at) in o['labels']: label(cr, txt, x0 + WD * fx, top + HT * fy, 24 * s, INK, fade(t, cue(cues, a_at), 0.4), 'mm')
-        if short: side_text(cr, o.get('side'), t, cues, W / 2, G + 80 * s, s, True)
+        if short: pass   # 쇼츠는 자막이 같은 말을 하므로 옆 글씨를 쓰지 않는다
         else: side_text(cr, o.get('side'), t, cues, W * 0.68, H * 0.24, s)
         yield to_bytes(surf, W, H)
 
@@ -883,7 +883,7 @@ def anim_section(W, H, D, cues, o, geo, short=False):
             cr.set_source_rgba(*rgb(GOLD, 0.6 * a)); cr.set_line_width(3 * s); cr.set_dash([5 * s, 4 * s]); cr.stroke(); cr.set_dash([])
         if o.get('labels'):
             for (txt, (fx, fy), a_at) in o['labels']: label(cr, txt, x0 + WD * fx, top + HT * fy, 22 * s, SOFT, fade(t, cue(cues, a_at), 0.4), 'mm')
-        if short: side_text(cr, o.get('side'), t, cues, W / 2, bot + 60 * s, s, True)
+        if short: pass   # 쇼츠는 자막이 같은 말을 하므로 옆 글씨를 쓰지 않는다
         else: side_text(cr, o.get('side'), t, cues, W * 0.68, H * 0.24, s)
         yield to_bytes(surf, W, H)
 
