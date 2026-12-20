@@ -165,8 +165,9 @@ for num, k, v in E_['rows']:
     d.text((M + 28, yy + 60), num, font=font('xb', 32), fill=C['brass'], anchor='lm'); d.text((M + 110, yy + 36), k, font=font('xb', 36), fill=C['ink'], anchor='lm')
     d.text((M + 110, yy + 84), v, font=font('m', 27), fill=C['ink_soft'], anchor='lm'); yy += 136
 d.text((M, yy + 20), '청약 일정  ' + E_['sched'], font=font('b', 34), fill=C['brass_ink'], anchor='lt')
-d.text((M, yy + 80), '당첨되면 필요한 돈 → 브동산 계산기', font=font('xb', 38), fill=C['ink'], anchor='lt')
-d.text((M, yy + 134), 'brandongsan.com/calc/cash-plan.html', font=font('m', 28), fill=C['ink_soft'], anchor='lt')
+if not B.get('no_link'):  # 사이트 잠금 모드(2026.12.18~): 사이트 링크 문구 없음
+    d.text((M, yy + 80), '당첨되면 필요한 돈 → 브동산 계산기', font=font('xb', 38), fill=C['ink'], anchor='lt')
+    d.text((M, yy + 134), 'brandongsan.com/calc/cash-plan.html', font=font('m', 28), fill=C['ink_soft'], anchor='lt')
 d.text((M, yy + 184), '투자 권유 아님', font=font('r', 24), fill=C['faint'], anchor='lt')
 save(im, 8)
 print('ok', OUT)
