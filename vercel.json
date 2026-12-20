@@ -241,6 +241,12 @@
       "_lockdown": true
     },
     {
+      "source": "/posts/daegu-gyeongbuk-gangwon-firstcome-20261220.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
       "source": "/posts/daegu-line1-yeongcheon.html",
       "destination": "/",
       "permanent": false,
@@ -332,6 +338,12 @@
     },
     {
       "source": "/posts/gongmae-2026-w51.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/goyang-eunpyeong-ilsan.html",
       "destination": "/",
       "permanent": false,
       "_lockdown": true
@@ -590,6 +602,12 @@
     },
     {
       "source": "/posts/switzen-civilization-clash.html",
+      "destination": "/",
+      "permanent": false,
+      "_lockdown": true
+    },
+    {
+      "source": "/posts/tk-airport-andong.html",
       "destination": "/",
       "permanent": false,
       "_lockdown": true

@@ -1543,5 +1543,60 @@
    }
   ],
   "home": "https://www.lottecastle.co.kr/APT/AT00408/main/index.do"
+ },
+ "dongin-thesharp": {
+  "notices": [
+   {
+    "label": "",
+    "name": "더샵 동인센트리체",
+    "pblancNo": "2026000494",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000494&pblancNo=2026000494&atchmnflSeqNo=1988347&atchmnflSn=2"
+   }
+  ],
+  "home": "http://xn--9m1bxj72mdvigka923achj7pm.kr"
+ },
+ "daeguyeok-centreville-opera": {
+  "notices": [
+   {
+    "label": "",
+    "name": "대구역 센트레빌 더 오페라",
+    "pblancNo": "2022000656",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2022000656&pblancNo=2022000656&atchmnflSeqNo=786523&atchmnflSn=4"
+   }
+  ],
+  "home": ""
+ },
+ "gumi-parkone-desian": {
+  "notices": [
+   {
+    "label": "",
+    "name": "구미 파크원 데시앙 1단지",
+    "pblancNo": "2026000536",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000536&pblancNo=2026000536&atchmnflSeqNo=1999131&atchmnflSn=6"
+   }
+  ],
+  "home": "https://xn--2e0b37ig7hwmh9jdhwc861au3e.com"
+ },
+ "hillstate-gumi-thefirst": {
+  "notices": [
+   {
+    "label": "",
+    "name": "힐스테이트 구미더퍼스트",
+    "pblancNo": "2024000304",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000304&pblancNo=2024000304&atchmnflSeqNo=1310169&atchmnflSn=7"
+   }
+  ],
+  "home": "https://hillstate.co.kr/s/gumi"
+ },
+ "goseong-reneocean-firstview": {
+  "notices": [
+   {
+    "label": "",
+    "name": "르네오션 고성 퍼스트뷰",
+    "pblancNo": "2026000071",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000071&pblancNo=2026000071&atchmnflSeqNo=1772030&atchmnflSn=3"
+   }
+  ],
+  "home": "https://www.xn--299ax4fn4ijxe8wewg46fy8kes4a7ub.kr"
  }
 }

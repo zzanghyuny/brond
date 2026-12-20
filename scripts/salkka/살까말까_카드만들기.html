@@ -1,0 +1,273 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>살까말까 카드 만들기 (브동산)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/900.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+#ui{font-family:'Noto Sans KR',sans-serif;max-width:1000px;margin:20px auto;font-size:15px;line-height:1.6}
+#ui h1{font-size:22px}#ui textarea{width:100%;height:420px;font:13px/1.45 monospace;border:1px solid #ccc;padding:10px}
+#ui button{font-size:15px;padding:10px 18px;margin:8px 8px 8px 0;border:0;border-radius:6px;background:#111;color:#fff;cursor:pointer}
+#ui button.b2{background:#C8A45C}#ui .help{color:#555;background:#f6f6f6;padding:12px 16px;border-radius:8px}
+#err{color:#c00;font-weight:700}
+.wrapc{margin:30px auto;width:1000px;box-shadow:0 0 0 1px #ddd}.wrapc .bar{font:14px sans-serif;padding:8px 0}
+*{box-sizing:border-box;margin:0;padding:0}.xbody{background:#fff;font-family:'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;color:#111111;word-break:keep-all;}
+.card{width:1000px;padding:60px 64px 56px;background:#fff;}
+.top{display:flex;align-items:center;gap:16px;border-bottom:3px solid #111111;padding-bottom:22px;margin-bottom:44px}
+.lab{font-size:28px;font-weight:700;letter-spacing:.04em}.lab::before{content:"";display:inline-block;width:14px;height:14px;background:#C8A45C;margin-right:12px;vertical-align:2px}
+.tag{font-size:24px;color:#fff;background:#999;padding:4px 12px;border-radius:4px}
+.wm{margin-left:auto;font-size:34px;font-weight:300;letter-spacing:-.02em}.wm b{font-weight:900}
+.cat{font-size:30px;color:#777777;margin-bottom:10px}.prod{font-size:60px;font-weight:900;line-height:1.25;letter-spacing:-.02em;margin-bottom:44px}
+.badge{display:inline-block;color:#fff;font-size:56px;font-weight:900;padding:14px 40px;border-radius:999px;margin-bottom:30px}
+.vline{font-size:44px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+.vp{display:flex;gap:36px;align-items:stretch}.vt{flex:1 1 0}.vi{flex:0 0 330px;min-height:560px;border-radius:14px;background-size:cover;background-position:58% 50%}
+.rule{height:2px;background:#E3E3E3;margin:48px 0 26px}.meta{font-size:28px;color:#777777}
+.h{font-size:48px;font-weight:900;letter-spacing:-.02em;margin-bottom:12px}.sub{font-size:30px;color:#777777;margin-bottom:36px}
+.spec{display:grid;grid-template-columns:230px 1fr;border-top:2px solid #111111}
+.sk,.sv{font-size:34px;padding:24px 4px;border-bottom:1px solid #E3E3E3}.sk{color:#777777}.sv{font-weight:700}
+.note{font-size:28px;color:#888;margin-top:30px;line-height:1.5}
+.sec{font-size:34px;font-weight:700;margin:34px 0 18px;display:flex;align-items:center}.dot{width:16px;height:16px;border-radius:50%;margin-right:14px}
+.bl{font-size:32px;margin:14px 0 10px}.bw{position:relative;height:44px;background:#F2F2F2;border-radius:6px;margin-bottom:10px}
+.bf{height:100%;border-radius:6px}.bn{position:absolute;right:14px;top:0;line-height:44px;font-size:32px;font-weight:900}.bn small{font-size:24px;color:#777777;font-weight:400}
+.cmp{width:100%;border-collapse:collapse;font-size:28px;text-align:center;border-top:2px solid #111111}
+.cmp th{font-weight:700;color:#777777;padding:20px 4px;border-bottom:1px solid #E3E3E3}.cmp td{padding:24px 4px;border-bottom:1px solid #E3E3E3}
+.cmp tr.me td{background:#FBF7EC;font-weight:900}.cmp tr.me td:first-child{box-shadow:inset 6px 0 0 #C8A45C}
+.fit{list-style:none}.fit li{font-size:38px;padding:22px 0;border-bottom:1px solid #E3E3E3;display:flex;gap:22px;align-items:center}
+.mk{width:52px;height:52px;flex:none;border-radius:50%;background:#C8A45C;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:30px}
+.fit.no .mk{background:#555}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:28px}.ty{border:2px solid #E3E3E3;border-radius:14px;padding:26px 24px}
+.tn{font-size:38px;font-weight:900;margin:10px 0 8px}.tp{font-size:29px;line-height:1.45;margin-bottom:12px}.tc{font-size:28px;color:#777777;line-height:1.45}
+.kg{display:grid;grid-template-columns:150px 1fr 200px;align-items:center;row-gap:20px;column-gap:18px}
+.kl{font-size:32px;font-weight:700}.kw{position:relative;height:36px;background:#F2F2F2;border-radius:6px}.kb{position:absolute;top:0;height:100%;border-radius:6px}
+.kv{font-size:30px;font-weight:700;text-align:right}
+.me{margin-top:34px;background:#FBF7EC;border-left:8px solid #C8A45C;padding:22px 26px;font-size:32px;font-weight:700;line-height:1.45}
+.chk{list-style:none}.chk li{display:flex;gap:26px;padding:24px 0;border-bottom:1px solid #E3E3E3;font-size:30px;line-height:1.5}
+.chk b{font-size:36px}.chk span{color:#444}.num{flex:none;width:56px;height:56px;border-radius:50%;border:3px solid #C8A45C;color:#C8A45C;font-weight:900;font-size:30px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+
+.card{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:#111;word-break:keep-all}
+.card *{box-sizing:border-box}
+</style></head><body>
+<div id="ui">
+<h1>살까말까 카드 만들기</h1>
+<div class="help">
+1) 아래 JSON 값을 이번 제품으로 바꿉니다(키 이름은 그대로).<br>
+2) 판정 카드용 제품 사진(공식몰 캡처, 사람·판매 문구 없는 것)을 고릅니다.<br>
+3) <b>카드 만들기</b> → 카드를 눈으로 확인 → <b>모두 PNG 저장</b>. 파일 이름 01~07을 원고의 이미지 순서에 씁니다.<br>
+판정(verdict)은 <b>사도 돼요</b> 또는 <b>따져 보고 사요</b> 둘 중 하나만 씁니다. 장단점 숫자는 리뷰 20개 중 개수입니다.
+비교표(compare)는 공식 시험 등 근거가 있을 때만 — 없으면 "compare": null.
+</div>
+<p>판정 카드 사진: <input type="file" id="photo" accept="image/*"></p>
+<textarea id="json">{
+ "category": "가습기 · 복합식 9L",
+ "product": "에어메이드 아쿠아마린 AMH-9002",
+ "verdict": "따져 보고 사요",
+ "verdict_line": "거실 한 대로 넉넉해요. 다만 물 채운 9L 통은 무겁고 바퀴는 따로 사야 해요",
+ "review_meta": "쿠팡 구매자 리뷰 20개 정리 · 평균 ★4.8 (684개) · 2026.12.18 수집",
+ "specs": [
+  [
+   "방식",
+   "복합식 (80℃ 가열 살균 + 초음파)"
+  ],
+  [
+   "물통",
+   "9L"
+  ],
+  [
+   "가습량",
+   "최대 500mL/h (시험 457~500)"
+  ],
+  [
+   "가습 면적",
+   "40~60㎡ 표기 · 시험 환산 32.3~35.2㎡"
+  ],
+  [
+   "분무",
+   "따뜻한 분무 최대 55℃"
+  ],
+  [
+   "소비전력",
+   "일반 20~35W · 가열 110~180W"
+  ],
+  [
+   "크기 · 무게",
+   "21×21×68cm · 2.8kg"
+  ],
+  [
+   "습도 조절",
+   "AI 자동 · 센서 리모컨 · 앱"
+  ],
+  [
+   "세척 · 건조",
+   "3단 분리 세척 · 열풍 자동 건조"
+  ],
+  [
+   "가격대",
+   "14만~16만 원대"
+  ]
+ ],
+ "spec_note": "에어메이드 공식몰 스펙표 · 시험값은 한국소비자원(2025.10) · 가격 2026.12.18",
+ "pros": [
+  [
+   "디자인이 깔끔하다",
+   9
+  ],
+  [
+   "분리해서 씻기 쉽다",
+   7
+  ],
+  [
+   "가습량이 넉넉하다",
+   6
+  ]
+ ],
+ "cons": [
+  [
+   "에러(E3·E5)·고장으로 꺼진다",
+   4
+  ],
+  [
+   "물 채우면 무겁고 바퀴는 별매",
+   3
+  ],
+  [
+   "분리·청소가 처음엔 헷갈린다",
+   2
+  ]
+ ],
+ "compare": {
+  "head": [
+   "제품",
+   "방식",
+   "가습량",
+   "1년 유지비",
+   "소음",
+   "시험가"
+  ],
+  "rows": [
+   [
+    "에어메이드 9002",
+    "복합식",
+    "457~500",
+    "3.9만",
+    "38dB",
+    "16.9만"
+   ],
+   [
+    "LG HY704",
+    "복합식",
+    "606",
+    "18.9만",
+    "44dB",
+    "149만"
+   ],
+   [
+    "르젠 H85",
+    "가열식",
+    "499",
+    "9.1만",
+    "39dB",
+    "25.9만"
+   ],
+   [
+    "한일 3300RR",
+    "가열식",
+    "450",
+    "8.8만",
+    "43dB",
+    "20.9만"
+   ],
+   [
+    "샤오미 기화식",
+    "기화식",
+    "433",
+    "2.7만",
+    "48dB",
+    "11.8만"
+   ]
+  ],
+  "note": "한국소비자원 시험 13개 중 시간당 가습량 430mL 이상 제품 · 가습량 mL/h · 가격은 시험 당시(2025.10)",
+  "title": "거실용 가습기, 공식 시험으로 비교"
+ },
+ "fit": [
+  "거실 30㎡ 안팎을 한 대로 맡길 분",
+  "물 보충을 하루 한 번 이하로 줄이고 싶은 분",
+  "열풍 건조·자동 습도로 관리를 덜고 싶은 분"
+ ],
+ "unfit": [
+  "방마다 들고 옮겨 쓸 분 (9L 무게, 바퀴 별매)",
+  "6평 이하 작은 방 하나만 쓸 분"
+ ],
+ "price": {
+  "rows": [
+   [
+    "정가",
+    "279,000원"
+   ],
+   [
+    "공식몰 판매가",
+    "158,000원 · 배송 무료"
+   ],
+   [
+    "네이버 쇼핑 할인가",
+    "159,000원"
+   ],
+   [
+    "쿠폰까지 적용하면",
+    "147,870원 (정가 대비 47%↓)"
+   ]
+  ],
+  "event": "홀리데이+세일 12/10~12/24\n선착순 쿠폰 매일 0시 · 10시 · 18시",
+  "note": "공식몰·네이버 쇼핑 2026.12.18 확인 · 이벤트·쿠폰은 변동될 수 있어요"
+ },
+ "photo_src": "에어메이드 공식몰 상세페이지",
+ "check": [
+  [
+   "방 크기",
+   "가습량(mL/h)이 우리 방에 맞는지 — 같은 가습기도 거실과 침실은 달라요"
+  ],
+  [
+   "1년 유지비",
+   "초음파식 연 4천~6천 원대, 가열식 연 7만~9만 원대"
+  ],
+  [
+   "밤 소음",
+   "가열식은 물이 끓을 때 52~55dB까지 올라가요"
+  ],
+  [
+   "세척 구조",
+   "물통·수조가 통째로 분리되는지"
+  ],
+  [
+   "화상 위험",
+   "가열식 증기는 99℃ — 아이·반려동물 손 닿는 곳은 피하기"
+  ]
+ ],
+ "check_note": "수치 출처 한국소비자원 가습기 13개 제품 비교정보 (2025.10.30)"
+}</textarea>
+<div id="err"></div>
+<button onclick="build()">카드 만들기</button><button class="b2" onclick="saveAll()">모두 PNG 저장</button>
+</div>
+<div id="out"></div>
+<script>
+const BRASS='#C8A45C',INK='#111111';const V={'사도 돼요':BRASS,'따져 보고 사요':INK};
+let photo=null;
+document.getElementById('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{photo=r.result};r.readAsDataURL(f)};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+const frame=b=>`<div class="card"><div class="top"><span class="lab">살까말까</span><span class="wm"><b>브</b>동산</span></div>${b}</div>`;
+function cVerdict(d){const c=V[d.verdict];if(!c)throw '판정은 "사도 돼요" 또는 "따져 보고 사요"만 쓸 수 있어요';
+ if(photo)return frame(`<div class="vp"><div class="vt"><div class="cat">${esc(d.category)}</div><div class="prod" style="font-size:52px">${esc(d.product)}</div><div class="badge" style="background:${c}">${esc(d.verdict)}</div><div class="vline" style="font-size:38px">${esc(d.verdict_line)}</div></div><div class="vi" style="background-image:url(${photo})"></div></div><div class="rule" style="margin-top:36px"></div><div class="meta">${esc(d.review_meta)}</div><div class="meta" style="font-size:24px;margin-top:6px">사진: ${esc(d.photo_src||'')}</div>`);
+ return frame(`<div class="cat">${esc(d.category)}</div><div class="prod">${esc(d.product)}</div><div class="badge" style="background:${c}">${esc(d.verdict)}</div><div class="vline">${esc(d.verdict_line)}</div><div class="rule"></div><div class="meta">${esc(d.review_meta)}</div>`)}
+function cSpec(d){return frame(`<div class="h">스펙 한눈에</div><div class="sub">${esc(d.product)}</div><div class="spec">${d.specs.map(([k,v])=>`<div class="sk">${esc(k)}</div><div class="sv">${esc(v)}</div>`).join('')}</div><div class="note">${esc(d.spec_note)}</div>`)}
+function cPrice(d){const p=d.price;return frame(`<div class="h">가격 한눈에</div><div class="sub">${esc(d.product)}</div><div class="spec" style="grid-template-columns:290px 1fr">${p.rows.map(([k,v],i)=>`<div class="sk">${esc(k)}</div><div class="sv"${i==p.rows.length-1?` style="color:${BRASS}"`:''}>${esc(v)}</div>`).join('')}</div>${p.event?`<div class="me">${esc(p.event)}</div>`:''}<div class="note">${esc(p.note)}</div>`)}
+function bars(items,col){return items.map(([t,n])=>`<div class="bl">${esc(t)}</div><div class="bw"><div class="bf" style="width:${n/20*100}%;background:${col}"></div><span class="bn">${n}<small>/20</small></span></div>`).join('')}
+function cRev(d){return frame(`<div class="h">리뷰 20개, 이렇게 말해요</div><div class="sub">최신순 15개 + 낮은 별점 5개 · 몇 개에서 말했는지</div><div class="sec"><span class="dot" style="background:${BRASS}"></span>좋았던 점</div>${bars(d.pros,BRASS)}<div class="sec"><span class="dot" style="background:#555"></span>아쉬운 점</div>${bars(d.cons,'#555')}`)}
+function cFit(d){const li=(xs,m)=>xs.map(x=>`<li><span class="mk">${m}</span>${esc(x)}</li>`).join('');return frame(`<div class="h">이런 분께 맞아요</div><ul class="fit">${li(d.fit,'✓')}</ul><div class="h" style="margin-top:44px">이런 분은 한 번 더 따져 보세요</div><ul class="fit no">${li(d.unfit,'✕')}</ul>`)}
+function cCmp(d){const c=d.compare;if(!c)return null;return frame(`<div class="h">${esc(c.title||'공식 시험으로 비교')}</div><table class="cmp"><thead><tr>${c.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${c.rows.map((r,i)=>`<tr${i==0?' class="me"':''}>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="note">${esc(c.note)}</div>`)}
+function cChk(d){if(!d.check)return null;return frame(`<div class="h">사기 전에 ${d.check.length}가지만 체크</div><ol class="chk">${d.check.map(([a,b],i)=>`<li><span class="num">${i+1}</span><div><b>${esc(a)}</b><br><span>${esc(b)}</span></div></li>`).join('')}</ol>${d.check_note?`<div class="note">${esc(d.check_note)}</div>`:''}`)}
+const CARDS=[['01_판정카드',cVerdict],['02_스펙카드',cSpec],['03_가격',cPrice],['04_리뷰20',cRev],['05_맞는분',cFit],['06_비교표',cCmp],['07_체크',cChk]];
+function build(){const err=document.getElementById('err');err.textContent='';let d;
+ try{d=JSON.parse(document.getElementById('json').value)}catch(e){err.textContent='JSON 형식 오류: '+e.message;return}
+ const out=document.getElementById('out');out.innerHTML='';
+ try{for(const[n,f]of CARDS){const h=f(d);if(!h)continue;const w=document.createElement('div');w.className='wrapc';w.dataset.name=n;w.innerHTML=`<div class="bar">${n}.png</div>`+h;out.appendChild(w)}}catch(e){err.textContent=String(e)}}
+async function saveAll(){await document.fonts.ready;for(const w of document.querySelectorAll('.wrapc')){const c=await html2canvas(w.querySelector('.card'),{scale:1,backgroundColor:'#fff',useCORS:true});const a=document.createElement('a');a.download=w.dataset.name+'.png';a.href=c.toDataURL('image/png');a.click();await new Promise(r=>setTimeout(r,400))}}
+</script></body></html>

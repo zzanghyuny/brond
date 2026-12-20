@@ -73,7 +73,7 @@ def wordmark(d, x, y, size, anchor='r'):
 def frame_overlay(s, path):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rectangle((0, 0, W, TOP), fill=(0, 0, 0, 255)); d.rectangle((0, PIC_B, W, H), fill=(0, 0, 0, 255))
-    d.text((60, TOP / 2), s.get('chap', ''), font=SERIF(22, 500), fill=CHAP, anchor='lm')
+    d.text((60, TOP / 2), s.get('chap', ''), font=SERIF(28 if EP.get('big_chap') else 22, 600 if EP.get('big_chap') else 500), fill=(GOLD if EP.get('big_chap') else CHAP), anchor='lm')
     if not all(sh[0] == 'anim' for sh in s['shots']) or s.get('loc'):
         d.text((W - 60, TOP / 2), coord_txt(s.get('loc')), font=F(MONO, 18), fill=(130, 126, 118), anchor='rm')
     wordmark(d, W - 60, H - 40, 22)
@@ -106,6 +106,15 @@ def title_img(path):
     while ts > 56 and d.textlength(EP['title'], font=SERIF(ts, 700)) > W - 200: ts -= 2
     d.text((W / 2, 450), EP['title'], font=SERIF(ts, 700), fill=TXT, anchor='mm')
     d.text((W / 2, 556), EP['subtitle'], font=SERIF(42, 500), fill=GOLD, anchor='mm')
+    im.save(path)
+
+def ceiling_img(cg, path):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); y = TOP + int(PH * cg['y'])
+    band = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(band).rectangle((0, TOP, W, y), fill=(200, 164, 92, 34)); im.alpha_composite(band)
+    for x in range(0, W, 34): d.line((x, y, x + 20, y), fill=GOLD + (255,), width=5)
+    f = SERIF(38, 600); t = cg.get('t', ''); w = d.textlength(t, font=f)
+    x0 = W - 80 - w if cg.get('right', True) else 80
+    d.rectangle((x0 - 18, y - 70, x0 + w + 18, y - 14), fill=(0, 0, 0, 150)); d.text((x0, y - 42), t, font=f, fill=GOLD, anchor='lm')
     im.save(path)
 
 def chapter_img(text, path):
@@ -166,13 +175,17 @@ def render_scene(k):
     p0 = f'{OUT}frame_{k}.png'; frame_overlay(s, p0); add_img(p0)
     if s.get('title'): p = f'{OUT}title.png'; title_img(p); add_img(p, f",fade=t=in:st=0.3:d=0.9:alpha=1,fade=t=out:st={tl['dur'] - 1.6:.2f}:d=0.9:alpha=1")
     if s.get('chapter') and shots[0][0] in ('clip', 'ge'): p = f'{OUT}chap_{k}.png'; chapter_img(s['chapter'], p); add_img(p, ',fade=t=in:st=0.2:d=0.6:alpha=1,fade=t=out:st=2.6:d=0.6:alpha=1')
-    if s.get('here') is not None and s.get('chapter') and EP.get('stops'):   # '지금 여기' 미니맵: 장소 첫 장면에서 0.3초 뒤 떴다가 3.6초에 사라짐(2026.11.29 Paul)
+    if s.get('here') is not None and (s.get('chapter') or s.get('mm')) and EP.get('stops'):   # '지금 여기' 미니맵: 장소 첫 장면에서 0.3초 뒤 떴다가 3.6초에 사라짐(2026.11.29 Paul)
         hi = s['here']; mp = f'{OUT}mm_{hi}.png'
         if not os.path.exists(mp): gfx.minimap_png(mp, GEO, EP.get('minimap_far', {}).get(hi, EP['minimap_bounds']), EP['stops'], hi, layers=EP.get('minimap_outline', ()))
         full = f'{OUT}mmf_{hi}.png'; fi = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fi.alpha_composite(Image.open(mp).convert('RGBA'), (MM_X, MM_Y)); fi.save(full)
         add_img(full, ',fade=t=in:st=0.3:d=0.4:alpha=1,fade=t=out:st=3.6:d=0.5:alpha=1')
+    if s.get('ceiling'):   # 사진 위로 황동 점선 '높이 선'이 왼쪽에서 쓸고 들어온다(구룡성채 다시 만든 판, 2026.12.18)
+        cg = s['ceiling']; p = f'{OUT}ceil_{k}.png'; ceiling_img(cg, p); t0 = tl['subs'][cg.get('line', 0)]['t0'] + cg.get('d', 0.3)
+        inputs.extend(['-loop', '1', '-framerate', str(FPS), '-i', p])
+        filt.append(f"[{idx}:v]format=rgba[i{idx}];[{cur}][i{idx}]overlay=x='if(lt(t,{t0:.2f}),-W,min(0,-W+(t-{t0:.2f})*W/0.9))':y=0:shortest=1[o{idx}]"); cur = f'o{idx}'; idx += 1
     if s.get('caption'):
-        cp = s['caption']; p = f'{OUT}cap_{k}.png'; caption_img(cp['t1'], cp['t2'], p, 380 if (s.get('here') is not None and s.get('chapter') and tl['subs'][cp['line']]['t0'] < 4.2) else 120); t0 = tl['subs'][cp['line']]['t0'] + 0.5
+        cp = s['caption']; p = f'{OUT}cap_{k}.png'; caption_img(cp['t1'], cp['t2'], p, 380 if (s.get('here') is not None and (s.get('chapter') or s.get('mm')) and tl['subs'][cp['line']]['t0'] < 4.2) else 120); t0 = tl['subs'][cp['line']]['t0'] + 0.5
         add_img(p, f',fade=t=in:st={t0:.2f}:d=0.8:alpha=1')
     for q, sb in enumerate(tl['subs']):
         p = f'{OUT}sub_{k}_{q}.png'; sub_img(sb['text'], p)
