@@ -17,14 +17,14 @@ print('open', len(open_urls & all_files), 'closed', len(closed))
 v = json.load(open('vercel.json', encoding='utf8'))
 keep = []
 for r in v['redirects']:
-    if r.get('_lockdown'): continue
+    if r['destination'] == '/' and not r.get('permanent') and 'has' not in r: continue  # 이전 잠금 규칙(vercel.json 스키마상 추가 속성 불가)
     if r['destination'].startswith('https://www.brandongsan.com/jupjup') or r['destination'] == '/space-story.html':
         r = dict(r, destination='/')
     keep.append(r)
 new = []
 pages = ['/brand.html', '/space-story.html', '/city-story.html', '/vietnam-story.html', '/calc', '/calc/:path*', '/jupjup', '/jupjup/:path*', '/finder', '/finder/:path*', '/3d', '/3d/:path*']
-for p in pages: new.append({'source': p, 'destination': '/', 'permanent': False, '_lockdown': True})
-for f in closed: new.append({'source': '/' + f, 'destination': '/', 'permanent': False, '_lockdown': True})
+for p in pages: new.append({'source': p, 'destination': '/', 'permanent': False})
+for f in closed: new.append({'source': '/' + f, 'destination': '/', 'permanent': False})
 exist = {r['source'] for r in new}
 keep = [r for r in keep if r['source'] not in exist]
 v['redirects'] = new + keep
