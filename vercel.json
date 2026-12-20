@@ -683,6 +683,7 @@
       "*": false,
       "**": false,
       "gongmae-data": false,
+      "trades-data": false,
       "finder-data": false,
       "main": false
     }

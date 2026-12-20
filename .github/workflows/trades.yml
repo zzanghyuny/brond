@@ -1,0 +1,40 @@
+# 브동산 단지 실거래 일일 수집(올림픽파크포레온 등). 매일 23:30(KST)=14:30(UTC). 결과는 trades-data 브랜치(배포 안 함).
+name: trades-daily
+on:
+  schedule:
+    - cron: "30 14 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: trades-daily
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 데이터 브랜치 준비
+        run: |
+          git config user.name "brond-trades-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git fetch --depth 1 origin trades-data; then
+            git worktree add -B trades-data ../tdata origin/trades-data
+          else
+            git worktree add --orphan -b trades-data ../tdata
+          fi
+      - name: 수집
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python3 scripts/trades/collect.py --out ../tdata
+      - name: 저장
+        run: |
+          cd ../tdata
+          git add -A
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "trades: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin trades-data
