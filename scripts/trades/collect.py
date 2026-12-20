@@ -32,10 +32,13 @@ def call(key, lawd, ymd, page):
         try:
             with urllib.request.urlopen(urllib.request.Request(URL + "?" + q, headers={"User-Agent": "brond-trades/1.0"}), timeout=40) as r:
                 return r.read()
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code} {e.read()[:200]!r}"
+            time.sleep(3 * (i + 1))
         except Exception as e:  # noqa: BLE001
-            last = e
-            time.sleep(2 * (i + 1))
-    raise RuntimeError(f"API 호출 실패 {lawd} {ymd}: {type(last).__name__}")
+            last = f"{type(e).__name__} {getattr(e, 'reason', e)}"
+            time.sleep(3 * (i + 1))
+    raise RuntimeError(f"API 호출 실패 {lawd} {ymd}: {last}")
 
 
 def fetch_month(key, lawd, ymd):
