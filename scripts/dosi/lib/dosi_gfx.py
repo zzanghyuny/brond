@@ -1114,3 +1114,177 @@ ANIMS.update(bars=anim_bars, sink=anim_sink, dugout=anim_dugout, handshake=anim_
 
 def frames(name, W, H, D, cues, opts, geo, short=False):
     return ANIMS[name](W, H, D, cues, opts, geo, short)
+
+# ===== 2026.12.21 No.021~025용 도식 =====
+def anim_canal(W, H, D, cues, o, geo, short=False):
+    """암스테르담 운하 집 앞면: steps: tax(폭 강조), hoist(갈고리로 짐 올림), lean(앞으로 기울임), piles(말뚝·옆으로 기욺)"""
+    s = (W / 1080) if short else H / 803; x0, x1, top, bot = _area(W, H, s, short, o)
+    WD = x1 - x0; HT = bot - top; ST = o.get('steps', {}); G = bot - HT * (0.30 if 'piles' in ST else 0.10)
+    def kt(key, dur=1.0, d=0.0): return ease((t - cue(cues, ST[key]) - d) / dur) if key in ST else 0.0
+    houses = [(0.04, 0.13, 0.62), (0.19, 0.06, 0.70), (0.27, 0.16, 0.58), (0.45, 0.07, 0.74), (0.54, 0.12, 0.66), (0.68, 0.05, 0.72), (0.75, 0.21, 0.55)]
+    NAR = 3; WIDE = 6; HO = 3
+    BRICK = (0x4A, 0x36, 0x2C); BRICK2 = (0x3E, 0x2E, 0x26); WIN = (0x1C, 0x1A, 0x18)
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H)
+        ktax = kt('tax', 0.8); kh = kt('hoist', 2.6); kl = kt('lean', 1.4); kp = kt('piles', 1.2); kr = kt('piles', 2.0, 1.6)
+        # 물(운하) 띠
+        cr.rectangle(x0, G + 4 * s, WD, (bot - G) if 'piles' not in ST else 14 * s); cr.set_source_rgba(*rgb((0x17, 0x25, 0x33))); cr.fill()
+        if 'piles' in ST:   # 무른 땅과 모래층
+            cr.rectangle(x0, G + 18 * s, WD, bot - G - 18 * s); cr.set_source_rgba(*rgb((0x2A, 0x24, 0x1E))); cr.fill()
+            sand = bot - (bot - G) * 0.22; cr.rectangle(x0, sand, WD, bot - sand); cr.set_source_rgba(*rgb((0x4A, 0x40, 0x30))); cr.fill()
+            label(cr, o.get('soft_label', '무른 진흙'), x0 + 12 * s, G + 42 * s, 20 * s, SOFT, kp, 'lm'); label(cr, o.get('sand_label', '단단한 모래층'), x0 + 12 * s, sand + (bot - sand) / 2, 20 * s, SOFT, kp, 'lm')
+        for j, (fx, fw, fh) in enumerate(houses):
+            hx = x0 + WD * fx; hw = WD * fw; hh = HT * fh * (0.62 if 'piles' in ST else 0.80)
+            tilt = 0.0
+            if j == HO: tilt = -0.07 * kl   # 앞으로(위가 앞쪽): 화면에선 위가 살짝 보는 쪽으로 → 그림자처럼 오른쪽 위로
+            if j == 5 and 'piles' in ST: tilt = 0.10 * kr
+            cr.save(); cr.translate(hx + hw / 2, G); cr.rotate(tilt)
+            cr.rectangle(-hw / 2, -hh, hw, hh); cr.set_source_rgba(*rgb(BRICK if j % 2 else BRICK2)); cr.fill()
+            # 박공(종 모양 꼭대기)
+            cr.move_to(-hw / 2, -hh); cr.line_to(-hw * 0.3, -hh - HT * 0.05); cr.line_to(0, -hh - HT * 0.08); cr.line_to(hw * 0.3, -hh - HT * 0.05); cr.line_to(hw / 2, -hh); cr.close_path(); cr.fill()
+            nr = 4; ncol = max(1, int(hw / (34 * s)))
+            for r in range(nr):
+                for c in range(ncol):
+                    ww = hw / ncol * 0.5; cr.rectangle(-hw / 2 + hw / ncol * (c + 0.25), -hh + hh * (0.08 + 0.22 * r), ww, hh * 0.12)
+            cr.set_source_rgba(*rgb(GOLD, 0.22)); cr.fill()
+            if j == HO and 'hoist' in ST:   # 지붕 갈고리 + 밧줄 + 짐
+                bx = 0; by = -hh - HT * 0.05; cr.move_to(bx, by); cr.line_to(bx + hw * 0.9, by); cr.set_source_rgba(*rgb(INK, kh > 0)); cr.set_line_width(5 * s); cr.stroke()
+                hx2 = bx + hw * 0.85; ly = -HT * 0.04 - (hh * 0.85) * kh
+                cr.move_to(hx2, by); cr.line_to(hx2, ly); cr.set_source_rgba(*rgb(SOFT, 0.9)); cr.set_line_width(1.6 * s); cr.stroke()
+                cr.rectangle(hx2 - 22 * s, ly, 44 * s, 34 * s); cr.set_source_rgba(*rgb(BRASS, min(1, kh * 4))); cr.fill()
+            cr.restore()
+            if 'tax' in ST and j in (NAR, WIDE, 1, 5):
+                a = ktax; yb = G + 26 * s if 'piles' not in ST else G - hh - HT * 0.11
+                cr.move_to(hx, yb); cr.line_to(hx + hw, yb); cr.set_source_rgba(*rgb(BRASS if j in (1, 5, NAR) else INK, a)); cr.set_line_width(3 * s); cr.stroke()
+                for xx in (hx, hx + hw): cr.move_to(xx, yb - 8 * s); cr.line_to(xx, yb + 8 * s)
+                cr.stroke()
+            if 'piles' in ST:   # 집 아래 말뚝들
+                n = 3; sand = bot - (bot - G) * 0.22
+                for q in range(n):
+                    px = hx + hw * (q + 0.5) / n; ph = (sand + 10 * s - G) * kp; rot = (j == 5 and q < 2)
+                    cr.rectangle(px - 3 * s, G + 6 * s, 6 * s, ph); cr.set_source_rgba(*rgb((0x8A, 0x6A, 0x44) if not rot else (0x50, 0x40, 0x30), kp)); cr.fill()
+        if 'tax' in ST:
+            for (txt, j, c) in o.get('tax_labels', []):
+                fx, fw, fh = houses[j]; yb = G + 26 * s if 'piles' not in ST else G - HT * fh * 0.62 - HT * 0.11
+                label(cr, txt, x0 + WD * (fx + fw / 2), yb + (26 * s if 'piles' not in ST else -24 * s), 22 * s, BRASS if c == 'brass' else INK, ktax, 'mm')
+        if 'lean' in ST and kl > 0.3:
+            fx, fw, fh = houses[HO]; label(cr, o.get('lean_label', '일부러 앞으로'), x0 + WD * (fx + fw / 2), G - HT * fh * (0.62 if 'piles' in ST else 0.80) - HT * 0.16, 22 * s, BRASS, kl, 'mm')
+        if 'piles' in ST and kr > 0.3:
+            fx, fw, fh = houses[5]; label(cr, o.get('rot_label', '썩은 말뚝 → 옆으로 기욺'), x0 + WD * (fx + fw / 2), G - HT * fh * 0.62 - HT * 0.17, 22 * s, INK, kr, 'mm')
+        _side(cr, o, t, cues, W, H, s, short)
+        yield to_bytes(surf, W, H)
+
+def anim_gabarit(W, H, D, cues, o, geo, short=False):
+    """파리 길 단면: steps: old(좁은 골목), wide(길을 넓힘), rule(높이=길 폭 + 45도 지붕), stone(땅 밑 채석장), tower(멀리 솟은 탑)"""
+    s = (W / 1080) if short else H / 803; x0, x1, top, bot = _area(W, H, s, short, o)
+    WD = x1 - x0; HT = bot - top; ST = o.get('steps', {}); G = top + HT * (0.70 if 'stone' in ST else 0.86)
+    def kt(key, dur=1.0, d=0.0): return ease((t - cue(cues, ST[key]) - d) / dur) if key in ST else 0.0
+    STONE = (0x6A, 0x60, 0x50); STONE2 = (0x58, 0x50, 0x44); OLD = (0x3A, 0x36, 0x30)
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H)
+        kw = kt('wide', 1.8); kr = kt('rule', 1.2); ks = kt('stone', 1.4); ktw = kt('tower', 1.8)
+        cx = x0 + WD * 0.50; unit = HT * 0.50 / 20   # 20m = HT*0.5
+        sw = (5 + 15 * kw) * unit if 'wide' in ST else 5 * unit   # 길 폭 5m → 20m
+        bh = (20 * unit) if 'wide' in ST else 22 * unit
+        bw = WD * 0.16
+        cr.rectangle(x0, G, WD, bot - G); cr.set_source_rgba(*rgb((0x2A, 0x26, 0x20))); cr.fill()
+        cr.rectangle(cx - sw / 2, G - 3 * s, sw, 6 * s); cr.set_source_rgba(*rgb(DIM)); cr.fill()
+        for side_ in (-1, 1):
+            bx = cx + side_ * sw / 2 - (bw if side_ < 0 else 0)
+            c_ = OLD if kw < 0.5 else STONE
+            cr.rectangle(bx, G - bh, bw, bh); cr.set_source_rgba(*rgb(c_)); cr.fill()
+            # 45도 지붕(망사르)
+            rh = 6 * unit; ex = bx + (bw if side_ < 0 else 0)
+            cr.move_to(bx, G - bh); cr.line_to(bx + bw, G - bh)
+            if side_ < 0: cr.line_to(bx + bw - rh, G - bh - rh); cr.line_to(bx, G - bh - rh)
+            else: cr.line_to(bx + bw, G - bh - rh); cr.line_to(bx + rh, G - bh - rh)
+            cr.close_path(); cr.set_source_rgba(*rgb((0x44, 0x48, 0x50))); cr.fill()
+            for f in range(6):
+                yy = G - bh + bh * (0.08 + 0.15 * f)
+                for c in range(4): cr.rectangle(bx + bw * (0.1 + 0.22 * c), yy, bw * 0.1, bh * 0.08)
+            cr.set_source_rgba(*rgb(GOLD, 0.25)); cr.fill()
+            if kw > 0.8:   # 발코니 띠(같은 높이)
+                for yy in (G - bh * 0.62, G - bh * 0.12):
+                    cr.move_to(bx, yy); cr.line_to(bx + bw, yy)
+                cr.set_source_rgba(*rgb(INK, 0.6)); cr.set_line_width(2 * s); cr.stroke()
+        if 'old' in ST and kw < 0.4:
+            label(cr, o.get('old_label', '골목 폭 5m'), cx, G + 28 * s, 22 * s, INK, fade(t, cue(cues, ST['old']), 0.4) * (1 - kw * 2.5), 'mm')
+        if kw > 0.5:
+            cr.move_to(cx - sw / 2, G + 22 * s); cr.line_to(cx + sw / 2, G + 22 * s); cr.set_source_rgba(*rgb(BRASS, kw)); cr.set_line_width(3 * s); cr.stroke()
+            label(cr, o.get('wide_label', '길 폭 20m'), cx, G + 46 * s, 22 * s, BRASS, kw, 'mm')
+        if kr > 0:   # 높이 = 길 폭
+            hx = cx - sw / 2 - bw - 24 * s; cr.move_to(hx, G); cr.line_to(hx, G - bh * kr); cr.set_source_rgba(*rgb(BRASS)); cr.set_line_width(3 * s); cr.stroke()
+            cr.move_to(cx - sw / 2 - bw - 40 * s, G - bh); cr.line_to(cx + sw / 2 + bw, G - bh); cr.set_source_rgba(*rgb(BRASS, 0.8 * kr)); cr.set_dash([8 * s, 6 * s]); cr.stroke(); cr.set_dash([])
+            label(cr, o.get('rule_label', '처마 높이 20m'), cx, G - bh / 2, 22 * s, BRASS, kr, 'mm')
+            label(cr, o.get('roof_label', '지붕은 45도 선 안'), cx, G - bh - 9 * unit, 20 * s, SOFT, kr, 'mm')
+        if ks > 0:   # 땅 밑 채석장 갱도
+            for q, (fx, fy, fw) in enumerate(((0.08, 0.35, 0.18), (0.30, 0.55, 0.22), (0.58, 0.32, 0.16), (0.76, 0.60, 0.18))):
+                kk = c01(ks * 2 - q * 0.3); rrect(cr, x0 + WD * fx, G + (bot - G) * fy, WD * fw * kk + 1, (bot - G) * 0.16, 8 * s); cr.set_source_rgba(*rgb((0x10, 0x0E, 0x0C), kk)); cr.fill()
+            label(cr, o.get('stone_label', '돌을 캐낸 옛 채석장'), cx, G + (bot - G) * 0.88, 22 * s, GOLD, ks, 'mm')
+        if ktw > 0:
+            tx = x0 + WD * 0.92; th = (G - top) * 0.98 * ktw; cr.rectangle(tx, G - th, WD * 0.05, th); cr.set_source_rgba(*rgb((0x20, 0x22, 0x28))); cr.fill_preserve()
+            cr.set_source_rgba(*rgb(INK, 0.6)); cr.set_line_width(1.5 * s); cr.stroke()
+            label(cr, o.get('tower_label', '210m'), tx + WD * 0.025, G - th - 18 * s, 22 * s, INK, ktw, 'mm')
+        _side(cr, o, t, cues, W, H, s, short)
+        yield to_bytes(surf, W, H)
+
+def anim_grid(W, H, D, cues, o, geo, short=False):
+    """칸 채우기: n칸(=total) 중 불 켜진 칸 수가 stages에 따라 늘어난다. stages=[(at, 칸수, 글)], unit_label, total_label"""
+    s = (W / 1080) if short else H / 803; x0, x1, top, bot = _area(W, H, s, short, o)
+    n = o.get('n', 100); cols = o.get('cols', 20 if not short else 10); rows = (n + cols - 1) // cols
+    gt = top + (110 if short else 70) * s; cw = (x1 - x0) / cols; chh = min(cw, (bot - gt - 60 * s) / rows)
+    gx = x0 + ((x1 - x0) - cw * cols) / 2
+    stages = o['stages']
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H)
+        if o.get('title'): put_text(cr, o['title'], (x0 + x1) / 2, top, 'se7', (54 if short else 40) * s, INK, fade(t, 0, 0.35), 'mt')
+        lit = 0.0; cap = ''
+        for (at, cnt, txt) in stages:
+            t0 = cue(cues, at)
+            if t >= t0: prev = lit; lit = prev + (cnt - prev) * eout((t - t0) / 1.4); cap = txt
+        for i in range(n):
+            r, c = i // cols, i % cols; xx = gx + c * cw; yy = gt + r * chh
+            on = i < lit; part = c01(lit - i)
+            rrect(cr, xx + 3 * s, yy + 3 * s, cw - 6 * s, chh - 6 * s, 3 * s); cr.set_source_rgba(*rgb(TRACK)); cr.fill()
+            if part > 0: rrect(cr, xx + 3 * s, yy + 3 * s, cw - 6 * s, chh - 6 * s, 3 * s); cr.set_source_rgba(*rgb(BRASS, part)); cr.fill()
+        yb = gt + rows * chh + 20 * s
+        if cap: put_text(cr, cap, (x0 + x1) / 2, yb, 'se7', (48 if short else 34) * s, BRASS, 1.0, 'mt')
+        if o.get('unit_label'): put_text(cr, o['unit_label'], (x0 + x1) / 2, yb + (66 if short else 48) * s, 'm', (30 if short else 22) * s, SOFT, fade(t, 0.3), 'mt')
+        if o.get('src'): put_text(cr, o['src'], x0, bot + 10 * s, 'r', (22 if short else 17) * s, FAINT, fade(t, 0.5), 'lt')
+        _side(cr, o, t, cues, W, H, s, short)
+        yield to_bytes(surf, W, H)
+
+def anim_stairs(W, H, D, cues, o, geo, short=False):
+    """계단식 지원 vs 집 먼저: steps: stairs(계단과 미끄러짐), first(바로 집으로), labels=[계단 이름들], home_label"""
+    s = (W / 1080) if short else H / 803; x0, x1, top, bot = _area(W, H, s, short, o)
+    WD = x1 - x0; HT = bot - top; ST = o.get('steps', {}); labs = o.get('labels', ['거리', '쉼터', '임시 숙소', '훈련', '집'])
+    def kt(key, dur=1.0, d=0.0): return ease((t - cue(cues, ST[key]) - d) / dur) if key in ST else 0.0
+    n = len(labs); sw = WD * 0.80 / n; sh = HT * 0.70 / n; bx = x0 + WD * 0.06; by = bot - HT * 0.06
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H)
+        ka = kt('stairs', 1.2); kf = kt('first', 1.4)
+        for i in range(n):
+            xx = bx + i * sw; yy = by - (i + 1) * sh
+            cr.rectangle(xx, yy, sw, by - yy); cr.set_source_rgba(*rgb(TRACK if i < n - 1 else (0x3A, 0x30, 0x20), c01(ka * 3 - i * 0.4))); cr.fill()
+            label(cr, labs[i], xx + sw / 2, yy - 20 * s, 22 * s, INK if i < n - 1 else BRASS, c01(ka * 3 - i * 0.4), 'mm')
+        if ka > 0 and kf < 0.05:   # 계단을 오르다 미끄러지는 점
+            ph = ((t - cue(cues, ST['stairs'])) / 3.0) % 1.0
+            step = ph * (n - 1.3); k = int(step); fr = step - k
+            if ph < 0.85: px = bx + (k + 0.5) * sw + fr * sw; py = by - (k + 1) * sh - 14 * s
+            else: px = bx + sw * 0.5; py = by - sh - 14 * s
+            dot(cr, px, py, 10 * s, 'gold', ka)
+        if kf > 0:   # 바닥에서 곧장 집으로 휘어 가는 화살표
+            sx, sy = bx + sw * 0.5, by - sh - 14 * s; ex, ey = bx + (n - 0.5) * sw, by - n * sh - 14 * s
+            cxp, cyp = (sx + ex) / 2, top + HT * 0.05
+            m = 40
+            for q in range(int(m * kf)):
+                u = q / m; xx = (1 - u) ** 2 * sx + 2 * (1 - u) * u * cxp + u * u * ex; yy = (1 - u) ** 2 * sy + 2 * (1 - u) * u * cyp + u * u * ey
+                if q == 0: cr.move_to(xx, yy)
+                else: cr.line_to(xx, yy)
+            cr.set_source_rgba(*rgb(BRASS)); cr.set_line_width(5 * s); cr.stroke()
+            if kf >= 1: dot(cr, ex, ey, 12 * s, 'brass', 1.0)
+            label(cr, o.get('home_label', '집 먼저'), cxp, top + HT * 0.10, 26 * s, BRASS, kf, 'mm', font='b')
+        _side(cr, o, t, cues, W, H, s, short)
+        yield to_bytes(surf, W, H)
+
+ANIMS.update(canal=anim_canal, gabarit=anim_gabarit, grid=anim_grid, stairs=anim_stairs)
