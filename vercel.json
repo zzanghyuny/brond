@@ -356,6 +356,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/incheon-ktx-airport.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/jeongja-thesharp-bundanghighest-musunwi.html",
       "destination": "/",
       "permanent": false
@@ -557,6 +562,11 @@
     },
     {
       "source": "/posts/wirye-sinsa-hanam.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/posts/wonju-chuncheon.html",
       "destination": "/",
       "permanent": false
     },
