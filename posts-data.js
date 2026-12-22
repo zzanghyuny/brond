@@ -24,6 +24,30 @@
 const POSTS = [
   { id: "daegu-gyeongbuk-gangwon-firstcome-20261220", category: "realestate", region: "대구·경북·강원", tag: "미분양 랭킹 No.004", title: "대구·경북·강원 - 미분양 선착순 단지 TOP13 | 시세보다 싼 3곳은 어디?, 1위 힐스테이트 구미더퍼스트 예상 프리미엄은 +2,160만", date: "2026-12-20", dateLabel: "2026. 12. 20", url: "posts/daegu-gyeongbuk-gangwon-firstcome-20261220.html", thumb: "posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 대구·경북·강원 미분양 선착순 단지 13곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 힐스테이트 구미더퍼스트(+4.2%, +2,160만)다.</p>` },
   {
+    id: "jangan-solensia",
+    category: "realestate",
+    region: "서울",
+    tag: "청약 언박싱 No.148",
+    title: "서울 장안동 - 장안 솔렌시아 아파트 | 39세대 공급, 59㎡ 평균 분양가 8.50억, 예상 프리미엄 +3.69억",
+    date: "2026-12-22",
+    dateLabel: "2026. 12. 22",
+    url: "posts/jangan-solensia.html",
+    thumb: "posts/images/jangan-solensia/thumb.jpg",
+    preview: `<p>서울 동대문구 장안동 330-6 민영 아파트 39세대(특별 21·일반 18), 전용 59㎡대 가중평균 분양가 8.50억, 브동산 적정가 12.19억, 예상 프리미엄은 +3.69억이다. 브동산 판정은 저평가다. 1순위 1월 4일(해당지역).</p>`
+  },
+  {
+    id: "suwon-dangsu-b3",
+    category: "realestate",
+    region: "경기",
+    tag: "청약 언박싱 No.147",
+    title: "수원 당수 - 수원당수 B-3블록 공공분양 | 394세대 공급, 84㎡ 평균 분양가 6.99억, 예상 프리미엄 +1.67억",
+    date: "2026-12-22",
+    dateLabel: "2026. 12. 22",
+    url: "posts/suwon-dangsu-b3.html",
+    thumb: "posts/images/suwon-dangsu-b3/thumb.jpg",
+    preview: `<p>경기 수원시 권선구 금곡동·당수동 일원 LH 공공분양 394세대(특별 295·일반 99), 전용 84㎡ 가중평균 분양가 6.99억, 브동산 적정가 8.67억, 예상 프리미엄은 +1.67억이다. 브동산 판정은 저평가다. 1순위 12월 29일.</p>`
+  },
+  {
     id: "cheongju-erno-classic",
     category: "realestate",
     region: "충북",

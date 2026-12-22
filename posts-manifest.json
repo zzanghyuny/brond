@@ -10,6 +10,62 @@
  },
  "posts": [
   {
+   "slug": "jangan-solensia",
+   "number": 159,
+   "title": "서울 장안동 - 장안 솔렌시아 아파트 | 39세대 공급, 59㎡ 평균 분양가 8.50억, 예상 프리미엄 +3.69억",
+   "category": "부동산",
+   "naver_category": "부동산이야기",
+   "date": "2026-12-22",
+   "site_url": "https://www.brandongsan.com/posts/jangan-solensia.html",
+   "naver_html": null,
+   "naver_title": "장안 솔렌시아 아파트 | 예상프리미엄 +3.69억, 분양가 총정리",
+   "naver_tags": [
+    "장안솔렌시아",
+    "장안솔렌시아아파트",
+    "장안동분양",
+    "동대문구분양",
+    "서울청약",
+    "서울신규분양",
+    "장안동아파트",
+    "청약일정",
+    "브동산"
+   ],
+   "cover_candidates": [
+    "https://www.brandongsan.com/posts/images/jangan-solensia/chart-map-naver.png"
+   ],
+   "naver_published": false,
+   "naver_post_id": null,
+   "published_at": null
+  },
+  {
+   "slug": "suwon-dangsu-b3",
+   "number": 158,
+   "title": "수원 당수 - 수원당수 B-3블록 공공분양 | 394세대 공급, 84㎡ 평균 분양가 6.99억, 예상 프리미엄 +1.67억",
+   "category": "부동산",
+   "naver_category": "부동산이야기",
+   "date": "2026-12-22",
+   "site_url": "https://www.brandongsan.com/posts/suwon-dangsu-b3.html",
+   "naver_html": null,
+   "naver_title": "수원당수 B-3블록 공공분양 | 예상프리미엄 +1.67억, 분양가 총정리",
+   "naver_tags": [
+    "수원당수B3",
+    "수원당수공공분양",
+    "당수지구",
+    "LH공공분양",
+    "수원공공분양",
+    "호매실역",
+    "금곡동분양",
+    "청약일정",
+    "브동산"
+   ],
+   "cover_candidates": [
+    "https://www.brandongsan.com/posts/images/suwon-dangsu-b3/chart-map-naver.png"
+   ],
+   "naver_published": false,
+   "naver_post_id": null,
+   "published_at": null
+  },
+  {
    "slug": "cheongju-erno-classic",
    "number": 157,
    "title": "충북 청주 - 에르노 클래식 청주 | 612세대 공급, 84㎡ 평균 분양가 5.46억, 예상 프리미엄 -1.16억",

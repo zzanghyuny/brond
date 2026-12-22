@@ -37,7 +37,7 @@ def run_model(S):
     site['세대수점'] = M.hh(S['총세대수']); site['주차점'] = M.pk(S['주차비율']); site['건폐점'] = M.cv(S['건폐율']) if S.get('건폐율') else 3
     comps = []
     for c in S['comps']:
-        c = dict(c); c['세대수점'] = M.hh(c['세대수']); c['주차점'] = M.pk(c['주차비율']); c['건폐점'] = M.cv(c['건폐율']); comps.append(c)
+        c = dict(c); c['세대수점'] = M.hh(c['세대수']); c['주차점'] = M.pk(c['주차비율']) if c.get('주차비율') else 3; c['건폐점'] = M.cv(c['건폐율']) if c.get('건폐율') else 3; comps.append(c)
     p = M.calc(dict(site=site, comps=comps, local=S.get('local', False)))
     p['프리미엄_표시'] = M.man(p['raw'])
     p['avg'] = avg; p['types'] = types; p['tn'] = tn
@@ -75,6 +75,8 @@ def run_charts(S):
           'comps': [{'name': c['이름'], 'sub': c['map_sub'], 'en': en(c['ll'])} for c in comps],
           'stations': [{'name': x['name'], 'en': en(x['ll'])} for x in S['stations']],
           'legend': S.get('map_legend', '■ 검정=SITE · □(회색 테두리)=비교단지 · ●(검정)=지하철역')}
+    for e in [dd['site']] + dd['comps'] + dd['stations']:
+        if e['name'] in S.get('map_px', {}): e['px'] = S['map_px'][e['name']]
     N.chart_map(d + 'chart-map-naver.png', dd)
     print('charts ok')
 
@@ -349,10 +351,13 @@ def run_brief(S):
     d['narration'] = B['narration']
     c = d['cash']; c['price'] = f'{u.replace("㎡", "m²")} 평균 분양가 {avg:.2f}억'
     pay = B.get('pay', {}); dr = pay.get('down', 0.05); first = pay.get('down_first', 1000); jr = pay.get('jan', 0.35); mr = round(1 - dr - jr, 2)
-    cm = round(avg * 10000 * dr); mid = round(avg * 10000 * mr / 6); jan = avg * jr; tax = round(avg * 10000 * 0.011)
+    cm = round(avg * 10000 * dr); mid = round(avg * 10000 * mr / 6); jan = avg * jr; tax = round(avg * 10000 * pay.get('tax', 0.011))
     c['segs'] = [[f'{round(dr*100)}%', round(dr*100)], [f'중도금 {round(mr*100)}%', round(mr*100)], [f'잔금 {round(jr*100)}%', round(jr*100)]]
-    c['cards'] = [{'k': '계약 때', 'd': B['d_contract'], 'v': cm, 'unit': '만', 'sub': f'계약금 {round(dr*100)}% · 계약 시 {first:,}만 + 30일 내', 'at': 0.26}, {'k': '중도금 6회', 'd': B['d_mid'], 'vtxt': f'회당 {mid:,}만', 'sub': B['mid_sub'], 'at': 0.42}, {'k': '입주', 'd': B['d_move'], 'vtxt': f'약 {jan + tax/10000:.2f}억', 'sub': f'잔금 {jan:.2f}억 + 취득세 약 {tax}만', 'at': 0.74}]
-    c['foot'] = f'{u} 가중평균 기준 · 취득세 1주택·6억 이하 1.1% 가정'
+    c['cards'] = [{'k': '계약 때', 'd': B['d_contract'], 'v': cm, 'unit': '만', 'sub': pay.get('down_sub') or f'계약금 {round(dr*100)}% · 계약 시 {first:,}만 + 30일 내', 'at': 0.26}, {'k': '중도금 6회', 'd': B['d_mid'], 'vtxt': f'회당 {mid:,}만', 'sub': B['mid_sub'], 'at': 0.42}, {'k': '입주', 'd': B['d_move'], 'vtxt': f'약 {jan + tax/10000:.2f}억', 'sub': f'잔금 {jan:.2f}억 + 취득세 약 {tax}만', 'at': 0.74}]
+    if mr <= 0:  # 중도금 없는 단지(사용승인 후 공급 등): 계약금+잔금 두 구간
+        c['segs'] = [[f'{round(dr*100)}%', round(dr*100)], [f'잔금 {round(jr*100)}%', round(jr*100)]]
+        c['cards'] = [c['cards'][0], c['cards'][2]]
+    c['foot'] = pay.get('foot') or f'{u} 가중평균 기준 · 취득세 1주택·6억 이하 1.1% 가정'
     b = d['bridge']
     b['comps'] = [{'name': x['이름'], 'meta': x['map_sub'].split(' · ', 1)[1].replace('(', ' · ').replace(')', '') + ' · ' + x.get('기준가출처','KB 일반거래가'), 'kb': x['기준가'], 'lab': ('실거래' if x.get('기준가출처') else 'KB'), 'mult': round(x['평점보정'] * x['연령'], 3), 'adj': round(x['보정가'], 2)} for x in (c1, c2)]
     b.update({'avg': round(p['적정가'], 2), 'fair': round(p['적정가'], 2), 'fair_label': f'브동산 적정가 ({u.replace("㎡", "m²")})', 'price': round(avg, 2), 'price_label': f'{u.replace("㎡", "m²")} 평균 분양가', 'prem': prem, 'judge': f'({j})', 'kind': 'plus' if p['raw'] > 0 else 'minus', 'vmax': float(int(max(p['적정가'], avg, c1['기준가'], c2['기준가']) + 1))})
