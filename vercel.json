@@ -301,6 +301,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/gwangmyeong-siheung-line.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/gyeonggi-nambu-railway-5th-plan.html",
       "destination": "/",
       "permanent": false
@@ -452,6 +457,11 @@
     },
     {
       "source": "/posts/sangok-xi-hillstate-haneulchae-musunwi.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/posts/sejong-ktx-link.html",
       "destination": "/",
       "permanent": false
     },
