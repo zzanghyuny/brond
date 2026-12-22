@@ -52,7 +52,7 @@ const POSTS = [
     category: "realestate",
     region: "인천",
     tag: "청약 언박싱 No.144",
-    title: "인천 검단 - 검단 서해그랑블 라비에 | 620세대 공급, 84㎡ 평균 분양가 5.95억, 예상 프리미엄 +9,260만",
+    title: "인천 검단 - 검단 서해그랑블 라비에 | 620세대 공급, 84㎡ 평균 분양가 5.95억, 예상 프리미엄 -7,110만",
     date: "2026-12-22",
     dateLabel: "2026. 12. 22",
     url: "posts/incheon-geomdan-seohae-larvie.html",

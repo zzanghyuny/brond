@@ -354,7 +354,7 @@ def run_brief(S):
     c['cards'] = [{'k': '계약 때', 'd': B['d_contract'], 'v': cm, 'unit': '만', 'sub': f'계약금 {round(dr*100)}% · 계약 시 {first:,}만 + 30일 내', 'at': 0.26}, {'k': '중도금 6회', 'd': B['d_mid'], 'vtxt': f'회당 {mid:,}만', 'sub': B['mid_sub'], 'at': 0.42}, {'k': '입주', 'd': B['d_move'], 'vtxt': f'약 {jan + tax/10000:.2f}억', 'sub': f'잔금 {jan:.2f}억 + 취득세 약 {tax}만', 'at': 0.74}]
     c['foot'] = f'{u} 가중평균 기준 · 취득세 1주택·6억 이하 1.1% 가정'
     b = d['bridge']
-    b['comps'] = [{'name': x['이름'], 'meta': x['map_sub'].split(' · ', 1)[1].replace('(', ' · ').replace(')', '') + ' · KB 일반거래가', 'kb': x['기준가'], 'mult': round(x['평점보정'] * x['연령'], 3), 'adj': round(x['보정가'], 2)} for x in (c1, c2)]
+    b['comps'] = [{'name': x['이름'], 'meta': x['map_sub'].split(' · ', 1)[1].replace('(', ' · ').replace(')', '') + ' · ' + x.get('기준가출처','KB 일반거래가'), 'kb': x['기준가'], 'lab': ('실거래' if x.get('기준가출처') else 'KB'), 'mult': round(x['평점보정'] * x['연령'], 3), 'adj': round(x['보정가'], 2)} for x in (c1, c2)]
     b.update({'avg': round(p['적정가'], 2), 'fair': round(p['적정가'], 2), 'fair_label': f'브동산 적정가 ({u.replace("㎡", "m²")})', 'price': round(avg, 2), 'price_label': f'{u.replace("㎡", "m²")} 평균 분양가', 'prem': prem, 'judge': f'({j})', 'kind': 'plus' if p['raw'] > 0 else 'minus', 'vmax': float(int(max(p['적정가'], avg, c1['기준가'], c2['기준가']) + 1))})
     d['loc'] = B['loc']; d['prod'] = B['prod']; d['trap'] = B['trap']
     d['end'] = B['end']

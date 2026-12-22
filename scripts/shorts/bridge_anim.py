@@ -70,7 +70,7 @@ class Bridge:
             tx(img, (self.x0, y), c['name'], 36, INK, 'l', a, 'B', 520)
             tx(img, (self.x0, y + 46), c.get('meta', ''), 26, FAINT, 'l', a, 'R', 520)
             tx(img, (self.x1, y + 2), f'{v:.2f}억', 44, mix(INK, BRASS, k), 'r', a, 'X')
-            tx(img, (self.x1, y + 52), f"KB {c['kb']:.2f}억", 24, FAINT, 'r', a * k, 'R')
+            tx(img, (self.x1, y + 52), f"{c.get('lab','KB')} {c['kb']:.2f}억", 24, FAINT, 'r', a * k, 'R')
             self.bar(img, y + 90, v, col, a)
             if k > 0:   # 원래 KB 위치 표시
                 xk = self.X(c['kb']); d.line((xk, y + 84, xk, y + 144), fill=INK + (int(200 * a),), width=3)
