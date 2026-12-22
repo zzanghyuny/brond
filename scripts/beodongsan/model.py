@@ -7,8 +7,12 @@ def pk(r): return 5 if r>=1.5 else 4 if r>=1.3 else 3 if r>=1.2 else 2 if r>=1.0
 def cv(c): return 5 if c<=15 else 4 if c<=20 else 3 if c<=25 else 2 if c<=30 else 1
 def months(a,b):  # a,b 'YYYY.MM' -> a-b months
     ya,ma=map(int,a.split('.')); yb,mb=map(int,b.split('.')); return (ya-yb)*12+(ma-mb)
-def agef(m):
+def agef(m, local=False):
     if m<=0: return 1.0
+    if local:  # 기타지방: 상한 1.3 (0~10년 +12%, 10~20년 +18%)
+        if m<=120: return 1+(m/120)*0.12
+        if m<=240: return 1.12+((m-120)/120)*0.18
+        return 1.3
     if m<=120: return 1+(m/120)*0.08
     if m<=240: return 1.08+((m-120)/120)*0.12
     return 1.2
@@ -34,7 +38,7 @@ def calc(p):
         diff=S['평점']-c['평점']
         c['평점보정']=1+max(-20,min(20,diff))/100
         c['개월']=months(S['입주'],c['준공'])
-        c['연령']=agef(c['개월'])
+        c['연령']=agef(c['개월'], p.get('local', False))
         c['보정가']=c['기준가']*c['평점보정']*c['연령']
         adj.append(c['보정가'])
     p['적정가']=sum(adj)/len(adj)

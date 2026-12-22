@@ -38,7 +38,7 @@ def run_model(S):
     comps = []
     for c in S['comps']:
         c = dict(c); c['세대수점'] = M.hh(c['세대수']); c['주차점'] = M.pk(c['주차비율']); c['건폐점'] = M.cv(c['건폐율']); comps.append(c)
-    p = M.calc(dict(site=site, comps=comps))
+    p = M.calc(dict(site=site, comps=comps, local=S.get('local', False)))
     p['프리미엄_표시'] = M.man(p['raw'])
     p['avg'] = avg; p['types'] = types; p['tn'] = tn
     pickle.dump(p, open(f'/tmp/{S["slug"]}.pkl', 'wb'))
@@ -71,10 +71,10 @@ def run_charts(S):
     N.chart_c(d + 'chart-c-schedule.png', {'events': S['events'], 'note': S['sched_note'], 'footer': '날짜는 청약홈 공고 기준이며 자격 요건은 입주자모집공고문에서 확인한다.'})
     st = S['station']; lat0, lon0 = st['ll']
     en = lambda ll: N.latlon_to_en(ll[0], ll[1], lat0, lon0)
-    dd = {'note': S['map_note'], 'site': {'name': S['name'], 'sub': S['map_site_sub'], 'en': S['site_en']},
+    dd = {'note': S['map_note'], 'site': {'name': S['name'], 'sub': S['map_site_sub'], 'en': S.get('site_en') or en((S['site_ll'][1], S['site_ll'][0]))},
           'comps': [{'name': c['이름'], 'sub': c['map_sub'], 'en': en(c['ll'])} for c in comps],
           'stations': [{'name': x['name'], 'en': en(x['ll'])} for x in S['stations']],
-          'legend': '■ 검정=SITE · □(회색 테두리)=비교단지 · ●(검정)=지하철역'}
+          'legend': S.get('map_legend', '■ 검정=SITE · □(회색 테두리)=비교단지 · ●(검정)=지하철역')}
     N.chart_map(d + 'chart-map-naver.png', dd)
     print('charts ok')
 
@@ -237,6 +237,7 @@ def run_post(S):
 
 def run_naver(S):
     p = load_p(S); SLUG = S['slug']; NM = S['name']; u = S['unit']; T = S['text']; types, tn, avg = p['types'], p['tn'], p['avg']
+    AGE_TXT = '기타지방 기준(상한 ×1.3)' if S.get('local') else '수도권·광역시 기준(상한 ×1.2)'
     prem = M.man_txt(p['프리미엄_표시']); j = judge(p); c1, c2 = p['comps']; site = p['site']
     U = f'https://www.brandongsan.com/posts/images/{SLUG}/'
     img = lambda f, alt: f'<img src="{U}{f}" alt="{alt}">'
@@ -288,7 +289,7 @@ cover_candidates: chart-map-naver.png (대표사진 = 입지 개략도)
 <tr><td>연령 보정</td><td>×{c1['연령']:.4f}</td><td>×{c2['연령']:.4f}</td></tr>
 <tr><td>보정가격</td><td>{c1['보정가']:.2f}억</td><td>{c2['보정가']:.2f}억</td></tr>
 </tbody></table>
-<p class="note">연령 보정은 SITE 입주예정월과 비교단지 준공월의 차이에 수도권 기준(상한 ×1.2)의 브동산 공식을 적용했다.</p>
+<p class="note">연령 보정은 SITE 입주예정월과 비교단지 준공월의 차이에 {AGE_TXT}의 브동산 공식을 적용했다.</p>
 <p><b>두 보정가격은 {c1['보정가']:.2f}억과 {c2['보정가']:.2f}억, 평균인 브동산 분석 적정가격은 {p['적정가']:.2f}억원.</b> 실제 분양가 {avg:.2f}억원과의 차이가 곧 <b>예상 프리미엄 {prem}</b>이다.</p>
 {h2('3. 브동산 한줄평')}
 <p><b>{T['naver_verdict']}</b></p>
@@ -343,8 +344,10 @@ def run_brief(S):
     d['views'] = {'open': {'center': list(ll), 'zoom': 14.6}, 'dist': {'center': B['dist_center'], 'zoom': B['dist_zoom']}, 'city': {'center': B['dist_center'], 'zoom': 12.0}, 'area': {'center': list(ll), 'zoom': 16.0}}
     d['narration'] = B['narration']
     c = d['cash']; c['price'] = f'{u.replace("㎡", "m²")} 평균 분양가 {avg:.2f}억'
-    cm = round(avg * 10000 * 0.05); mid = round(avg * 10000 * 0.10); jan = avg * 0.35; tax = round(avg * 10000 * 0.011)
-    c['cards'] = [{'k': '계약 때', 'd': B['d_contract'], 'v': cm, 'unit': '만', 'sub': '계약금 5% · 계약 시 1,000만 + 30일 내', 'at': 0.26}, {'k': '중도금 6회', 'd': B['d_mid'], 'vtxt': f'회당 {mid:,}만', 'sub': B['mid_sub'], 'at': 0.42}, {'k': '입주', 'd': B['d_move'], 'vtxt': f'약 {jan + tax/10000:.2f}억', 'sub': f'잔금 {jan:.2f}억 + 취득세 약 {tax}만', 'at': 0.74}]
+    pay = B.get('pay', {}); dr = pay.get('down', 0.05); first = pay.get('down_first', 1000); jr = pay.get('jan', 0.35); mr = round(1 - dr - jr, 2)
+    cm = round(avg * 10000 * dr); mid = round(avg * 10000 * mr / 6); jan = avg * jr; tax = round(avg * 10000 * 0.011)
+    c['segs'] = [[f'{round(dr*100)}%', round(dr*100)], [f'중도금 {round(mr*100)}%', round(mr*100)], [f'잔금 {round(jr*100)}%', round(jr*100)]]
+    c['cards'] = [{'k': '계약 때', 'd': B['d_contract'], 'v': cm, 'unit': '만', 'sub': f'계약금 {round(dr*100)}% · 계약 시 {first:,}만 + 30일 내', 'at': 0.26}, {'k': '중도금 6회', 'd': B['d_mid'], 'vtxt': f'회당 {mid:,}만', 'sub': B['mid_sub'], 'at': 0.42}, {'k': '입주', 'd': B['d_move'], 'vtxt': f'약 {jan + tax/10000:.2f}억', 'sub': f'잔금 {jan:.2f}억 + 취득세 약 {tax}만', 'at': 0.74}]
     c['foot'] = f'{u} 가중평균 기준 · 취득세 1주택·6억 이하 1.1% 가정'
     b = d['bridge']
     b['comps'] = [{'name': x['이름'], 'meta': x['map_sub'].split(' · ', 1)[1].replace('(', ' · ').replace(')', '') + ' · KB 일반거래가', 'kb': x['기준가'], 'mult': round(x['평점보정'] * x['연령'], 3), 'adj': round(x['보정가'], 2)} for x in (c1, c2)]
