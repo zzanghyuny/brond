@@ -24,6 +24,18 @@
 const POSTS = [
   { id: "daegu-gyeongbuk-gangwon-firstcome-20261220", category: "realestate", region: "대구·경북·강원", tag: "미분양 랭킹 No.004", title: "대구·경북·강원 - 미분양 선착순 단지 TOP13 | 시세보다 싼 3곳은 어디?, 1위 힐스테이트 구미더퍼스트 예상 프리미엄은 +2,160만", date: "2026-12-20", dateLabel: "2026. 12. 20", url: "posts/daegu-gyeongbuk-gangwon-firstcome-20261220.html", thumb: "posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 대구·경북·강원 미분양 선착순 단지 13곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 힐스테이트 구미더퍼스트(+4.2%, +2,160만)다.</p>` },
   {
+    id: "cheongju-erno-classic",
+    category: "realestate",
+    region: "충북",
+    tag: "청약 언박싱 No.146",
+    title: "충북 청주 - 에르노 클래식 청주 | 612세대 공급, 84㎡ 평균 분양가 5.46억, 예상 프리미엄 -1.16억",
+    date: "2026-12-22",
+    dateLabel: "2026. 12. 22",
+    url: "posts/cheongju-erno-classic.html",
+    thumb: "posts/images/cheongju-erno-classic/thumb.jpg",
+    preview: `<p>충북 청주시 청원구 오창읍 양청리 일반분양 612세대(특별 375·일반 237), 전용 84㎡ A·B·C와 96㎡ A·B. 84㎡ 가중평균 분양가 5.46억, 브동산 적정가 4.30억, 예상 프리미엄은 -1.16억이다. 브동산 판정은 고평가다. 1순위 12월 30일.</p>`
+  },
+  {
     id: "jinju-elif-jinju",
     category: "realestate",
     region: "경남",

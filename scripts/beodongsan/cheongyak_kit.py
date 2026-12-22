@@ -136,7 +136,13 @@ def build_thumb(S):
 
 
 # ---------------- 사이트 글 / 네이버 원고 ----------------
+def img_note(imgf, S, k, alt, cap):
+    f = S['imgs'].get(k)
+    return '' if not f else imgf(f, alt) + '\n<p class="note">' + cap + '</p>'
+
+
 def ph(S, f, alt, cap):
+    if not f: return ''
     return f'<div class="photo-block" style="margin:22px 0"><img src="images/{S["slug"]}/{f}" alt="{alt}" style="width:100%;display:block;"><div class="note" style="margin-top:8px">{cap}</div></div>'
 
 
@@ -160,9 +166,12 @@ def run_post(S):
     price_tbl = f'<div class="tablewrap"><table><thead><tr><th>타입</th><th>총 공급</th><th>분양가(층별 최저~최고)</th><th>가중평균</th></tr></thead><tbody>{rows}<tr><td class="figure">합계</td><td class="figure">{tn}세대</td><td class="figure">{min(d["mn"] for d in types.values()):.2f}억~{max(d["mx"] for d in types.values()):.2f}억원</td><td class="figure">{avg:.2f}억원</td></tr></tbody></table></div>'
     floors = []
     for t in types:
-        floors.append([(fl, pr) for tt, fl, n, pr in S['price_rows'] if tt == t])
-    fl_names = [fl for fl, _ in floors[0]]
-    fr = ''.join('<tr><td class="figure">%s</td>%s</tr>' % (fl_names[i], ''.join(f'<td class="figure">{floors[k][i][1]:.2f}억원</td>' for k in range(len(types)))) for i in range(len(fl_names)))
+        floors.append(dict((fl, pr) for tt, fl, n, pr in S['price_rows'] if tt == t))
+    fl_names = []
+    for d_ in floors:
+        for fl in d_:
+            if fl not in fl_names: fl_names.append(fl)
+    fr = ''.join('<tr><td class="figure">%s</td>%s</tr>' % (fl, ''.join((f'<td class="figure">{floors[k][fl]:.2f}억원</td>' if fl in floors[k] else '<td class="figure">-</td>') for k in range(len(types)))) for fl in fl_names)
     floor_tbl = f'<div class="tablewrap"><table><thead><tr><th>층</th>{"".join(f"<th>{t}</th>" for t in types)}</tr></thead><tbody>{fr}</tbody></table></div>'
     cand = '<div class="tablewrap"><table><thead><tr><th>단지</th><th>위치·연식·규모</th><th>KB일반</th><th>판단</th></tr></thead><tbody>' + ''.join(f'<tr><td class="figure">{a}</td><td class="figure">{b}</td><td class="figure">{c}</td><td class="figure">{d}</td></tr>' for a, b, c, d in S['cands']) + '</tbody></table></div>'
     plans = ''.join(ph(S, f, alt, cap) for f, alt, cap in S['plans'])
@@ -267,8 +276,7 @@ cover_candidates: chart-map-naver.png (대표사진 = 입지 개략도)
 <p>분양가가 브동산 분석 적정가격보다 {word}게 나왔다. 브동산 판정은 {j}다. {T['naver_c2']}</p>
 {img('chart-b-price.png', f'{u} 적정가격과 분양가')}
 <p class="note">이미지 · {u} 적정가격 산출 비교 (브동산 모형)</p>
-{img(S['imgs']['jogamdo'], NM + ' 조감도')}
-<p class="note">이미지 · 공식 분양 홈페이지 조감 이미지컷. 실제 시공 결과와 다를 수 있다</p>
+{img_note(img,S,'jogamdo',NM + ' 조감도','이미지 · 공식 분양 홈페이지 조감 이미지컷. 실제 시공 결과와 다를 수 있다')}
 <table><tbody>
 {''.join(f'<tr><th>{a}</th><td>{b}</td></tr>' for a, b in S['overview_rows'])}
 </tbody></table>
@@ -309,15 +317,11 @@ cover_candidates: chart-map-naver.png (대표사진 = 입지 개략도)
 </tbody></table>
 <p><b>{T['naver_pay']}</b></p>
 <h3>입지</h3>
-{img(S['imgs']['official_map'], '공식 분양 홈페이지 약도')}
-<p class="note">이미지 · 공식 분양 홈페이지 입지 약도</p>
-{img(S['imgs']['aerial'], NM + ' 단지 조감')}
-<p class="note">이미지 · 공식 분양 홈페이지 단지 조감 이미지컷</p>
+{img_note(img,S,'official_map','공식 분양 홈페이지 약도','이미지 · 공식 분양 홈페이지 입지 약도')}
+{img_note(img,S,'aerial',NM + ' 단지 조감','이미지 · 공식 분양 홈페이지 단지 조감 이미지컷')}
 <h3>조경·커뮤니티</h3>
-{img(S['imgs']['landscape'], NM + ' 조경')}
-<p class="note">이미지 · 공식 분양 홈페이지 조경 이미지컷</p>
-{img(S['imgs']['commu'], NM + ' 커뮤니티')}
-<p class="note">이미지 · 공식 분양 홈페이지 커뮤니티 이미지컷</p>
+{img_note(img,S,'landscape',NM + ' 조경','이미지 · 공식 분양 홈페이지 조경 이미지컷')}
+{img_note(img,S,'commu',NM + ' 커뮤니티','이미지 · 공식 분양 홈페이지 커뮤니티 이미지컷')}
 <h3>평면</h3>
 {plans}<h3>청약 일정</h3>
 {img('chart-c-schedule.png', NM + ' 청약 일정')}
