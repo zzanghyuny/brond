@@ -24,6 +24,18 @@
 const POSTS = [
   { id: "daegu-gyeongbuk-gangwon-firstcome-20261220", category: "realestate", region: "대구·경북·강원", tag: "미분양 랭킹 No.004", title: "대구·경북·강원 - 미분양 선착순 단지 TOP13 | 시세보다 싼 3곳은 어디?, 1위 힐스테이트 구미더퍼스트 예상 프리미엄은 +2,160만", date: "2026-12-20", dateLabel: "2026. 12. 20", url: "posts/daegu-gyeongbuk-gangwon-firstcome-20261220.html", thumb: "posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 대구·경북·강원 미분양 선착순 단지 13곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 힐스테이트 구미더퍼스트(+4.2%, +2,160만)다.</p>` },
   {
+    id: "incheon-geomdan-seohae-larvie",
+    category: "realestate",
+    region: "인천",
+    tag: "청약 언박싱 No.144",
+    title: "인천 검단 - 검단 서해그랑블 라비에 | 620세대 공급, 84㎡ 평균 분양가 5.95억, 예상 프리미엄 +9,260만",
+    date: "2026-12-22",
+    dateLabel: "2026. 12. 22",
+    url: "posts/incheon-geomdan-seohae-larvie.html",
+    thumb: "posts/images/incheon-geomdan-seohae-larvie/thumb.jpg",
+    preview: `<p>인천 검단구 왕길동 일반분양 620세대(특별 331·일반 289), 전용 84㎡ A·B·C 세 타입. 84㎡ 가중평균 분양가 5.95억, 브동산 적정가 6.87억, 예상 프리미엄은 +9,260만이다. 브동산 판정은 저평가다. 1순위 12월 29일.</p>`
+  },
+  {
     id: "busan-goejeong-prugio-central",
     category: "realestate",
     region: "부산",
