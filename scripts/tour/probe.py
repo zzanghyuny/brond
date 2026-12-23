@@ -37,20 +37,33 @@ def head(u):
         with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=15) as r:
             return [r.status, r.headers.get("Content-Type"), r.headers.get("Content-Length")]
     except Exception as e: return [0, type(e).__name__, str(e)[:60]]
-CT = {"서초":"서초구","강남":"강남구","종로":"종로구","용산":"용산구","영등포":"영등포구","과천":"과천시","성남":"성남시","용인":"용인시","화성":"화성시","영암":"영암군","옹진":"옹진군","고흥":"고흥군","예천":"예천군","수원":"수원시","구리":"구리시"}
-out["사진"] = {}; out["영상"] = {}
-for k, full in CT.items():
-    xs = items(call("PhotoGalleryService1/gallerySearchList1", keyword=k, arrange="A", numOfRows=1000)[2])
-    ok = [x for x in xs if full in (x.get("galPhotographyLocation") or "")]
-    out["사진"][full] = {"검색": len(xs), "촬영지 일치": len(ok), "예": [x["galTitle"] for x in ok[:12]]}
-c, t, j = call("VideoService/videoList", numOfRows=1100)
-vs = items(j)
-out["영상 원본 예"] = vs[:2]
-for full in CT.values(): 
-    m = [x for x in vs if full in json.dumps(x, ensure_ascii=False)]
-    out["영상"][full] = len(m)
-out["영상 수신"] = len(vs)
-urls = [v for x in vs[:3] for v in x.values() if isinstance(v, str) and v.startswith("http")]
-out["파일"] = {u: head(u) for u in urls[:6] + ["https://tong.visitkorea.or.kr/cms2/website/52/3042952.jpg"]}
-Path("scripts/tour/probe-result2.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
-print("완료")
+
+def retry(path, **p):
+    for n in range(4):
+        r = call(path, **p)
+        if r[2] and "response" in r[2]: return r
+        time.sleep(3)
+    return r
+out["사진"] = {}
+for k, full in {"용산":"용산구","영암":"영암군","옹진":"옹진군","구리시":"구리시","평택":"평택시","부천":"부천시"}.items():
+    c, t, j = retry("PhotoGalleryService1/gallerySearchList1", keyword=k, arrange="A", numOfRows=1000)
+    xs = items(j); ok = [x for x in xs if full in (x.get("galPhotographyLocation") or "")]
+    out["사진"][full] = {"http": c, "검색": len(xs), "일치": len(ok), "예": sorted({x["galTitle"] for x in ok})[:12]}
+vs = items(retry("VideoService/videoList", numOfRows=1100)[2])
+names = {}
+sido = {x.get("lDongRegnCd") or x.get("code"): x for x in items(retry("VideoService/ldongCode", numOfRows=100)[2])}
+out["코드 예"] = list(sido.values())[:2]
+al = items(retry("VideoService/ldongCode", numOfRows=1000, lDongListYn="Y")[2])
+out["코드 전체 예"] = al[:2]
+cnt = {}
+for x in vs: cnt.setdefault(x["lDongRegnCd"] + "-" + x["lDongSignguCd"], []).append(x["koTitle"])
+out["영상 지역별"] = {k: [len(v), sorted(set(v))[:4]] for k, v in cnt.items()}
+out["코드표"] = al
+out["유형"] = {}
+for x in vs: out["유형"][x["cpyrhtDivCd"]] = out["유형"].get(x["cpyrhtDivCd"], 0) + 1
+out["상세"] = {}
+cid = vs[0]["contentId"]
+for op in ("videoDetailList", "videoDetailInfo", "videoInfo", "detailVideo", "videoDtl", "videoDetailCommon", "detailList", "videoFileList", "videoDetailInfoList", "videoView", "videoDetailView", "videoInfoDetail", "detailCommon", "videoDetail1", "videoInfoList", "videoBasedList"):
+    c, t, j = call("VideoService/" + op, contentId=cid)
+    out["상세"][op] = [c, t[:1500] if "NO_OPENAPI" not in t else "없음"]
+Path("scripts/tour/probe-result3.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
