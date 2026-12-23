@@ -1598,5 +1598,99 @@
    }
   ],
   "home": "https://www.xn--299ax4fn4ijxe8wewg46fy8kes4a7ub.kr"
+ },
+ "uijeongbu-feliztower": {
+  "notices": [
+   {
+    "label": "",
+    "name": "의정부역 펠리스타워 양우내안애",
+    "pblancNo": "2026000553",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000553&pblancNo=2026000553&atchmnflSeqNo=2016014&atchmnflSn=9"
+   }
+  ],
+  "home": "https://feliztower-yangwoo.co.kr"
+ },
+ "acmer-dongtan": {
+  "notices": [
+   {
+    "label": "95블록",
+    "name": "아크메르 동탄 95",
+    "pblancNo": "2026000508",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000508&pblancNo=2026000508&atchmnflSeqNo=2000101&atchmnflSn=6"
+   },
+   {
+    "label": "99블록",
+    "name": "아크메르 동탄 99",
+    "pblancNo": "2026000509",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000509&pblancNo=2026000509&atchmnflSeqNo=2000102&atchmnflSn=5"
+   }
+  ],
+  "home": "https://아크메르동탄.kr"
+ },
+ "chungju-centerone": {
+  "notices": [
+   {
+    "label": "",
+    "name": "충주연수 경남아너스빌 센터원",
+    "pblancNo": "2025000338",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000338&pblancNo=2025000338&atchmnflSeqNo=1566343&atchmnflSn=2"
+   }
+  ],
+  "home": "https://yeonsu-honorsville.co.kr"
+ },
+ "nonsan-elif": {
+  "notices": [
+   {
+    "label": "",
+    "name": "엘리프 논산 디에디션",
+    "pblancNo": "2026000540",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000540&pblancNo=2026000540&atchmnflSeqNo=2019999&atchmnflSn=3"
+   }
+  ],
+  "home": "https://엘리프논산디에디션.com"
+ },
+ "hoban-choryang": {
+  "notices": [
+   {
+    "label": "",
+    "name": "호반써밋 초량",
+    "pblancNo": "2026000566",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000566&pblancNo=2026000566&atchmnflSeqNo=2020001&atchmnflSn=4"
+   }
+  ],
+  "home": "https://hobansummit-choryang.co.kr/"
+ },
+ "pentahills-w1": {
+  "notices": [
+   {
+    "label": "",
+    "name": "펜타힐즈 더블유 1단지",
+    "pblancNo": "2026000273",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000273&pblancNo=2026000273&atchmnflSeqNo=1860026&atchmnflSn=3"
+   }
+  ],
+  "home": "http://pentahillsw.co.kr/"
+ },
+ "sangju-xi": {
+  "notices": [
+   {
+    "label": "",
+    "name": "상주자이르네",
+    "pblancNo": "2026000038",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000038&pblancNo=2026000038&atchmnflSeqNo=1747176&atchmnflSn=3"
+   }
+  ],
+  "home": "https://www.상주자이르네.com"
+ },
+ "iksan-trezium": {
+  "notices": [
+   {
+    "label": "",
+    "name": "두산위브 트레지움 익산",
+    "pblancNo": "2026000559",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000559&pblancNo=2026000559&atchmnflSeqNo=2028029&atchmnflSn=2"
+   }
+  ],
+  "home": "https://www.두산위브트레지움익산.com"
  }
 }

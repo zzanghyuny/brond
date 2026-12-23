@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-23",
  "regions": [
   {
    "rid": "sudogwon",
    "label": "수도권",
    "areas": "서울·경기·인천",
    "date": "2026-12-16",
-   "count": 55
+   "count": 57
   },
   {
    "rid": "chungcheong",
    "label": "충청권",
    "areas": "충남·대전·충북·세종",
    "date": "2026-12-08",
-   "count": 24
+   "count": 26
   },
   {
    "rid": "busan-ulsan",
    "label": "부산·울산",
    "areas": "부산·울산",
    "date": "2026-11-17",
-   "count": 25
+   "count": 26
   },
   {
    "rid": "daegu-gyeongbuk-gangwon",
    "label": "대구·경북·강원",
    "areas": "대구·경북·강원",
    "date": "2026-12-20",
-   "count": 13
+   "count": 15
   },
   {
    "rid": "gyeongnam-honam-jeju",
    "label": "경남·호남·제주",
    "areas": "경남·광주·전북·전남·제주",
    "date": "2026-11-17",
-   "count": 22
+   "count": 23
   }
  ],
  "sites": [
@@ -1830,6 +1830,40 @@
    "status": "open"
   },
   {
+   "key": "chungju-centerone",
+   "name": "충주연수 경남아너스빌 센터원",
+   "rid": "chungcheong",
+   "rlabel": "충청권",
+   "sido": "충북",
+   "area": "충주 연수동",
+   "n": 243,
+   "builder": "에스엠자산개발 건설부문",
+   "yr": 2028,
+   "mo": 5,
+   "done": false,
+   "badge": "2028.05 입주",
+   "movein": "2028년 5월 입주 예정",
+   "size": "84",
+   "price": 5.5,
+   "range": "84㎡ 4.89~5.50억(2025년 입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "충주 연수동 243세대, 전 세대 84㎡ 단일 면적",
+    "지상 최고 29층 4개동",
+    "2028년 5월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/chungju-centerone-aerial.jpg",
+    "src": "충주연수 경남아너스빌 센터원 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000338&pblancNo=2025000338&atchmnflSeqNo=1566343&atchmnflSn=2",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-23",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "bubal-epit",
    "name": "이천 부발역 에피트",
    "rid": "sudogwon",
@@ -3048,6 +3082,37 @@
    "status": "open"
   },
   {
+   "key": "sangju-xi",
+   "name": "상주자이르네",
+   "rid": "daegu-gyeongbuk-gangwon",
+   "rlabel": "대구·경북·강원",
+   "sido": "경북",
+   "area": "상주 함창읍",
+   "n": 773,
+   "builder": "자이에스앤디",
+   "yr": 2029,
+   "mo": 4,
+   "done": false,
+   "badge": "2029.04 입주",
+   "movein": "2029년 4월 입주 예정",
+   "size": "84",
+   "price": 4.552,
+   "range": "84A·84B 4.19~4.55억 · 84C 3.96~4.29억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "상주 함창읍 773세대, 지상 최고 29층 6개동",
+    "자이에스앤디 시공 자이르네",
+    "84㎡ 3개 타입 중심 구성, 2029년 4월 입주 예정"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000038&pblancNo=2026000038&atchmnflSeqNo=1747176&atchmnflSn=3",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-23",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "forena-dangri",
    "name": "한화포레나 부산당리",
    "rid": "busan-ulsan",
@@ -3620,6 +3685,40 @@
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000394&pblancNo=2026000394&atchmnflSeqNo=1968026&atchmnflSn=3",
    "psrc_label": "청약홈 입주자모집공고",
    "date": "2026-12-16",
+   "status": "open",
+   "extra": true
+  },
+  {
+   "key": "hoban-choryang",
+   "name": "호반써밋 초량",
+   "rid": "busan-ulsan",
+   "rlabel": "부산·울산",
+   "sido": "부산",
+   "area": "부산 동구 초량동",
+   "n": 432,
+   "builder": "호반건설",
+   "yr": 2029,
+   "mo": 8,
+   "done": false,
+   "badge": "2029.08 입주",
+   "movein": "2029년 8월 입주 예정",
+   "size": "84",
+   "price": 7.468,
+   "range": "84A 6.65~7.47억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "부산 동구 초량3구역 재개발 총 432세대(일반분양 236세대)",
+    "호반건설 시공, 지상 최고 24층 5개동",
+    "59·70·84㎡ 중소형 구성, 2029년 8월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/hoban-choryang-aerial.jpg",
+    "src": "호반써밋 초량 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000566&pblancNo=2026000566&atchmnflSeqNo=2020001&atchmnflSn=4",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-23",
    "status": "open",
    "extra": true
   },
@@ -4251,6 +4350,40 @@
    "status": "open"
   },
   {
+   "key": "nonsan-elif",
+   "name": "엘리프 논산 디에디션",
+   "rid": "chungcheong",
+   "rlabel": "충청권",
+   "sido": "충남",
+   "area": "논산 내동(내동3지구)",
+   "n": 499,
+   "builder": "계룡건설",
+   "yr": 2030,
+   "mo": 1,
+   "done": false,
+   "badge": "2030.01 입주",
+   "movein": "2030년 1월 입주 예정",
+   "size": "84",
+   "price": 5.32,
+   "range": "84A~84C 4.38~5.32억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "논산 내동3지구 499세대, 전 세대 84㎡(A·B·C 3개 타입)",
+    "계룡건설 엘리프, 지상 최고 26층 8개동",
+    "2030년 1월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/nonsan-elif-aerial.jpg",
+    "src": "엘리프 논산 디에디션 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000540&pblancNo=2026000540&atchmnflSeqNo=2019999&atchmnflSn=3",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-23",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "daeheung-centumsky",
    "name": "대전 경남아너스빌 센텀스카이",
    "rid": "chungcheong",
@@ -4356,6 +4489,40 @@
    "psrc_label": "static.applyhome.co.kr",
    "date": "2026-12-20",
    "status": "open"
+  },
+  {
+   "key": "iksan-trezium",
+   "name": "두산위브 트레지움 익산",
+   "rid": "gyeongnam-honam-jeju",
+   "rlabel": "경남·호남·제주",
+   "sido": "전북",
+   "area": "익산 동산동",
+   "n": 591,
+   "builder": "두산건설",
+   "yr": 2030,
+   "mo": 2,
+   "done": false,
+   "badge": "2030.02 입주",
+   "movein": "2030년 2월 입주 예정",
+   "size": "84",
+   "price": 4.842,
+   "range": "84㎡ 4.22~4.84억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "익산 동산동 세경1차 재건축 총 591세대(일반분양 251세대)",
+    "두산건설 시공, 지상 최고 27층 6개동",
+    "59㎡·84㎡ 구성, 2030년 2월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/iksan-trezium-aerial.jpg",
+    "src": "두산위브 트레지움 익산 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000559&pblancNo=2026000559&atchmnflSeqNo=2028029&atchmnflSn=2",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-23",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "dongnae-eduforet",
@@ -4702,6 +4869,40 @@
    "status": "open"
   },
   {
+   "key": "pentahills-w1",
+   "name": "펜타힐즈 더블유 1단지",
+   "rid": "daegu-gyeongbuk-gangwon",
+   "rlabel": "대구·경북·강원",
+   "sido": "경북",
+   "area": "경산 중산동",
+   "n": 1712,
+   "builder": "아이에스동서",
+   "yr": 2030,
+   "mo": 11,
+   "done": false,
+   "badge": "2030.11 입주",
+   "movein": "2030년 11월 입주 예정",
+   "size": "84",
+   "price": 6.993,
+   "range": "84A 6.50~6.91억 · 84B 6.58~6.99억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "경산 중산동 A2-1블록 1,712세대(1단지)",
+    "아이에스동서 시공, 지상 최고 59층 9개동",
+    "84㎡부터 137㎡까지 면적 구성, 2030년 11월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/pentahills-w1-aerial.jpg",
+    "src": "펜타힐즈 더블유 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000273&pblancNo=2026000273&atchmnflSeqNo=1860026&atchmnflSn=3",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-23",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "hangang-riverfront",
    "name": "한강 푸르지오 리버프론트",
    "rid": "sudogwon",
@@ -4738,6 +4939,40 @@
    "status": "open"
   },
   {
+   "key": "uijeongbu-feliztower",
+   "name": "의정부역 펠리스타워 양우내안애",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "의정부",
+   "area": "의정부 의정부동",
+   "n": 1252,
+   "builder": "양우건설",
+   "yr": 2031,
+   "mo": 1,
+   "done": false,
+   "badge": "2031.01 입주",
+   "movein": "2031년 1월 입주 예정",
+   "size": "84",
+   "price": 8.631,
+   "range": "84A 7.42~8.57억 · 84B 7.25~8.37억 · 84C 7.45~8.63억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "의정부동 총 1,252세대(일반분양 414세대)",
+    "양우건설 시공, 지상 최고 49층 4개동",
+    "59㎡·84㎡(A·B·C) 구성, 2031년 1월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/uijeongbu-feliztower-aerial.jpg",
+    "src": "의정부역 펠리스타워 양우내안애 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000553&pblancNo=2026000553&atchmnflSeqNo=2016014&atchmnflSn=9",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-23",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "trivn-centum",
    "name": "트리븐센텀 1·2단지",
    "rid": "busan-ulsan",
@@ -4768,6 +5003,40 @@
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000513&pblancNo=2026000513&atchmnflSeqNo=2000120&atchmnflSn=4",
    "psrc_label": "청약홈 입주자모집공고",
    "date": "2026-12-16",
+   "status": "open",
+   "extra": true
+  },
+  {
+   "key": "acmer-dongtan",
+   "name": "아크메르 동탄",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "화성",
+   "area": "화성 동탄구 반송동(동탄1신도시)",
+   "n": 1808,
+   "builder": "포스코이앤씨",
+   "yr": 2032,
+   "mo": 1,
+   "done": false,
+   "badge": "2032.01 입주",
+   "movein": "2032년 1월 입주 예정",
+   "size": "84",
+   "price": 17.168,
+   "range": "84㎡(95블록 84C·84F, 99블록 84A~84E) 16.51~17.17억(입주자모집공고 공급금액, 주상복합)",
+   "benefit": "",
+   "points": [
+    "동탄1신도시 반송동 2개 블록 총 1,808세대 주상복합",
+    "포스코이앤씨 시공, 지상 최고 49층 7개동",
+    "2032년 1월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/acmer-dongtan-aerial.jpg",
+    "src": "아크메르 동탄 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000509&pblancNo=2026000509&atchmnflSeqNo=2000102&atchmnflSn=5",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-23",
    "status": "open",
    "extra": true
   },
