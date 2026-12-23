@@ -24,6 +24,18 @@
 const POSTS = [
   { id: "daegu-gyeongbuk-gangwon-firstcome-20261220", category: "realestate", region: "대구·경북·강원", tag: "미분양 랭킹 No.004", title: "대구·경북·강원 - 미분양 선착순 단지 TOP13 | 시세보다 싼 3곳은 어디?, 1위 힐스테이트 구미더퍼스트 예상 프리미엄은 +2,160만", date: "2026-12-20", dateLabel: "2026. 12. 20", url: "posts/daegu-gyeongbuk-gangwon-firstcome-20261220.html", thumb: "posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 대구·경북·강원 미분양 선착순 단지 13곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 힐스테이트 구미더퍼스트(+4.2%, +2,160만)다.</p>` },
   {
+    id: "yeongdeungpo-xi-dignity",
+    category: "realestate",
+    region: "서울",
+    tag: "청약 언박싱 No.149",
+    title: "서울 양평동 - 영등포자이 디그니티 조합원 취소분 | 4세대 공급, 84㎡ 평균 분양가 23.70억, 예상 프리미엄 +1,490만",
+    date: "2026-12-23",
+    dateLabel: "2026. 12. 23",
+    url: "posts/yeongdeungpo-xi-dignity.html",
+    thumb: "posts/images/yeongdeungpo-xi-dignity/thumb.jpg",
+    preview: `<p>서울 영등포구 양평동1가 영등포자이 디그니티 조합원 취소분 4세대(59㎡ 2·84㎡ 2), 전용 84㎡ 평균 분양가 23.70억, 브동산 적정가 23.85억, 예상 프리미엄은 +1,490만이다. 브동산 판정은 적정이다. 1순위 1월 4일(서울 2년 이상 거주).</p>`
+  },
+  {
     id: "jangan-solensia",
     category: "realestate",
     region: "서울",
