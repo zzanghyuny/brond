@@ -20,7 +20,7 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 TOKEN = open(os.environ.get('MAPBOX_TOKEN_FILE', '/home/claude/hub/token')).read().strip()
-Z = 15; TS = 1024; WORLD = TS * 2 ** Z          # z15 타일(@2x 1024px) 기준 세계 픽셀
+Z = int(os.environ.get('SKYCAM_Z', '15')); TS = 1024; WORLD = TS * 2 ** Z          # 기본 z15 타일(@2x 1024px) 기준 세계 픽셀. 60km급 넓은 노선은 SKYCAM_Z=14(+키 scale 2배)로 모자이크 크기를 줄인다
 FONTS = '/tmp/nanum/'
 _NOTO = '/usr/share/fonts/opentype/noto/NotoSansCJK-%s.ttc'
 def FB(s):

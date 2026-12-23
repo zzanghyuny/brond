@@ -211,6 +211,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/daejeon-jeonju-rail.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/daesin-haemoro-classium.html",
       "destination": "/",
       "permanent": false
@@ -302,6 +307,11 @@
     },
     {
       "source": "/posts/gwangmyeong-siheung-line.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/posts/gyeonggang-double-track.html",
       "destination": "/",
       "permanent": false
     },
