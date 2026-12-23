@@ -18,5 +18,5 @@ jobs:
         run: |
           git config user.name "brond-tour-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add scripts/tour/probe-result3.json
+          git add scripts/tour/list.json
           git commit -m "tour: 시험 결과" && git push origin HEAD:tour-media-probe
