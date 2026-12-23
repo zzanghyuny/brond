@@ -331,6 +331,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/gyeongnam-honam-jeju-firstcome-20261224.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/hcmc-city-structure.html",
       "destination": "/",
       "permanent": false

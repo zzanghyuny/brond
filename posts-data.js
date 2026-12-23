@@ -22,6 +22,7 @@
 */
 
 const POSTS = [
+  { id: "gyeongnam-honam-jeju-firstcome-20261224", category: "realestate", region: "경남·호남·제주", tag: "미분양 랭킹 No.005", title: "경남·호남·제주 - 미분양 선착순 단지 TOP21 | 시세보다 싼 3곳은 어디?, 1위 창원자이 더 스카이 예상 프리미엄은 +7,430만", date: "2026-12-24", dateLabel: "2026. 12. 24", url: "posts/gyeongnam-honam-jeju-firstcome-20261224.html", thumb: "posts/images/gyeongnam-honam-jeju-firstcome-20261224/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 경남·광주·전북·전남·제주 미분양 선착순 단지 21곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 창원자이 더 스카이(+7.9%, +7,430만)다.</p>` },
   { id: "daegu-gyeongbuk-gangwon-firstcome-20261220", category: "realestate", region: "대구·경북·강원", tag: "미분양 랭킹 No.004", title: "대구·경북·강원 - 미분양 선착순 단지 TOP13 | 시세보다 싼 3곳은 어디?, 1위 힐스테이트 구미더퍼스트 예상 프리미엄은 +2,160만", date: "2026-12-20", dateLabel: "2026. 12. 20", url: "posts/daegu-gyeongbuk-gangwon-firstcome-20261220.html", thumb: "posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 대구·경북·강원 미분양 선착순 단지 13곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 힐스테이트 구미더퍼스트(+4.2%, +2,160만)다.</p>` },
   {
     id: "yeongdeungpo-xi-dignity",

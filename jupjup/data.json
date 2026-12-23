@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "regions": [
   {
    "rid": "sudogwon",
@@ -33,8 +33,8 @@
    "rid": "gyeongnam-honam-jeju",
    "label": "경남·호남·제주",
    "areas": "경남·광주·전북·전남·제주",
-   "date": "2026-11-17",
-   "count": 23
+   "date": "2026-12-24",
+   "count": 21
   }
  ],
  "sites": [
@@ -840,6 +840,42 @@
    "status": "open"
   },
   {
+   "key": "gunsan-harrington",
+   "name": "효성해링턴 플레이스 군산",
+   "rid": "gyeongnam-honam-jeju",
+   "rlabel": "경남·호남·제주",
+   "sido": "전북",
+   "area": "군산 경장동",
+   "n": 275,
+   "builder": "진흥기업",
+   "yr": 2026,
+   "mo": 12,
+   "done": false,
+   "badge": "2026.12 입주",
+   "movein": "2026년 12월 입주 예정",
+   "size": "84",
+   "price": 4.594,
+   "range": "84A 3.96~4.57억 · 84B 4.22~4.59억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "군산 경장동 최고 39층 주상복합 랜드마크",
+    "번영로 바로 앞, 군산시청·법원 등 관공서 인접",
+    "2026년 12월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/gunsan-harrington-aerial.jpg",
+    "src": "효성해링턴 플레이스 군산 공식 홈페이지"
+   },
+   "location": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/gunsan-harrington-location.jpg",
+    "src": "효성해링턴 플레이스 군산 공식 홈페이지"
+   },
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2023000598&pblancNo=2023000598&atchmnflSeqNo=1313226&atchmnflSn=2",
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-24",
+   "status": "open"
+  },
+  {
    "key": "uam-harrington",
    "name": "우암 해링턴마레",
    "rid": "busan-ulsan",
@@ -867,37 +903,6 @@
    "psrc_label": "m.richgo.ai",
    "date": "2026-11-17",
    "status": "open"
-  },
-  {
-   "key": "gunsan-harrington",
-   "name": "효성해링턴 플레이스 군산",
-   "rid": "gyeongnam-honam-jeju",
-   "rlabel": "경남·호남·제주",
-   "sido": "전북",
-   "area": "군산 경장동",
-   "n": 275,
-   "builder": "진흥기업",
-   "yr": 2026,
-   "mo": 12,
-   "done": false,
-   "badge": "2026.12 입주",
-   "movein": "2026년 12월 입주 예정",
-   "size": "84",
-   "price": 4.594,
-   "range": "84A 3.96~4.57억 · 84B 4.22~4.59억(입주자모집공고 공급금액)",
-   "benefit": "",
-   "points": [
-    "군산 경장동 최고 39층 주상복합 랜드마크",
-    "번영로 바로 앞, 군산시청·법원 등 관공서 인접",
-    "2026년 12월 입주 예정"
-   ],
-   "aerial": null,
-   "location": null,
-   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2023000598&pblancNo=2023000598&atchmnflSeqNo=1313226&atchmnflSn=2",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-11-27",
-   "status": "open",
-   "extra": true
   },
   {
    "key": "dalseo-xi-zenik",
@@ -1133,16 +1138,16 @@
     "롯데건설 롯데캐슬"
    ],
    "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/gwangju-jungang-lotte-aerial.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/gwangju-jungang-lotte-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/gwangju-jungang-lotte-location.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/gwangju-jungang-lotte-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/jungangcastle/price",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -1197,22 +1202,21 @@
    "size": "84",
    "price": 6.223,
    "range": "84A~84E 5.59~6.22억(입주자모집공고 공급금액)",
-   "benefit": "분양 홈페이지 공지: 계약금 500만 원·중도금(60%) 전액 무이자·시스템에어컨 무상 제공",
+   "benefit": "",
    "points": [
     "김해 구산동 714세대, 지상 최고 29층 6개동",
     "84㎡ 단일 면적 A~E 5개 타입",
     "롯데건설 롯데캐슬 브랜드"
    ],
    "aerial": {
-    "url": "/jupjup/images/gimhae-gusan-lotte-aerial.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/gimhae-gusan-lotte-aerial.jpg",
     "src": "김해 구산 롯데캐슬 시그니처 분양 홈페이지(CG)"
    },
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000113&pblancNo=2024000113&atchmnflSeqNo=1225009&atchmnflSn=5",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-16",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-24",
+   "status": "open"
   },
   {
    "key": "suncheon-greenwell",
@@ -1240,7 +1244,7 @@
    "location": null,
    "psrc": "https://files-scs.pstatic.net/2024/12/15/TzeHR1Kq0F/순천",
    "psrc_label": "files-scs.pstatic.net",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -1375,10 +1379,9 @@
    "aerial": null,
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000382&pblancNo=2024000382&atchmnflSeqNo=1321413&atchmnflSn=3",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-09",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-24",
+   "status": "open"
   },
   {
    "key": "gwangju-songam",
@@ -1403,16 +1406,16 @@
     "1,575세대 대단지"
    ],
    "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/gwangju-songam-aerial.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/gwangju-songam-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/gwangju-songam-location.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/gwangju-songam-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/songamsclass/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -1610,13 +1613,15 @@
     "84㎡ 단일 면적 A·B 2개 타입",
     "지상 최고 29층 7개동"
    ],
-   "aerial": null,
+   "aerial": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/jeonju-raon-aerial.jpg",
+    "src": "전주 라온프라이빗 퍼스티브 공식 홈페이지"
+   },
    "location": null,
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000281&pblancNo=2025000281&atchmnflSeqNo=1557247&atchmnflSn=4",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-16",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-24",
+   "status": "open"
   },
   {
    "key": "yeoju-rosebien",
@@ -1722,41 +1727,6 @@
    "psrc": "https://apttoyou.kr/harringtonyangpyeong/",
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-12-16",
-   "status": "open"
-  },
-  {
-   "key": "jeju-yeondong",
-   "name": "이안 연동스퀘어",
-   "rid": "gyeongnam-honam-jeju",
-   "rlabel": "경남·호남·제주",
-   "sido": "제주",
-   "area": "제주시 연동",
-   "n": 96,
-   "builder": "대우산업개발",
-   "yr": 2028,
-   "mo": 4,
-   "done": false,
-   "badge": "2028.04 입주",
-   "movein": "2028년 4월 입주 예정",
-   "size": "84",
-   "price": 8.64,
-   "range": "84㎡ 7.77~8.64억(2025.11 공고)",
-   "benefit": "",
-   "points": [
-    "제주도청 약 550m, 연동 중심",
-    "96세대 1개동 아파트"
-   ],
-   "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/jeju-yeondong-aerial.jpg",
-    "src": "분양 홍보 페이지(아파트투유)"
-   },
-   "location": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/jeju-yeondong-location.jpg",
-    "src": "분양 홍보 페이지(아파트투유)"
-   },
-   "psrc": "https://apttoyou.kr/yeondongsquare/price",
-   "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
    "status": "open"
   },
   {
@@ -2018,13 +1988,16 @@
     "웅상 평산동 842세대"
    ],
    "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/yangsan-parkpalice-aerial.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/yangsan-parkpalice-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
-   "location": null,
+   "location": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/yangsan-parkpalice-location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
    "psrc": "https://apttoyou.kr/parkpalice/price",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -2190,16 +2163,16 @@
     "분양가상한제 적용 356세대"
    ],
    "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/cheomdan3-hoban-aerial.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/cheomdan3-hoban-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/cheomdan3-hoban-location.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/cheomdan3-hoban-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/chumdansummit/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -2361,16 +2334,16 @@
     "84㎡ 3.76억~4.18억원"
    ],
    "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/iksan-felipia-aerial.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/iksan-felipia-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/iksan-felipia-location.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/iksan-felipia-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/felipia/price",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -2603,13 +2576,16 @@
     "375세대 웰라움 라시엘"
    ],
    "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/gimhae-laciel-aerial.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/gimhae-laciel-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
-   "location": null,
+   "location": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/gimhae-laciel-location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
    "psrc": "https://apttoyou.kr/laciel/price",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -2765,13 +2741,16 @@
     "장유신문지구 1,379세대 아이파크"
    ],
    "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/gimhae-sinmun-ipark-aerial.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/gimhae-sinmun-ipark-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
-   "location": null,
+   "location": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/gimhae-sinmun-ipark-location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
    "psrc": "https://apttoyou.kr/sinmuncentral/price",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -3004,16 +2983,16 @@
     "물금신도시 2개 단지 598세대 힐스테이트"
    ],
    "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/yangsan-thesky-aerial.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/yangsan-thesky-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/yangsan-thesky-location.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/yangsan-thesky-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/thesky/price",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -3078,7 +3057,7 @@
    "location": null,
    "psrc": "https://soje-jnw.com/pdf/gonggo_a4_full.pdf",
    "psrc_label": "soje-jnw.com",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -3270,16 +3249,16 @@
     "84㎡ 단일 300세대, 일부 프라이빗 테라스"
    ],
    "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/jeonju-artiem-aerial.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/jeonju-artiem-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유) — 대표 이미지는 단지 상부 투시도"
    },
    "location": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/jeonju-artiem-location.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/jeonju-artiem-location.jpg",
     "src": "분양 홍보 페이지(아파트투유) — 대표 이미지는 단지 상부 투시도"
    },
    "psrc": "https://apttoyou.kr/artiemlaterrace/price",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -3550,41 +3529,6 @@
    "status": "open"
   },
   {
-   "key": "changwon-megacentum",
-   "name": "창원 한신더휴 메가센텀",
-   "rid": "gyeongnam-honam-jeju",
-   "rlabel": "경남·호남·제주",
-   "sido": "경남",
-   "area": "창원 마산회원구 회원동",
-   "n": 2016,
-   "builder": "한신공영",
-   "yr": 2029,
-   "mo": 8,
-   "done": false,
-   "badge": "2029.08 입주",
-   "movein": "2029년 8월 입주 예정",
-   "size": "84",
-   "price": 6.115,
-   "range": "84㎡ 5.29~6.12억",
-   "benefit": "",
-   "points": [
-    "회원2구역 재개발 2,016세대 대단지",
-    "34평 분양권 거래가 활발한 단지"
-   ],
-   "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/changwon-megacentum-aerial.jpg",
-    "src": "분양 홍보 페이지(아파트투유)"
-   },
-   "location": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/changwon-megacentum-location.jpg",
-    "src": "분양 홍보 페이지(아파트투유)"
-   },
-   "psrc": "https://apttoyou.kr/megacentum/price",
-   "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
-   "status": "open"
-  },
-  {
    "key": "grancity-philhouse",
    "name": "천안아산역 그랑시티 필하우스",
    "rid": "chungcheong",
@@ -3642,16 +3586,16 @@
     "1,307세대 센트레빌"
    ],
    "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/geoje-asterium-aerial.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/geoje-asterium-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/geoje-asterium-location.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/geoje-asterium-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/asterium/price",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -3687,6 +3631,42 @@
    "date": "2026-12-16",
    "status": "open",
    "extra": true
+  },
+  {
+   "key": "cheomdan3-jeil",
+   "name": "제일풍경채 첨단3지구 A6BL",
+   "rid": "gyeongnam-honam-jeju",
+   "rlabel": "경남·호남·제주",
+   "sido": "광주",
+   "area": "광주 북구 월출동",
+   "n": 638,
+   "builder": "제일건설",
+   "yr": 2029,
+   "mo": 8,
+   "done": false,
+   "badge": "2029.08 입주",
+   "movein": "2029년 8월 입주 예정",
+   "size": "84",
+   "price": 5.18,
+   "range": "84A 4.61~5.18억 · 84B 4.58~5.15억(입주자모집공고 공급금액, 분양가상한제)",
+   "benefit": "",
+   "points": [
+    "광주연구개발특구 첨단3지구 A6블록",
+    "분양가상한제 적용 638세대",
+    "제일건설 제일풍경채"
+   ],
+   "aerial": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/cheomdan3-jeil-aerial.jpg",
+    "src": "제일풍경채 첨단3지구 공식 홈페이지"
+   },
+   "location": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/cheomdan3-jeil-location.jpg",
+    "src": "제일풍경채 첨단3지구 공식 홈페이지"
+   },
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000342&pblancNo=2026000342&atchmnflSeqNo=1951273&atchmnflSn=7",
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-24",
+   "status": "open"
   },
   {
    "key": "hoban-choryang",
@@ -3757,37 +3737,6 @@
    "psrc_label": "static.applyhome.co.kr",
    "date": "2026-12-16",
    "status": "open"
-  },
-  {
-   "key": "cheomdan3-jeil",
-   "name": "제일풍경채 첨단3지구 A6BL",
-   "rid": "gyeongnam-honam-jeju",
-   "rlabel": "경남·호남·제주",
-   "sido": "광주",
-   "area": "광주 북구 월출동",
-   "n": 638,
-   "builder": "제일건설",
-   "yr": 2029,
-   "mo": 8,
-   "done": false,
-   "badge": "2029.08 입주",
-   "movein": "2029년 8월 입주 예정",
-   "size": "84",
-   "price": 5.18,
-   "range": "84A 4.61~5.18억 · 84B 4.58~5.15억(입주자모집공고 공급금액, 분양가상한제)",
-   "benefit": "",
-   "points": [
-    "광주연구개발특구 첨단3지구 A6블록",
-    "분양가상한제 적용 638세대",
-    "제일건설 제일풍경채"
-   ],
-   "aerial": null,
-   "location": null,
-   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000342&pblancNo=2026000342&atchmnflSeqNo=1951273&atchmnflSn=7",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-16",
-   "status": "open",
-   "extra": true
   },
   {
    "key": "eopseong-lake1",
@@ -4198,16 +4147,16 @@
     "36층 423세대 푸르지오"
    ],
    "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/geoje-marinepiece-aerial.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/geoje-marinepiece-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/geoje-marinepiece-location.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/geoje-marinepiece-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/marinepiece/",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -4514,15 +4463,17 @@
     "59㎡·84㎡ 구성, 2030년 2월 입주 예정"
    ],
    "aerial": {
-    "url": "/jupjup/images/iksan-trezium-aerial.jpg",
-    "src": "두산위브 트레지움 익산 분양 홈페이지(CG)"
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/iksan-trezium-aerial.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
    },
-   "location": null,
+   "location": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/iksan-trezium-location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000559&pblancNo=2026000559&atchmnflSeqNo=2028029&atchmnflSn=2",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-23",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-24",
+   "status": "open"
   },
   {
    "key": "dongnae-eduforet",
@@ -4618,15 +4569,17 @@
     "2030년 4월 입주 예정"
    ],
    "aerial": {
-    "url": "/jupjup/images/changwon-xi-thesky-aerial.jpg",
-    "src": "창원자이 더 스카이 분양 홈페이지(CG)"
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/changwon-xi-thesky-aerial.jpg",
+    "src": "창원자이 더 스카이 공식 홈페이지(CG)"
    },
-   "location": null,
+   "location": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/changwon-xi-thesky-location.jpg",
+    "src": "창원자이 더 스카이 공식 홈페이지(CG)"
+   },
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000075&pblancNo=2026000075&atchmnflSeqNo=1763127&atchmnflSn=3",
-   "psrc_label": "청약홈 입주자모집공고",
-   "date": "2026-12-16",
-   "status": "open",
-   "extra": true
+   "psrc_label": "static.applyhome.co.kr",
+   "date": "2026-12-24",
+   "status": "open"
   },
   {
    "key": "leel-centum",
@@ -4856,16 +4809,16 @@
     "더현대 광주가 같은 부지에 들어섬"
    ],
    "aerial": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/gwangju-champions-aerial.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/gwangju-champions-aerial.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "location": {
-    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/gwangju-champions-location.jpg",
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261224/gwangju-champions-location.jpg",
     "src": "분양 홍보 페이지(아파트투유)"
    },
    "psrc": "https://apttoyou.kr/championscity/price",
    "psrc_label": "아파트투유 단지 페이지",
-   "date": "2026-11-17",
+   "date": "2026-12-24",
    "status": "open"
   },
   {
@@ -5074,6 +5027,78 @@
    "psrc_label": "",
    "date": "2026-12-16",
    "status": "open"
+  },
+  {
+   "key": "jeju-yeondong",
+   "name": "이안 연동스퀘어",
+   "rid": "gyeongnam-honam-jeju",
+   "rlabel": "경남·호남·제주",
+   "sido": "제주",
+   "area": "제주시 연동",
+   "n": 96,
+   "builder": "대우산업개발",
+   "yr": 2028,
+   "mo": 4,
+   "done": false,
+   "badge": "2028.04 입주",
+   "movein": "2028년 4월 입주 예정",
+   "size": "84",
+   "price": 8.64,
+   "range": "84㎡ 7.77~8.64억(2025.11 공고)",
+   "benefit": "",
+   "points": [
+    "제주도청 약 550m, 연동 중심",
+    "96세대 1개동 아파트"
+   ],
+   "aerial": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/jeju-yeondong-aerial.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "location": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/jeju-yeondong-location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "psrc": "https://apttoyou.kr/yeondongsquare/price",
+   "psrc_label": "아파트투유 단지 페이지",
+   "date": "2026-11-17",
+   "status": "closed",
+   "closed": "2026-12-24"
+  },
+  {
+   "key": "changwon-megacentum",
+   "name": "창원 한신더휴 메가센텀",
+   "rid": "gyeongnam-honam-jeju",
+   "rlabel": "경남·호남·제주",
+   "sido": "경남",
+   "area": "창원 마산회원구 회원동",
+   "n": 2016,
+   "builder": "한신공영",
+   "yr": 2029,
+   "mo": 8,
+   "done": false,
+   "badge": "2029.08 입주",
+   "movein": "2029년 8월 입주 예정",
+   "size": "84",
+   "price": 6.115,
+   "range": "84㎡ 5.29~6.12억",
+   "benefit": "",
+   "points": [
+    "회원2구역 재개발 2,016세대 대단지",
+    "34평 분양권 거래가 활발한 단지"
+   ],
+   "aerial": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/changwon-megacentum-aerial.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "location": {
+    "url": "/posts/images/gyeongnam-honam-jeju-firstcome-20261117/changwon-megacentum-location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "psrc": "https://apttoyou.kr/megacentum/price",
+   "psrc_label": "아파트투유 단지 페이지",
+   "date": "2026-11-17",
+   "status": "closed",
+   "closed": "2026-12-24"
   },
   {
    "key": "godeok-woomi",

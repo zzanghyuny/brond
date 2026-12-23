@@ -117,7 +117,33 @@ def check_card():
         y = text(d, (M, y + 58), v, font('m', 32), C['ink_soft'], maxw=W - 2 * M, lh=1.45) + 24
     return im
 
+def _site_locked():
+    # 2026.12.18 사이트 잠금(청약 언박싱만 공개): /jupjup이 임시 리디렉션이면 카드·캡션에 사이트 주소를 넣지 않는다.
+    try:
+        import json
+        v = json.load(open(os.path.join(os.path.dirname(__file__), '..', '..', 'vercel.json'), encoding='utf-8'))
+        return any(r.get('source') == '/jupjup' and not r.get('permanent') for r in v.get('redirects', []))
+    except Exception:
+        return False
+LOCKED = _site_locked()
+
+def next_card_locked():
+    im, d = new(); chrome(im, d, 10, NCARD, LAB)
+    y = head(d, '다음 행동', '계약 전에\n이것만 나란히 놓고 보세요', y=200)
+    y += 40
+    for k, v in (('호실별 금액', '견본주택에서 원하는 동·호수의 공급금액과 옵션을 받아 둡니다'),
+                 ('주변 최근 거래', '같은 동네 신축 84㎡의 최근 실거래와 비교합니다'),
+                 ('계약 조건', '계약금·중도금 조건과 판촉 혜택을 서면으로 확인합니다')):
+        hline(d, y); y += 30
+        d.text((M, y), k, font=font('xb', 38), fill=C['brass'], anchor='lt')
+        y = text(d, (M, y + 58), v, font('m', 32), C['ink_soft'], maxw=W - 2 * M, lh=1.45) + 24
+    text(d, (M, H - 250), f'출처: 각 단지 입주자모집공고·분양 홍보 페이지, KB부동산 일반거래가({F.D_DOT} 확인), 국토부 실거래. '
+         '브동산 모형 추정치이며 투자 권유가 아닙니다. 분양 조건은 수시로 바뀌니 계약 전 공고와 분양 사무실 안내를 확인하세요.',
+         font('r', 25), C['faint'], maxw=W - 2 * M, lh=1.5)
+    return im
+
 def next_card():
+    if LOCKED: return next_card_locked()
     im, d = new(); chrome(im, d, 10, NCARD, LAB)
     y = head(d, '다음 행동', '전국 선착순 단지는\n줍줍찬스에서', y=200)
     y += 50
@@ -133,6 +159,15 @@ def next_card():
 def caption():
     top = D[0]
     tags = ' '.join('#' + t for t in META.get('tags', ['미분양아파트', '선착순분양', '브동산']))
+    if LOCKED:
+        return '\n'.join([
+            f'청약통장 없이 고르는 {F.LABEL} 미분양 TOP5 ({F.D_DOT} 기준)',
+            f'선착순 {F.N}곳 중 플러스 {F.NP}곳, 1위 {top["name"]} 예상 프리미엄 {F.fmt(top["final"])} ({verdict(top)}).',
+            '단지별 비교단지와 계산 과정은 네이버 블로그 글에 정리했어요.', '', tags, '',
+            '[올릴 때 메모]',
+            '- 네이버 클립: 게시물(이미지)로 10장 올리고, 정보 스티커로 이 회차 네이버 블로그 글을 연결',
+            '- 유튜브: 이미지 게시물(커뮤니티)로 10장(사이트 잠금 중이라 사이트 주소는 넣지 않음)', '',
+            '[사진 출처] 조감도: 각 단지 공식 홈페이지·분양 홍보 페이지 CG'])
     return '\n'.join([
         f'청약통장 없이 고르는 {F.LABEL} 미분양 TOP5 ({F.D_DOT} 기준)',
         f'선착순 {F.N}곳 중 플러스 {F.NP}곳, 1위 {top["name"]} 예상 프리미엄 {F.fmt(top["final"])} ({verdict(top)}).',
