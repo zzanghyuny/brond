@@ -1288,3 +1288,88 @@ def anim_stairs(W, H, D, cues, o, geo, short=False):
         yield to_bytes(surf, W, H)
 
 ANIMS.update(canal=anim_canal, gabarit=anim_gabarit, grid=anim_grid, stairs=anim_stairs)
+
+# --- 2026.12.23: 라파스 협곡 단면(canyon), 이스탄불 '하룻밤 집'이 층을 올리는 모습(grow)
+def anim_canyon(W, H, D, cues, o, geo, short=False):
+    """라파스 단면: steps: alt(높이 눈금), rich(아래 부자 동네), poor(비탈·고원의 집), cable(케이블카 선), labels 사전"""
+    s = (W / 1080) if short else H / 803; x0, x1, top, bot = _area(W, H, s, short, o)
+    WD = x1 - x0; HT = bot - top; ST = o.get('steps', {}); L = o.get('labels', {})
+    def kt(key, dur=1.2, d=0.0): return ease((t - cue(cues, ST[key]) - d) / dur) if key in ST else 0.0
+    # 고도 → y (3,100m 바닥 ~ 4,200m 위)
+    def Y(a): return bot - (a - 3000) / 1300.0 * HT * 0.92
+    gx = x0 + WD * 0.10; ax = x0 + WD * 0.06
+    prof = [(0.10, 4080), (0.30, 4060), (0.36, 3900), (0.44, 3640), (0.55, 3450), (0.68, 3250), (0.80, 3200), (0.92, 3600), (1.00, 3900)]
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H)
+        ka = kt('alt', 1.0)
+        for a in (3200, 3600, 4000):
+            y = Y(a); cr.move_to(ax, y); cr.line_to(x1, y); cr.set_source_rgba(*rgb(HAIR, 0.5 * ka)); cr.set_line_width(1.2 * s); cr.stroke()
+        # 땅
+        cr.move_to(gx, bot)
+        for fx, a in prof: cr.line_to(x0 + WD * fx, Y(a))
+        cr.line_to(x1, bot); cr.close_path(); cr.set_source_rgba(*rgb((0x3A, 0x32, 0x28))); cr.fill_preserve(); cr.set_source_rgba(*rgb((0x5A, 0x4E, 0x3E))); cr.set_line_width(2 * s); cr.stroke()
+        for a in (3200, 3600, 4000): label(cr, f'{a:,}m', x1 - 4 * s, Y(a) - 14 * s, 20 * s, SOFT, ka, 'rm')
+        def yat(fx):
+            for (a1, b1), (a2, b2) in zip(prof, prof[1:]):
+                if a1 <= fx <= a2: u = (fx - a1) / (a2 - a1); return Y(b1 + (b2 - b1) * u)
+            return Y(prof[-1][1])
+        kp = kt('poor', 1.6)
+        for i, fx in enumerate([0.12, 0.15, 0.18, 0.21, 0.24, 0.27, 0.33, 0.38, 0.41, 0.46, 0.50]):
+            a_ = c01(kp * 3 - i * 0.18)
+            if a_ <= 0: continue
+            y = yat(fx); w = WD * 0.022; h = HT * 0.035
+            cr.rectangle(x0 + WD * fx - w / 2, y - h, w, h); cr.set_source_rgba(*rgb((0x8A, 0x84, 0x7A), a_)); cr.fill()
+        kr = kt('rich', 1.4)
+        for i, fx in enumerate([0.66, 0.70, 0.74, 0.78]):
+            a_ = c01(kr * 2.5 - i * 0.25)
+            if a_ <= 0: continue
+            y = yat(fx); w = WD * 0.034; h = HT * 0.06
+            cr.rectangle(x0 + WD * fx - w / 2, y - h, w, h); cr.set_source_rgba(*rgb(BRASS, a_)); cr.fill()
+        if 'rich' in ST: label(cr, L.get('rich', '남쪽 부자 동네'), x0 + WD * 0.72, Y(3200) + 26 * s, 24 * s, BRASS, kr, 'mm', font='b')
+        if 'poor' in ST: label(cr, L.get('poor', '엘알토'), x0 + WD * 0.20, Y(4080) - 60 * s, 24 * s, INK, kp, 'mm', font='b')
+        if 'center' in L: label(cr, L['center'], x0 + WD * 0.47, Y(3600) - 50 * s, 20 * s, SOFT, ka, 'mm')
+        kc = kt('cable', 1.8)
+        if kc > 0:
+            sx, sy = x0 + WD * 0.20, Y(4080) - 30 * s; ex, ey = x0 + WD * 0.62, Y(3300) - 30 * s
+            cr.move_to(sx, sy); cr.line_to(sx + (ex - sx) * kc, sy + (ey - sy) * kc); cr.set_source_rgba(*rgb(INK)); cr.set_line_width(2.5 * s); cr.stroke()
+            ph = ((t - cue(cues, ST['cable'])) / 4.0) % 1.0
+            if kc >= 1:
+                for q in (0.0, 0.5):
+                    u = (ph + q) % 1.0; px = sx + (ex - sx) * u; py = sy + (ey - sy) * u
+                    cr.rectangle(px - 11 * s, py + 4 * s, 22 * s, 16 * s); cr.set_source_rgba(*rgb(BRASS)); cr.fill()
+            label(cr, L.get('cable', '케이블카'), (sx + ex) / 2 + 30 * s, (sy + ey) / 2 - 30 * s, 22 * s, BRASS, kc, 'mm', font='b')
+        _side(cr, o, t, cues, W, H, s, short)
+        yield to_bytes(surf, W, H)
+
+def anim_grow(W, H, D, cues, o, geo, short=False):
+    """하룻밤 집이 층을 올림: steps: night(단층 집), up(층 추가), crack(흔들림·금), labels 사전"""
+    s = (W / 1080) if short else H / 803; x0, x1, top, bot = _area(W, H, s, short, o)
+    WD = x1 - x0; HT = bot - top; ST = o.get('steps', {}); L = o.get('labels', {}); n = o.get('floors', 5)
+    def kt(key, dur=1.0, d=0.0): return ease((t - cue(cues, ST[key]) - d) / dur) if key in ST else 0.0
+    G = bot - HT * 0.08; cx = x0 + WD * 0.42; bw = WD * 0.26; fh = HT * 0.13
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H)
+        cr.rectangle(x0, G, WD, bot - G); cr.set_source_rgba(*rgb((0x2A, 0x26, 0x20))); cr.fill()
+        kn = kt('night', 1.0); ku = kt('up', 3.0); kc = kt('crack', 0.6)
+        shake = (math.sin(t * 40) * 6 * s * kc) if kc > 0 and kc < 1 else 0
+        floors = 1 + int(round((n - 1) * ku)) if 'up' in ST else 1
+        for i in range(floors if kn > 0 else 0):
+            a_ = kn if i == 0 else 1.0
+            yy = G - (i + 1) * fh; xx = cx - bw / 2 + shake * (i + 1) / n
+            cr.rectangle(xx, yy, bw, fh - 3 * s); cr.set_source_rgba(*rgb((0x6A, 0x5E, 0x4E) if i == 0 else (0x8A, 0x7E, 0x6A), a_)); cr.fill()
+            for w_ in range(3):
+                cr.rectangle(xx + bw * (0.14 + w_ * 0.28), yy + fh * 0.25, bw * 0.16, fh * 0.38); cr.set_source_rgba(*rgb((0x1A, 0x1A, 0x1C), a_)); cr.fill()
+        # 얕은 기초
+        cr.rectangle(cx - bw / 2 - 6 * s, G, bw + 12 * s, 10 * s); cr.set_source_rgba(*rgb(BRASS if 'up' in ST else HAIR, kn)); cr.fill()
+        if kn > 0: label(cr, L.get('night', '하룻밤에 지은 단층집'), cx + bw / 2 + 24 * s, G - fh * 0.5, 24 * s, INK, kn, 'lm', font='b')
+        if 'up' in ST and ku > 0: label(cr, L.get('up', '허가 없이 층을 올림'), cx + bw / 2 + 24 * s, G - fh * (floors - 0.5), 24 * s, BRASS, ku, 'lm', font='b')
+        if 'up' in ST: label(cr, L.get('base', '기초는 그대로'), cx, G + 34 * s, 22 * s, SOFT, ku, 'mm')
+        if kc > 0:
+            for (a, b, c, d) in ((0.2, 0.1, 0.35, 0.5), (0.7, 0.2, 0.55, 0.6)):
+                cr.move_to(cx - bw / 2 + bw * a, G - fh * floors * b); cr.line_to(cx - bw / 2 + bw * c, G - fh * floors * d)
+            cr.set_source_rgba(*rgb((0xE0, 0x6A, 0x50), kc)); cr.set_line_width(3 * s); cr.stroke()
+            label(cr, L.get('crack', '지진이 오면'), cx, top + HT * 0.04, 26 * s, (0xE0, 0x6A, 0x50), kc, 'mm', font='b')
+        _side(cr, o, t, cues, W, H, s, short)
+        yield to_bytes(surf, W, H)
+
+ANIMS.update(canyon=anim_canyon, grow=anim_grow)
