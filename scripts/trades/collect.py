@@ -13,6 +13,7 @@ URL = "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrad
 KST = dt.timezone(dt.timedelta(hours=9))
 TARGETS = {
     "olpapo": {"label": "올림픽파크포레온", "lawd": "11740", "umd": "둔촌동", "match": "올림픽파크포레온", "from": "202411"},
+    "ydp-dignity": {"label": "영등포자이 디그니티", "lawd": "11560", "umd": "양평동1가", "match": "영등포자이", "from": "202603"},
 }
 
 
