@@ -1,0 +1,22 @@
+name: tour-probe
+on:
+  push:
+    branches: [tour-media-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 시험
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python3 scripts/tour/probe.py
+      - name: 결과 저장
+        run: |
+          git config user.name "brond-tour-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add scripts/tour/probe-result.json
+          git commit -m "tour: 시험 결과" && git push origin HEAD:tour-media-probe

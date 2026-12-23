@@ -609,7 +609,8 @@
       "gongmae-data": false,
       "trades-data": false,
       "finder-data": false,
-      "main": false
+      "main": false,
+      "tour-media-probe": false
     }
   }
 }
