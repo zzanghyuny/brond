@@ -1,0 +1,25 @@
+# 한국관광공사 관광사진 검색(공공누리 1유형). 수동 실행만. 결과는 photo-data 브랜치 photos.json(배포 안 함).
+name: photo-search
+on:
+  workflow_dispatch:
+    inputs:
+      keywords:
+        description: "쉼표로 구분한 검색어"
+        required: true
+permissions:
+  contents: write
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 검색
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          KEYWORDS: ${{ inputs.keywords }}
+        run: |
+          mkdir -p ../pdata && python3 scripts/photos/search.py ../pdata/photos.json
+          cd ../pdata && git init -q -b photo-data && git config user.name "brond-photo-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "photos $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" photo-data
