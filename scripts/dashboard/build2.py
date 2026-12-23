@@ -168,7 +168,9 @@ def tops():
 
 style = open(os.path.join(D, 'style.css.part'), encoding='utf-8').read()
 out = open(os.path.join(D, 'tpl2.html'), encoding='utf-8').read()
+sys.path.insert(0, D); import content
 rep = {
+    '{{CONTENT}}': content.section(), '{{CONTENT_CSS}}': content.CSS,
     '{{STYLE}}': style,
     '{{BANNER}}': (f'<div class="draft">{S["banner"]}</div>' if S.get('banner') else ''),
     '{{DATE_LONG}}': f'{today.year}. {today.month:02d}. {today.day:02d} ({WD[today.weekday()]})',

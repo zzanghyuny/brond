@@ -1,6 +1,6 @@
 # suenai 일일 업무보고 대시보드 (2026.12.03 Paul 지시)
 
-- 매일 **08:30(베트남 시간)**까지 **Paul의 브동산 대화**에서 만든다(2026.12.23 Paul, 08:15 예약 메시지. 새 세션 클라우드 예약 작업은 끔). 시작 08:15( 2026.12.15 Paul: 애드포스트 전날 수익이 8시에 나옴)이 대시보드를 갱신하고 짧게 보고한다. 링크는 늘 같다: https://claude.ai/artifact/EVM1HCCD7s9PgAipqNrr3M (artifact slug `6d3bf4e0-15fa-4aa0-ab45-9a8d35c8f1a4`, 비공개).
+- 매일 **08:30(베트남 시간)**까지 **Paul의 브동산 대화**에서 만든다(2026.12.23 Paul, 08:15 예약 메시지. 새 세션 클라우드 예약 작업은 끔). 시작 08:15( 2026.12.15 Paul: 애드포스트 전날 수익이 8시에 나옴)이 대시보드를 갱신하고 짧게 보고한다. 링크는 늘 같다: https://claude.ai/artifact/URjssGxy8yNFCW2tJg9LNa (artifact slug `de1b04a8-a7aa-429e-9c21-37e33950211f`, 비공개).
 - 범위: suenai의 모든 사업 — 브동산 · 효도노트 · 멍냥노트 · Soi Gia Du An. **효도노트와 멍냥노트는 따로 집계**한다.
 - 디자인: 브동산 디자인 가이드(흑백 + 황동 `#C8A45C`). 생성기 `scripts/dashboard/build2.py`(+ `tpl2.html`, `style.css.part`). 작업 폴더는 `/home/claude/dash`(state.json·ledger.json·deposits.json은 **저장소에 올리지 않는다** — 수입 숫자).
 
@@ -29,3 +29,10 @@
 6. `state.json`(요약 문장·카드·확인 필요·오늘 예정·갱신 시각, `banner`는 비움) → `python3 build2.py` → 390px·1100px 스크린샷으로 넘침·겹침 확인 → `publish_files`로 같은 slug에 갱신(base_version은 `get_artifact`).
 7. 드라이브 경영 폴더에 `발생수입장부_YYYY-MM-DD.csv`(ledger 전체) 백업.
 8. 이 대화에 보고: 결론 3줄(어제 발생 수입·월 누적, 방문자 변화, 확인 필요) + 링크. 숫자는 화면 값 그대로, 추정하지 않는다.
+
+## 부동산 콘텐츠 제작·재고·배포 칸 (2026.12.23 Paul 지시)
+- 요약 아래 첫 칸. 주간(월~일, 최근 5주)·월간·유형별 누적을 눌러 본다. 생성기 `scripts/dashboard/content.py`, 입력 `content.json`(`[{t:유형, n:폴더 이름, made:만든 날, s:done|stock|hold}]`)과 `state.json`의 `stock`(지금 재고 설명).
+- 매 회차 드라이브 'Aside 작업용 폴더'의 브동산 유형 폴더를 다시 훑어 만든다(`device_list_dir` 유형별 recursive — 루트 전체는 2,000개에서 잘림). 1건 = 콘텐츠 폴더 1개, 만든 날 = 폴더 안 가장 이른 파일 날짜.
+- 상태: done = 폴더 [게시완료] 또는 업로드주소에 게시 주소 있음(일부 채널 게시 포함) · stock = 그 밖 · hold = 새 형식으로 다시 만들기로 한 도시이야기 예전 판.
+- 주·월은 만든 날 기준(게시일 기록이 빠진 폴더가 많음). 유형: 청약 언박싱·정보·교통 글·미분양 랭킹·미분양 통계·랭킹 쇼츠·도시이야기·공매 브리핑·BRAND INSIGHT·살까말까·3D 집들이 홍보.
+- 네이버 화면(크리에이터 어드바이저 등)은 Claude in Chrome 접근이 차단돼 있다(12.23 확인). 다른 방법으로 우회하지 않고 어사이드 일일보고에 없으면 '확인 못 함'.
