@@ -24,6 +24,18 @@
 const POSTS = [
   { id: "gyeongnam-honam-jeju-firstcome-20261224", category: "realestate", region: "경남·호남·제주", tag: "미분양 랭킹 No.005", title: "경남·호남·제주 - 미분양 선착순 단지 TOP21 | 시세보다 싼 3곳은 어디?, 1위 창원자이 더 스카이 예상 프리미엄은 +7,430만", date: "2026-12-24", dateLabel: "2026. 12. 24", url: "posts/gyeongnam-honam-jeju-firstcome-20261224.html", thumb: "posts/images/gyeongnam-honam-jeju-firstcome-20261224/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 경남·광주·전북·전남·제주 미분양 선착순 단지 21곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 창원자이 더 스카이(+7.9%, +7,430만)다.</p>` },
   {
+    id: "seodaemun-forest-hill",
+    category: "realestate",
+    region: "서울",
+    tag: "청약 언박싱 No.151",
+    title: "서울 홍은동 - 서대문포레스트힐 중앙하이츠 | 77세대 공급, 84㎡ 평균 분양가 12.43억, 예상 프리미엄 +9,240만",
+    date: "2026-12-24",
+    dateLabel: "2026. 12. 24",
+    url: "posts/seodaemun-forest-hill.html",
+    thumb: "posts/images/seodaemun-forest-hill/thumb.jpg",
+    preview: `<p>서울 서대문구 홍은동 일반분양 77세대(특별 42·일반 35), 가로주택정비사업. 전용 84㎡E 16세대 가중평균 분양가 12.43억, 브동산 적정가 13.35억, 예상 프리미엄은 +9,240만이다. 브동산 판정은 저평가다. 1순위 1월 5일(서울 2년 이상 거주).</p>`
+  },
+  {
     id: "cheonan-parkdream-recent",
     category: "realestate",
     region: "충남",
