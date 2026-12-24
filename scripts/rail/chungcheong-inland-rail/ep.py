@@ -1,0 +1,57 @@
+# -*- coding: utf-8 -*-
+# 좌표: Mapbox Search Box 공개 POI(홍성역·충남도청·정부세종청사·공주역·신탄진역·대전역). 태안·서산공항·청양·공주 구간은 공식 선형 미공개 → 개념선(개략).
+TAEAN = (126.2981, 36.7456); SEOSAN = (126.46, 36.70); NAEPO = (126.6732, 36.6595); HONGSEONG = (126.6811, 36.5995)
+CHEONGYANG = (126.8021, 36.4592); GONGJU = (127.1206, 36.4467); SEJONG = (127.2653, 36.5047); SINTANJIN = (127.4280, 36.4500); DAEJEON = (127.4335, 36.3299)
+ROUTE = [TAEAN, SEOSAN, NAEPO, HONGSEONG, CHEONGYANG, GONGJU, SEJONG, SINTANJIN]
+SPEC = dict(center=(126.9500, 36.7200, 7.75), size=(1080, 1000), title_y=20,
+    lines=[dict(pts=ROUTE, kind='route')],
+    areas=[],
+    points=[dict(at=TAEAN, name='태안', sub='시점', kind='hub', dx=10, dy=-80, fs=38),
+            dict(at=NAEPO, name='내포', sub='충남도청', kind='poi', dx=-10, dy=-100, fs=34),
+            dict(at=HONGSEONG, name='홍성', sub='홍성역', kind='poi', dx=-60, dy=70, fs=34),
+            dict(at=SEJONG, name='세종', sub='정부세종청사', kind='poi', dx=0, dy=-90, fs=34),
+            dict(at=SINTANJIN, name='신탄진', sub='종점(대전)', kind='hub', dx=40, dy=75, fs=38)],
+    title=('교통 리포트 · 5차 철도망', '충청내륙철도', '태안 ~ 대전 신탄진'),
+    foot=['빨간 선 = 충청내륙철도 개념 연결(브동산 추정)', '공식 선형·정거장 미공개 · 경유 도시 기준 개략', '개념 추정(오차 ±5km) · 실제 노선 아님'])
+EP = dict(
+    title='충청 - 충청내륙철도 태안~대전, 우리 동네 지나갈까? | 제5차 국가철도망 공청회안 지도로 본 예상 노선',
+    naver_title='충청내륙철도 태안~대전 노선도, 우리 동네 지나갈까요? | 5차 철도망 예상 노선 위성지도로 봤어요',
+    subline='태안~대전 신탄진 146.7km 단선전철 · 총사업비 4조 4,725억원 · 태안~대전 약 2시간 → 1시간 · 정거장 미공개 · 2026.12.4 공청회안 기준, 확정 전',
+    region='충청', tagno='교통 리포트 No.022', date='2026-12-24', pubdate='Thu, 24 Dec 2026 04:00:00 +0900',
+    desc='태안에서 서산공항·내포·홍성·청양·공주·세종을 거쳐 대전 신탄진까지 잇는 충청내륙철도가 제5차 국가철도망 구축계획 공청회안에 신규 사업으로 담겼다. 총연장 146.7km, 총사업비 4조 4,725억원, 정거장은 아직 비어 있다.',
+    preview='<p>태안에서 대전 신탄진까지 146.7km를 잇는 충청내륙철도가 제5차 국가철도망 공청회안에 신규 반영됐다.</p><p>총사업비는 4조 4,725억원이고 단선전철이다. 지도로 경유 도시와 남은 절차를 정리했다.</p>',
+    tags=['충청내륙철도', '태안철도', '내포신도시', '홍성', '청양', '공주', '세종', '신탄진', '5차국가철도망', '충남철도'],
+    cover='map-route.jpg',
+    maps={'map-route.jpg': dict(SPEC, neon=True)},
+    neon_anim={'route': dict(SPEC, size=(1080, 1080), center=(126.8600, 36.6000, 7.7), title=None, foot=[], credit='', dur=8, site_clip='neon-route.mp4')},
+    fly=[(*TAEAN, 13.8, 90, 55, '태안군 일대 · 시점'),
+         (*NAEPO, 13.8, 90, 55, '내포신도시 · 충남도청 일대'),
+         (*CHEONGYANG, 13.6, 90, 55, '청양 방면(개략)'),
+         (*SEJONG, 13.8, 90, 55, '세종 · 정부세종청사 일대'),
+         (*SINTANJIN, 13.8, 90, 55, '대전 신탄진 일대 · 종점')],
+    stills={'drone-taean.jpg': 0, 'drone-naepo.jpg': 18, 'drone-cheongyang.jpg': 36, 'drone-sejong.jpg': 54, 'drone-sintanjin.jpg': 72},
+    shorts=dict(head='교통 리포트 · 충청내륙철도', t1='충청내륙철도', t2='우리 동네 지나가나?',
+        foot='공청회안 반영 · 경유 지도는 브동산 개념 추정 · 보도 기준', thumb=('태안~대전, 1시간 된다?', '146.7km · 4.47조 · 개념 추정', 3),
+        sc=[dict(id='s1', src=('fly', 0, 70), big='태안~대전, 1시간 된다?', small='충청내륙철도(신규)',
+                 cred='위성 비행 영상(드론 시점 재현) · © Mapbox © Maxar', narr='철도가 없던 태안에서 대전까지 잇는 충청내륙철도가 5차 철도망 계획안에 들어갔어요.'),
+            dict(id='s2', src=('neon', 'route', 0, 999), big='태안 ~ 대전 146.7km', small='경로는 브동산 개념 추정',
+                 cred='지도: 브동산 추정 · © Mapbox © OpenStreetMap © Maxar · 실제 노선 아님', narr='서산공항, 내포, 홍성, 청양, 공주, 세종을 거쳐 대전 신탄진까지 이어지는 단선전철이에요.'),
+            dict(id='s3', src=('fly', 70, 150), big='사업비 4조 4,725억', small='총연장 146.7km',
+                 cred='위성 비행 영상(드론 시점 재현) · © Mapbox © Maxar', narr='총사업비는 4조 4천7백억 원대로 잡혔어요.'),
+            dict(id='s4', src=('img', 'map-route.jpg', 1.0, 1.1, 0.5, 0.5), big='약 2시간 → 1시간', small='태안~대전 소요시간 · 보도 기준',
+                 cred='보도 기준 · 확정 아님', narr='태안에서 대전까지 지금은 두 시간쯤 걸리는데, 개통하면 한 시간으로 줄어든다고 해요.'),
+            dict(id='s5', src=('fly', 150, 290), big='정거장은 아직 미공개', small='경유 도시만 공개',
+                 cred='위성 비행 영상(드론 시점 재현) · © Mapbox © Maxar', narr='다만 정거장 위치와 정확한 선형은 아직 공개되지 않았어요.'),
+            dict(id='s6', src=('img', 'map-route.jpg', 1.3, 1.4, 0.5, 0.5), big='확정 전 · 후속 절차', small='고시 → 예타 → 설계',
+                 cred='보도 기준 · 확정 아님', narr='계획안 포함이 곧 착공은 아니에요. 확정 고시와 예비타당성조사를 거쳐야 해요.'),
+            dict(id='end', src=('img', 'map-route.jpg', 1.15, 1.0, 0.5, 0.45), big='개념 추정 · 확정 전', small='자세한 내용은 브동산 홈페이지 글에',
+                 cred='지도: 브동산 추정 · © Mapbox © OpenStreetMap © Maxar', narr='개념 지도와 위성 영상은 정리해 뒀습니다.', end=True)]),
+)
+SKY = dict(keys=[(*TAEAN, 1.4, '태안군 일대 · 시점', '태안'), (*NAEPO, 1.4, '내포신도시 · 충남도청 일대', '내포'),
+                 (*CHEONGYANG, 1.4, '청양 방면(개략)', '청양'), (*SEJONG, 1.4, '세종 · 정부세종청사 일대', '세종'),
+                 (*SINTANJIN, 1.4, '대전 신탄진 일대 · 종점', '신탄진')],
+    route=ROUTE, route_note='빨간 선 = 브동산 개념 추정 · 실제 노선 아님 · 위치 개략',
+    landmarks=[dict(name='홍성역', at=HONGSEONG, kind='station', sub='장항선'), dict(name='충남도청', at=NAEPO, kind='town', sub='내포신도시'),
+               dict(name='정부세종청사', at=SEJONG, kind='town', sub='세종'), dict(name='신탄진역', at=SINTANJIN, kind='station', sub='경부선'),
+               dict(name='대전역', at=DAEJEON, kind='station', sub='경부선·호남선')])
+EP['skycam'] = SKY
