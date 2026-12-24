@@ -186,6 +186,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/chungcheong-inland-rail.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/crypto-realestate-2026-12.html",
       "destination": "/",
       "permanent": false
