@@ -23,6 +23,18 @@
 
 const POSTS = [
   { id: "gyeongnam-honam-jeju-firstcome-20261224", category: "realestate", region: "경남·호남·제주", tag: "미분양 랭킹 No.005", title: "경남·호남·제주 - 미분양 선착순 단지 TOP21 | 시세보다 싼 3곳은 어디?, 1위 창원자이 더 스카이 예상 프리미엄은 +7,430만", date: "2026-12-24", dateLabel: "2026. 12. 24", url: "posts/gyeongnam-honam-jeju-firstcome-20261224.html", thumb: "posts/images/gyeongnam-honam-jeju-firstcome-20261224/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 경남·광주·전북·전남·제주 미분양 선착순 단지 21곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 창원자이 더 스카이(+7.9%, +7,430만)다.</p>` },
+  {
+    id: "cheonan-parkdream-recent",
+    category: "realestate",
+    region: "충남",
+    tag: "청약 언박싱 No.150",
+    title: "천안 - 천안역 파크드림 리센트 | 267세대 공급, 84㎡ 평균 분양가 5.73억, 예상 프리미엄 -3,420만",
+    date: "2026-12-24",
+    dateLabel: "2026. 12. 24",
+    url: "posts/cheonan-parkdream-recent.html",
+    thumb: "posts/images/cheonan-parkdream-recent/thumb.jpg",
+    preview: `<p>천안 서북구 성정동 일반분양 267세대(특별 145·일반 122), 전용 84㎡ A·B·C 세 타입. 84㎡ 가중평균 분양가 5.73억, 브동산 적정가 5.38억, 예상 프리미엄은 -3,420만이다. 브동산 판정은 고평가다. 1순위 1월 19일.</p>`
+  },
   { id: "daegu-gyeongbuk-gangwon-firstcome-20261220", category: "realestate", region: "대구·경북·강원", tag: "미분양 랭킹 No.004", title: "대구·경북·강원 - 미분양 선착순 단지 TOP13 | 시세보다 싼 3곳은 어디?, 1위 힐스테이트 구미더퍼스트 예상 프리미엄은 +2,160만", date: "2026-12-20", dateLabel: "2026. 12. 20", url: "posts/daegu-gyeongbuk-gangwon-firstcome-20261220.html", thumb: "posts/images/daegu-gyeongbuk-gangwon-firstcome-20261220/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 대구·경북·강원 미분양 선착순 단지 13곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 힐스테이트 구미더퍼스트(+4.2%, +2,160만)다.</p>` },
   {
     id: "yeongdeungpo-xi-dignity",
