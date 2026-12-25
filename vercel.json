@@ -161,6 +161,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/busan-hubs.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/busan-ulsan-firstcome-20261117.html",
       "destination": "/",
       "permanent": false
