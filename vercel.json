@@ -346,6 +346,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/hanam-dream-hub.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/hcmc-city-structure.html",
       "destination": "/",
       "permanent": false
