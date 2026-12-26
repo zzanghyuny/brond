@@ -233,7 +233,7 @@ def run_post(S):
 <p class="note">{T['sched_note']}</p>
 </section>
 <section id="s4"><h2>4. 공급이 많을까, 적을까</h2><p class="lede">{T['supply_lede']}</p>
-<div class="stat-pair"><div class="stat-box"><div class="sk">특별공급</div><div class="sv num">{S['special_n']}<span style="font-size:15px;font-weight:400;"> 세대</span></div><div class="sbar"><div style="width:{int(S['special_n']/tn*100)}%"></div></div></div><div class="stat-box"><div class="sk">일반공급</div><div class="sv num">{S['gen_n']}<span style="font-size:15px;font-weight:400;"> 세대</span></div><div class="sbar"><div style="width:{int(S['gen_n']/tn*100)}%"></div></div></div></div>
+<div class="stat-pair"><div class="stat-box"><div class="sk">특별공급</div><div class="sv num">{S['special_n']}<span style="font-size:15px;font-weight:400;"> 세대</span></div><div class="sbar"><div style="width:{int(S['special_n']/S.get('supply_n', S['gen_n'])*100)}%"></div></div></div><div class="stat-box"><div class="sk">일반공급</div><div class="sv num">{S.get('supply_n', S['gen_n']) - S['special_n']}<span style="font-size:15px;font-weight:400;"> 세대</span></div><div class="sbar"><div style="width:{int((S.get('supply_n', S['gen_n'])-S['special_n'])/S.get('supply_n', S['gen_n'])*100)}%"></div></div></div></div>
 {''.join(f'<p>{x}</p>' for x in T['supply_paras'])}</section>
 <section id="s5"><h2>5. 결론</h2><div class="split"><div class="box"><h3>강점</h3><ul class="plain">{pros}</ul></div><div class="box"><h3>리스크</h3><ul class="plain">{cons}</ul></div></div><p>{T['conclusion'].format(prem=prem, j=j)}</p></section></div>
 <footer><div class="wrap"><div class="hairline" style="margin-bottom:20px;"></div><p>본 콘텐츠는 <b>브동산</b>이 청약홈 입주자모집공고({S['notice_date']} 공고, 주택관리번호 {S['pblanc']}), {NM} 공식 분양 홈페이지, KB시세를 종합해 작성한 정보성 콘텐츠이며, 투자 권유나 청약·매수 대행이 아니다. {u} 분양가는 공급금액표의 층별 금액을 세대수로 가중평균한 값이고, 예상 프리미엄은 브동산 적정가격에서 분양가를 뺀 모형 추정치다. 공식 이미지는 실제와 다를 수 있다.</p></div></footer>
@@ -258,6 +258,7 @@ def run_naver(S):
     first = T['naver_first'].format(avg=avg, tn=tn)
     rec = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in S['recent'])
     plans = ''.join(f'{img(f, alt)}\n<p class="note">{cap}</p>\n' for f, alt, cap in S['plans'])
+    missing = lambda what: f'<p>공식 홈페이지 미공개({what}, {S["date"].replace("-", ".")} 확인)입니다. 공개되면 반영하겠습니다.</p>\n'  # 빈 소제목 금지(지침 v1.39)
     html = f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <!--
@@ -322,10 +323,9 @@ cover_candidates: chart-map-naver.png (대표사진 = 입지 개략도)
 {img_note(img,S,'official_map','공식 분양 홈페이지 약도','이미지 · 공식 분양 홈페이지 입지 약도')}
 {img_note(img,S,'aerial',NM + ' 단지 조감','이미지 · 공식 분양 홈페이지 단지 조감 이미지컷')}
 <h3>조경·커뮤니티</h3>
-{img_note(img,S,'landscape',NM + ' 조경','이미지 · 공식 분양 홈페이지 조경 이미지컷')}
-{img_note(img,S,'commu',NM + ' 커뮤니티','이미지 · 공식 분양 홈페이지 커뮤니티 이미지컷')}
+{(img_note(img,S,'landscape',NM + ' 조경','이미지 · 공식 분양 홈페이지 조경 이미지컷') + img_note(img,S,'commu',NM + ' 커뮤니티','이미지 · 공식 분양 홈페이지 커뮤니티 이미지컷')).strip() or missing('조경·커뮤니티')}
 <h3>평면</h3>
-{plans}<h3>청약 일정</h3>
+{plans or missing('타입별 평면도')}<h3>청약 일정</h3>
 {img('chart-c-schedule.png', NM + ' 청약 일정')}
 <p class="note">이미지 · 입주자모집공고({S['notice_date']}) 기준 청약 일정</p>
 {h2('6. 결론')}
@@ -349,18 +349,22 @@ def run_brief(S):
     d['name'] = S['name']; d['region'] = f'{S["region_short"]} · {u} {tn}세대'; d['site_ll'] = list(ll)
     d['views'] = {'open': {'center': list(ll), 'zoom': 14.6}, 'dist': {'center': B['dist_center'], 'zoom': B['dist_zoom']}, 'city': {'center': B['dist_center'], 'zoom': 12.0}, 'area': {'center': list(ll), 'zoom': 16.0}}
     d['narration'] = B['narration']
+    # 출처 날짜: 공고일은 이 단지 공고일(S['date']), KB시세 기준일은 S['kb_date'] — 틀 파일의 날짜를 물려받지 않는다(2026.12.26 공고일 오류 재발 방지)
+    d['src'] = f"출처: 입주자모집공고({S['date'].replace('-', '.')}) · KB시세({S['kb_date']}) · 브동산 모형 · 투자 권유 아님"
     c = d['cash']; c['price'] = f'{u.replace("㎡", "m²")} 평균 분양가 {avg:.2f}억'
     pay = B.get('pay', {}); dr = pay.get('down', 0.05); first = pay.get('down_first', 1000); jr = pay.get('jan', 0.35); mr = round(1 - dr - jr, 2)
-    cm = round(avg * 10000 * dr); mid = round(avg * 10000 * mr / 6); jan = avg * jr; tax = round(avg * 10000 * pay.get('tax', 0.011))
+    cm = round(avg * 10000 * dr); mn = pay.get('mid_n', 6); mid = round(avg * 10000 * mr / mn); jan = avg * jr; tax = round(avg * 10000 * pay.get('tax', 0.011))
     c['segs'] = [[f'{round(dr*100)}%', round(dr*100)], [f'중도금 {round(mr*100)}%', round(mr*100)], [f'잔금 {round(jr*100)}%', round(jr*100)]]
-    c['cards'] = [{'k': '계약 때', 'd': B['d_contract'], 'v': cm, 'unit': '만', 'sub': pay.get('down_sub') or f'계약금 {round(dr*100)}% · 계약 시 {first:,}만 + 30일 내', 'at': 0.26}, {'k': '중도금 6회', 'd': B['d_mid'], 'vtxt': f'회당 {mid:,}만', 'sub': B['mid_sub'], 'at': 0.42}, {'k': '입주', 'd': B['d_move'], 'vtxt': f'약 {jan + tax/10000:.2f}억', 'sub': f'잔금 {jan:.2f}억 + 취득세 약 {tax}만', 'at': 0.74}]
+    rest = cm - first
+    down_sub = pay.get('down_sub') or (f'계약하는 날 {first:,}만 + {pay.get("down_rest", "30일")} 안에 {rest:,}만' if first else '계약하는 날 한 번에 납부')
+    c['cards'] = [{'k': f'계약금 {round(dr*100)}%', 'd': B['d_contract'], 'v': cm, 'unit': '만', 'sub': down_sub, 'at': 0.26}, {'k': f'중도금 {mn}회', 'd': B['d_mid'], 'vtxt': f'회당 {mid:,}만', 'sub': B['mid_sub'], 'at': 0.42}, {'k': '입주', 'd': B['d_move'], 'vtxt': f'약 {jan + tax/10000:.2f}억', 'sub': f'잔금 {jan:.2f}억 + 취득세 약 {tax}만', 'at': 0.74}]
     if mr <= 0:  # 중도금 없는 단지(사용승인 후 공급 등): 계약금+잔금 두 구간
         c['segs'] = [[f'{round(dr*100)}%', round(dr*100)], [f'잔금 {round(jr*100)}%', round(jr*100)]]
         c['cards'] = [c['cards'][0], c['cards'][2]]
-    c['foot'] = pay.get('foot') or f'{u} 가중평균 기준 · 취득세 1주택·6억 이하 1.1% 가정'
+    c['foot'] = pay.get('foot') or f'{u} 가중평균 기준 · 취득세 1주택·' + ('9억 초과 3.3%' if pay.get('tax', 0.011) >= 0.033 else '6억 이하 1.1%') + ' 가정'
     b = d['bridge']
     b['comps'] = [{'name': x['이름'], 'meta': x['map_sub'].split(' · ', 1)[1].replace('(', ' · ').replace(')', '') + ' · ' + x.get('기준가출처','KB 일반거래가'), 'kb': x['기준가'], 'lab': ('실거래' if x.get('기준가출처') else 'KB'), 'mult': round(x['평점보정'] * x['연령'], 3), 'adj': round(x['보정가'], 2)} for x in (c1, c2)]
-    b.update({'avg': round(p['적정가'], 2), 'fair': round(p['적정가'], 2), 'fair_label': f'브동산 적정가 ({u.replace("㎡", "m²")})', 'price': round(avg, 2), 'price_label': f'{u.replace("㎡", "m²")} 평균 분양가', 'prem': prem, 'judge': f'({j})', 'kind': 'plus' if p['raw'] > 0 else 'minus', 'vmax': float(int(max(p['적정가'], avg, c1['기준가'], c2['기준가']) + 1))})
+    b.update({'avg': round(p['적정가'], 2), 'fair': round(p['적정가'], 2), 'fair_label': f'브동산 적정가 ({u.replace("㎡", "m²")})', 'price': round(avg, 2), 'price_label': f'{u.replace("㎡", "m²")} 평균 분양가', 'prem': prem, 'judge': f'({j})', 'kind': 'plus' if p['raw'] > 0 else 'minus', 'vmax': float(int(max(p['적정가'], avg, c1['기준가'], c2['기준가'], c1['보정가'], c2['보정가']) + 1))})
     d['loc'] = B['loc']; d['prod'] = B['prod']; d['trap'] = B['trap']
     d['end'] = B['end']
     d['thumb'] = {'photo': S['imgs']['jogamdo'], 'caption': f'{u} 분양가, 적정할까?'}

@@ -33,7 +33,9 @@ def table(d, y, head, rows, x0=M, wcols=(300, 240, 240, 236), h=88, hi_last=Fals
         x = x0
         for ci, (w, t) in enumerate(zip(wcols, r)):
             d.rectangle((x, y, x + w - 2, y + h - 6), fill=C['brass_tint'] if last else C['soft_bg'])
-            d.text((x + (24 if ci == 0 else w / 2), y + (h - 6) / 2), t, font=font('b' if ci == 0 else ('xb' if ci == 1 else 'b'), 32 if ci else 30),
+            fw = 'xb' if ci == 1 else 'b'; fs = 32 if ci else 30
+            while ci and fs > 20 and font(fw, fs).getlength(t) > w - 24: fs -= 1   # 칸보다 긴 글자는 줄여서 옆 칸과 겹치지 않게
+            d.text((x + (24 if ci == 0 else w / 2), y + (h - 6) / 2), t, font=font(fw, fs),
                    fill=(C['ink_soft'] if ci == 0 else (C['brass'] if ci == 1 else C['ink'])), anchor='lm' if ci == 0 else 'mm'); x += w
         y += h
     return y
@@ -69,7 +71,8 @@ save(im, 1)
 # 2 지도
 im, d, y = base(2, '01 · 비교단지 고르기', '같은 동네 신축 2곳과 비교해요', '© Mapbox © Maxar · 거리는 직선 · 개략')
 m = Image.open(mp).convert('RGB'); ox, oy = mercator(cx, cy, z)
-md = ImageDraw.Draw(m)
+md = ImageDraw.Draw(m); LABELS = []; names = []
+PTS = [(q[0] - ox + MW / 2, q[1] - oy + MH / 2) for q in (mercator(p_['ll'][0], p_['ll'][1], z) for p_ in CN['map']['pts'] if p_['k'] != 'poi')]
 for p_ in CN['map']['pts']:
     px, py = mercator(p_['ll'][0], p_['ll'][1], z); px = px - ox + MW / 2; py = py - oy + MH / 2
     if p_['k'] == 'poi':
@@ -79,7 +82,10 @@ for p_ in CN['map']['pts']:
         site = p_['k'] == 'site'; r = 24 if site else 20
         md.ellipse((px - r, py - r, px + r, py + r), fill='#C8A45C' if site else '#F4F1EA', outline='#111', width=4)
         md.text((px, py), '★' if site else p_['n'], font=font('xb', 24), fill='#111', anchor='mm')
-        md.text((px, py - r - 14), p_['name'], font=font('xb', 28), fill='#FFFFFF', anchor='mb', stroke_width=5, stroke_fill='#111')
+        f28 = font('xb', 28); hw = f28.getlength(p_['name']) / 2; lx = min(max(px, hw + 10), MW - hw - 10); ly = py - r - 14
+        if any(abs(lx - bx) < hw + bw + 8 and abs(ly - by) < 40 for bx, by, bw in LABELS) or any(abs(lx - qx) < hw + 24 and ly - 40 < qy + 24 and ly > qy - 24 for qx, qy in PTS if (qx, qy) != (px, py)): ly = py + r + 14 + 28   # 이름표가 겹치면 점 아래로
+        LABELS.append((lx, ly, hw)); names.append((lx, ly, p_['name'], f28))
+for lx, ly, s_, f_ in names: md.text((lx, ly), s_, font=f_, fill='#FFFFFF', anchor='mb', stroke_width=5, stroke_fill='#111')
 im.paste(m, (M, y + 24)); d = ImageDraw.Draw(im)
 yy = y + 24 + MH + 30
 for s in CN.get('map_notes', ['★ SITE 도안동 · 도솔초 바로 옆', 'A 트리풀시티 레이크포레 · 같은 도안동 · 1,762세대 · 2021.10', 'B 도안우미린 트리쉐이드 · 용계동 신축 · 1,754세대 · 2026.06']):

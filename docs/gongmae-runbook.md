@@ -1,5 +1,7 @@
 # 공매 브리핑 — '이번 주 수도권 공매' 운영 절차 (2026.11.29)
 
+> **2026.12.26 Paul 지시로 중지.** 자동 수집(`.github/workflows/gongmae.yml`의 schedule)과 금요일 발행을 멈췄다. 다시 시작하려면 workflow의 schedule 주석을 풀고 금요일 정기 작업을 새로 만든다.
+
 작업지시서 원본: https://claude.ai/artifact/SLRJVHxjJD3L3b6Mzc9qdm (범위·글 구성·하지 않는 것·4주 판단 기준)
 
 ## 한 줄 요약

@@ -5,8 +5,9 @@
 name: gongmae-weekly
 
 on:
-  schedule:
-    - cron: "0 14 * * 4"
+  # 2026.12.26 Paul 지시로 자동 수집 중지. 다시 시작하려면 아래 두 줄의 주석을 푼다.
+  # schedule:
+  #   - cron: "0 14 * * 4"
   workflow_dispatch:
     inputs:
       week:
