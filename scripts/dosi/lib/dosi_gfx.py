@@ -1373,3 +1373,155 @@ def anim_grow(W, H, D, cues, o, geo, short=False):
         yield to_bytes(surf, W, H)
 
 ANIMS.update(canyon=anim_canyon, grow=anim_grow)
+
+# --- 2026.12.26: LA 단독주택 필지와 뒷마당 집(yards), 메데인 비탈 계단과 에스컬레이터(climb), 송도 갯벌 매립(reclaim)·쓰레기 관(vacuum)
+def _tree(cr, x, y, r, a=1.0):
+    cr.arc(x, y, r, 0, 6.2832); cr.set_source_rgba(*rgb((0x2E, 0x3A, 0x2C), a)); cr.fill()
+
+def anim_yards(W, H, D, cues, o, geo, short=False):
+    """필지마다 집 한 채. steps: zone(단독주택만 허용한 땅 표시), apt(아파트는 막힘), adu(뒷마당 작은 집). share=단독 전용 비율"""
+    s = (W / 1080) if short else H / 803; x0, x1, top, bot = _area(W, H, s, short, o)
+    WD = x1 - x0; HT = bot - top; ST = o.get('steps', {}); L = o.get('labels', {})
+    def kt(key, dur=1.0, d=0.0): return ease((t - cue(cues, ST[key]) - d) / dur) if key in ST else 0.0
+    cols, rows = (5, 5) if short else (8, 4); n = cols * rows; rnd = np.random.RandomState(4); order = list(rnd.permutation(n))
+    multi = set(order[:n - int(round(n * o.get('share', 0.74)))]); single = [i for i in range(n) if i not in multi]
+    adu = set(single[i] for i in range(len(single)) if i % 3 != 1)
+    gy0 = top + 74 * s; cw = WD / cols; ch = (bot - gy0) / rows
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H); kz = kt('zone', 1.8); ka = kt('apt', 0.8); kd = kt('adu', 2.0)
+        for i in range(n):
+            c_, r_ = i % cols, i // cols; lx, ly = x0 + c_ * cw, gy0 + r_ * ch; g = 5 * s; w, h = cw - 2 * g, ch - 2 * g - 6 * s
+            cr.rectangle(lx + g, ly + g, w, h); cr.set_source_rgba(*rgb(LAND)); cr.fill()
+            if i in multi:
+                cr.rectangle(lx + g + w * 0.12, ly + g + h * 0.14, w * 0.76, h * 0.72); cr.set_source_rgba(*rgb((0x50, 0x4E, 0x4A))); cr.fill()
+                for q in range(3):
+                    cr.rectangle(lx + g + w * (0.20 + q * 0.22), ly + g + h * 0.28, w * 0.13, h * 0.44); cr.set_source_rgba(*rgb((0x2C, 0x2C, 0x2C))); cr.fill()
+                continue
+            _tree(cr, lx + g + w * 0.16, ly + g + h * 0.20, 9 * s); _tree(cr, lx + g + w * 0.88, ly + g + h * 0.32, 7 * s)
+            hx, hy, hw, hh = lx + g + w * 0.24, ly + g + h * 0.46, w * 0.52, h * 0.38
+            cr.rectangle(hx, hy, hw, hh); cr.set_source_rgba(*rgb((0x8A, 0x82, 0x76))); cr.fill()
+            cr.move_to(hx, hy + hh / 2); cr.line_to(hx + hw, hy + hh / 2); cr.set_source_rgba(*rgb((0x5E, 0x58, 0x50))); cr.set_line_width(2 * s); cr.stroke()
+            rk = single.index(i) / len(single); az = c01(kz * 1.5 - rk * 0.5)
+            if az > 0:
+                cr.rectangle(lx + g, ly + g, w, h); cr.set_source_rgba(*rgb(BRASS, 0.13 * az)); cr.fill_preserve(); cr.set_source_rgba(*rgb(BRASS, 0.9 * az)); cr.set_line_width(2.2 * s); cr.stroke()
+            if i in adu and kd > 0:
+                ad = c01(kd * 1.6 - rk * 0.6); aw, ah = w * 0.27, h * 0.24
+                cr.rectangle(lx + g + w * 0.52, ly + g + h * 0.10 + (1 - ad) * 12 * s, aw, ah); cr.set_source_rgba(*rgb(GOLD if 'GOLD' in globals() else BRASS, ad)); cr.fill()
+        if 'zone' in ST: label(cr, L.get('zone', '단독주택만 지을 수 있는 땅'), x1 if short else x0, top + 26 * s, 27 * s, BRASS, kz, 'rm' if short else 'lm', font='b')   # 쇼츠는 왼쪽 위 장소표와 겹치지 않게 오른쪽
+        if 'adu' in ST: label(cr, L.get('adu', '뒷마당의 작은 집'), x1, top + 26 * s, 27 * s, INK, kd, 'rm', font='b')
+        if ka > 0: label(cr, L.get('apt', '아파트는 안 됨'), x1, top + 26 * s, 27 * s, (0xE0, 0x6A, 0x50), ka, 'rm', font='b')
+        _side(cr, o, t, cues, W, H, s, short)
+        yield to_bytes(surf, W, H)
+
+def anim_climb(W, H, D, cues, o, geo, short=False):
+    """비탈 동네 단면. steps: slope(집), walk(계단을 걸어 오르는 점), esc(에스컬레이터 6구간). labels: walk, esc, top, base"""
+    s = (W / 1080) if short else H / 803; x0, x1, top, bot = _area(W, H, s, short, o)
+    WD = x1 - x0; HT = bot - top; ST = o.get('steps', {}); L = o.get('labels', {})
+    def kt(key, dur=1.0, d=0.0): return ease((t - cue(cues, ST[key]) - d) / dur) if key in ST else 0.0
+    ax, ay = x0 + WD * 0.10, bot - HT * 0.10; bx, by = x0 + WD * 0.90, top + HT * 0.24
+    P = lambda u: (ax + (bx - ax) * u, ay + (by - ay) * u)
+    rnd = np.random.RandomState(3); tone = [(0x8A, 0x5A, 0x44), (0x7A, 0x52, 0x40), (0x96, 0x6A, 0x50), (0x6E, 0x60, 0x54)]
+    hs = [(u, rnd.uniform(.06, .10), tone[rnd.randint(4)]) for u in np.linspace(0.06, 0.96, 15)]
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H); kw = kt('walk', 0.8); ke = kt('esc', 2.2); kh = kt('slope', 1.2) if 'slope' in ST else 1.0
+        cr.move_to(x0, bot); cr.line_to(x0, ay); cr.line_to(ax, ay); cr.line_to(bx, by); cr.line_to(x1, by); cr.line_to(x1, bot); cr.close_path(); cr.set_source_rgba(*rgb((0x2C, 0x28, 0x22))); cr.fill()
+        for j, (u, h, c) in enumerate(hs):   # 비탈 아래쪽(앞)에 붙은 집
+            a = c01(kh * 2.5 - j * 0.1); px, py = P(u); w = WD * 0.044
+            cr.rectangle(px - w / 2, py + HT * 0.05, w, HT * h); cr.set_source_rgba(*rgb(c, a)); cr.fill()
+            cr.rectangle(px - w * 0.2, py + HT * 0.05 + HT * h * 0.3, w * 0.3, HT * h * 0.32); cr.set_source_rgba(*rgb((0x1A, 0x1A, 0x1C), a)); cr.fill()
+        n = 36; cr.move_to(*P(0))   # 계단
+        for i in range(n):
+            q0, q1 = P(i / n), P((i + 1) / n); cr.line_to(q0[0], q1[1]); cr.line_to(q1[0], q1[1])
+        cr.set_source_rgba(*rgb(SOFT, 0.75 * (1 - 0.6 * ke))); cr.set_line_width(2.4 * s); cr.stroke()
+        if kw > 0:
+            for q in range(4 if ke <= 0 else 0):
+                u = ((t - cue(cues, ST['walk'])) * 0.045 + q * 0.24) % 1.0; px, py = P(u); dot(cr, px, py - 16 * s, 8 * s, 'ink', kw)
+            if ke < 0.3: label(cr, L.get('walk', '계단 약 350개'), *(lambda p: (p[0] - 34 * s, p[1] - 74 * s))(P(0.46)), 30 * s, INK, kw * (1 - ke * 3), 'rm', font='b')
+        if ke > 0:
+            for q in range(6):
+                k = c01(ke * 6 - q); u0, u1 = q / 6 + 0.012, (q + 1) / 6 - 0.012
+                if k <= 0: continue
+                p0, p1 = P(u0), P(u0 + (u1 - u0) * k); cr.move_to(p0[0], p0[1] - 9 * s); cr.line_to(p1[0], p1[1] - 9 * s); cr.set_source_rgba(*rgb(BRASS)); cr.set_line_width(9 * s); cr.stroke()
+            if ke >= 1:
+                for q in range(7):
+                    u = ((t - cue(cues, ST['esc'])) * 0.16 + q / 7) % 1.0; px, py = P(u); dot(cr, px, py - 26 * s, 8 * s, 'ink', 1.0)
+            pm = P(0.46); label(cr, L.get('esc', '에스컬레이터 6구간'), pm[0] - 34 * s, pm[1] - 74 * s, 30 * s, BRASS, ke, 'rm', font='b')
+        if 'top' in L: label(cr, L['top'], x1 - 6 * s, by - 56 * s, 24 * s, SOFT, 1.0, 'rm')
+        if 'base' in L: label(cr, L['base'], x0 + 6 * s, ay - 30 * s, 24 * s, SOFT, 1.0, 'lm')
+        _side(cr, o, t, cues, W, H, s, short)
+        yield to_bytes(surf, W, H)
+
+def anim_reclaim(W, H, D, cues, o, geo, short=False):
+    """갯벌 매립 단면. steps: fill(둑과 흙), pipe(관을 먼저 묻음), city(그 위에 도시)"""
+    s = (W / 1080) if short else H / 803; x0, x1, top, bot = _area(W, H, s, short, o)
+    WD = x1 - x0; HT = bot - top; ST = o.get('steps', {}); L = o.get('labels', {})
+    def kt(key, dur=1.0, d=0.0): return ease((t - cue(cues, ST[key]) - d) / dur) if key in ST else 0.0
+    sea = top + HT * 0.60; mud = top + HT * 0.74; lx = x0 + WD * 0.14; rx = x0 + WD * 0.80; G = top + HT * 0.52
+    bld = [(0.18, .06, .20), (0.26, .05, .30), (0.33, .06, .24), (0.44, .05, .36), (0.51, .05, .28), (0.60, .06, .22), (0.68, .05, .32), (0.74, .04, .18)]
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H); kf = kt('fill', 2.6); kp = kt('pipe', 1.8); kc = kt('city', 2.0)
+        cr.rectangle(x0, sea, WD, bot - sea); cr.set_source_rgba(*rgb((0x17, 0x25, 0x33))); cr.fill()
+        cr.move_to(x0, sea + 3 * s)
+        for q in range(41): cr.line_to(x0 + WD * q / 40, sea + math.sin(q * 0.9 + t * 1.6) * 3 * s)
+        cr.set_source_rgba(*rgb((0x4A, 0x66, 0x80))); cr.set_line_width(2 * s); cr.stroke()
+        cr.rectangle(x0, mud, WD, bot - mud); cr.set_source_rgba(*rgb((0x33, 0x2E, 0x28))); cr.fill()
+        label(cr, L.get('mud', '갯벌'), x0 + 14 * s, mud + 30 * s, 24 * s, SOFT, 1.0, 'lm')
+        if kf > 0:
+            fr = lx + (rx - lx) * kf; y = mud - (mud - G) * c01(kf * 1.3)
+            cr.rectangle(lx, y, fr - lx, mud - y); cr.set_source_rgba(*rgb((0x5E, 0x50, 0x3C))); cr.fill()
+            for xx in (lx, rx):
+                cr.move_to(xx - 26 * s, mud); cr.line_to(xx - 8 * s, G - 8 * s); cr.line_to(xx + 8 * s, G - 8 * s); cr.line_to(xx + 26 * s, mud); cr.close_path(); cr.set_source_rgba(*rgb((0x86, 0x80, 0x76), c01(kf * 4))); cr.fill()
+        if kp > 0:
+            y = G + (mud - G) * 0.55; cr.move_to(lx + 26 * s, y); cr.line_to(lx + 26 * s + (rx - lx - 52 * s) * kp, y); cr.set_source_rgba(*rgb(BRASS)); cr.set_line_width(9 * s); cr.stroke()
+            label(cr, L.get('pipe', '쓰레기 관을 먼저 묻음'), (lx + rx) / 2, mud + 34 * s, 27 * s, BRASS, kp, 'mm', font='b')
+        if kc > 0:
+            for j, (fx, fw, fh) in enumerate(bld):
+                k = c01(kc * 2.4 - j * 0.18); h = HT * fh * k; cr.rectangle(x0 + WD * fx, G - h, WD * fw, h); cr.set_source_rgba(*rgb((0x6E, 0x74, 0x7A))); cr.fill()
+                for r in range(int(h // (16 * s))): cr.rectangle(x0 + WD * fx + 5 * s, G - h + 6 * s + r * 16 * s, WD * fw - 10 * s, 6 * s)
+                cr.set_source_rgba(*rgb((0x3E, 0x44, 0x4A))); cr.fill()
+        _side(cr, o, t, cues, W, H, s, short)
+        yield to_bytes(surf, W, H)
+
+def anim_vacuum(W, H, D, cues, o, geo, short=False):
+    """쓰레기 관 단면: 아파트 투입구 → 땅속 관 → 집하장. steps: drop(투입), suck(빨려 감), rust(부식·막힘). labels: inlet, pipe, hub, rust"""
+    s = (W / 1080) if short else H / 803; x0, x1, top, bot = _area(W, H, s, short, o)
+    WD = x1 - x0; HT = bot - top; ST = o.get('steps', {}); L = o.get('labels', {})
+    def kt(key, dur=1.0, d=0.0): return ease((t - cue(cues, ST[key]) - d) / dur) if key in ST else 0.0
+    G = top + HT * 0.56; py = G + HT * 0.24; ins = [0.12, 0.30, 0.48]; hub = 0.80
+    for fi in range(int(round(D * FPS))):
+        t = fi / FPS; surf, cr = new_frame(W, H); kd = kt('drop', 0.9); ks = kt('suck', 1.0); kr = kt('rust', 1.0)
+        cr.rectangle(x0, G, WD, bot - G); cr.set_source_rgba(*rgb((0x2C, 0x28, 0x22))); cr.fill()
+        for j, fx in enumerate(ins):
+            h = HT * (0.40, 0.50, 0.44)[j]; bw = WD * 0.105; bx = x0 + WD * fx - bw / 2 - WD * 0.02
+            cr.rectangle(bx, G - h, bw, h); cr.set_source_rgba(*rgb((0x5A, 0x5E, 0x62))); cr.fill()
+            for r in range(8):
+                for c in range(3): cr.rectangle(bx + bw * (0.14 + c * 0.27), G - h + h * (0.05 + r * 0.115), bw * 0.17, h * 0.06)
+            cr.set_source_rgba(*rgb((0x30, 0x33, 0x36))); cr.fill()
+        hx = x0 + WD * hub; cr.rectangle(hx - WD * 0.09, G - HT * 0.20, WD * 0.18, HT * 0.20); cr.set_source_rgba(*rgb((0x46, 0x42, 0x3A))); cr.fill()
+        label(cr, L.get('hub', '집하장'), hx, G - HT * 0.10, 28 * s, INK, 1.0, 'mm', font='b')
+        cr.set_line_width(15 * s); cr.set_source_rgba(*rgb((0x74, 0x6C, 0x5C)))
+        for fx in ins: cr.move_to(x0 + WD * (fx + 0.055), G - 14 * s); cr.line_to(x0 + WD * (fx + 0.055), py); cr.stroke()
+        cr.move_to(x0 + WD * (ins[0] + 0.055) - 7 * s, py); cr.line_to(hx, py); cr.line_to(hx, G); cr.stroke()
+        for fx in ins:
+            cr.rectangle(x0 + WD * (fx + 0.055) - 15 * s, G - 44 * s, 30 * s, 44 * s); cr.set_source_rgba(*rgb(BRASS)); cr.fill()
+        if kd > 0: label(cr, L.get('inlet', '투입구'), x0 + WD * (ins[2] + 0.055) + 30 * s, G - 30 * s, 26 * s, BRASS, kd, 'lm', font='b')
+        label(cr, L.get('pipe', '땅속 관'), x0 + WD * 0.62, py + 36 * s, 26 * s, SOFT, max(kd, ks, 0.0 if ST else 1.0), 'mm')
+        if ks > 0 and kr < 0.5:   # 빨려 가는 봉투
+            for j, fx in enumerate(ins):
+                sx = x0 + WD * (fx + 0.055); L1, L2, L3 = py - G, hx - sx, py - G; tot = L1 + L2 + L3
+                for q in range(2):
+                    d = (((t - cue(cues, ST['suck'])) * 0.32 + q * 0.5 + j * 0.17) % 1.0) * tot
+                    if d < L1: X, Y = sx, G + d
+                    elif d < L1 + L2: X, Y = sx + d - L1, py
+                    else: X, Y = hx, py - (d - L1 - L2)
+                    dot(cr, X, Y, 9 * s, 'ink', ks)
+        if kr > 0:
+            for fx in (0.27, 0.44, 0.66):
+                X = x0 + WD * fx; cr.set_source_rgba(*rgb((0xE0, 0x6A, 0x50), kr)); cr.set_line_width(4 * s)
+                for a, b in ((-1, -1), (-1, 1)): cr.move_to(X + 13 * s * a, py + 13 * s * b); cr.line_to(X - 13 * s * a, py - 13 * s * b)
+                cr.stroke()
+            label(cr, L.get('rust', '부식 · 고장'), x0 + WD * 0.40, py - 40 * s, 28 * s, (0xE0, 0x6A, 0x50), kr, 'mm', font='b')
+        _side(cr, o, t, cues, W, H, s, short)
+        yield to_bytes(surf, W, H)
+
+ANIMS.update(yards=anim_yards, climb=anim_climb, reclaim=anim_reclaim, vacuum=anim_vacuum)
