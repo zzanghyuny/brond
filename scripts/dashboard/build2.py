@@ -51,7 +51,7 @@ for m in S['rev_meta']:
         lab = m.get('wait', '대기')
         cells = [WAIT.format(lab)] * 3 if m.get('waiting') else ['—'] * 3
         cls = ['num'] * 3
-    labs = ['어제', '12월 누적', '전체 누적']
+    labs = ['어제', f'{yday.month}월 누적', '전체 누적']
     tds = ''.join(f'<td data-l="{labs[i]}" class="{cls[i]}">{cells[i]}</td>' for i in range(3))
     tag = f'<span class="tag {m.get("tagc", "")}">{e(m["tag"])}</span>' if m.get('tag') else ''
     sub = f'<span class="sub">{e(m["sub"])}</span>' if m.get('sub') else ''
@@ -168,15 +168,16 @@ def tops():
 
 style = open(os.path.join(D, 'style.css.part'), encoding='utf-8').read()
 out = open(os.path.join(D, 'tpl2.html'), encoding='utf-8').read()
-sys.path.insert(0, D); import content
+sys.path.insert(0, D); import content, blog
 rep = {
+    '{{BLOG}}': blog.section(),
     '{{CONTENT}}': content.section(), '{{CONTENT_CSS}}': content.CSS,
     '{{STYLE}}': style,
     '{{BANNER}}': (f'<div class="draft">{S["banner"]}</div>' if S.get('banner') else ''),
     '{{DATE_LONG}}': f'{today.year}. {today.month:02d}. {today.day:02d} ({WD[today.weekday()]})',
     '{{YDAY}}': f'{yday.month}.{yday.day:02d}', '{{TODAY_SHORT}}': f'{today.month}.{today.day:02d} ({WD[today.weekday()]})',
     '{{LEAD}}': S['lead'], '{{KPIS}}': ''.join(kp), '{{REV_ROWS}}': ''.join(rev_rows),
-    '{{MONTH_LABEL}}': f'{yday.year}년 {yday.month}월', '{{DAILY_CHART}}': daily_chart(), '{{DEPOSITS}}': deposits(),
+    '{{MON}}': f'{yday.month}월', '{{MONTH_LABEL}}': f'{yday.year}년 {yday.month}월', '{{DAILY_CHART}}': daily_chart(), '{{DEPOSITS}}': deposits(),
     '{{CARDS}}': ''.join(cards), '{{TOP}}': tops(), '{{CHART}}': chart,
     '{{CLAUDE}}': li(S['claude']), '{{CLAUDE_TAG}}': e(S['claude_tag']), '{{ASIDE}}': li(S['aside']), '{{ASIDE_TAG}}': e(S['aside_tag']),
     '{{CHECKS}}': checks, '{{PLAN}}': plan, '{{SOURCES}}': S['sources'], '{{GENERATED}}': e(S['generated']),
