@@ -44,3 +44,4 @@
 - **블로그 칸(12.26)**: `scripts/dashboard/blog.py`, 입력 `blog.json`(`[{date,visitors,views,revenue|null}]`, 어사이드 `블로그통계_*` 값 그대로). 전날 수익은 이튿날 아침에도 '집계 전'(화면 0원·광고노출 0회)일 수 있다 — 0원으로 넣지 않고 null로 두고 다음 회차에 채운다.
 - **공매 브리핑은 2026.12.26부터 중지** — 콘텐츠 표에 지난 실적만 두고 "없음"을 확인 필요로 올리지 않는다.
 - **입력 백업(12.26)**: 작업 환경이 바뀌면 `/home/claude/dash`가 사라진다. 매 회차 끝에 `dash-inputs_YYYY-MM-DD.json`(state·content·blog 묶음)을 장부 백업과 함께 드라이브 경영 폴더에 올리고, 폴더가 없으면 최신 파일에서 되살린다. 수입 숫자가 들어 있어 저장소에는 올리지 않는다.
+- **Windsor 막힘(12.27)**: 무료 요금제 한도(계정 1개)로 읽기가 멈췄다. 결제하지 않고 Claude in Chrome(0324jhkim 계정)에서 읽는다 — GA4 홈 화면 7일 그래프의 마지막 날 값(속성 a409260388p555650233 브동산 · p565996136 효도노트 · p566733137 멍냥노트 · a418693100p567477923 soigiaduan), 서치콘솔 실적 28일(www.brandongsan.com · hyodonote.com · meongnyangnote.com · sc-domain:soigiaduan.com). 일별 값은 `state.json`의 spark에 하루씩 이어 붙인다. 이 계정에는 애드센스 권한과 브동산 유튜브 채널이 없어 두 값은 '확인 못 함'.
