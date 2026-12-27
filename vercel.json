@@ -501,6 +501,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/seongnam-station-hub.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/seoul-apartment-district-divergence-20261123.html",
       "destination": "/",
       "permanent": false
