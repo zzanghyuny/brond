@@ -3,7 +3,7 @@ import json,os,datetime as dt
 D=os.path.dirname(os.path.abspath(__file__))
 I=json.load(open(os.path.join(D,'content.json'),encoding='utf-8'))
 TYPES=['청약 언박싱','정보·교통 글','미분양 랭킹','미분양 통계','랭킹 쇼츠','도시이야기','공매 브리핑','BRAND INSIGHT','살까말까','3D 집들이 홍보']
-CYCLE={'청약 언박싱':'새 공고마다','정보·교통 글':'교통 하루 2편','미분양 랭킹':'월 6회','미분양 통계':'월 1회','랭킹 쇼츠':'이틀 1편','도시이야기':'게시 주 1편(화)','공매 브리핑':'주 1회(금)','BRAND INSIGHT':'주 1편(수)','살까말까':'매일 1편','3D 집들이 홍보':'수시'}
+CYCLE={'청약 언박싱':'새 공고마다','정보·교통 글':'교통 하루 1편','미분양 랭킹':'월 5회','미분양 통계':'월 1회','랭킹 쇼츠':'이틀 1편','도시이야기':'게시 주 1편(화)','공매 브리핑':'주 1회(금)','BRAND INSIGHT':'주 1편(수)','살까말까':'매일 1편 · 살림템 주 3편','3D 집들이 홍보':'수시'}
 import datetime as dt
 TODAY=dt.date.fromisoformat(json.load(open(os.path.join(D,'state.json'),encoding='utf-8'))['date'])
 def md(x): return f'{x.month}/{x.day}'
@@ -17,8 +17,8 @@ def cnt(t=None,a='2000-01-01',b='2099-01-01'):
 def cell(c):
     n,p,s,h=c
     if not n: return '<td class="num ok0">–</td>'
-    sub=f'게시 {p}'+(f' · <em>재고 {s}</em>' if s else '')+(f' · 보류 {h}' if h else '')
-    return f'<td class="num"><b>{n}</b><span class="sub">{sub}</span></td>'
+    sub=f'게시 {p} · '+(f'<em>재고 {s}</em>' if s else '재고 0')+(f' · 보류 {h}' if h else '')
+    return f'<td class="num"><b>제작 {n}</b><span class="sub">{sub}</span></td>'
 def matrix(P):
     hd=''.join(f'<th class="num">{p[0]}</th>' for p in P)
     body=''.join(f'<tr><th>{t}</th>'+''.join(cell(cnt(t,a,b)) for _,a,b in P)+'</tr>' for t in TYPES)
