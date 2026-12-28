@@ -286,6 +286,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/gg-transfer-parking.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/gochang-desian.html",
       "destination": "/",
       "permanent": false
