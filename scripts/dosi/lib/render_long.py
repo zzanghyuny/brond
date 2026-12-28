@@ -8,7 +8,7 @@ import os, sys, json, subprocess, wave, importlib.util
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 LIB = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, LIB)
-import dosi_gfx as gfx, sfx
+import dosi_gfx as gfx, sfx, photo_fx
 
 EPD = sys.argv[1]; MODE = sys.argv[2] if len(sys.argv) > 2 else 'render'
 spec = importlib.util.spec_from_file_location('script', os.path.join(EPD, 'script.py')); S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
@@ -100,7 +100,7 @@ def caption_img(t1, t2, path, y=120):
 def title_img(path):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); band = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(band).rectangle((0, 300, W, 620), fill=(6, 6, 7, 150)); im.alpha_composite(band); d = ImageDraw.Draw(im)
-    lab = f"세계 도시 이야기 No.{EP['no']:03d}" if EP.get('series_id') else f"도시이야기 {EP['no']}"   # 2026.12~ 세계 도시 이야기 — 도시의 비밀
+    lab = EP['series_label'] if EP.get('series_label') else f"세계 도시 이야기 No.{EP['no']:03d}" if EP.get('series_id') else f"도시이야기 {EP['no']}"   # 2026.12~ 세계 도시 이야기 — 도시의 비밀
     d.text((W / 2, 352), f"{lab}  ·  {EP.get('country', '') if EP.get('country') != EP['city'] else ''} {EP['city']}".replace('  ', ' ').replace('·  ', '·  '), font=SERIF(30, 500), fill=(196, 184, 156), anchor='mm')
     ts = 86   # 긴 제목은 글자를 줄여 화면 안에 넣는다(구룡성채 편, 2026.12)
     while ts > 56 and d.textlength(EP['title'], font=SERIF(ts, 700)) > W - 200: ts -= 2
@@ -128,7 +128,7 @@ CREDITS = ['영상  Pexels'] + ([EP['credits_ge']] if EP.get('credits_ge') else 
 def end_img(path):
     im = Image.new('RGBA', (W, H), (8, 8, 9, 225)); d = ImageDraw.Draw(im); cx = W // 2; y = 330
     wordmark(d, cx, y, 92, anchor='m')
-    d.text((cx, y + 100), ("세계 도시 이야기 · 도시의 비밀은 계속돼요" if EP.get("series_id") else "도시이야기 · 다음 도시도 이어집니다"), font=SERIF(36, 500), fill=(196, 184, 156), anchor='mm')
+    d.text((cx, y + 100), (f"{EP.get('series', '세계 도시 이야기')} · 도시의 비밀은 계속돼요" if EP.get("series_id") else "도시이야기 · 다음 도시도 이어집니다"), font=SERIF(36, 500), fill=(196, 184, 156), anchor='mm')
     d.text((cx, y + 160), 'brandongsan.com', font=F(FP + 'Pretendard-Bold.otf', 34), fill=GOLD, anchor='mm')
     for k, r in enumerate(CREDITS): d.text((cx, y + 250 + k * 46), r, font=F(FP + 'Pretendard-Regular.otf', 26), fill=(190, 188, 180), anchor='mm')
     im.save(path)

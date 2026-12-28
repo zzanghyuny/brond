@@ -16,7 +16,7 @@ category: 도시이야기
 naver_category: 부동산정보
 tags: {m['tags']}
 cover_candidates: {m['cover']} (대표사진 = {m['cover_desc']})
-series: 세계 도시 이야기 — 도시의 비밀 No.{m['no']:03d} ({m['sid']}) · 2026.12.18 새 형식(질문 하나·세 겹의 답)
+series: {m.get('series_label') or '세계 도시 이야기 No.%03d' % m['no']} ({m['sid']}) · 2026.12.18 새 형식(질문 하나·세 겹의 답)
 -->
 <title>{m['title']} — 네이버 블로그 복사용</title>
 <style>
@@ -27,7 +27,7 @@ img{{max-width:100%;display:block;}}
 </head>
 <body>
 
-<p><strong>{m['lead']}</strong></p><p style="{CAP}">브동산 · 세계 도시 이야기 No.{m['no']:03d} · {m['date']}</p>
+<p><strong>{m['lead']}</strong></p><p style="{CAP}">브동산 · {m.get('series_label') or '세계 도시 이야기 No.%03d' % m['no']} · {m['date']}</p>
 <h1>{m['title']}</h1>
 ''']
     for b in body:

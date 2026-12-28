@@ -5,7 +5,7 @@ spec = importlib.util.spec_from_file_location('s', f'/home/claude/brond/scripts/
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 E = m.EP; W = E['work']; N = E['names']
 import importlib as _il; sys.path.insert(0, '/home/claude/work/six')
-_K = {'ep15b-jakarta': 'jk', 'ep16b-detroit': 'dt', 'ep17b-cooberpedy': 'cp', 'ep18b-venice': 'vn', 'ep19b-shenzhen': 'sz', 'ep20b-vienna': 'vi', 'ep21b-amsterdam': 'am', 'ep22b-paris': 'pa', 'ep23b-kangbashi': 'kb', 'ep24b-helsinki': 'hs', 'ep25b-mumbai': 'mu', 'ep26b-rotterdam': 'rd', 'ep27b-lapaz': 'lp', 'ep28b-copenhagen': 'kh', 'ep29b-istanbul': 'ist', 'ep30b-cairo': 'ca', 'ep31b-losangeles': 'la', 'ep32b-medellin': 'me', 'ep33b-songdo': 'sd'}[EPD]
+_K = {'ep15b-jakarta': 'jk', 'ep16b-detroit': 'dt', 'ep17b-cooberpedy': 'cp', 'ep18b-venice': 'vn', 'ep19b-shenzhen': 'sz', 'ep20b-vienna': 'vi', 'ep21b-amsterdam': 'am', 'ep22b-paris': 'pa', 'ep23b-kangbashi': 'kb', 'ep24b-helsinki': 'hs', 'ep25b-mumbai': 'mu', 'ep26b-rotterdam': 'rd', 'ep27b-lapaz': 'lp', 'ep28b-copenhagen': 'kh', 'ep29b-istanbul': 'ist', 'ep30b-cairo': 'ca', 'ep31b-losangeles': 'la', 'ep32b-medellin': 'me', 'ep33b-songdo': 'sd', 'ep34-jamsil': 'js'}[EPD]
 _M = _il.import_module(_K); INFO = _M.INFO
 OUT = f"/mnt/user-data/outputs/{INFO['dir']}/"
 shutil.rmtree(OUT, ignore_errors=True)
@@ -30,8 +30,8 @@ open(OUT + '12_Performance/업로드주소.txt', 'w').write(f"{E['series_id']} �
 naver = os.path.basename(glob.glob(W + 'naver/*.html')[0])
 ntitle = [l for l in open(W + 'naver/' + naver) if l.startswith('title: ')][0][7:].strip()
 st = E['story']
-R = f"""브동산 세계 도시 이야기 No.{E['no']:03d} · {E['city']}({E['country']}) — 새 형식 (2026.12.18) · Aside 배포용
-★ {INFO['date']} 04:00에 이 폴더로 올려 주세요(도시이야기는 매주 화요일 04:00, 앞 번호부터).
+R = f"""브동산 {E.get('series_label') or '세계 도시 이야기 No.%03d' % E['no']} (폴더 번호 {E['no']}) · {E['city']}({E['country']}) — 새 형식 (2026.12.18) · Aside 배포용
+★ {INFO['date']} 04:00에 이 폴더로 올려 주세요(도시이야기는 매주 화요일 04:00, 앞 번호부터 — 33 송도 다음 순서예요).
 
 [새 형식 — 질문 하나를 들고 한 동네를 걷는다]
  질문: {E['title']}?
@@ -66,7 +66,7 @@ R = f"""브동산 세계 도시 이야기 No.{E['no']:03d} · {E['city']}({E['co
  4. 다 올린 뒤 12_Performance/업로드주소.txt에 주소를 적어 주세요. 24시간·7일·30일 조회수도 적어 주시면 다음 도시 기획에 반영해요.
 
 [출처]
- 01_Research/research.md(사실마다 출처) · credits_log.csv(화면 출처: Pexels 영상, Mapbox 위성, Wikimedia Commons 사진)
+ 01_Research/research.md(사실마다 출처) · credits_log.csv(화면 출처: Pexels 영상, Mapbox 위성, Wikimedia Commons·서울역사아카이브 사진)
  역사 장면은 모두 실제 기록사진이에요(AI로 만든 장면 없음). 설명란·캡션의 출처 줄을 지우지 말아 주세요.
 """
 open(OUT + '00_README.txt', 'w').write(R)

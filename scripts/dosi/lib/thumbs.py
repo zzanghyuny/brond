@@ -34,7 +34,7 @@ def fit_font(d, text, path, size, maxw):
 N = EP['names']
 
 # 1) 본편 1280×720: 사진 왼쪽 + 오른쪽 단색 띠. 세계 도시 이야기(2026.12~)는 3안(LONG·LONG_B·LONG_C → -thumbnail.jpg / -thumbnail-B / -thumbnail-C)
-LABEL = f"세계 도시 이야기 No.{EP['no']:03d}" if EP.get('series_id') else f"도시이야기 {EP['no']}"
+LABEL = EP['series_label'] if EP.get('series_label') else f"세계 도시 이야기 No.{EP['no']:03d}" if EP.get('series_id') else f"도시이야기 {EP['no']}"
 LONGS = [k for k in ('LONG', 'LONG_B', 'LONG_C') if k in T]
 for key in LONGS:
     c = T[key]; suf = '' if key == 'LONG' else '-' + key[-1]
@@ -42,6 +42,11 @@ for key in LONGS:
     im = crop(src, 1280, 720, c.get('cx', 0.3), c.get('cy', 0.5))
     im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.08)).enhance(1.05)
     X = 610; band = Image.new('RGBA', (1280, 720), (0, 0, 0, 0)); ImageDraw.Draw(band).rectangle((X, 0, 1280, 720), fill=BG + (238,))
+    if c.get('left'):   # (cx, cy, zoom) — 왼쪽 610px에 보일 자리를 직접 고른다(원본에서 610:720 비율로 잘라 붙임)
+        lx, ly, z = c['left']; h = src.height / z; w = min(h * X / 720, src.width); h = w * 720 / X
+        x0 = min(max(lx * src.width - w / 2, 0), src.width - w); y0 = min(max(ly * src.height - h / 2, 0), src.height - h)
+        im.paste(ImageEnhance.Contrast(src.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((X, 720), Image.LANCZOS)).enhance(1.06), (0, 0))
+        band = Image.new('RGBA', (1280, 720), (0, 0, 0, 0)); ImageDraw.Draw(band).rectangle((X, 0, 1280, 720), fill=BG + (255,))
     im = Image.alpha_composite(im.convert('RGBA'), band); d = ImageDraw.Draw(im); L = X + 50
     wordmark(d, L, 70, 34); d.text((L, 150), LABEL, font=F(M, 30), fill=FAINT, anchor='lm')
     PLACE = EP['city'] if EP.get('country') in (None, '', EP['city']) else f"{EP['country']} · {EP['city']}"   # 도시국가(싱가포르)는 한 번만
