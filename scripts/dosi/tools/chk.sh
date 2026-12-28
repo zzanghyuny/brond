@@ -1,0 +1,3 @@
+#!/bin/bash
+# chk.sh ep wd k:t,t,t ...
+cd /home/claude/brond/scripts/dosi; O=/home/claude/work/$2/out_LONG; rm -f $O/check_*; for a in "${@:3}"; do k=${a%%:*}; ts=${a#*:}; f=${ts%%,*}; python3 lib/render_long.py $1 check $k:$f 2>&1 | tail -3; for t in ${ts//,/ }; do ffmpeg -v error -y -ss $t -i $O/scene_$(printf %02d $k).mp4 -frames:v 1 -q:v 3 $O/check_${k}_$t.jpg; done; done; bash /home/claude/work/sheet.sh $O
