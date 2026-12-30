@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-30",
  "regions": [
   {
    "rid": "sudogwon",
    "label": "수도권",
    "areas": "서울·경기·인천",
    "date": "2026-12-16",
-   "count": 57
+   "count": 63
   },
   {
    "rid": "chungcheong",
@@ -27,14 +27,14 @@
    "label": "대구·경북·강원",
    "areas": "대구·경북·강원",
    "date": "2026-12-20",
-   "count": 15
+   "count": 16
   },
   {
    "rid": "gyeongnam-honam-jeju",
    "label": "경남·호남·제주",
    "areas": "경남·광주·전북·전남·제주",
    "date": "2026-12-24",
-   "count": 21
+   "count": 24
   }
  ],
  "sites": [
@@ -876,6 +876,40 @@
    "status": "open"
   },
   {
+   "key": "yonghyeon-iushell",
+   "name": "용현 우방 아이유쉘 센트럴마린",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "인천",
+   "area": "인천 미추홀구 용현동",
+   "n": 252,
+   "builder": "에스엠스틸 건설부문·경남기업",
+   "yr": 2026,
+   "mo": 12,
+   "done": false,
+   "badge": "2026.12 입주",
+   "movein": "2026년 12월 입주 예정",
+   "size": "59",
+   "price": 3.981,
+   "range": "59㎡ 3.78~3.98억 · 73㎡ 4.59~4.84억 · 76㎡ 4.78~5.04억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "새한아파트 재건축 총 252세대(일반분양 196세대)",
+    "지하 3층~지상 41층 2개동",
+    "59·73·76㎡ 구성, 2026년 12월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/yonghyeon-iushell-aerial.jpg",
+    "src": "용현 우방 아이유쉘 센트럴마린 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000021&pblancNo=2025000021&atchmnflSeqNo=1478059&atchmnflSn=2",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-30",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "uam-harrington",
    "name": "우암 해링턴마레",
    "rid": "busan-ulsan",
@@ -971,6 +1005,37 @@
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000085&pblancNo=2024000085&atchmnflSeqNo=1209021&atchmnflSn=5",
    "psrc_label": "청약홈 입주자모집공고",
    "date": "2026-12-16",
+   "status": "open",
+   "extra": true
+  },
+  {
+   "key": "wonju-moaelga-grande",
+   "name": "원주 모아엘가 그랑데",
+   "rid": "daegu-gyeongbuk-gangwon",
+   "rlabel": "대구·경북·강원",
+   "sido": "강원",
+   "area": "원주 단구동",
+   "n": 353,
+   "builder": "혜림건설",
+   "yr": 2027,
+   "mo": 2,
+   "done": false,
+   "badge": "2027.02 입주",
+   "movein": "2027년 2월 입주 예정",
+   "size": "84",
+   "price": 4.591,
+   "range": "84A 4.26~4.59억 · 84B 4.41~4.54억 · 59A·59B 3.14~3.51억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "원주 단구동14통 재개발 총 353세대(일반분양 281세대)",
+    "혜림건설 시공, 지하 2층~지상 20층 6개동",
+    "59·78·84㎡ 구성, 2027년 2월 입주 예정"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000350&pblancNo=2024000350&atchmnflSeqNo=1310393&atchmnflSn=6",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-30",
    "status": "open",
    "extra": true
   },
@@ -1518,6 +1583,37 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-11-17",
    "status": "open"
+  },
+  {
+   "key": "bukjeonju-gwangshin",
+   "name": "북전주 광신프로그레스",
+   "rid": "gyeongnam-honam-jeju",
+   "rlabel": "경남·호남·제주",
+   "sido": "전북",
+   "area": "전주 덕진구 고랑동",
+   "n": 352,
+   "builder": "광신종합건설",
+   "yr": 2028,
+   "mo": 2,
+   "done": false,
+   "badge": "2028.02 입주",
+   "movein": "2028년 2월 입주 예정",
+   "size": "84",
+   "price": 4.452,
+   "range": "84A 4.30~4.45억 · 84B 4.30~4.45억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "전주 덕진구 고랑동 6개동 총 352세대",
+    "광신종합건설 시공, 지하 1층~지상 22층",
+    "전 세대 전용 84㎡, 2028년 2월 입주 예정"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000077&pblancNo=2026000077&atchmnflSeqNo=1783126&atchmnflSn=1",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-30",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "pine-avenue",
@@ -2068,6 +2164,40 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-12-16",
    "status": "open"
+  },
+  {
+   "key": "trivn-changwon",
+   "name": "트리븐 창원",
+   "rid": "gyeongnam-honam-jeju",
+   "rlabel": "경남·호남·제주",
+   "sido": "경남",
+   "area": "창원 진해구 자은동",
+   "n": 434,
+   "builder": "두산에너빌리티",
+   "yr": 2028,
+   "mo": 8,
+   "done": false,
+   "badge": "2028.08 입주",
+   "movein": "2028년 8월 입주 예정",
+   "size": "84",
+   "price": 5.064,
+   "range": "84A 4.72~5.06억 · 84B 4.72~5.06억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "진해구 자은동 6개동 총 434세대",
+    "두산에너빌리티 시공, 지하 3층~지상 27층",
+    "84㎡ 349세대 중심(107㎡ 85세대), 2028년 8월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/trivn-changwon-aerial.jpg",
+    "src": "트리븐 창원 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000260&pblancNo=2025000260&atchmnflSeqNo=1561186&atchmnflSn=2",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-30",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "sws-centralmark",
@@ -2790,6 +2920,40 @@
    "status": "open"
   },
   {
+   "key": "songdo-hannae",
+   "name": "송도 한내들 센트럴리버",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "인천",
+   "area": "인천 연수구 송도동(송도 11공구)",
+   "n": 501,
+   "builder": "유승건설",
+   "yr": 2029,
+   "mo": 3,
+   "done": false,
+   "badge": "2029.03 입주",
+   "movein": "2029년 3월 입주 예정",
+   "size": "84",
+   "price": 8.986,
+   "range": "84A~84D 8.12~8.99억(펜트하우스 84P 제외, 입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "송도국제도시 11공구 RC3블록, 6개동 총 501세대",
+    "유승건설 시공, 지하 1층~지상 29층",
+    "전용 84㎡ 중심 구성, 2029년 3월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/songdo-hannae-aerial.jpg",
+    "src": "송도 한내들 센트럴리버 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000582&pblancNo=2025000582&atchmnflSeqNo=1625406&atchmnflSn=6",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-30",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "goseong-reneocean-firstview",
    "name": "르네오션 고성 퍼스트뷰",
    "rid": "daegu-gyeongbuk-gangwon",
@@ -3190,6 +3354,40 @@
    "psrc_label": "아파트투유 단지 페이지",
    "date": "2026-11-17",
    "status": "open"
+  },
+  {
+   "key": "yongin-parkvalley2",
+   "name": "용인반도체클러스터 동일하이빌 파크밸리 2단지",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "경기",
+   "area": "용인 처인구 원삼면(용인 반도체클러스터)",
+   "n": 661,
+   "builder": "동일토건",
+   "yr": 2029,
+   "mo": 5,
+   "done": false,
+   "badge": "2029.05 입주",
+   "movein": "2029년 5월 입주 예정",
+   "size": "59",
+   "price": 4.43,
+   "range": "59A 4.06~4.43억 · 59B 4.02~4.32억(입주자모집공고 공급금액, 분양가상한제)",
+   "benefit": "",
+   "points": [
+    "용인 반도체클러스터 일반산업단지 안 공동주택용지, 6개동 총 661세대",
+    "동일토건 시공, 분양가상한제 적용 단지",
+    "59·71·84㎡ 구성, 2029년 5월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/yongin-parkvalley2-aerial.jpg",
+    "src": "용인반도체클러스터 동일하이빌 파크밸리 2단지 분양 홈페이지(CG, 일부 잘라냄)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000612&pblancNo=2026000612&atchmnflSeqNo=2037190&atchmnflSn=3",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-30",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "ssy-hangang",
@@ -3737,6 +3935,37 @@
    "psrc_label": "static.applyhome.co.kr",
    "date": "2026-12-16",
    "status": "open"
+  },
+  {
+   "key": "gyeyang-kaive",
+   "name": "계양신도시 카이브 유보라",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "인천",
+   "area": "인천 계양구 동양동(계양테크노밸리 AC3·AC4블록)",
+   "n": 1110,
+   "builder": "반도건설",
+   "yr": 2029,
+   "mo": 8,
+   "done": false,
+   "badge": "2029.08 입주",
+   "movein": "2029년 8월 입주 예정",
+   "size": "84",
+   "price": 8.26,
+   "range": "AC3블록 84㎡ 7.31~8.26억 · AC4블록 84㎡ 7.27~8.22억(입주자모집공고 공급금액, 분양가상한제)",
+   "benefit": "",
+   "points": [
+    "인천계양 테크노밸리 공공주택지구 AC3블록 614세대·AC4블록 496세대",
+    "반도건설 시공, 분양가상한제 적용",
+    "84㎡ 5개 평면과 92·93㎡ 구성, 2029년 8월 입주 예정"
+   ],
+   "aerial": null,
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000530&pblancNo=2026000530&atchmnflSeqNo=2002308&atchmnflSn=5",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-30",
+   "status": "open",
+   "extra": true
   },
   {
    "key": "eopseong-lake1",
@@ -4299,6 +4528,40 @@
    "status": "open"
   },
   {
+   "key": "songdo-moaelga",
+   "name": "송도 대광로제비앙 모아엘가",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "인천",
+   "area": "인천 연수구 송도동(송도 11공구)",
+   "n": 592,
+   "builder": "대광건영·모아건설산업",
+   "yr": 2030,
+   "mo": 1,
+   "done": false,
+   "badge": "2030.01 입주",
+   "movein": "2030년 1월 입주 예정",
+   "size": "84",
+   "price": 8.88,
+   "range": "84A~84E 8.45~8.88억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "송도국제도시 11공구 RC2블록, 7개동 총 592세대",
+    "대광건영·모아건설산업 시공, 지하 1층~지상 29층",
+    "전 세대 전용 84㎡, 2030년 1월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/songdo-moaelga-aerial.jpg",
+    "src": "송도 대광로제비앙 모아엘가 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000574&pblancNo=2026000574&atchmnflSeqNo=2014088&atchmnflSn=8",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-30",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "nonsan-elif",
    "name": "엘리프 논산 디에디션",
    "rid": "chungcheong",
@@ -4648,6 +4911,40 @@
    "status": "open"
   },
   {
+   "key": "geoje-hs-signature",
+   "name": "힐스테이트 거제시그니처",
+   "rid": "gyeongnam-honam-jeju",
+   "rlabel": "경남·호남·제주",
+   "sido": "경남",
+   "area": "거제 옥포동",
+   "n": 1963,
+   "builder": "현대엔지니어링",
+   "yr": 2030,
+   "mo": 8,
+   "done": false,
+   "badge": "2030.08 입주",
+   "movein": "2030년 8월 입주 예정",
+   "size": "84",
+   "price": 5.88,
+   "range": "1회차 84A 5.48~5.88억 · 84B 5.46~5.87억(입주자모집공고 공급금액)",
+   "benefit": "",
+   "points": [
+    "거제 옥포동 14개동 총 1,963세대 대단지(1회차 356세대 공급)",
+    "현대엔지니어링 시공, 지하 7층~지상 36층",
+    "84·112·132㎡와 펜트하우스 구성, 2030년 8월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/geoje-hs-signature-aerial.jpg",
+    "src": "힐스테이트 거제시그니처 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000464&pblancNo=2026000464&atchmnflSeqNo=1997002&atchmnflSn=1",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-30",
+   "status": "open",
+   "extra": true
+  },
+  {
    "key": "zenith-daeyeon",
    "name": "두산위브더제니스 대연",
    "rid": "busan-ulsan",
@@ -4956,6 +5253,40 @@
    "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000513&pblancNo=2026000513&atchmnflSeqNo=2000120&atchmnflSn=4",
    "psrc_label": "청약홈 입주자모집공고",
    "date": "2026-12-16",
+   "status": "open",
+   "extra": true
+  },
+  {
+   "key": "cheongna-arkone",
+   "name": "청라 아크원 푸르지오",
+   "rid": "sudogwon",
+   "rlabel": "수도권",
+   "sido": "인천",
+   "area": "인천 서해구 청라동(청라국제업무단지)",
+   "n": 868,
+   "builder": "대우건설",
+   "yr": 2031,
+   "mo": 8,
+   "done": false,
+   "badge": "2031.08 입주",
+   "movein": "2031년 8월 입주 예정",
+   "size": "84",
+   "price": 9.207,
+   "range": "84A~84D 8.38~9.21억(입주자모집공고 공급금액, 분양가상한제)",
+   "benefit": "",
+   "points": [
+    "청라국제업무단지 M5블록 아파트 3개동 총 868세대(오피스텔 별도)",
+    "대우건설 시공, 지하 5층~지상 44층, 분양가상한제 적용",
+    "84·103㎡ 구성, 2031년 8월 입주 예정"
+   ],
+   "aerial": {
+    "url": "/jupjup/images/cheongna-arkone-aerial.jpg",
+    "src": "청라 아크원 푸르지오 분양 홈페이지(CG)"
+   },
+   "location": null,
+   "psrc": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000496&pblancNo=2026000496&atchmnflSeqNo=1999033&atchmnflSn=21",
+   "psrc_label": "청약홈 입주자모집공고",
+   "date": "2026-12-30",
    "status": "open",
    "extra": true
   },

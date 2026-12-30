@@ -1692,5 +1692,121 @@
    }
   ],
   "home": "https://www.두산위브트레지움익산.com"
+ },
+ "yongin-parkvalley2": {
+  "notices": [
+   {
+    "label": "",
+    "name": "용인반도체클러스터 동일하이빌 파크밸리 2단지",
+    "pblancNo": "2026000612",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000612&pblancNo=2026000612&atchmnflSeqNo=2037190&atchmnflSn=3"
+   }
+  ],
+  "home": "https://용인동일하이빌파크밸리2단지.com"
+ },
+ "songdo-hannae": {
+  "notices": [
+   {
+    "label": "",
+    "name": "송도 한내들 센트럴리버",
+    "pblancNo": "2025000582",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000582&pblancNo=2025000582&atchmnflSeqNo=1625406&atchmnflSn=6"
+   }
+  ],
+  "home": "https://sd.hndapt.co.kr/"
+ },
+ "geoje-hs-signature": {
+  "notices": [
+   {
+    "label": "",
+    "name": "힐스테이트 거제시그니처",
+    "pblancNo": "2026000464",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000464&pblancNo=2026000464&atchmnflSeqNo=1997002&atchmnflSn=1"
+   }
+  ],
+  "home": "https://www.힐스테이트거제시그니처.com"
+ },
+ "trivn-changwon": {
+  "notices": [
+   {
+    "label": "",
+    "name": "트리븐 창원",
+    "pblancNo": "2025000260",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000260&pblancNo=2025000260&atchmnflSeqNo=1561186&atchmnflSn=2"
+   }
+  ],
+  "home": "http://www.trivn-doosan-changwon.com/"
+ },
+ "songdo-moaelga": {
+  "notices": [
+   {
+    "label": "",
+    "name": "송도 대광로제비앙 모아엘가",
+    "pblancNo": "2026000574",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000574&pblancNo=2026000574&atchmnflSeqNo=2014088&atchmnflSn=8"
+   }
+  ],
+  "home": "https://www.송도대광로제비앙모아엘가.com"
+ },
+ "cheongna-arkone": {
+  "notices": [
+   {
+    "label": "",
+    "name": "청라 아크원 푸르지오",
+    "pblancNo": "2026000496",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000496&pblancNo=2026000496&atchmnflSeqNo=1999033&atchmnflSn=21"
+   }
+  ],
+  "home": "https://www.arkone-prugio.com"
+ },
+ "gyeyang-kaive": {
+  "notices": [
+   {
+    "label": "AC3블록",
+    "name": "계양신도시 카이브 유보라(AC3BL)",
+    "pblancNo": "2026000530",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000530&pblancNo=2026000530&atchmnflSeqNo=2002308&atchmnflSn=5"
+   },
+   {
+    "label": "AC4블록",
+    "name": "계양신도시 카이브 유보라(AC4BL)",
+    "pblancNo": "2026000532",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000532&pblancNo=2026000532&atchmnflSeqNo=2002309&atchmnflSn=4"
+   }
+  ],
+  "home": "https://www.gy-bando.com"
+ },
+ "bukjeonju-gwangshin": {
+  "notices": [
+   {
+    "label": "",
+    "name": "북전주 광신프로그레스",
+    "pblancNo": "2026000077",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000077&pblancNo=2026000077&atchmnflSeqNo=1783126&atchmnflSn=1"
+   }
+  ],
+  "home": "http://www.bjj-gwangshin.com"
+ },
+ "wonju-moaelga-grande": {
+  "notices": [
+   {
+    "label": "",
+    "name": "원주 모아엘가 그랑데",
+    "pblancNo": "2024000350",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000350&pblancNo=2024000350&atchmnflSeqNo=1310393&atchmnflSn=6"
+   }
+  ],
+  "home": "https://www.원주모아엘가그랑데.kr"
+ },
+ "yonghyeon-iushell": {
+  "notices": [
+   {
+    "label": "",
+    "name": "용현 우방 아이유쉘 센트럴마린",
+    "pblancNo": "2025000021",
+    "pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000021&pblancNo=2025000021&atchmnflSeqNo=1478059&atchmnflSn=2"
+   }
+  ],
+  "home": "http://www.용현우방아이유쉘.com"
  }
 }
