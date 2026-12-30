@@ -24,6 +24,18 @@
 const POSTS = [
   {
   {
+    id: "goyang-changneung-s2",
+    category: "realestate",
+    region: "경기",
+    tag: "청약 언박싱 No.154",
+    title: "경기 고양 - 고양창릉 S-2블록 공공분양 | 773세대 공급, 84㎡ 평균 분양가 8.36억, 예상 프리미엄 +3,800만",
+    date: "2026-12-31",
+    dateLabel: "2026. 12. 31",
+    url: "posts/goyang-changneung-s2.html",
+    thumb: "posts/images/goyang-changneung-s2/thumb.jpg",
+    preview: `<p>경기 고양시 덕양구 도내동 고양창릉지구 S-2블록 LH 공공분양 773세대(지분적립형 284세대와 혼합 단지), 전용 84㎡ 가중평균 분양가 8.36억, 브동산 적정가 8.74억, 예상 프리미엄은 +3,800만이다. 브동산 판정은 저평가다. 접수 1월 25~27일.</p>`
+  },
+  {
     id: "guri-galmae-woomi-lean",
     category: "realestate",
     region: "경기",

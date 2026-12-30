@@ -66,9 +66,9 @@ def img_dir(S):
 def run_charts(S):
     p = load_p(S); d = img_dir(S); site = p['site']; comps = p['comps']; u = S['unit']
     prem = M.man_txt(p['프리미엄_표시']); j = judge(p)
-    N.chart_a(d + 'chart-a-score.png', {'title': '평점 비교 · 입지 · 브랜드 · 상품성 (100점 만점)', 'names': ['SITE · ' + S['name']] + [c['이름'] for c in comps], 'scores': [[site['입지'], site['브랜드'], site['상품성']]] + [[c['입지'], c['브랜드'], c['상품성']] for c in comps]})
+    N.chart_a(d + 'chart-a-score.png', {'title': '평점 비교 (100점 만점)', 'names': ['SITE · ' + S['name']] + [c['이름'] for c in comps], 'scores': [[site['입지'], site['브랜드'], site['상품성']]] + [[c['입지'], c['브랜드'], c['상품성']] for c in comps]})
     N.chart_b(d + 'chart-b-price.png', {'type': u, 'comp_names': [c['이름'] for c in comps], 'comp_adjusted': [round(c['보정가'], 2) for c in comps], 'fair': round(p['적정가'], 2), 'actual': round(p['avg'], 2), 'actual_label': f'{u} 가중평균', 'premium_text': prem, 'pct_text': f'브동산 판정 · {j}'})
-    N.chart_c(d + 'chart-c-schedule.png', {'events': S['events'], 'note': S['sched_note'], 'footer': '날짜는 청약홈 공고 기준이며 자격 요건은 입주자모집공고문에서 확인한다.'})
+    N.chart_c(d + 'chart-c-schedule.png', {'events': S['events'], 'note': S['sched_note'], 'footer': S.get('sched_footer', '자격 요건은 입주자모집공고문에서 확인한다.')})
     st = S['station']; lat0, lon0 = st['ll']
     en = lambda ll: N.latlon_to_en(ll[0], ll[1], lat0, lon0)
     dd = {'note': S['map_note'], 'site': {'name': S['name'], 'sub': S['map_site_sub'], 'en': S.get('site_en') or en((S['site_ll'][1], S['site_ll'][0]))},
@@ -350,7 +350,7 @@ def run_brief(S):
     d['views'] = {'open': {'center': list(ll), 'zoom': 14.6}, 'dist': {'center': B['dist_center'], 'zoom': B['dist_zoom']}, 'city': {'center': B['dist_center'], 'zoom': 12.0}, 'area': {'center': list(ll), 'zoom': 16.0}}
     d['narration'] = B['narration']
     # 출처 날짜: 공고일은 이 단지 공고일(S['date']), KB시세 기준일은 S['kb_date'] — 틀 파일의 날짜를 물려받지 않는다(2026.12.26 공고일 오류 재발 방지)
-    d['src'] = f"출처: 입주자모집공고({S['date'].replace('-', '.')}) · KB시세({S['kb_date']}) · 브동산 모형 · 투자 권유 아님"
+    d['src'] = f"출처: 입주자모집공고({S.get('src_date') or S['date'].replace('-', '.')}) · KB시세({S['kb_date']}) · 브동산 모형 · 투자 권유 아님"
     c = d['cash']; c['price'] = f'{u.replace("㎡", "m²")} 평균 분양가 {avg:.2f}억'
     pay = B.get('pay', {}); dr = pay.get('down', 0.05); first = pay.get('down_first', 1000); jr = pay.get('jan', 0.35); mr = round(1 - dr - jr, 2)
     cm = round(avg * 10000 * dr); mn = pay.get('mid_n', 6); mid = round(avg * 10000 * mr / mn); jan = avg * jr; tax = round(avg * 10000 * pay.get('tax', 0.011))
