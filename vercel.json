@@ -146,6 +146,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/brand-insight-06-costco-membership.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/brand-is-not-the-hero.html",
       "destination": "/",
       "permanent": false
