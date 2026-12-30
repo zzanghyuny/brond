@@ -23,6 +23,18 @@
 
 const POSTS = [
   {
+  {
+    id: "guri-galmae-woomi-lean",
+    category: "realestate",
+    region: "경기",
+    tag: "청약 언박싱 No.153",
+    title: "경기 구리 - 구리갈매역세권 우미 린 더 시그니처 | 734세대 공급, 84㎡ 평균 분양가 7.91억, 예상 프리미엄 +3,790만",
+    date: "2026-12-30",
+    dateLabel: "2026. 12. 30",
+    url: "posts/guri-galmae-woomi-lean.html",
+    thumb: "posts/images/guri-galmae-woomi-lean/thumb.jpg",
+    preview: `<p>경기 구리시 구리갈매역세권 공공주택지구 S-1블록 734세대(일반 703·이주대책 31), 전용 84㎡ 가중평균 분양가 7.91억, 브동산 적정가 8.29억, 예상 프리미엄은 +3,790만이다. 브동산 판정은 저평가다. 1순위 1월 12일.</p>`
+  },
     id: "brand-insight-06-costco-membership",
     category: "brand",
     tag: "BRAND INSIGHT EP.06",
