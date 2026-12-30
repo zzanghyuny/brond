@@ -92,7 +92,7 @@
 - 하나라도 못 고치면 그 편은 push하지 않고(미완성 세트 금지) 보고한다.
 
 ## 9. 게시와 전달
-- **사이트**: 커밋(메시지 끝 Co-Authored-By) → push 직전 `git fetch origin main`, 바뀌었으면 병합 후 등록 파일 대조 → push 한 번 → 1~3분 뒤 글·이미지 URL 200 확인(처음 404면 재시도, Vercel 'rate limited'면 다시 push하지 않는다).
+- **사이트**: 사이트 잠금 중에는 커밋 전에 `python3 scripts/lockdown_cheongyak_only.py`를 실행한다(12.30 EP.06이 잠금 없이 공개된 일 재발 방지, 이때는 URL이 홈으로 307이면 정상) → 커밋(메시지 끝 Co-Authored-By) → push 직전 `git fetch origin main`, 바뀌었으면 병합 후 등록 파일 대조 → push 한 번 → 1~3분 뒤 글·이미지 URL 200 확인(처음 404면 재시도, Vercel 'rate limited'면 다시 push하지 않는다).
 - **드라이브**(Paul 컴퓨터 `jhi`, `device_commit_files`, 원본 화질): `G:\내 드라이브\Aside 작업용 폴더\브동산 BRAND INSIGHT\YYYY-MM-DD BRAND INSIGHT EPNN <제목, ?·: 등 뺀 것> (<slug>)\`
   `00_읽어주세요.txt` · `01_네이버원고.html` + `01_네이버원고-이미지/` · `02_메인영상.mp4`+`-썸네일.jpg` · `03_숏폼A.mp4`+썸네일 · `04_숏폼B.mp4`+썸네일 · `05_업로드정보.txt`(유튜브·클립 제목·설명(원문 URL)·챕터·해시태그·고정 댓글, 카드 캡션) · `06_업로드주소.txt`(빈 칸) · `07_카드뉴스/01~08.png` · `08_심층리서치.md`(내부용).
   25MB 넘는 파일은 `SendUserFile`로 file_uuid를 받아 `fileUuid`로 쓴다. 쓴 뒤 `device_list_dir`로 크기를 확인한다.
