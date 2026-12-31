@@ -20,7 +20,7 @@ EP = dict(BASE, question_key='바다', ask='해운대 초고층은 왜 바다 �
     title='해운대 초고층은 왜 바다 바로 앞에 섰을까', subtitle='바다를 메운 땅, 부산 마린시티', yt_title='해운대 초고층은 왜 바다 바로 앞에 섰을까 | 마린시티(부산) · 우리 도시 이야기',
     title_options=['해운대 초고층은 왜 바다 바로 앞에 섰을까 (추천)', '마린시티는 원래 바다였다', '호텔이 될 뻔한 80층의 땅', '파도가 벽을 넘는 동네', '전망을 지키려고 바다에 쌓는 벽'],
     shorts={'S1': ('마린시티는', '바다였다'), 'S2': ('호텔이', '될 뻔한 땅'), 'S3': ('벽을 못 높인', '이유')},
-    shorts_title={'S1': '해운대 마린시티, 원래 바다였어요 | 마린시티(부산) · 우리 도시 이야기', 'S2': '80층 아파트 자리, 원래 호텔이었다 | 마린시티(부산) · 우리 도시 이야기', 'S3': '파도가 넘는데 벽을 못 높인 이유 | 마린시티(부산) · 우리 도시 이야기'},
+    shorts_title={'S1': '해운대 마린시티, 원래 바다였어요 | 마린시티(부산) · 우리 도시 이야기', 'S2': '해운대 80층 아파트 자리, 원래 호텔이 설 땅이었다 | 마린시티(부산) · 우리 도시 이야기', 'S3': '파도가 넘는데 벽을 못 높인 이유 | 마린시티(부산) · 우리 도시 이야기'},
     minimap_img=(MB + 'wide.jpg', (129.1450, 35.1580), 14.0, (2560, 1920)), px=k.PXD, geo=GEOP, work='/home/claude/work/ep37n/', center=(129.1440, 35.1560), stops=[('marine', '마린시티')], minimap_bounds=(129.0, 35.05, 129.3, 35.25),
     names={'LONG': 'marinecity-sea-youtube', 'S1': 'marinecity-sea-shorts-1', 'S2': 'marinecity-sea-shorts-2', 'S3': 'marinecity-sea-shorts-3'},
     credits_map='위성  © Mapbox © Maxar · 태풍 위성사진  NASA', credits_ge='사진  Wikimedia Commons(CC 사진) · 영상  Pexels', site_url='',
@@ -30,15 +30,15 @@ EP = dict(BASE, question_key='바다', ask='해운대 초고층은 왜 바다 �
     yt_intro='부산 해운대 마린시티엔 최고 80층 건물이 바다 바로 앞에 서 있어요. 태풍이 오면 파도가 도로까지 넘어오는데, 왜 하필 여기였을까요? 바다를 메우던 1980년대로 되감아, 호텔이 될 뻔한 빈터와 1.2m 벽의 사연을 따라가 봤어요.',
     shorts_desc={'S1': '마린시티 땅은 원래 수영만 바다였어요. 1988년 서울올림픽 요트경기장을 만들며 메운 땅이에요.\n출처: 주간경향(2021.4.30)', 'S2': '초고층 호텔을 꿈꾸던 땅은 외환위기로 계획이 무너진 뒤 10년 가까이 빈터였어요.\n출처: 주간경향(2021.4.30)',
         'S3': '방수벽은 1.2m, 부산시가 본 적정 높이는 3.4m였어요. 전망을 가린다는 반대로 더 높이지 못했어요.\n출처: 아시아경제(2016.10.6), 국제신문(2024.7.11)'},
-    thumbs=dict(LONG=dict(img=CM + 'm1.jpg', left=(.25, .3, 1.05), lines=['해운대 초고층은', '왜 바다 바로', '앞에 섰을까'], sub='가장 높은 건물 ', accent='80층', credit='사진 Brit in Seoul · CC BY-SA 4.0'),
+    thumbs=dict(LONG=dict(img=CM + 'm1.jpg', left=(.25, .3, 1.05), lines=['해운대 초고층은', '왜 바다 바로', '앞에 섰을까'], sub='바다를 메운 땅에 ', accent='80층', credit='사진 Brit in Seoul · CC BY-SA 4.0'),
         LONG_B=dict(img=MB + 'm3_sea.jpg', left=(.6, .3, 1.15), lines=['마린시티는', '원래', '바다였다'], sub='메운 때 ', accent='1980년대', credit='위성 Mapbox · Maxar'),
         LONG_C=dict(img=CM + 'n2.jpg', left=(.12, .3, 1.0), lines=['파도가 넘어도', '벽을 못 높인', '이유'], sub='지금 벽 높이 ', accent='1.2m', credit='사진 Rowan Peter · CC BY-SA 2.0'),
-        S1=dict(kind='photo', img=CM + 'm1.jpg', credit='사진 Brit in Seoul · CC BY-SA 4.0', cx=.28, cy=.5, big='원래 바다', small='80층이 선 자리'),
+        S1=dict(kind='photo', img=CM + 'm1.jpg', credit='사진 Brit in Seoul · CC BY-SA 4.0', cx=.28, cy=.5, big='원래 바다', small='초고층이 선 자리'),
         S2=dict(kind='photo', img=CM + 'm4.jpg', credit='사진 Jeena Paradies · CC BY 2.0', cx=.62, cy=.5, big='10년 빈터', small='호텔이 될 뻔한 땅'),
         S3=dict(kind='photo', img=MB + 'm5_front.jpg', credit='위성 Mapbox · Maxar', cx=.55, cy=.6, big='1.2m', small='파도를 막는 벽 높이')))
 LONG = [
   dict(chap=Q0, loc='marine', title=True, attrib='마린시티 · ' + PEX, shots=[clip('32416611', 1)], lines=[('부산 해운대, 마린시티예요. 바다 위에 유리 탑을 세운 것 같죠.', None)]),
-  dict(chap=Q0, loc='marine', attrib='마린시티 · ' + PEX, note='이투데이 · 두산위브더제니스 80층 301m', shots=fx(k.clipf('33638590', 1), [dict(k='count', pos=(.66, .28), a=0, b=301, f='{:.0f}m', t='80층, 가장 높은 건물', at=(0, .4))]), lines=[
+  dict(chap=Q0, loc='marine', attrib='해운대에서 본 마린시티 · 사진 Jinho Jung · CC BY-SA 2.0' + WC, note='이투데이 · 두산위브더제니스 80층 301m', shots=fxp('n3', [dict(k='pin', xy=(.508, .155), t='80층 · 301m', at=(0, .5), len=-6, dx=190, color='brass', size=46)], zoom=(1.0, 1.12), cy=.12), lines=[
     ('가장 높은 건물은 80층, 높이가 301미터예요.', '가장 높은 건물은 팔십 층, 높이가 삼백일 미터예요.'), ('2011년 완공됐을 땐, 우리나라에서 가장 높은 건물이었죠.', '이천십일년 완공됐을 땐, 우리나라에서 가장 높은 건물이었죠.')]),
   dict(chap=Q0, loc='front', attrib='방파제 파도 자료 영상 · ' + PEX, shots=[clip('41596560', 6)], lines=[('그런데 태풍이 오면, 이 앞길까지 파도가 넘어와요.', None)]),
   dict(chap=Q0, loc='marine', attrib='마린시티와 광안대교 · 사진 Rowan Peter · CC BY-SA 2.0' + WC, shots=ph('n2', 1.16), lines=[('해운대 초고층은 왜, 하필 바다 바로 앞에 섰을까요?', None), ('여기서부터 시간을, 거꾸로 되감아 볼게요.', None)]),
@@ -66,7 +66,7 @@ LONG = [
   dict(chap=Q3, loc='front', attrib=SELF, note='아시아경제(2016.10.6) · 실제 축척과 다름', shots=A('seawall', **SW, steps=dict(storm=(0, -.5), wall=(1, .1), need=(2, .1))), lines=[
     ('파도가 벽을 넘어, 도로와 상가까지 들이쳤어요.', None), ('벽이 없던 게 아니에요. 높이 1.2미터짜리 벽이 있었죠.', '벽이 없던 게 아니에요. 높이 일 점 이 미터짜리 벽이 있었죠.'), ('그런데 필요한 높이는, 3.4미터였어요.', '그런데 필요한 높이는, 삼 점 사 미터였어요.')]),
   dict(chap=Q3, loc='marine', attrib='마린시티 해 질 녘 · ' + PEX, note='아시아경제(2016.10.6)', shots=[clip('34767647', 0)], lines=[('더 높이지 못한 까닭은, 전망이었어요.', None), ('바다를 보러 온 동네에서, 벽이 바다를 가린다는 거였죠.', None)]),
-  dict(chap=Q3, loc='haeundae', attrib='해운대와 마린시티 · 사진 Jinho Jung · CC BY-SA 2.0' + WC, note='국제신문(2024.7.11)', shots=ph('n3', 1.14), lines=[('부자 동네에 왜 세금을 쓰냐는, 논란도 이어졌고요.', None), ('벽을 높이면 전망이 가리고, 그대로 두면 파도가 넘어와요.', None), ('그럼, 어떻게 해야 할까요?', None)]),
+  dict(chap=Q3, loc='haeundae', attrib='부산 앞바다와 광안대교 · ' + PEX, note='국제신문(2024.7.11)', shots=[clip('31289109', 28)], lines=[('부자 동네에 왜 세금을 쓰냐는, 논란도 이어졌고요.', None), ('벽을 높이면 전망이 가리고, 그대로 두면 파도가 넘어와요.', None), ('그럼, 어떻게 해야 할까요?', None)]),
   dict(chap=Q4, loc='front', attrib=MBA, note='부산시보 · 국제신문(2024.7.11) · 방파제 위치는 개략', shots=pl([dict(k='line', pts=BW, at=(0, .8), dur=1.6, w=16), dict(k='dim', a=(1240, 1180), b=(1212, 1252), t='150m', at=(1, .2), off=(86, 0), size=38), dict(k='label', t='길이 500m 방파제', xy=(1215, 1330), at=(1, .8), color='brass', size=40)], [(0, 0, 1260, 1130, 760), ((0, .2), 3, 1225, 1190, 560)]), lines=[
     ('그래서 찾은 답이, 바닷속에 쌓는 벽이에요.', None), ('앞바다 150미터에, 길이 500미터짜리 방파제를 놓는 거죠.', '앞바다 백오십 미터에, 길이 오백 미터짜리 방파제를 놓는 거죠.')]),
   dict(chap=Q4, loc='front', attrib=SELF, note='부산시보 · 국제신문 · 2027년 말 완공 목표(계획) · 실제 축척과 다름', shots=A('seawall', **SW, steps=dict(storm=PAST, wall=PAST, bw=(0, .1), calm=(1, .2))), lines=[
@@ -82,7 +82,7 @@ LONG = [
   dict(chap=Q5, loc='marine', end=True, attrib='광안대교 · ' + PEX, shots=[clip('20566090', 5)], lines=[('여러분이라면 벽과 전망, 무엇을 고르시겠어요? 댓글로 알려 주세요.', None)]),
 ]
 S1 = [
-  dict(tag='부산 마린시티', attrib='Pexels', loc='marine', shots=[clip('33638590', 6)], lines=[('이 80층 건물이 선 자리, 원래 바다였어요.', '이 팔십 층 건물이 선 자리, 원래 바다였어요.', '바다')]),
+  dict(tag='부산 마린시티', attrib='Pexels', loc='marine', shots=[clip('33638590', 6)], lines=[('이 유리 탑들이 선 자리, 원래 바다였어요.', None, '바다')]),
   dict(tag='수영만', attrib='위성 Mapbox · Maxar · 개략 표시', shots=A('plan', base=MB + 'wide.jpg', light=1.05, cam=[(0, 0, 1260, 1060, 800)], cam_v=[(0, 0, 1250, 1060, 480)], items=[dict(SEA, at=(0, .5), dur=1.8, dir=(-.4, -1)), dict(k='label', t='수영만', xy=CO, at=(0, 1.8), size=60)]), lines=[('지도에서 마린시티를 지우면, 이렇게 물이에요.', None, '물')]),
   dict(tag='1980년대', attrib='위성 Mapbox · Maxar · 개략 표시', shots=A('plan', base=MB + 'wide.jpg', light=1.05, cam=[(0, 0, 1260, 1060, 800)], cam_v=[(0, 0, 1250, 1060, 480)], items=[dict(SEA, at=PAST), dict(k='poly', pts=RC, tex='sand', at=(0, .3), dur=2.0, dir=(0, 1), line='brass')]), lines=[('1988년 올림픽 요트 경기를 위해, 바다를 메웠거든요.', '천구백팔십팔년 올림픽 요트 경기를 위해, 바다를 메웠거든요.', '올림픽')]),
   dict(tag='해운대', attrib='Brit in Seoul · CC BY-SA 4.0', loc='marine', end=True, shots=[('ge', CM + 'm1.jpg', 1.0, 1.15, 0, 0)], lines=[('그 빈 땅에 왜 초고층이 섰는지는, 본편에서!', None, '초고층')]),

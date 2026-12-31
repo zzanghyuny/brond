@@ -45,7 +45,7 @@ LONG = [
   dict(chap=Q1, loc='yeouido', attrib='1969년 여의도 · 사진 경기도청(퍼블릭 도메인)' + WC, shots=fxp('y3', RUN, zoom=(1.0, 1.22), cx=.75, cy=.85), caption=dict(line=0, t1='1969년', t2='하늘에서 본 여의도'), lines=[
     ('먼저, 1969년 하늘에서 찍은 여의도예요. 빌딩은커녕, 모래밭이죠.', '먼저, 천구백육십구년 하늘에서 찍은 여의도예요. 빌딩은커녕, 모래밭이죠.'), ('그 옆으로 곧게 뻗은 선이 보이시죠? 진짜 활주로예요.', None)]),
   dict(chap=Q1, loc='yeouido', attrib='옛 여의도 기지의 전투기 · 대한민국 국군 · CC BY-SA 2.0' + WC, note='위키백과 여의도공항', shots=ph('y1', 1.15), lines=[('여의도엔 1916년부터 비행장이 있었어요.', '여의도엔 천구백십육년부터 비행장이 있었어요.'), ('한때는 외국 비행기가 내리는, 국제공항이었고요.', None)]),
-  dict(chap=Q1, loc='yeouido', attrib='1965년 여의도 비행장' + SA, shots=fxp('z_tower', [dict(k='pin', xy=(.81, .22), t='관제탑', at=(0, .6), len=60, dx=-150)], zoom=(1.0, 1.10), cy=.4), caption=dict(line=0, t1='1965년', t2='여의도 비행장'), lines=[
+  dict(chap=Q1, loc='yeouido', attrib='1965년 여의도 비행장' + SA, shots=fxp('z_tower', [dict(k='pin', xy=(.81, .22), t='1965년 관제탑', at=(0, .6), len=20, dx=-270, size=38)], zoom=(1.0, 1.06), cy=.02), lines=[
     ('사진 속 저 탑이, 비행기를 안내하던 관제탑이에요.', None), ('민간 공항은 1958년에 김포로, 먼저 옮겨 갔죠.', '민간 공항은 천구백오십팔년에 김포로, 먼저 옮겨 갔죠.')]),
   dict(chap=Q1, loc='yeouido', attrib='1970년 11월 여의도 비행장' + SA, note='서울시 내 손안에 서울', shots=ph('z_field', 1.15), lines=[
     ('강 한가운데 모래섬이라, 큰물이 지면 섬이 잠기곤 했거든요.', None)]),
