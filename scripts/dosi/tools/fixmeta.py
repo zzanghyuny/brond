@@ -11,6 +11,8 @@ for s, t in zip(m.LONG, tl):
     lab = s['chap']
     if lab != last:
         lab2 = re.sub(r'^(질문 \d|질문|답 \d|반전)\s+', r'\1 — ', lab)
+        lab2 = re.sub(r'^(\d)\s\s', r'질문 \1 — ', lab2)
+        if lab == '첫 질문': lab2 = '질문 — ' + m.EP['ask'].rstrip('?')
         mm, ss = divmod(int(round(t['start'])), 60)
         ch.append(f'{mm}:{ss:02d} {lab2}'); last = lab
 ch[0] = '0:00' + ch[0][ch[0].index(' '):]

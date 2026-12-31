@@ -4,7 +4,7 @@
 - 나레이션만 이어 붙인 '라디오 대본'을 <work>/story_LONG.txt로 뽑는다(영상 없이 읽어도 이야기가 되는지 사람이 읽어 본다).
 - 기계 점검(하나라도 '실패'면 고친 뒤 렌더):
   1) 장이 바뀌는 곳마다 앞 장 마지막 줄이 질문(?)으로 끝나거나, 새 장 첫 줄이 잇는 말(그런데·그래서·하지만·답은…)로 시작한다.
-  2) '첫 번째는·두 번째는·마지막은' 같은 나열식 시작이 없다(장소 순서가 아니라 질문 순서로 넘어간다).
+  2) '첫 번째는·두 번째는·마지막은' 같은 나열식 시작이 없다(장소 순서가 아니라 질문 순서로 넘어간다). 질문을 다시 말한 뒤의 '첫 번째 답.'은 괜찮다(2026.12.31).
   3) 제목 질문의 열쇠말(EP['question_key'])이 나레이션에 3번 이상 나온다(처음·중간·끝).
   4) EP['story'](질문 사슬 3~8줄)가 있다 — README 맨 위에 그대로 실린다.
 """
@@ -24,7 +24,7 @@ for i, s in enumerate(SC):
         if not (prev_last.rstrip().endswith('?') or ls[0].startswith(LINK)):
             fails.append(f'장 연결 끊김 [{i:02d}] 앞: "{prev_last}" → 새 장: "{ls[0]}"')
     for l in ls:
-        if LIST.match(l): fails.append(f'나열식 시작 [{i:02d}] "{l}"')
+        if LIST.match(l) and ' 번째 답.' not in l[:9]: fails.append(f'나열식 시작 [{i:02d}] "{l}"')
     if i and ls and not s.get('chapter') and not (prev_last.rstrip().endswith('?') or ls[0].startswith(LINK)):
         warns.append(f'[{i:02d}] "{ls[0][:30]}…" — 앞 장면과 잇는 말이 없음(괜찮으면 그대로)')
     if ls: prev_last = ls[-1]

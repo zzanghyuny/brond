@@ -38,6 +38,8 @@ def probe(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-
 # ---------------- 타임라인 (실사 없는 장면은 끝 정지 0.5초만)
 meta = json.load(open(EP['work'] + 'tts_LONG.json'))
 LEAD0, LEAD, GAP, TAIL, ANIM_HOLD, TITLE_PRE, ENDCARD = 0.9, 0.45, 0.42, 0.65, 0.5, 1.4, 4.5
+_PC = EP.get('pace', 1.0)   # 문장 사이 쉼을 줄인다(2026.12.31 Paul: 진행이 느리다 → 우리 도시 이야기는 0.8)
+LEAD, GAP, TAIL = LEAD * _PC, GAP * _PC, TAIL * _PC
 timeline = []; t = 0.0
 for i, s in enumerate(SC):
     st = t; c = st + (LEAD0 if i == 0 else LEAD) + (TITLE_PRE if s.get('title') else 0.0); subs = []
@@ -73,9 +75,13 @@ def wordmark(d, x, y, size, anchor='r'):
 def frame_overlay(s, path):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rectangle((0, 0, W, TOP), fill=(0, 0, 0, 255)); d.rectangle((0, PIC_B, W, H), fill=(0, 0, 0, 255))
-    d.text((60, TOP / 2), s.get('chap', ''), font=SERIF(28 if EP.get('big_chap') else 22, 600 if EP.get('big_chap') else 500), fill=(GOLD if EP.get('big_chap') else CHAP), anchor='lm')
-    if not all(sh[0] == 'anim' for sh in s['shots']) or s.get('loc'):
-        d.text((W - 60, TOP / 2), coord_txt(s.get('loc')), font=F(MONO, 18), fill=(130, 126, 118), anchor='rm')
+    if EP.get('ask'):   # 큰 질문을 영상 내내 위쪽 띠에 남긴다(2026.12.31 Paul: 보다 보면 질문이 기억나지 않는다)
+        f = SERIF(31, 700); d.text((60, TOP / 2), '질문', font=F(FP + 'Pretendard-Bold.otf', 24), fill=(150, 146, 136), anchor='lm'); d.text((122, TOP / 2), EP['ask'], font=f, fill=GOLD, anchor='lm')
+        d.text((W - 60, TOP / 2), s.get('chap', ''), font=SERIF(27, 500), fill=TXT, anchor='rm')
+    else:
+        d.text((60, TOP / 2), s.get('chap', ''), font=SERIF(28 if EP.get('big_chap') else 22, 600 if EP.get('big_chap') else 500), fill=(GOLD if EP.get('big_chap') else CHAP), anchor='lm')
+        if not all(sh[0] == 'anim' for sh in s['shots']) or s.get('loc'):
+            d.text((W - 60, TOP / 2), coord_txt(s.get('loc')), font=F(MONO, 18), fill=(130, 126, 118), anchor='rm')
     wordmark(d, W - 60, H - 40, 22)
     note = '  ·  '.join(x for x in (s.get('attrib'), s.get('note')) if x)
     if note:
@@ -95,6 +101,19 @@ def caption_img(t1, t2, path, y=120):
     pl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(pl).rectangle((x - 30, y - 10, x + w + 50, y + 170), fill=(0, 0, 0, 110)); im.alpha_composite(pl.filter(ImageFilter.GaussianBlur(14)))
     d.line((x, y + 10, x, y + 150), fill=GOLD + (255,), width=3)
     d.text((x + 28, y + 50), t1, font=f1, fill=GOLD, anchor='lm'); d.text((x + 30, y + 118), t2, font=f2, fill=TXT, anchor='lm')
+    im.save(path)
+
+def answer_img(n, path, last=None, hot=True):
+    """답이 나오는 순간: 질문을 다시 크게 쓰고 그 아래 지금까지의 답을 쌓는다. EP['answers'] = [답1, 답2, 답3]"""
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x, y = 60, TOP + 36; A = EP['answers'][:n]
+    fq, fc, fd = SERIF(50, 700), SERIF(43, 700), SERIF(35, 500); fn = F(FP + 'Pretendard-Bold.otf', 27)
+    rows = [(f'답 {i + 1}', a, fc if (hot and i == n - 1 and not last) else fd, (hot and i == n - 1 and not last)) for i, a in enumerate(A)] + ([('그래서', last, fc, True)] if last else [])
+    w = max([d.textlength(EP['ask'], font=fq)] + [120 + d.textlength(a, font=f) for _, a, f, _ in rows]); h = 104 + sum(68 if c else 54 for *_, c in rows) + 14
+    d.rectangle((x, y, x + w + 72, y + h), fill=(8, 8, 9, 214)); d.rectangle((x, y, x + 6, y + h), fill=GOLD + (255,))
+    d.text((x + 36, y + 52), EP['ask'], font=fq, fill=TXT, anchor='lm'); yy = y + 104
+    for lab, a, f, cur in rows:
+        q = 68 if cur else 54; c = GOLD if cur else (176, 171, 160)
+        d.text((x + 36, yy + q / 2), lab, font=fn, fill=c, anchor='lm'); d.text((x + 36 + 100, yy + q / 2), a, font=f, fill=c, anchor='lm'); yy += q
     im.save(path)
 
 def title_img(path):
@@ -187,6 +206,10 @@ def render_scene(k):
     if s.get('caption'):
         cp = s['caption']; p = f'{OUT}cap_{k}.png'; caption_img(cp['t1'], cp['t2'], p, 380 if (s.get('here') is not None and (s.get('chapter') or s.get('mm')) and tl['subs'][cp['line']]['t0'] < 4.2) else 120); t0 = tl['subs'][cp['line']]['t0'] + 0.5
         add_img(p, f',fade=t=in:st={t0:.2f}:d=0.8:alpha=1')
+    if s.get('answer'):   # dict(n=몇 번째 답까지, line=질문을 다시 말하는 줄, last=마지막 한 줄) — 질문 줄에서 질문만, 다음 줄에서 답이 붙는다
+        an = s['answer']; ln = an['line']; n0 = an['n'] if an.get('last') else an['n'] - 1; ta, tb = tl['subs'][ln]['t0'] - 0.1, tl['subs'][ln + 1]['t0'] - 0.1
+        p = f'{OUT}ans_{k}_a.png'; answer_img(n0, p, hot=False); add_img(p, f",fade=t=in:st={ta:.2f}:d=0.3:alpha=1,fade=t=out:st={tb + 0.3:.2f}:d=0.05:alpha=1")
+        p = f'{OUT}ans_{k}_b.png'; answer_img(an['n'], p, an.get('last')); add_img(p, f",fade=t=in:st={tb:.2f}:d=0.3:alpha=1")
     for q, sb in enumerate(tl['subs']):
         p = f'{OUT}sub_{k}_{q}.png'; sub_img(sb['text'], p)
         add_img(p, f",fade=t=in:st={sb['t0']:.3f}:d=0.3:alpha=1,fade=t=out:st={sb['t1'] + 0.05:.3f}:d=0.3:alpha=1")
