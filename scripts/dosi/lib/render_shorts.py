@@ -49,6 +49,13 @@ def chip_img(text):
 _mm = {}
 def minimap(loc):
     w, h = 300, 220; b = EP['minimap_bounds']
+    if EP.get('minimap_img'):   # 위성사진을 작은 지도로(2026.12.31): (경로, 중심, 배율, 크기)
+        from krx import px as _px; pth, c, z, sz = EP['minimap_img']
+        if 'base' not in _mm:
+            im = ImageOps.fit(Image.open(pth).convert('RGB'), (w, h), Image.LANCZOS); im = im.point(lambda v: int(v * .82)); _mm['base'] = ImageOps.expand(im, border=5, fill='white').convert('RGBA')
+        if not loc: return _mm['base'], None
+        lon, lat = (P[loc]['lon'], P[loc]['lat']) if isinstance(loc, str) else loc; X, Y = _px(lon, lat, c, z, sz); k = max(w / sz[0], h / sz[1]); x, y = w / 2 + (X - sz[0] / 2) * k, h / 2 + (Y - sz[1] / 2) * k
+        return (_mm['base'], (x + 5, y + 5)) if 0 <= x <= w and 0 <= y <= h else (None, None)
     if 'base' not in _mm:
         surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h); cr = cairo.Context(surf); cr.set_source_rgb(20 / 255, 22 / 255, 26 / 255); cr.paint()
         pj = gfx.Proj.fit(b, (0, 0, w, h), pad=0.04)

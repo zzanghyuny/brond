@@ -338,3 +338,4 @@ def anim_years(W, H, D, cues, o, geo, short=False):
         put_text(cr, y, x0, y0, 'xb', 104 * s, BRASS, k, 'lm'); put_text(cr, c, x0, y0 + 92 * s, 'b', 36 * s, INK, k, 'lm'); sf.flush(); yield _rgb(buf)
 
 g.ANIMS.update(flowmap=anim_flowmap, cut=anim_cut, fx=anim_fx, years=anim_years)
+import photo_fx2  # noqa: F401  2~5편용 plan·slope·hanok·seawall·under

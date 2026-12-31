@@ -5,7 +5,7 @@ spec = importlib.util.spec_from_file_location('s', f'/home/claude/brond/scripts/
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 E = m.EP; W = E['work']; N = E['names']
 import importlib as _il; sys.path.insert(0, '/home/claude/work/six')
-_K = {'ep15b-jakarta': 'jk', 'ep16b-detroit': 'dt', 'ep17b-cooberpedy': 'cp', 'ep18b-venice': 'vn', 'ep19b-shenzhen': 'sz', 'ep20b-vienna': 'vi', 'ep21b-amsterdam': 'am', 'ep22b-paris': 'pa', 'ep23b-kangbashi': 'kb', 'ep24b-helsinki': 'hs', 'ep25b-mumbai': 'mu', 'ep26b-rotterdam': 'rd', 'ep27b-lapaz': 'lp', 'ep28b-copenhagen': 'kh', 'ep29b-istanbul': 'ist', 'ep30b-cairo': 'ca', 'ep31b-losangeles': 'la', 'ep32b-medellin': 'me', 'ep33b-songdo': 'sd', 'ep34-jamsil': 'js'}[EPD]
+_K = {'ep15b-jakarta': 'jk', 'ep16b-detroit': 'dt', 'ep17b-cooberpedy': 'cp', 'ep18b-venice': 'vn', 'ep19b-shenzhen': 'sz', 'ep20b-vienna': 'vi', 'ep21b-amsterdam': 'am', 'ep22b-paris': 'pa', 'ep23b-kangbashi': 'kb', 'ep24b-helsinki': 'hs', 'ep25b-mumbai': 'mu', 'ep26b-rotterdam': 'rd', 'ep27b-lapaz': 'lp', 'ep28b-copenhagen': 'kh', 'ep29b-istanbul': 'ist', 'ep30b-cairo': 'ca', 'ep31b-losangeles': 'la', 'ep32b-medellin': 'me', 'ep33b-songdo': 'sd', 'ep34-jamsil': 'js', 'ep35-taepyeong': 'tp', 'ep36-bukchon': 'bc', 'ep37-marinecity': 'mc', 'ep38-yeouido': 'yd'}[EPD]
 _M = _il.import_module(_K); INFO = _M.INFO
 OUT = f"/mnt/user-data/outputs/{INFO['dir']}/"
 shutil.rmtree(OUT, ignore_errors=True)
