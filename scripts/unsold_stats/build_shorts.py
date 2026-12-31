@@ -11,6 +11,7 @@ D = json.load(open(sys.argv[1], encoding='utf8'))
 CITY = json.load(open(os.path.join(HERE, 'cities.json'), encoding='utf8'))
 ym = D['ym']; y, m = ym.split('-'); m = int(m); pm = int(D['prev'].split('-')[1])
 nat = D['national']['cur']; dn = nat - D['national']['prev']
+LOCK = '/* lockdown-cheongyak-only */' in open(os.path.join(HERE, '..', '..', 'posts-data.js'), encoding='utf8').read()   # 사이트 잠금 중엔 줍줍찬스 안내를 넣지 않는다
 KN = {2: '두', 3: '세', 4: '네', 5: '다섯', 6: '여섯', 7: '일곱', 8: '여덟', 9: '아홉', 10: '열', 20: '스무'}
 
 def disp(sd, sg):
@@ -50,9 +51,9 @@ items[0]['narr'] = f"1위는 {area(p1[0], p1[1])}. {p1[3]:,}호. 전국 미분�
 dump('unsold-sigungu', dict(out='unsold-most-sigungu-top10', ring=False, min_item=3.0, min_top=4.6, src=src_lines(items),
     hook=dict(q1='지금 미분양이', q2='가장 많은 곳은?', sub=f'{y}년 {m}월말 · 시·군·구별 · 국토교통부 통계', video='apt-lights', vstart=0, thumb_t=1.0),
     interlude=dict(before=3, video='goyang-aerial', vstart=2, text='이제 TOP 3', sub=f'전국 미분양 {nat // 10000}만 {nat % 10000:,}호', dur=2.6),
-    end=dict(title='미분양 많은 시·군·구 TOP 10', q=f"1위 {t1['name'].replace('시', '')} {p1[3]:,}호", note='미분양은 위기일까, 기회일까? 브동산 줍줍찬스'),
+    end=dict(title='미분양 많은 시·군·구 TOP 10', q=f"1위 {t1['name'].replace('시', '')} {p1[3]:,}호", note='미분양은 위기일까, 기회일까? 매달 미분양 통계는 브동산' if LOCK else '미분양은 위기일까, 기회일까? 브동산 줍줍찬스'),
     narr=dict(s1=f'지금 전국에서 미분양이 가장 많은 곳은 어디일까요? {m}월 말 전국 미분양은 {nat // 10000}만 {nat % 10000:,}호. 10위부터 갑니다.',
-              end='미분양은 위기일까요, 기회일까요? 지역별 미분양 단지는 브동산 줍줍찬스에서 확인하세요.'), items=items))
+              end='미분양은 위기일까요, 기회일까요? 다음 달 미분양 통계도 브동산이 정리해 드립니다.' if LOCK else '미분양은 위기일까요, 기회일까요? 지역별 미분양 단지는 브동산 줍줍찬스에서 확인하세요.'), items=items))
 
 # ② 증가 TOP5 / ③ 감소 TOP5
 for key, rows, mode, q2, word, hv, iv in (('unsold-up', D['up'], 'up', '가장 많이 늘어난 곳은?', '늘어난', 'towers-aerial', 'complex-aerial'),
@@ -68,6 +69,6 @@ for key, rows, mode, q2, word, hv, iv in (('unsold-up', D['up'], 'up', '가장 �
         hook=dict(q1=f'{m}월 미분양이', q2=q2, sub=f'{y}년 {pm}월말 → {m}월말 · 시·군·구별 · 국토교통부 통계', video=hv, vstart=0, thumb_t=1.0),
         interlude=dict(before=3, video=iv, vstart=1, text='이제 TOP 3', sub=f'한 달 새 {third:,}호 이상 {word} 곳', dur=2.4),
         end=dict(title=f'{m}월 미분양 {word} 곳 TOP 5', q=f"1위 {items[0]['name'].replace('시', '')} {sign}{abs(d1):,}호",
-                 note=f'{word} 곳의 미분양 단지는 브동산 줍줍찬스'),
+                 note='매달 미분양 통계는 브동산' if LOCK else f'{word} 곳의 미분양 단지는 브동산 줍줍찬스'),
         narr=dict(s1=f"{m}월 한 달 동안 미분양이 가장 많이 {'늘어난' if mode == 'up' else '줄어든'} 곳은 어디일까요? 전국 미분양은 {abs(dn):,}호 {'늘었' if dn > 0 else '줄었'}{'지만, 크게 줄어든 곳도 있습니다' if (mode == 'down') == (dn > 0) else '습니다'}. 5위부터 갑니다.",
-                  end=f"미분양이 {word} 곳, 기회일까요 위험일까요? 지역별 미분양 단지는 브동산 줍줍찬스에서 확인하세요."), items=items))
+                  end=(f"미분양이 {word} 곳, 기회일까요 위험일까요? 다음 달 미분양 통계도 브동산이 정리해 드립니다." if LOCK else f"미분양이 {word} 곳, 기회일까요 위험일까요? 지역별 미분양 단지는 브동산 줍줍찬스에서 확인하세요.")), items=items))
