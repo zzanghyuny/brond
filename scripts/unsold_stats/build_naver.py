@@ -13,7 +13,7 @@ N = D['national']; nat, natp = N['cur'], N['prev']; dn = nat - natp
 def won(v): return f'{v:,}'
 def sgn(v): return ('+' if v > 0 else '−' if v < 0 else '±') + f'{abs(v):,}'
 def man(v): return f'{v // 10000}만 {v % 10000:,}'
-def disp(sd, sg): return f'{sd} {sg}' if sg.endswith('구') and sd in ('인천', '대구', '부산', '대전', '광주', '울산', '서울') else sg
+def disp(sd, sg): return f'{sd} {sg}' if sg.endswith('구') and sd in ('인천', '대구', '부산', '대전', '광주', '전남광주', '울산', '서울') else sg
 def short(sg): return sg[:-1] if sg.endswith(('시', '군')) and len(sg) > 2 else sg
 TD = 'border:1px solid #ccc;padding:6px;text-align:left'
 def table(head, rows):

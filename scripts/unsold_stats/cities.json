@@ -169,5 +169,74 @@
   "bearing": 20,
   "pitch": 55,
   "credit": "항공사진 © Mapbox © Maxar"
+ },
+ "부산 해운대구": {
+  "key": "haeundae",
+  "type": "commons",
+  "file": "Busan City Haeundae District (01).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Busan_City_Haeundae_District_(01).jpg",
+  "license": "KOGL Type 1",
+  "author": "부산광역시",
+  "credit": "사진: 부산광역시 · KOGL Type 1 · 위키미디어 공용"
+ },
+ "대구 중구": {
+  "key": "junggu-daegu",
+  "type": "commons",
+  "file": "Daegu thoroughfare.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Daegu_thoroughfare.jpg",
+  "license": "Public domain",
+  "author": "Visviva",
+  "credit": "사진: Visviva · Public domain · 위키미디어 공용"
+ },
+ "속초시": {
+  "key": "sokcho",
+  "type": "commons",
+  "file": "Sokcho seaside.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sokcho_seaside.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Christophe95",
+  "credit": "사진: Christophe95 · CC BY-SA 4.0 · 위키미디어 공용"
+ },
+ "부산 수영구": {
+  "key": "suyeong",
+  "type": "commons",
+  "file": "Suyoung District in Busan.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Suyoung_District_in_Busan.png",
+  "license": "CC BY 2.0",
+  "author": "oatsy40",
+  "credit": "사진: oatsy40 · CC BY 2.0 · 위키미디어 공용"
+ },
+ "강릉시": {
+  "key": "gangneung",
+  "type": "commons",
+  "file": "20221010 gangneung.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20221010_gangneung.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Iddd00",
+  "credit": "사진: Iddd00 · CC BY-SA 4.0 · 위키미디어 공용"
+ },
+ "전남광주 북구": {
+  "key": "bukgu-gwangju",
+  "type": "mapbox",
+  "ll": [
+   126.912,
+   35.174
+  ],
+  "zoom": 13.6,
+  "bearing": 20,
+  "pitch": 55,
+  "credit": "항공사진 © Mapbox © Maxar"
+ },
+ "부산 연제구": {
+  "key": "yeonje",
+  "type": "mapbox",
+  "ll": [
+   129.0797,
+   35.1762
+  ],
+  "zoom": 13.6,
+  "bearing": 20,
+  "pitch": 55,
+  "credit": "항공사진 © Mapbox © Maxar"
  }
 }

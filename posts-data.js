@@ -22,7 +22,7 @@
 */
 
 const POSTS = [
-  {
+  { id: "unsold-stats-2026-11", category: "realestate", region: "전국", tag: "미분양 통계 No.002", title: "전국 - 11월 미분양 통계 | 6만 8,901호, 천안 6,896호로 1위·해운대구 +1,612호 최다 증가·오산 −386호 최다 감소", date: "2026-12-31", dateLabel: "2026. 12. 31", url: "posts/unsold-stats-2026-11.html", thumb: "posts/images/unsold-stats-2026-11/thumb.jpg", preview: `<p>2026년 11월말 전국 미분양 68,901호(+1,489호). 천안시 6,896호로 1위.</p><p>한 달 새 가장 많이 늘어난 곳은 해운대구(+1,612호), 가장 많이 줄어든 곳은 오산시(−386호).</p>` },
   {
     id: "goyang-changneung-s2",
     category: "realestate",
@@ -47,6 +47,7 @@ const POSTS = [
     thumb: "posts/images/guri-galmae-woomi-lean/thumb.jpg",
     preview: `<p>경기 구리시 구리갈매역세권 공공주택지구 S-1블록 734세대(일반 703·이주대책 31), 전용 84㎡ 가중평균 분양가 7.91억, 브동산 적정가 8.29억, 예상 프리미엄은 +3,790만이다. 브동산 판정은 저평가다. 1순위 1월 12일.</p>`
   },
+  {
     id: "brand-insight-06-costco-membership",
     category: "brand",
     tag: "BRAND INSIGHT EP.06",
