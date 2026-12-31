@@ -34,7 +34,7 @@ tags = ['미분양', f'{m}월미분양', '미분양통계', '미분양순위', '
 tags = list(dict.fromkeys(tags))
 metro = sum(D['sido'][k][1] for k in ('서울', '인천', '경기'))
 b = []
-b.append(f'<p><b>국토교통부가 {int(D["published"][5:7])}월 {int(D["published"][8:10])}일 공표한 {y}년 {m}월말 전국 미분양은 {won(nat)}호로, {pm}월말보다 {won(abs(dn))}호 {"늘었" if dn > 0 else "줄었"}습니다. 시·군·구별로는 {t1[0]} {t1[1]}이 {won(t1[3])}호로 가장 많고, 한 달 새 가장 많이 늘어난 곳은 {u1[1]}({sgn(u1[3] - u1[2])}호), 가장 많이 줄어든 곳은 {d1[1]}({sgn(d1[3] - d1[2])}호)입니다.</b></p>')
+b.append(f'<p><b>국토교통부가 {int(D["published"][5:7])}월 {int(D["published"][8:10])}일 공표한 {y}년 {m}월말 전국 미분양은 {won(nat)}호로, {pm}월말보다 {won(abs(dn))}호 {"늘었" if dn > 0 else "줄었"}습니다. 시·군·구별로는 {t1[0]} {t1[1]}{"이" if (ord(t1[1][-1]) - 0xAC00) % 28 else "가"} {won(t1[3])}호로 가장 많고, 한 달 새 가장 많이 늘어난 곳은 {u1[1]}({sgn(u1[3] - u1[2])}호), 가장 많이 줄어든 곳은 {d1[1]}({sgn(d1[3] - d1[2])}호)입니다.</b></p>')
 b.append(f'<p style="color:#888888;font-size:13px;">브동산 미분양 통계 · {D["published"].replace("-", ".")}</p>')
 b.append(f'<h1>{html.escape(TITLE)}</h1>')
 b.append('<h2>1. 결론부터</h2>')
@@ -60,10 +60,11 @@ for sd, sg, p, c in D['down'][:3]:
     if ph and disp(sd, sg) not in [disp(a, b2) for a, b2, *_ in D['top'][:3] + D['up'][:3]]: b.append(ph)
 b.append('<h2>5. 브동산 한줄평</h2>')
 b.append(f'<p>전국 미분양은 {won(abs(dn))}호 {"늘었" if dn > 0 else "줄었"}지만 변화는 몇 곳에 몰렸습니다. 늘어난 곳은 새로 분양한 물량, 줄어든 곳은 계약 진행이 함께 반영된 숫자라 단지별 조건은 따로 확인해야 합니다.</p>')
-b.append('<h2>6. 결론 — 지역별 미분양 단지 보기</h2>')
+LOCK = '/* lockdown-cheongyak-only */' in open(os.path.join(ROOT, 'posts-data.js'), encoding='utf8').read()   # 사이트 잠금 중엔 사이트·줍줍찬스 링크를 넣지 않는다(지침서 사이트 잠금 모드)
+b.append('<h2>6. 결론</h2>' if LOCK else '<h2>6. 결론 — 지역별 미분양 단지 보기</h2>')
 b.append(f'<p><b>{m}월말 미분양 {won(nat)}호, {t1[1]} {won(t1[3])}호로 1위.</b></p><p style="font-size:16px;color:#000">출처: {html.escape(D["source"])}. 정보 제공용이며 투자 권유가 아닙니다.</p>')
-b.append(f'<p><a href="https://www.brandongsan.com/posts/{SLUG}.html">브동산 웹사이트에서 전체 표·시·도별 증감 보기</a></p>')
-b.append('<p><a href="https://www.brandongsan.com/jupjup/">전국 선착순 미분양 단지는 브동산 줍줍찬스에서</a></p>')
+if not LOCK: b.append(f'<p><a href="https://www.brandongsan.com/posts/{SLUG}.html">브동산 웹사이트에서 전체 표·시·도별 증감 보기</a></p>')
+if not LOCK: b.append('<p><a href="https://www.brandongsan.com/jupjup/">전국 선착순 미분양 단지는 브동산 줍줍찬스에서</a></p>')
 head = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
