@@ -46,7 +46,7 @@ for i, s in enumerate(SC):
     is_anim = all(sh[0] == 'anim' for sh in s['shots'])
     for m in [m for m in meta if m['scene'] == i]:
         subs.append(dict(text=s['lines'][m['line']][0], t0=c - st, t1=c - st + m['dur'] + 0.15, wav=m['wav'], abs=c)); c += m['dur'] + GAP
-    Dur = (c - GAP) - st + (0.35 + ANIM_HOLD if is_anim else TAIL) + (ENDCARD if s.get('end') else 0)
+    Dur = (c - GAP) - st + (0.35 + s.get('hold', ANIM_HOLD) if is_anim else TAIL) + (ENDCARD if s.get('end') else 0)
     timeline.append(dict(i=i, start=st, dur=Dur, subs=subs, anim=is_anim)); t = st + Dur
 TOTAL = t
 
