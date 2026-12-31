@@ -6,7 +6,7 @@ _sp = _u.spec_from_file_location('js_script', '/home/claude/brond/scripts/dosi/e
 _ISL = dict(map=S.MAP, cam=[(0, 0, 1240, 720, 2280)], steps=dict(old=(0, -9), water=(0, -9)), labels=[dict(t='잠실섬', xy=(1320, 660), at=(0, -9), size=54), dict(t='신천강', xy=(860, 610), at=(0, -9), size=36), dict(t='송파강', xy=(1760, 800), at=(0, -9), size=36)])
 _LAK = dict(map=S.MAP, cam=[(0, 0, 1430, 1040, 1180)], steps=dict(old=(0, -9), water=(0, -9), lake=(0, -9), ghost=(0, -9)), labels=[dict(t='지금의 석촌호수', size=40, xy=(1250, 1130), at=(0, -9), color='brass')])
 _CL = dict(S.CUT, steps=dict(drip=(0, -9), level=(0, -9)), open=(0, -9)); _CA = dict(S.CUTASH, steps=dict(ash=(0, -9), soil=(0, -9), city=(0, -9)), open=(0, -9))
-META = dict(slug=SLUG, no=34, sid='CITY-034-JAMSIL', date='2027. 6. 22', series='우리 도시 이야기', series_label='우리 도시 이야기 1편',
+META = dict(slug=SLUG, no=34, sid='CITY-034-JAMSIL', date='2026. 12. 31', series='우리 도시 이야기', series_label='우리 도시 이야기 1편',
     title='석촌호수 물 | 석촌호수엔 왜 한강물을 부을까요? 잠실을 걸으며 찾은 세 겹의 답', tags='석촌호수,잠실,송파,한강,송파나루,잠실섬,롯데월드타워,서울역사,우리도시이야기,브동산',
     cover='cover-n.jpg', cover_desc='석촌호수 전경 사진',
     lead='서울 잠실의 석촌호수는 가만히 두면 물이 하루 평균 2천 톤씩 땅속으로 빠져요. 그래서 한강물을 끌어다 부었죠. 왜 그랬을까요? 송파나루 터에서 1971년 강을 막던 자리, 연탄재가 묻힌 아파트 숲까지 걸으며 답을 찾아봤어요.',
@@ -67,5 +67,5 @@ CARD = dict(
     tags=['석촌호수', '잠실', '송파', '한강', '잠실섬', '서울역사', '우리도시이야기', '브동산'],
     photo_credits=['01: Simon Williams-Im, 「View of Seokchon Lake」 · CC BY 2.0 · Wikimedia Commons', '02: 위성 사진 © Mapbox © Maxar', '03~05·07: 서울역사박물관 서울역사아카이브(공공누리 제1유형), 위성 사진 © Mapbox © Maxar', '06: kallerna, 「Lotte World morning view 9」 · CC BY-SA 4.0 · Wikimedia Commons', '08: Striker9498 · CC0 · Wikimedia Commons'])
 SCORE = [('호기심(질문의 힘)', 24, 25, '누구나 아는 호수의 뜻밖의 사실'), ('세 겹 답의 깊이', 24, 25, '강바닥 → 막은 강 → 연탄재로 메우고 남은 토막'), ('반전', 14, 15, '막은 강을 다시 퍼 옴'), ('걸을 동네·화면', 15, 15, '1971년 현장 사진·옛 지도·드론'), ('한국 연결', 10, 10, '국내 시리즈 첫 편'), ('자료 확실성', 8, 10, '한강물 공급량은 2015년 수치까지만 확인')]
-INFO = dict(dir='34j', date='6/22(화)', thumbA="석촌호수와 타워 + '석촌호수엔 왜 한강물을 부을까'", thumbBC="B안: 옛 지도 + '잠실은 섬이었다' / C안: 1971년 현장 + '한강을 막은 날'",
+INFO = dict(dir='34j', date='12/31(목)', thumbA="석촌호수와 타워 + '석촌호수엔 왜 한강물을 부을까'", thumbBC="B안: 옛 지도 + '잠실은 섬이었다' / C안: 1971년 현장 + '한강을 막은 날'",
      answers=['답 1 호수가 아니라 강', '답 2 사람이 강을 막았다', '답 3 연탄재로 메운 땅'], naver_cover='맨 위 석촌호수 전경(Simon Williams-Im · CC BY 2.0)', ai='여성 선희', cardkey='jamsil14')
