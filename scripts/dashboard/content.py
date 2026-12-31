@@ -14,15 +14,15 @@ for ym in sorted({x["made"][:7] for x in I},reverse=True): MONTHS.append((f'{int
 def cnt(t=None,a='2000-01-01',b='2099-01-01'):
     r=[x for x in I if (t is None or x['t']==t) and a<=x['made']<=b]
     return len(r),sum(x['s']=='done' for x in r),sum(x['s']=='stock' for x in r),sum(x['s']=='hold' for x in r)
-def cell(c):
+def acc(t,b): return sum(x['s']=='stock' and (t is None or x['t']==t) and x['made']<=b for x in I)
+def cell(c,k):
     n,p,s,h=c
-    if not n: return '<td class="num ok0">–</td>'
-    sub=f'게시 {p} · '+(f'<em>재고 {s}</em>' if s else '재고 0')+(f' · 보류 {h}' if h else '')
-    return f'<td class="num"><b>제작 {n}</b><span class="sub">{sub}</span></td>'
+    top=f'<b>제작 {n}</b><span class="sub">게시 {p}'+(f' · 보류 {h}' if h else '')+'</span>' if n else '<b class="ok0">–</b>'
+    return f'<td class="num">{top}<span class="sub">'+(f'<em>재고 누적 {k}</em>' if k else '재고 누적 0')+'</span></td>'
 def matrix(P):
     hd=''.join(f'<th class="num">{p[0]}</th>' for p in P)
-    body=''.join(f'<tr><th>{t}</th>'+''.join(cell(cnt(t,a,b)) for _,a,b in P)+'</tr>' for t in TYPES)
-    tot='<tr class="tot"><th>합계</th>'+''.join(cell(cnt(None,a,b)) for _,a,b in P)+'</tr>'
+    body=''.join(f'<tr><th>{t}</th>'+''.join(cell(cnt(t,a,b),acc(t,b)) for _,a,b in P)+'</tr>' for t in TYPES)
+    tot='<tr class="tot"><th>합계</th>'+''.join(cell(cnt(None,a,b),acc(None,b)) for _,a,b in P)+'</tr>'
     return f'<div class="mx"><table><thead><tr><th>콘텐츠</th>{hd}</tr></thead><tbody>{tot}{body}</tbody></table></div>'
 def section():
     n,p,s,h=cnt()
@@ -39,7 +39,7 @@ def section():
 <div class="pane w">{matrix(WEEKS)}</div>
 <div class="pane m">{matrix(MONTHS)}</div>
 <div class="pane t"><div class="mx"><table><thead><tr><th>콘텐츠</th><th class="num">제작</th><th class="num">게시</th><th class="num">재고</th></tr></thead><tbody>{rows}</tbody></table></div></div></div>
-<div class="mini">주·월은 <b>만든 날</b> 기준입니다. 그때 만든 것 중 지금까지 게시된 수와 남은 수를 보여 줍니다(게시한 날 기록이 빠진 폴더가 많아 게시일 기준으로는 아직 못 셉니다). 게시 = [게시완료] 표시 또는 업로드 주소 있음(일부 채널만 올린 것 포함, 카드뉴스 미게시는 게시로 봄). 보류 = 새 형식으로 다시 만들기로 한 도시이야기 예전 판.</div>
+<div class="mini">제작·게시는 그 주(달)에 <b>만든 것</b> 기준입니다. <b>재고 누적</b>은 지금 남아 있는 재고를 만든 날 순서로 쌓은 수라서, 맨 왼쪽 최근 칸이 지금 재고 전체입니다. 게시 = [게시완료] 표시 또는 업로드 주소 있음(일부 채널만 올린 것 포함, 카드뉴스 미게시는 게시로 봄). 보류 = 새 형식으로 다시 만들기로 한 도시이야기 예전 판.</div>
 <div class="log" style="margin-top:12px"><h3>지금 재고</h3><ul>{st}</ul></div>
 </section>'''
 CSS='''<style>
