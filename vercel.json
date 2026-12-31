@@ -561,6 +561,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/sudogwon-firstcome-20270101.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/sudogwon-firstcome-top30-202611.html",
       "destination": "/",
       "permanent": false

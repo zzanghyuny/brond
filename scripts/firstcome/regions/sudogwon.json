@@ -2,7 +2,7 @@
  "rid": "sudogwon",
  "label": "수도권",
  "areas": "서울·경기·인천",
- "date": "2026-12-16",
+ "date": "2027-01-01",
  "note": "수도권판. 1회차(2026-11-16)는 build2.py, 2회차(2026-12-01)부터 region_engine.py → region_build.py로 만든다.",
  "comps": {
   "hyang1": {
@@ -14,8 +14,8 @@
    "trans": 0,
    "conv": 6,
    "edu": 7,
-   "price": 4.4,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 4.35,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -29,8 +29,8 @@
    "trans": 0,
    "conv": 6,
    "edu": 6,
-   "price": 4.35,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 4.25,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -44,8 +44,8 @@
    "trans": 8,
    "conv": 7,
    "edu": 7,
-   "price": 6.9,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 6.95,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -59,8 +59,8 @@
    "trans": 12,
    "conv": 8,
    "edu": 7,
-   "price": 8.95,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 9.5,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -75,7 +75,7 @@
    "conv": 8,
    "edu": 7,
    "price": 9.15,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -90,7 +90,7 @@
    "conv": 7,
    "edu": 7,
    "price": 5.95,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -104,10 +104,11 @@
    "trans": 17,
    "conv": 7,
    "edu": 6,
-   "price": 11.0,
-   "deal": "2026.07.06",
+   "price": 10.75,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
-   "note": ""
+   "note": "",
+   "src": "https://kbland.kr/"
   },
   "onsu2": {
    "name": "일루미스테이트",
@@ -118,10 +119,11 @@
    "trans": 4,
    "conv": 7,
    "edu": 7,
-   "price": 8.5,
-   "deal": "2026.09.08",
+   "price": 8.1,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
-   "note": ""
+   "note": "",
+   "src": "https://kbland.kr/"
   },
   "yj1": {
    "name": "중앙역중흥S클래스센텀시티3블록",
@@ -146,8 +148,8 @@
    "trans": 8,
    "conv": 6,
    "edu": 6,
-   "price": 5.35,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 5.0,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -162,7 +164,7 @@
    "conv": 6,
    "edu": 6,
    "price": 8.95,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -176,8 +178,8 @@
    "trans": 0,
    "conv": 6,
    "edu": 6,
-   "price": 9.4,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 10.0,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -191,8 +193,8 @@
    "trans": 12,
    "conv": 7,
    "edu": 6,
-   "price": 6.6,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 6.8,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -207,7 +209,7 @@
    "conv": 7,
    "edu": 7,
    "price": 6.25,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -221,8 +223,8 @@
    "trans": 16,
    "conv": 6,
    "edu": 6,
-   "price": 7.4,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 7.7,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -250,10 +252,11 @@
    "trans": 8,
    "conv": 7,
    "edu": 7,
-   "price": 6.38,
-   "deal": "2026.09.01",
+   "price": 6.05,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
-   "note": ""
+   "note": "",
+   "src": "https://kbland.kr/"
   },
   "sh2": {
    "name": "제일풍경채 에듀",
@@ -264,10 +267,11 @@
    "trans": 4,
    "conv": 7,
    "edu": 7,
-   "price": 5.65,
-   "deal": "2026.10.12",
+   "price": 5.525,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
-   "note": ""
+   "note": "",
+   "src": "https://kbland.kr/"
   },
   "on1": {
    "name": "오남아이파크",
@@ -279,7 +283,7 @@
    "conv": 6,
    "edu": 6,
    "price": 4.05,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -322,8 +326,8 @@
    "trans": 12,
    "conv": 9,
    "edu": 8,
-   "price": 12.6333,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 11.9667,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -338,7 +342,7 @@
    "conv": 8,
    "edu": 7,
    "price": 5.725,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -381,8 +385,8 @@
    "trans": 8,
    "conv": 7,
    "edu": 6,
-   "price": 8.5,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 8.625,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "세대수 미확인(7점 가정)",
    "src": "https://kbland.kr/"
@@ -397,7 +401,7 @@
    "conv": 5,
    "edu": 5,
    "price": 2.2,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -412,7 +416,7 @@
    "conv": 5,
    "edu": 5,
    "price": 2.1,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -426,10 +430,11 @@
    "trans": 12,
    "conv": 6,
    "edu": 7,
-   "price": 6.89,
-   "deal": "2026.11.10",
+   "price": 6.45,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
-   "note": ""
+   "note": "",
+   "src": "https://kbland.kr/"
   },
   "yb2": {
    "name": "용인역북명지대역동원로얄듀크",
@@ -440,10 +445,11 @@
    "trans": 12,
    "conv": 6,
    "edu": 6,
-   "price": 7.2,
-   "deal": "2026.06.13",
+   "price": 6.65,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
-   "note": ""
+   "note": "",
+   "src": "https://kbland.kr/"
   },
   "yeo1": {
    "name": "여주역푸르지오클라테르",
@@ -455,7 +461,7 @@
    "conv": 6,
    "edu": 6,
    "price": 4.8,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -470,7 +476,7 @@
    "conv": 6,
    "edu": 6,
    "price": 4.35,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -485,7 +491,7 @@
    "conv": 5,
    "edu": 6,
    "price": 5.2,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -500,7 +506,7 @@
    "conv": 6,
    "edu": 7,
    "price": 5.7,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -529,7 +535,7 @@
    "conv": 7,
    "edu": 6,
    "price": 6.45,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -544,7 +550,7 @@
    "conv": 7,
    "edu": 6,
    "price": 6.225,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -558,8 +564,8 @@
    "trans": 10,
    "conv": 8,
    "edu": 8,
-   "price": 5.55,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 5.5,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -574,7 +580,7 @@
    "conv": 6,
    "edu": 6,
    "price": 5.275,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -675,8 +681,8 @@
    "trans": 4,
    "conv": 7,
    "edu": 7,
-   "price": 6.45,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 6.475,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -690,8 +696,8 @@
    "trans": 4,
    "conv": 7,
    "edu": 7,
-   "price": 9.23,
-   "deal": "KB 일반거래가 2026.11.27",
+   "price": 9.45,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -720,7 +726,7 @@
    "conv": 8,
    "edu": 7,
    "price": 14.9,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -762,10 +768,11 @@
    "trans": 4,
    "conv": 7,
    "edu": 6,
-   "price": 4.8,
-   "deal": "2026.11.09",
+   "price": 4.65,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
-   "note": ""
+   "note": "",
+   "src": "https://kbland.kr/"
   },
   "ic2": {
    "name": "롯데캐슬페라즈스카이",
@@ -777,7 +784,7 @@
    "conv": 7,
    "edu": 6,
    "price": 4.975,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -792,7 +799,7 @@
    "conv": 4,
    "edu": 6,
    "price": 5.6,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -806,8 +813,8 @@
    "trans": 12,
    "conv": 6,
    "edu": 6,
-   "price": 5.175,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 5.125,
+   "deal": "KB 일반거래가 2027.01.01",
    "view": 6,
    "note": "",
    "src": "https://kbland.kr/"
@@ -822,7 +829,7 @@
    "conv": 8,
    "edu": 7,
    "price": 7.9,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -837,7 +844,7 @@
    "conv": 8,
    "edu": 7,
    "price": 8.6,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -867,7 +874,7 @@
    "conv": 7,
    "edu": 6,
    "price": 7.6,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -882,7 +889,7 @@
    "conv": 8,
    "edu": 7,
    "price": 6.1,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -897,7 +904,7 @@
    "conv": 7,
    "edu": 7,
    "price": 7.35,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -912,7 +919,7 @@
    "conv": 5,
    "edu": 7,
    "price": 4.75,
-   "deal": "KB 일반거래가 2026.11.27",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -927,7 +934,7 @@
    "conv": 7,
    "edu": 7,
    "price": 4.675,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -942,7 +949,7 @@
    "conv": 6,
    "edu": 5,
    "price": 5.5,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -956,8 +963,8 @@
    "trans": 0,
    "conv": 7,
    "edu": 6,
-   "price": 3.35,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 3.4,
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -972,7 +979,7 @@
    "conv": 7,
    "edu": 6,
    "price": 4.3,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -987,7 +994,7 @@
    "conv": 6,
    "edu": 7,
    "price": 6.65,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1002,7 +1009,7 @@
    "conv": 6,
    "edu": 7,
    "price": 6.825,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1016,8 +1023,8 @@
    "trans": 0,
    "conv": 4,
    "edu": 6,
-   "price": 4.975,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 5.025,
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1032,7 +1039,7 @@
    "conv": 7,
    "edu": 7,
    "price": 8.7,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1047,7 +1054,7 @@
    "conv": 7,
    "edu": 7,
    "price": 7.4,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1062,7 +1069,7 @@
    "conv": 6,
    "edu": 6,
    "price": 6.5,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1077,7 +1084,7 @@
    "conv": 6,
    "edu": 6,
    "price": 4.75,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": "진접읍"
@@ -1092,7 +1099,7 @@
    "conv": 7,
    "edu": 6,
    "price": 6.65,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1107,7 +1114,7 @@
    "conv": 7,
    "edu": 6,
    "price": 7.85,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1122,7 +1129,7 @@
    "conv": 7,
    "edu": 7,
    "price": 7.55,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1137,7 +1144,7 @@
    "conv": 5,
    "edu": 5,
    "price": 4.15,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1167,7 +1174,7 @@
    "conv": 5,
    "edu": 5,
    "price": 6.0,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1182,7 +1189,7 @@
    "conv": 5,
    "edu": 6,
    "price": 7.6,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1197,7 +1204,7 @@
    "conv": 6,
    "edu": 5,
    "price": 7.875,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1227,7 +1234,7 @@
    "conv": 7,
    "edu": 7,
    "price": 6.7,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1242,7 +1249,7 @@
    "conv": 6,
    "edu": 6,
    "price": 5.65,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1257,7 +1264,7 @@
    "conv": 8,
    "edu": 7,
    "price": 7.65,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1271,8 +1278,8 @@
    "trans": 4,
    "conv": 7,
    "edu": 7,
-   "price": 5.0,
-   "deal": "KB 일반거래가 2026.12.11",
+   "price": 4.65,
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
@@ -1287,10 +1294,265 @@
    "conv": 8,
    "edu": 7,
    "price": 5.45,
-   "deal": "KB 일반거래가 2026.12.11",
+   "deal": "KB 일반거래가 2027.01.01",
    "src": "https://kbland.kr/",
    "view": 6,
    "note": ""
+  },
+  "gj1": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "두산위브광주센트럴파크",
+   "yr": 2024,
+   "mo": 10,
+   "n": 693,
+   "brand": 16,
+   "trans": 0,
+   "conv": 6,
+   "edu": 6,
+   "price": 5.925
+  },
+  "gj2": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "광주행정타운아이파크",
+   "yr": 2024,
+   "mo": 6,
+   "n": 828,
+   "brand": 20,
+   "trans": 4,
+   "conv": 7,
+   "edu": 7,
+   "price": 7.0
+  },
+  "hk59a": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "학익에스케이뷰(59㎡)",
+   "yr": 2025,
+   "mo": 7,
+   "n": 1581,
+   "brand": 20,
+   "trans": 4,
+   "conv": 7,
+   "edu": 6,
+   "price": 4.475
+  },
+  "hk59b": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "시티오씨엘1단지(59㎡)",
+   "yr": 2024,
+   "mo": 3,
+   "n": 1131,
+   "brand": 20,
+   "trans": 8,
+   "conv": 7,
+   "edu": 6,
+   "price": 5.55
+  },
+  "an1": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "안성우방아이유쉘에스티지",
+   "yr": 2025,
+   "mo": 1,
+   "n": 948,
+   "brand": 12,
+   "trans": 0,
+   "conv": 6,
+   "edu": 6,
+   "price": 3.8
+  },
+  "an2": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "쌍용더플래티넘프리미어",
+   "yr": 2023,
+   "mo": 12,
+   "n": 1696,
+   "brand": 16,
+   "trans": 0,
+   "conv": 7,
+   "edu": 6,
+   "price": 4.2
+  },
+  "dt1": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "동탄시범다은마을메타역롯데캐슬",
+   "yr": 2007,
+   "mo": 1,
+   "n": 429,
+   "brand": 20,
+   "trans": 4,
+   "conv": 9,
+   "edu": 7,
+   "price": 9.75
+  },
+  "dt2": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "동탄역롯데캐슬",
+   "yr": 2021,
+   "mo": 6,
+   "n": 940,
+   "brand": 20,
+   "trans": 20,
+   "conv": 9,
+   "edu": 7,
+   "price": 20.4
+  },
+  "sdo1": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "송도자이더스타",
+   "yr": 2024,
+   "mo": 12,
+   "n": 1533,
+   "brand": 20,
+   "trans": 4,
+   "conv": 7,
+   "edu": 7,
+   "price": 9.95
+  },
+  "sdo2": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "더샵송도마리나베이",
+   "yr": 2020,
+   "mo": 7,
+   "n": 3100,
+   "brand": 20,
+   "trans": 0,
+   "conv": 6,
+   "edu": 6,
+   "price": 6.875
+  },
+  "cn1": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "청라한양수자인레이크블루",
+   "yr": 2019,
+   "mo": 1,
+   "n": 1534,
+   "brand": 12,
+   "trans": 4,
+   "conv": 8,
+   "edu": 7,
+   "price": 8.5
+  },
+  "cn2": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "청라센트럴에일린의뜰",
+   "yr": 2018,
+   "mo": 9,
+   "n": 1163,
+   "brand": 12,
+   "trans": 4,
+   "conv": 8,
+   "edu": 7,
+   "price": 8.15
+  },
+  "gy1": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "계양효성해링턴플레이스",
+   "yr": 2021,
+   "mo": 1,
+   "n": 1669,
+   "brand": 12,
+   "trans": 4,
+   "conv": 6,
+   "edu": 6,
+   "price": 6.05
+  },
+  "gy2": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "힐스테이트자이계양",
+   "yr": 2024,
+   "mo": 8,
+   "n": 2371,
+   "brand": 20,
+   "trans": 12,
+   "conv": 7,
+   "edu": 6,
+   "price": 8.375
+  },
+  "yh59a": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "용현자이크레스트(59㎡)",
+   "yr": 2023,
+   "mo": 11,
+   "n": 2277,
+   "brand": 20,
+   "trans": 8,
+   "conv": 7,
+   "edu": 6,
+   "price": 4.8
+  },
+  "yh59b": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "인천SK스카이뷰(59㎡)",
+   "yr": 2016,
+   "mo": 6,
+   "n": 3971,
+   "brand": 20,
+   "trans": 10,
+   "conv": 8,
+   "edu": 8,
+   "price": 4.9
+  },
+  "pj1": {
+   "view": 6,
+   "note": "",
+   "deal": "KB 일반거래가 2027.01.01",
+   "src": "https://kbland.kr/",
+   "name": "운정신도시센트럴푸르지오",
+   "yr": 2018,
+   "mo": 7,
+   "n": 1956,
+   "brand": 20,
+   "trans": 4,
+   "conv": 7,
+   "edu": 7,
+   "price": 6.95
   }
  },
  "ceil": {
@@ -1594,52 +1856,6 @@
    "sido": "오산"
   },
   {
-   "key": "onam1",
-   "name": "오남역 서희스타힐스 여의재 1단지",
-   "region": "남양주 오남읍",
-   "yr": 2028,
-   "mo": 12,
-   "n": 1308,
-   "brand": 12,
-   "builder": "서희건설",
-   "trans": 12,
-   "conv": 5,
-   "edu": 7,
-   "price": 7.19,
-   "price_note": "84 6.70~7.19억",
-   "comps": [
-    "on1",
-    "on3"
-   ],
-   "warn": "84㎡ 일반분양 물량이 적다. 59㎡ 비중이 높은 단지라 59㎡ 가격 차이는 따로 확인해야 한다",
-   "cls": "metro",
-   "sido": "남양주",
-   "l5": "2009년식 오남 e편한세상을 빼고 같은 진접·오남 생활권의 2021년 준공 더샵남양주퍼스트시티로 교체"
-  },
-  {
-   "key": "onam3",
-   "name": "오남역 서희스타힐스 여의재 3단지",
-   "region": "남양주 오남읍",
-   "yr": 2029,
-   "mo": 1,
-   "n": 1056,
-   "brand": 12,
-   "builder": "서희건설",
-   "trans": 12,
-   "conv": 5,
-   "edu": 7,
-   "price": 7.09,
-   "price_note": "84 6.88~7.09억",
-   "comps": [
-    "on1",
-    "on3"
-   ],
-   "warn": "84㎡ 일반분양 물량이 적다. 59㎡ 비중이 높은 단지라 59㎡ 가격 차이는 따로 확인해야 한다",
-   "cls": "metro",
-   "sido": "남양주",
-   "l5": "2009년식 오남 e편한세상을 빼고 같은 진접·오남 생활권의 2021년 준공 더샵남양주퍼스트시티로 교체"
-  },
-  {
    "key": "imok-dietre2",
    "name": "북수원이목 디에트르 더 리체Ⅱ",
    "region": "수원 장안 이목동",
@@ -1657,28 +1873,6 @@
     "sw1",
     "sw2"
    ],
-   "cls": "metro",
-   "sido": "수원"
-  },
-  {
-   "key": "elif-suwon",
-   "name": "엘리프 한신더휴 수원 D3",
-   "region": "수원 권선 당수1지구",
-   "yr": 2028,
-   "mo": 4,
-   "n": 697,
-   "brand": 12,
-   "builder": "계룡건설·한신공영",
-   "trans": 4,
-   "conv": 5,
-   "edu": 6,
-   "price": 7.95,
-   "price_note": "84A 6.89~7.95억",
-   "comps": [
-    "om1",
-    "hm1"
-   ],
-   "l5": "호반써밋수원(호매실역 예정지 앞, 9.3억)을 빼고 서수원 신축 쌍용더플래티넘오목천역으로 교체",
    "cls": "metro",
    "sido": "수원"
   },
@@ -2501,29 +2695,6 @@
    }
   },
   {
-   "key": "yangju-okjeong-dietre",
-   "name": "옥정중앙역 대방 디에트르",
-   "region": "양주 옥정동",
-   "sido": "양주",
-   "yr": 2030,
-   "mo": 6,
-   "n": 2807,
-   "builder": "대방건설",
-   "price": 6.16,
-   "price_note": "84A·84B 4.81~6.16억(입주자모집공고 공급금액)",
-   "cls": "metro",
-   "firstcome_src": "2026.11.19~12.07 분양 상담 블로그 \"아파트 잔여 세대 선착순 동·호 지정 계약\"(12.07 \"공식 홈페이지 선착순 안내\")",
-   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000049&pblancNo=2026000049&atchmnflSeqNo=1749022&atchmnflSn=6",
-   "brand": 12,
-   "trans": 4,
-   "conv": 7,
-   "edu": 7,
-   "comps": [
-    "ojd1",
-    "ojd2"
-   ]
-  },
-  {
    "key": "paju-unjeong-ipark",
    "name": "운정 아이파크 포레스트",
    "region": "파주 서패동(메디컬클러스터)",
@@ -2546,6 +2717,421 @@
     "unj2"
    ],
    "warn": "11월 초 84㎡ 마감 안내 글도 있어 84㎡ 잔여 여부는 견본주택에서 먼저 확인해야 한다"
+  },
+  {
+   "cls": "metro",
+   "key": "jeil-poedu",
+   "name": "제일풍경채 광주 포에듀",
+   "region": "광주 탄벌동",
+   "sido": "경기 광주",
+   "yr": 2029,
+   "mo": 11,
+   "n": 572,
+   "builder": "제일건설",
+   "price": 6.91,
+   "price_note": "84A·84B 6.03~6.91억(입주자모집공고 공급금액)",
+   "firstcome_src": "2026.12.13~12.16 분양 상담 블로그 여러 곳 \"잔여세대 선착순 동·호 지정 계약 중\"(11.06 공고); 재확인 2026.12.17·12.23 분양 광고 기사(디지털타임스·이투데이) \"선착순 계약 진행\"; 재확인 2026.12.29 분양 상담 블로그 \"회사보유분\"",
+   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000557&pblancNo=2026000557&atchmnflSeqNo=2013018&atchmnflSn=3",
+   "brand": 12,
+   "trans": 0,
+   "conv": 6,
+   "edu": 7,
+   "comps": [
+    "gj1",
+    "gj2"
+   ],
+   "img": {
+    "aerial": "https://apttoyou.kr/jeilforedu/img/hero.jpg",
+    "location": "https://apttoyou.kr/jeilforedu/img/c_location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   }
+  },
+  {
+   "cls": "metro",
+   "key": "godeok-woomi-premier",
+   "name": "평택 고덕 우미린 더 프리미어",
+   "region": "평택 고덕국제신도시 Abc-33BL",
+   "sido": "평택",
+   "yr": 2029,
+   "mo": 5,
+   "n": 623,
+   "builder": "우미건설·GS건설·이에스아이",
+   "price": 5.913,
+   "price_note": "84A·84B 5.32~5.91억 · 84D 5.56~5.79억(입주자모집공고 공급금액, 분양가상한제)",
+   "firstcome_src": "2026.12.14·12.16 분양 상담 블로그 \"12월 18일부터 선착순 동·호 지정 계약\"(10.30 공고, 1순위 0.33대 1로 여러 타입 미달 / 12.14 청약홈 무순위는 111A 5세대만 별도)",
+   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000515&pblancNo=2026000515&atchmnflSeqNo=2008103&atchmnflSn=8",
+   "brand": 16,
+   "trans": 0,
+   "conv": 4,
+   "edu": 6,
+   "comps": [
+    "gd1",
+    "gd2"
+   ],
+   "img": {
+    "aerial": "https://apttoyou.kr/godeokpremier/img/hero.jpg",
+    "location": "https://apttoyou.kr/godeokpremier/img/c_location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   }
+  },
+  {
+   "cls": "metro",
+   "key": "bubal-epit",
+   "name": "이천 부발역 에피트",
+   "region": "이천 부발읍 아미리",
+   "sido": "이천",
+   "yr": 2028,
+   "mo": 5,
+   "n": 671,
+   "builder": "HL디앤아이한라",
+   "price": 6.256,
+   "price_note": "84A 5.82~6.20억 · 84B 5.71~6.08억 · 84C 5.88~6.26억 · 84D 5.77~6.14억(입주자모집공고 공급금액)",
+   "firstcome_src": "2026.12.16 분양 상담 블로그 \"1차 회사보유분 잔여세대 선착순 동·호 지정 분양 중\"; 재확인 2026.12.23 분양 상담 블로그 \"잔여세대, 청약통장 없이 진행\"",
+   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2024000313&pblancNo=2024000313&atchmnflSeqNo=1329036&atchmnflSn=2",
+   "brand": 16,
+   "trans": 9,
+   "conv": 5,
+   "edu": 6,
+   "comps": [
+    "ic1",
+    "ic2"
+   ],
+   "ceil": "hsic",
+   "conf": "중",
+   "warn": "부발역 생활권에는 KB 시세가 나온 신축 대단지가 없어 이천 시내 신축과 비교했다",
+   "img": {
+    "aerial": "https://apttoyou.kr/bubalefete/img/hero.jpg",
+    "location": "https://apttoyou.kr/bubalefete/img/c_location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   }
+  },
+  {
+   "cls": "metro",
+   "key": "forena-hagik",
+   "name": "포레나 인천학익",
+   "region": "인천 미추홀구 학익동",
+   "sido": "인천",
+   "yr": 2026,
+   "mo": 4,
+   "n": 562,
+   "builder": "한화",
+   "price": 4.61,
+   "price_note": "59A 4.07~4.57억 · 59B 4.08~4.44억 · 59C 4.07~4.61억(2023년 입주자모집공고 공급금액)",
+   "firstcome_src": "2026.12.15 분양 상담 블로그 \"회사보유분 특별분양, 원하는 동·호수 선착순 계약\"; 재확인 2026.12.29 분양 상담 블로그 \"회사보유분 분양가와 방문 혜택\"",
+   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2023000340&pblancNo=2023000340&atchmnflSeqNo=1038006&atchmnflSn=3",
+   "size": "59",
+   "brand": 16,
+   "trans": 4,
+   "conv": 7,
+   "edu": 6,
+   "comps": [
+    "hk59a",
+    "hk59b"
+   ],
+   "done": true,
+   "img": {
+    "aerial": "https://apttoyou.kr/forenahagik/img/hero.jpg",
+    "location": "https://apttoyou.kr/forenahagik/img/c_location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "warn": "59㎡ 최근 실거래는 2026년 6월 1건(4.06억원)뿐이라 이웃 신축 두 곳의 시세로 계산했다",
+   "conf": "중"
+  },
+  {
+   "cls": "metro",
+   "key": "yeoju-thesharp",
+   "name": "더샵 여주역 더퍼스트",
+   "region": "여주 홍문동",
+   "sido": "여주",
+   "yr": 2029,
+   "mo": 8,
+   "n": 696,
+   "builder": "포스코이앤씨",
+   "price": 5.1965,
+   "price_note": "84A 4.88~5.20억 · 84B 4.87~5.19억 · 84C 4.77~5.08억(입주자모집공고 공급금액)",
+   "firstcome_src": "2026.11.30 분양 상담 블로그 \"미분양 선착순 계약 시작\", 2026.12.11~12.14 분양 상담 블로그 여러 곳 \"잔여세대 동·호수 선택\"; 재확인 2026.12.23 분양 상담 블로그 \"더샵 여주역더퍼스트 1차 계약금\"",
+   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000394&pblancNo=2026000394&atchmnflSeqNo=1968026&atchmnflSn=3",
+   "brand": 20,
+   "trans": 12,
+   "conv": 5,
+   "edu": 6,
+   "comps": [
+    "yeo1",
+    "yeo2"
+   ],
+   "img": {
+    "aerial": "file:///home/claude/brond/jupjup/images/yeoju-thesharp-aerial.jpg",
+    "location": "https://apttoyou.kr/thesharpfirst/img/c_location.jpg",
+    "src": "분양 홈페이지(CG)·분양 홍보 페이지(아파트투유)"
+   }
+  },
+  {
+   "cls": "metro",
+   "key": "anseong-centralcounty",
+   "name": "안성 공도 센트럴카운티 에듀파크",
+   "region": "안성 공도읍 용두리",
+   "sido": "안성",
+   "yr": 2024,
+   "mo": 7,
+   "n": 433,
+   "builder": "한토건설",
+   "price": 4.372,
+   "price_note": "84A~84D 4.02~4.37억(2022년 입주자모집공고 공급금액)",
+   "firstcome_src": "2026.12.14 분양 상담 블로그 \"부적격 발생분·회사보유분 일부 세대 선착순 공급\"",
+   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2022000207&pblancNo=2022000207&atchmnflSeqNo=686098&atchmnflSn=1",
+   "brand": 8,
+   "trans": 0,
+   "conv": 6,
+   "edu": 7,
+   "comps": [
+    "an1",
+    "an2"
+   ],
+   "done": true,
+   "img": {
+    "src": "분양 홈페이지"
+   },
+   "own": 4.3225,
+   "own_src": "KB 실거래 집계 84㎡ 2026.12 9건 평균"
+  },
+  {
+   "cls": "metro",
+   "key": "uijeongbu-feliztower",
+   "name": "의정부역 펠리스타워 양우내안애",
+   "region": "의정부 의정부동",
+   "sido": "의정부",
+   "yr": 2031,
+   "mo": 1,
+   "n": 1252,
+   "builder": "양우건설",
+   "price": 8.631,
+   "price_note": "84A 7.42~8.57억 · 84B 7.25~8.37억 · 84C 7.45~8.63억(입주자모집공고 공급금액)",
+   "firstcome_src": "2026.12.16 분양 광고 기사(디지털타임스) \"선착순 동·호수 지정계약 진행, 1차 계약금 500만 원 정액제\"(11.06 공고); 재확인 2026.12.28 분양 상담 블로그 \"선착순 동·호수 고르는 법\"",
+   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000553&pblancNo=2026000553&atchmnflSeqNo=2016014&atchmnflSn=9",
+   "brand": 12,
+   "trans": 12,
+   "conv": 8,
+   "edu": 6,
+   "comps": [
+    "ujb1",
+    "ujb2"
+   ],
+   "img": {
+    "aerial": "file:///home/claude/brond/jupjup/images/uijeongbu-feliztower-aerial.jpg",
+    "src": "분양 홈페이지(CG)"
+   }
+  },
+  {
+   "cls": "metro",
+   "key": "acmer-dongtan",
+   "name": "아크메르 동탄",
+   "region": "화성 동탄구 반송동(동탄1신도시)",
+   "sido": "화성",
+   "yr": 2032,
+   "mo": 1,
+   "n": 1808,
+   "builder": "포스코이앤씨",
+   "price": 17.168,
+   "price_note": "84㎡(95블록 84C·84F, 99블록 84A~84E) 16.51~17.17억(입주자모집공고 공급금액, 주상복합)",
+   "firstcome_src": "2026.11.23~11.25 분양 광고 기사 여러 곳(매일경제·한국경제 등) \"첫 선착순 동·호 지정 계약(11.22)·계약조건 완화\"; 재확인 2026.12.23 공식 분양 홈페이지 \"선착순 동호 지정 계약\"(12.12~12.13 게시) 팝업; 재확인 2026.12.30 분양 정보 블로그 \"11.29 선착순 동호지정 이후 계약 전 체크\"",
+   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000509&pblancNo=2026000509&atchmnflSeqNo=2000102&atchmnflSn=5",
+   "brand": 16,
+   "trans": 4,
+   "conv": 9,
+   "edu": 7,
+   "comps": [
+    "dt1",
+    "dt2"
+   ],
+   "conf": "중",
+   "warn": "동탄1신도시에는 같은 주상복합 신축의 KB 시세가 없어 2007년식 이웃 단지와 동탄역 주상복합을 함께 비교했다. 두 값 차이가 커서 적정가 오차가 넓다",
+   "img": {
+    "aerial": "https://apttoyou.kr/acmer/img/hero.jpg",
+    "location": "https://apttoyou.kr/acmer/img/lo.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   }
+  },
+  {
+   "cls": "metro",
+   "key": "songdo-hannae",
+   "name": "송도 한내들 센트럴리버",
+   "region": "인천 연수구 송도동(송도 11공구)",
+   "sido": "인천",
+   "yr": 2029,
+   "mo": 3,
+   "n": 501,
+   "builder": "유승건설",
+   "price": 8.986,
+   "price_note": "84A~84D 8.12~8.99억(펜트하우스 84P 제외, 입주자모집공고 공급금액)",
+   "firstcome_src": "2026.12.28·12.30 분양 광고 기사(리얼캐스트·국토일보) \"송도 11공구 '송도 한내들 센트럴리버' 선착순 분양 진행\", 2026.12.29 분양 상담 블로그 \"회사보유분 잔여세대\"(2025.12.04 공고)",
+   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000582&pblancNo=2025000582&atchmnflSeqNo=1625406&atchmnflSn=6",
+   "brand": 12,
+   "trans": 4,
+   "conv": 6,
+   "edu": 6,
+   "comps": [
+    "sdo1",
+    "sdo2"
+   ],
+   "conf": "중",
+   "warn": "송도 11공구에는 KB 시세가 나온 준공 단지가 아직 없어 6·8공구 신축 대단지와 비교했다",
+   "img": {
+    "aerial": "https://apttoyou.kr/songdo/img/hero.jpg",
+    "location": "https://apttoyou.kr/songdo/img/lo.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   }
+  },
+  {
+   "cls": "metro",
+   "key": "songdo-moaelga",
+   "name": "송도 대광로제비앙 모아엘가",
+   "region": "인천 연수구 송도동(송도 11공구)",
+   "sido": "인천",
+   "yr": 2030,
+   "mo": 1,
+   "n": 592,
+   "builder": "대광건영·모아건설산업",
+   "price": 8.88,
+   "price_note": "84A~84E 8.45~8.88억(입주자모집공고 공급금액)",
+   "firstcome_src": "2026.12.29·12.30 분양 상담 블로그 여러 곳 \"미분양 선착순 잔여세대 동호지정\"·\"선착순 회사보유분\"(11.27 공고)",
+   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000574&pblancNo=2026000574&atchmnflSeqNo=2014088&atchmnflSn=8",
+   "brand": 12,
+   "trans": 4,
+   "conv": 6,
+   "edu": 6,
+   "comps": [
+    "sdo1",
+    "sdo2"
+   ],
+   "conf": "중",
+   "warn": "송도 11공구에는 KB 시세가 나온 준공 단지가 아직 없어 6·8공구 신축 대단지와 비교했다",
+   "img": {
+    "aerial": "https://apttoyou.kr/logebienelgaa/img/hero.jpg",
+    "location": "https://apttoyou.kr/logebienelgaa/img/lo.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   }
+  },
+  {
+   "cls": "metro",
+   "key": "cheongna-arkone",
+   "name": "청라 아크원 푸르지오",
+   "region": "인천 서해구 청라동(청라국제업무단지)",
+   "sido": "인천",
+   "yr": 2031,
+   "mo": 8,
+   "n": 868,
+   "builder": "대우건설",
+   "price": 9.207,
+   "price_note": "84A~84D 8.38~9.21억(입주자모집공고 공급금액, 분양가상한제)",
+   "firstcome_src": "2026.12.29 분양 상담 블로그 \"[선착순 개시] 청라 아크원 푸르지오 아파트 — 분양가상한제·계약금 5%(1차 1,000만 원)\", 2026.12.27 분양 상담 블로그 \"인천·부천 선착순 분양 9개 단지\"(10.22 공고, 무순위 공급 뒤)",
+   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000496&pblancNo=2026000496&atchmnflSeqNo=1999033&atchmnflSn=21",
+   "brand": 20,
+   "trans": 4,
+   "conv": 8,
+   "edu": 6,
+   "comps": [
+    "cn1",
+    "cn2"
+   ],
+   "img": {
+    "aerial": "https://apttoyou.kr/arkone/img/hero.jpg",
+    "location": "https://apttoyou.kr/arkone/img/lo.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "warn": "분양가상한제 단지라 주변 시세보다 낮게 공급됐다. 비교단지 두 곳이 2018~2019년식 중견 브랜드라 연식 보정이 크게 붙었다",
+   "conf": "중"
+  },
+  {
+   "cls": "metro",
+   "key": "gyeyang-kaive",
+   "name": "계양신도시 카이브 유보라",
+   "region": "인천 계양구 동양동(계양테크노밸리 AC3·AC4블록)",
+   "sido": "인천",
+   "yr": 2029,
+   "mo": 8,
+   "n": 1110,
+   "builder": "반도건설",
+   "price": 8.26,
+   "price_note": "AC3블록 84㎡ 7.31~8.26억 · AC4블록 84㎡ 7.27~8.22억(입주자모집공고 공급금액, 분양가상한제)",
+   "firstcome_src": "2026.12.29 분양 상담 블로그 \"계양신도시 카이브유보라 선착순 동호지정\"(84A~E·92·93타입 안내 / 10.23 AC3·AC4블록 공고)",
+   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000530&pblancNo=2026000530&atchmnflSeqNo=2002308&atchmnflSn=5",
+   "brand": 12,
+   "trans": 4,
+   "conv": 5,
+   "edu": 6,
+   "comps": [
+    "gy1",
+    "gy2"
+   ],
+   "img": {
+    "aerial": "https://apttoyou.kr/gyeyangkaive/img/hero.jpg",
+    "location": "https://apttoyou.kr/gyeyangkaive/img/c_location.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   }
+  },
+  {
+   "cls": "metro",
+   "key": "yonghyeon-iushell",
+   "name": "용현 우방 아이유쉘 센트럴마린",
+   "region": "인천 미추홀구 용현동",
+   "sido": "인천",
+   "yr": 2026,
+   "mo": 12,
+   "n": 252,
+   "builder": "에스엠스틸 건설부문·경남기업",
+   "price": 3.981,
+   "price_note": "59㎡ 3.78~3.98억 · 73㎡ 4.59~4.84억 · 76㎡ 4.78~5.04억(입주자모집공고 공급금액)",
+   "firstcome_src": "2026.12.25 분양 상담 블로그 \"잔여세대 선착순 진행 중, 입주잔금 지원 조건 변경\"(2025.03.14 공고)",
+   "price_src": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000021&pblancNo=2025000021&atchmnflSeqNo=1478059&atchmnflSn=2",
+   "size": "59",
+   "brand": 12,
+   "trans": 8,
+   "conv": 7,
+   "edu": 6,
+   "comps": [
+    "yh59a",
+    "yh59b"
+   ],
+   "done": true,
+   "img": {
+    "aerial": "file:///home/claude/brond/jupjup/images/yonghyeon-iushell-aerial.jpg",
+    "src": "분양 홈페이지(CG)"
+   },
+   "warn": "2개동 252세대 소규모 단지를 2천~4천세대 대단지와 비교해, 평점 보정으로 낮췄는데도 적정가가 위쪽으로 나왔을 수 있다",
+   "conf": "중"
+  },
+  {
+   "cls": "metro",
+   "key": "paju-heyri",
+   "name": "e편한세상 헤이리",
+   "region": "파주 탄현면 축현리",
+   "sido": "파주",
+   "yr": 2025,
+   "mo": 4,
+   "n": 1057,
+   "builder": "DL건설",
+   "price": 4.399,
+   "price_note": "84㎡A 3.92~4.40억 · 84㎡B 3.85~4.31억(입주자모집공고 공급금액)",
+   "firstcome_src": "2026.12.16~12.26 분양 상담 블로그 여러 곳 \"회사보유분 특별 공급·즉시입주 잔여세대, 로얄호실\"(2026.12.23 등)",
+   "price_src": "https://apttoyou.kr/heyri/ (2022.10.14 입주자모집공고 청약홈 2022000658 정리)",
+   "brand": 20,
+   "trans": 0,
+   "conv": 5,
+   "edu": 7,
+   "comps": [
+    "unj1",
+    "pj1"
+   ],
+   "done": true,
+   "conf": "중",
+   "warn": "공고가는 2022년 분양 당시 최고가다. 회사보유분에는 \"84㎡ 3억대 특별분양\" 광고가 붙어 있어, 실제 계약가는 이보다 낮을 수 있다",
+   "img": {
+    "aerial": "https://apttoyou.kr/heyri/img/hero.jpg",
+    "location": "https://apttoyou.kr/heyri/img/lo.jpg",
+    "src": "분양 홍보 페이지(아파트투유)"
+   },
+   "own": 3.52,
+   "own_src": "KB 실거래 집계 84㎡ 2026.06~11 5건 3.35~4.55억, 중앙값"
   }
  ],
  "excluded": [
@@ -2580,200 +3166,268 @@
   {
    "name": "해링턴 플레이스 노원 센트럴",
    "reason": "1개동 299세대(일반분양 61세대) 청년안심주택 혼합 단지라 같은 성격의 59㎡ 비교 거래를 찾지 못했다(주변 대단지와 비교하면 +17%로 과대 계산됨)"
+  },
+  {
+   "name": "오남역 서희스타힐스 여의재 1단지",
+   "reason": "최근 1개월 안에 선착순 동·호 지정 진행(상담 글·분양 광고)을 확인하지 못했다"
+  },
+  {
+   "name": "오남역 서희스타힐스 여의재 3단지",
+   "reason": "최근 1개월 안에 선착순 동·호 지정 진행(상담 글·분양 광고)을 확인하지 못했다"
+  },
+  {
+   "name": "엘리프 한신더휴 수원 D3",
+   "reason": "최근 1개월 안에 선착순 진행(공식·분양 홈페이지, 상담 글, 분양 광고)을 확인하지 못했다"
+  },
+  {
+   "name": "옥정중앙역 대방 디에트르",
+   "reason": "최근 1개월 상담 글이 같은 이름의 오피스텔(디에트르 Ⅱ) 분양뿐이라 아파트 선착순 진행을 확인하지 못했다"
+  },
+  {
+   "name": "용인반도체클러스터 동일하이빌 파크밸리 2단지",
+   "reason": "선착순 동·호 지정 계약이 2027년 1월 2일부터 시작될 예정이라 다음 회차에서 본다"
+  },
+  {
+   "name": "의정부역 다채로움",
+   "reason": "총 92세대 소규모 단지라 같은 성격의 비교 거래를 찾지 못했다"
+  },
+  {
+   "name": "오산세교 하우스토리 더센트럴",
+   "reason": "68~76㎡만 있어 84㎡·59㎡ 기준으로 비교할 수 없다"
   }
  ],
  "texts": {
-  "hyangnam": [
-   "서해선 향남역(예정) 인근 933세대 스위첸이다. 모아미래도에듀파크서봉마을4단지(4.40억원)·서봉마을 모아엘가(4.35억원)을 보정하면 적정가는 5.46억원으로, 84㎡ 최고가 5.58억원보다 낮다.",
-   "서해선 향남역 예정지 옆 신축이다. 향남 생활권 실거주자에게는 시세에 가까운 좋은 기회다."
+  "geomdan-foredu": [
+   "검단신도시 AA32블록, 15층 11개동 669세대 엘리프다. 분양가상한제가 적용돼 84㎡ 최고가가 6.09억원이다. 힐스테이트신검단센트럴(8.70억원)·검단신도시푸르지오더베뉴(7.40억원)을 보정하면 7.34억원이 나와, 계약금(분양가 10%) 한도인 +6,090만원으로 잘랐다.",
+   "상한제 분양가로 검단신도시 84㎡를 고른다. 마전역·검단호수공원역 생활권 실거주자에게 기회다."
   ],
-  "yeoju-rosebien": [
-   "경강선 여주역 도보 5분, 744세대 로제비앙이다. 여주역푸르지오클라테르(4.80억원)·여주역금호어울림베르티스(4.35억원)을 보정하면 적정가는 4.70억원으로, 84㎡ 최고가 5.36억원보다 낮다.",
-   "여주역 걸어서 5분, 여주 대장 신축이다. 여주에 살 사람이라면 조건 변화를 보며 고르면 된다."
+  "cheongna-arkone": [
+   "청라국제업무단지 M5블록 최고 44층 868세대 푸르지오로, 분양가상한제가 적용됐다. 청라한양수자인레이크블루(8.50억원)·청라센트럴에일린의뜰(8.15억원)을 보정하면 적정가는 10.05억원으로, 84㎡ 최고가 9.21억원보다 높다.",
+   "상한제 분양가로 청라 업무단지 초고층 푸르지오를 고른다. 청라 실거주자에게 기회다."
   ],
-  "godeok-sujain": [
-   "고덕국제신도시 2단계 블록, 1·2단지 합계 1,126세대다. 고덕자이센트로(5.20억원)·고덕국제신도시파라곤에듀포레(5.70억원)을 보정하면 적정가는 5.59억원으로, 84㎡ 최고가 5.67억원보다 낮다.",
-   "고덕 2단계 신축 시세와 같은 가격이다. 삼성 평택캠퍼스 출퇴근 실거주라면 무난한 선택이다."
+  "pyeongtaek-forena-jije": [
+   "평택지제역 생활권 세교동 1,098세대 포레나로, 2026년 12월 5일부터 남은 세대를 선착순으로 계약한다. 힐스테이트지제역(6.65억원)·평택지제역자이(7.85억원)을 보정하면 적정가는 7.89억원으로, 84㎡ 최고가 7.25억원보다 높다.",
+   "지제역 KTX·SRT·1호선 생활권 신축이다. 삼성 평택캠퍼스로 출퇴근하는 실거주자에게 기회다."
   ],
-  "godeok-housed": [
-   "고덕 A-67블록 403세대 소단지다. 수자인풍경채와 같은 비교군을 쓰고, 단지 규모가 작아 점수가 조금 낮다. 고덕자이센트로(5.20억원)·고덕국제신도시파라곤에듀포레(5.70억원)을 보정하면 적정가는 5.42억원으로, 84㎡ 최고가 5.70억원보다 낮다.",
-   "고덕 2단계 신축을 시세 수준에 고른다. 작은 단지라 조용한 실거주를 원하면 맞는다."
+  "yonghyeon-iushell": [
+   "용현동 새한아파트를 재건축한 252세대, 최고 41층 2개동 단지다. 용현자이크레스트(59㎡, 4.80억원)·인천SK스카이뷰(59㎡, 4.90억원)을 보정하면 적정가는 4.25억원으로, 59㎡ 최고가 3.98억원보다 높다.",
+   "바로 입주하는 59㎡를 이웃 대단지 시세보다 싸게 고른다. 소형 실거주자에게 기회다."
   ],
-  "bc-annature": [
-   "브레인시티 10블록, 1,413세대다. 84㎡ 분양가가 4.95억원으로 브레인시티 선착순 단지 중 가장 싸다. 지제역더샵센트럴시티(9.15억원)·고덕국제신도시제일풍경채(5.95억원)을 보정하면 6.99억원이지만, 주변 브레인시티 중흥S-클래스 시세(5.20억원)을 상한으로 두면 적정가는 4.94억원이다.",
-   "브레인시티에서 가장 싼 84㎡다. 대학병원·산단 배후 수요를 보고 들어가는 실거주라면 해볼 만하다."
+  "yangji-seohee": [
+   "용인 처인구 양지읍 1,265세대 서희스타힐스다. 용인경남아너스빌디센트(1~3단지, 5.03억원)·힐스테이트용인고진역1단지(6.83억원)을 보정하면 적정가는 5.65억원으로, 84㎡ 최고가 5.44억원보다 높다.",
+   "반도체 클러스터 배후 대단지를 시세 수준에 고른다. 용인 남부 직장인 실거주라면 볼 만하다."
   ],
-  "bc-medis": [
-   "브레인시티 1,215세대 로제비앙·모아엘가다. 지제역더샵센트럴시티(9.15억원)·고덕국제신도시제일풍경채(5.95억원)을 보정하면 6.98억원이지만, 주변 브레인시티 중흥S-클래스 시세(5.20억원)을 상한으로 두면 적정가는 4.94억원이다.",
-   "브레인시티 대학병원(예정) 생활권 단지다. 병원·산단 종사자 실거주라면 할인 조건이 붙을 때가 기회다."
-  ],
-  "cityociel9": [
-   "시티오씨엘 마지막 블록, 최고 49층 1,949세대다. 시티오씨엘3단지(6.45억원)·시티오씨엘4단지(6.22억원)을 보정하면 적정가는 6.93억원으로, 84㎡ 최고가 7.13억원보다 낮다.",
-   "형님 단지 시세 그대로 49층 대단지를 고른다. 학익역이 열리면 실거주 가치가 더 커진다."
-  ],
-  "inha-roicent": [
-   "수인분당선 인하대역 인근 1,199세대 수자인이다. 인천SK스카이뷰(5.55억원)·시티오씨엘4단지(6.22억원)을 보정하면 적정가는 6.28억원으로, 84㎡ 최고가 6.99억원보다 낮다.",
-   "수인분당선 역세권 신축이다. 용현·학익 생활권 실거주라면 몇천만원 차이는 감수할 만하다."
-  ],
-  "guwol-artpark": [
-   "인천1호선 예술회관역 직결 496세대 주상복합이다. 한내들퍼스티지(5.72억원)·인천시청역한신더휴(6.21억원)을 보정하면 적정가는 7.40억원으로, 84㎡ 최고가 8.88억원보다 낮다.",
-   "역 직결 힐스테이트는 구월에서 드물다. 저층·할인 조건으로 격차를 줄이면 실거주 기회가 된다."
-  ],
-  "yeongjong-dietre": [
-   "영종 중산동 1,009세대 디에트르, 잔여세대 선착순·임의공급 중이다. e편한세상 영종국제도시 센텀베뉴(5.28억원)·스카이시티자이(4.70억원)을 보정하면 적정가는 5.03억원으로, 84㎡ 최고가 6.61억원보다 낮다.",
-   "제3연륙교로 청라와 하나가 되는 영종 신축이다. 84B 저층이면 격차가 크게 줄어 실거주 기회가 된다."
-  ],
-  "doosan-bucheon": [
-   "1호선·서해선 소사역 도보권 1,728세대, 2032년 입주다. 힐스테이트소사역(10.10억원)·래미안부천어반비스타(8.50억원)을 보정하면 적정가는 10.36억원으로, 84㎡ 최고가 11.82억원보다 낮다.",
-   "1호선·서해선 소사역 도보권 대단지다. 2032년 입주까지 길게 보는 실거주라면 입지 가치는 충분하다."
-  ],
-  "bukosan-deforet": [
-   "오산 내삼미동 1,517세대 자이다. 같은 내삼미동 오산대역세교자이와 세교 신규 분양권을 비교 기준으로 삼았다. 오산대역세교자이(6.11억원)·오산세교우미린레이크시티(5.32억원)을 보정하면 적정가는 6.03억원으로, 84㎡ 최고가 6.72억원보다 낮다.",
-   "같은 동네 신축보다 조금 비싸다. 오산 실거주라면 계약 조건이 더 좋아질 때를 노려보자."
-  ],
-  "onam1": [
-   "오남역 도보권 1,308세대로 59㎡ 비중이 높다. 오남아이파크(4.05억원)·더샵남양주퍼스트시티(4.75억원)을 보정하면 적정가는 5.17억원으로, 84㎡ 최고가 7.19억원보다 낮다.",
-   "오남역 도보권 첫 신축 대단지다. 59㎡ 위주라 신혼 실거주라면 59㎡부터 보는 것이 낫다."
-  ],
-  "onam3": [
-   "4호선 진접선 오남역 도보권 1,056세대다. 오남아이파크(4.05억원)·더샵남양주퍼스트시티(4.75억원)을 보정하면 적정가는 5.17억원으로, 84㎡ 최고가 7.09억원보다 낮다.",
-   "오남역 첫 신축이다. 4호선 실거주라면 입지는 좋으니 조건 변화를 지켜보자."
-  ],
-  "imok-dietre2": [
-   "북수원 이목지구 1,744세대 디에트르다. 포레나 북수원(8.95억원)·서광교 파크 스위첸(9.40억원)을 보정하면 적정가는 9.44억원으로, 84㎡ 기준가 10.31억원보다 낮다.",
-   "이목지구 학교 신설과 대단지 커뮤니티를 보는 가족 실거주라면 괜찮은 선택이다."
-  ],
-  "elif-suwon": [
-   "수원 당수1지구 697세대 분양가상한제 단지다. 쌍용더플래티넘오목천역(7.40억원)·호매실역서희스타힐스(6.45억원)을 보정하면 적정가는 7.02억원으로, 84㎡ 최고가 7.95억원보다 낮다.",
-   "분양가상한제 단지에 호매실역(2029 예정)이 가까워진다. 서수원 실거주라면 장기적으로 볼 만하다."
-  ],
-  "hwaseo-honors": [
-   "화서역 도보권 476세대 아너스빌이다. 힐스테이트 수원파크포레(8.61억원)·화서역파크푸르지오(14.90억원)을 보정하면 11.04억원이지만, 주변 힐스테이트 수원파크포레 시세(8.61억원)을 상한으로 두면 적정가는 8.27억원이다.",
-   "서호공원 조망에 화서역 도보권이다. 호수 조망 실거주를 원하면 몇천만원 차이를 감수할 만하다."
-  ],
-  "hs-parkforet": [
-   "2024년 12월 준공한 482세대 힐스테이트로 준공 후 잔여세대를 판다. 같은 단지 시세 8.61억원이 84㎡ 최고가 8.94억원보다 낮다.",
-   "바로 입주 가능한 힐스테이트다. 84㎡에도 페이백이 붙으면 격차가 사라지는 실거주 기회다."
-  ],
-  "omokcheon-thelive": [
-   "수인분당선 오목천역 앞 201세대, 2026년 2월 준공 단지다. 84㎡에 1억원 페이백과 이자 지원 1천만원이 붙어 실질 분양가는 6.59억원이다. 쌍용더플래티넘오목천역(7.40억원)·오목천역서희스타힐스(5.65억원)을 보정하면 적정가는 6.30억원으로, 84㎡ 실질 분양가 6.59억원보다 낮다.",
-   "역 바로 앞 즉시입주 단지에 1억원 페이백이 붙었다. 역세권 실거주라면 조건만큼은 좋은 편이다."
-  ],
-  "gochon-xi": [
-   "2024년 6월 준공한 1,297세대 자이로, 바로 입주할 수 있다. 같은 단지 시세 7.60억원이 84㎡ 최고가 7.58억원보다 높다.",
-   "지금 바로 들어가 살 수 있는 자이를 시세 그대로 고른다. 김포·서울 출퇴근 실거주자에게 기회다."
-  ],
-  "icheon-yemiji": [
-   "이천 중리지구 1,009세대, 11월 입주한 예미지다. 이천역까지 걸어서 20분이다. 이천자이더파크(4.80억원)·롯데캐슬페라즈스카이(4.97억원)을 보정하면 4.75억원이지만, 주변 힐스테이트 이천역 2단지 시세(5.10억원)을 상한으로 두면 적정가는 4.28억원이다.",
-   "새 아파트에 바로 들어간다. 분양가가 4억원대로 내려오면 이천 실거주자에게 기회다."
-  ],
-  "hs-icheon": [
-   "경강선 이천역 앞, 2026년 7월 준공한 힐스테이트다. 같은 단지 시세 5.10억원이 84㎡ 최고가 6.10억원보다 낮다.",
-   "이천역 바로 앞 준공 힐스테이트다. 마피 매물과 비교해 분양 조건이 좋아지면 실거주 기회다."
-  ],
-  "pine-avenue": [
-   "평택 팽성읍 1,048세대 플래티넘이다. 주변이 2005년식 구축(2억원 안팎)뿐이라 고덕·브레인시티 등 평택 외곽 신축과 비교했다. 고덕자이센트로(5.20억원)·평택브레인시티중흥S-클래스(5.20억원)을 보정하면 적정가는 5.17억원으로, 84㎡ 최고가 5.39억원보다 낮다.",
-   "평택 외곽 신축 시세와 큰 차이가 없다. 험프리스 배후 임대 수요까지 보는 실거주라면 괜찮다."
-  ],
-  "ssy-hangang": [
-   "경의중앙선 양수역 도보 3분, 333세대 플래티넘이다. 84A 18층 이상 최고가 기준이다. 양수역이지움리버뷰(5.60억원)·양평역한라비발디(5.17억원)을 보정하면 적정가는 6.03억원으로, 84㎡ 최고가 7.48억원보다 낮다.",
-   "양수역 3분, 두물머리 앞 세컨드하우스급 입지다. 84C 저층부터 보면 실거주 기회가 보인다."
-  ],
-  "hoeryong-parkview": [
-   "1호선·경전철 회룡역 640m, 1,816세대 힐스테이트로 올해 4월 입주를 시작했다. 의정부역푸르지오더센트럴(7.90억원)·의정부역센트럴자이앤위브캐슬(8.60억원)을 보정하면 적정가는 8.16억원으로, 84㎡ 최고가 8.43억원보다 낮다.",
-   "바로 들어갈 수 있는 의정부 힐스테이트다. 초·중학교 300m 안이라 가족 실거주자에게 기회다."
-  ],
-  "sws-centralmark": [
-   "수원당수 공공주택지구 M1·M2블록 470세대 에피트, 분양가상한제 단지다. 같은 당수지구 엘리프와 같은 비교군을 썼다. 쌍용더플래티넘오목천역(7.40억원)·호매실역서희스타힐스(6.45억원)을 보정하면 적정가는 7.27억원으로, 84㎡ 최고가 8.21억원보다 낮다.",
-   "신분당선 호매실역(2029 예정)을 보는 실거주라면 저층·74㎡부터 볼 만하다."
-  ],
-  "geomo-elium": [
-   "시흥거모 공공주택지구 682세대 엘리움, 분양가상한제 단지다. 이번 회차부터 같은 거모동 신축 군자서희스타힐스와 능곡동 제일풍경채센텀으로 비교 기준을 바꿨다. 군자서희스타힐스(4.15억원)·제일풍경채센텀(7.55억원)을 보정하면 적정가는 5.75억원으로, 84㎡ 최고가 6.50억원보다 낮다.",
-   "도일초 400m 신축이다. 저층을 고르면 격차가 크게 줄어드는 실거주 기회다."
-  ],
-  "sau-zienheim": [
-   "김포골드라인 사우역 460m, 385세대 지엔하임이다. 김포사우아이파크(6.10억원)·풍무센트럴푸르지오(7.35억원)을 보정하면 적정가는 6.55억원으로, 84㎡ 최고가 6.99억원보다 낮다.",
-   "김포시청·사우동 학원가 앞 신축이다. 저층을 고르면 격차가 거의 없어지는 실거주 기회다."
+  "hyangnam-lottecastle": [
+   "향남 첫 롯데캐슬, 1,542세대 대단지다. 84㎡ 7개 타입 중 최고가가 5.46억원이다. 향남역 한양수자인 디에스티지(5.00억원)·서봉마을 모아엘가(4.25억원)을 보정하면 적정가는 5.65억원으로, 84㎡ 최고가 5.46억원보다 높다.",
+   "향남에서 보기 드문 메이저 브랜드 대단지다. 향남 산단 직주근접 실거주자에게 기회다."
   ],
   "baekseok-elga": [
    "양주 백석읍 929세대, 전 세대 84㎡ 모아엘가다. 백석 안에 신축 비교단지가 없어 7~10km 떨어진 회천·옥정 신축과 비교했다. 회천파밀리에더퍼스트(4.75억원)·e편한세상옥정에듀써밋(4.67억원)을 보정하면 적정가는 4.64억원으로, 84㎡ 최고가 4.53억원보다 높다.",
    "4억원대 84㎡ 새 아파트에 중도금 무이자다. 초·중·고가 가까워 아이 키우는 실거주자에게 기회다."
   ],
-  "yp-harrington": [
-   "경의중앙선 오빈역 670m, 남한강 변 455세대 해링턴이다. 더샵양평리버포레(5.50억원)·양평역한라비발디(5.17억원)을 보정하면 적정가는 5.11억원으로, 84㎡ 최고가 5.58억원보다 낮다.",
-   "남한강 조망에 계약금 5%다. 양평 실거주라면 저층·84B부터 보면 격차가 줄어든다."
+  "wanggil-royalpark": [
+   "2024년 9월 준공한 1,500세대 푸르지오로, 남은 383세대를 선착순으로 판다. 같은 단지 최근 거래가 7.44억원이 84㎡ 최고가 7.35억원보다 높다.",
+   "이미 지어진 푸르지오에 바로 들어간다. 왕길역 도보권 실거주자에게 기회다."
   ],
-  "anseong-honors": [
-   "안성 당왕지구 976세대, 전 세대 84㎡ 경남아너스빌이다. 안성당왕지구삼정그린코아더베스트(3.35억원)·e편한세상안성그랑루체(4.30억원)을 보정하면 적정가는 3.91억원으로, 84㎡ 최고가 4.55억원보다 낮다.",
-   "이마트·병원이 1km 안인 안성 도심 신축이다. 저층 4.19억원대부터 보면 실거주 기회가 된다."
+  "siheung-elif": [
+   "시흥거모 공공주택지구 B-5블록 338세대, 전 세대 84㎡ 분양가상한제 단지다. 2026년 11월 말 정당계약 뒤 남은 세대를 선착순으로 판다. 군자서희스타힐스(시흥 거모동, 4.15억원)·제일풍경채센텀(시흥 능곡동, 7.55억원)을 보정하면 적정가는 6.04억원으로, 84㎡ 최고가 5.99억원보다 높다.",
+   "같은 거모지구 엘리움보다 분양가가 낮다. 신길온천역 생활권 실거주자에게 시세 수준의 기회다."
+  ],
+  "forena-hagik": [
+   "2026년 4월 준공한 학익동 562세대 포레나로, 바로 입주할 수 있다. 학익에스케이뷰(59㎡, 4.47억원)·시티오씨엘1단지(59㎡, 5.55억원)을 보정하면 적정가는 4.63억원으로, 59㎡ 최고가 4.61억원보다 높다.",
+   "학익동 새 아파트 59㎡를 이웃 신축 시세 수준에 고른다. 소형 실거주자에게 기회다."
+  ],
+  "gochon-xi": [
+   "2024년 6월 준공한 1,297세대 자이로, 바로 입주할 수 있다. 같은 단지 시세 7.60억원이 84㎡ 최고가 7.58억원보다 높다.",
+   "지금 바로 들어가 살 수 있는 자이를 시세 그대로 고른다. 김포·서울 출퇴근 실거주자에게 기회다."
+  ],
+  "bc-annature": [
+   "브레인시티 10블록, 1,413세대다. 84㎡ 분양가가 4.95억원으로 브레인시티 선착순 단지 중 가장 싸다. 지제역더샵센트럴시티(9.15억원)·고덕국제신도시제일풍경채(5.95억원)을 보정하면 6.99억원이지만, 주변 브레인시티 중흥S-클래스 시세(5.20억원)를 상한으로 두면 적정가는 4.94억원이다.",
+   "브레인시티에서 가장 싼 84㎡다. 대학병원·산단 배후 수요를 보고 들어가는 실거주라면 해볼 만하다."
+  ],
+  "godeok-sujain": [
+   "고덕국제신도시 2단계 블록, 1·2단지 합계 1,126세대다. 고덕자이센트로(5.20억원)·고덕국제신도시파라곤에듀포레(5.70억원)을 보정하면 적정가는 5.59억원으로, 84㎡ 최고가 5.67억원보다 낮다.",
+   "고덕 2단계 신축 시세와 같은 가격이다. 삼성 평택캠퍼스 출퇴근 실거주라면 무난한 선택이다."
+  ],
+  "paju-unjeong-ipark": [
+   "파주메디컬클러스터 3,250세대 아이파크(옛 이름 운정 아이파크 시티)다. 운정신도시푸르지오파르세나(5.65억원)·운정신도시아이파크(7.65억원)을 보정하면 적정가는 6.55억원으로, 84㎡ 최고가 6.69억원보다 낮다.",
+   "운정 서쪽 대단지 아이파크를 시세 수준에 고른다. 84㎡가 남아 있다면 실거주자에게 기회다."
+  ],
+  "yeoju-thesharp": [
+   "경강선 여주역 생활권 696세대 더샵으로, 84㎡ 단일 구성이다. 여주역푸르지오클라테르(4.80억원)·여주역금호어울림베르티스(4.35억원)을 보정하면 적정가는 5.09억원으로, 84㎡ 최고가 5.20억원보다 낮다.",
+   "여주역 생활권 더샵을 시세 수준에 고른다. 여주 실거주자에게 기회다."
+  ],
+  "anseong-centralcounty": [
+   "2024년 7월 준공한 공도읍 433세대 단지로, 바로 입주할 수 있다. 같은 단지 최근 거래가 4.32억원이 84㎡ 최고가 4.37억원보다 낮다.",
+   "준공 단지를 같은 단지 거래가 수준에 고른다. 공도 생활권 실거주라면 바로 들어가 살 수 있는 기회다."
+  ],
+  "cityociel9": [
+   "시티오씨엘 마지막 블록, 최고 49층 1,949세대다. 시티오씨엘3단지(6.45억원)·시티오씨엘4단지(6.22억원)을 보정하면 적정가는 6.93억원으로, 84㎡ 최고가 7.13억원보다 낮다.",
+   "형님 단지 시세 그대로 49층 대단지를 고른다. 학익역이 열리면 실거주 가치가 더 커진다."
   ],
   "hoecheon-paragon": [
-   "회천지구 A10-1블록 845세대, 분양가상한제 단지다. 회천신도시디에트르센트럴시티(5.35억원)·회천파밀리에더퍼스트(4.75억원)을 보정하면 적정가는 5.22억원으로, 84㎡ 최고가 5.18억원보다 높다.",
+   "회천지구 A10-1블록 845세대, 분양가상한제 단지다. 회천신도시디에트르센트럴시티(5.00억원)·회천파밀리에더퍼스트(4.75억원)을 보정하면 적정가는 5.04억원으로, 84㎡ 최고가 5.18억원보다 낮다.",
    "회천중앙역(예정) 앞 신축을 시세 수준에 고른다. GTX-C 덕정역까지 보는 실거주자에게 기회다."
   ],
-  "yangji-seohee": [
-   "용인 처인구 양지읍 1,265세대 서희스타힐스다. 용인경남아너스빌디센트(4.97억원)·힐스테이트용인고진역1단지(6.83억원)을 보정하면 적정가는 5.62억원으로, 84㎡ 최고가 5.44억원보다 높다.",
-   "반도체 클러스터 배후 대단지를 시세 수준에 고른다. 용인 남부 직장인 실거주라면 볼 만하다."
+  "godeok-woomi-premier": [
+   "고덕국제신도시 Abc-33블록 623세대 우미린, 분양가상한제 단지다. 고덕자이센트로(5.20억원)·고덕국제신도시파라곤에듀포레(5.70억원)을 보정하면 적정가는 5.72억원으로, 84㎡ 최고가 5.91억원보다 낮다.",
+   "고덕 신축 시세와 거의 같은 가격이다. 삼성 평택캠퍼스 출퇴근 실거주라면 무난한 선택이다."
+  ],
+  "hyangnam": [
+   "서해선 향남역(예정) 인근 933세대 스위첸이다. 모아미래도에듀파크서봉마을4단지(4.35억원)·서봉마을 모아엘가(4.25억원)을 보정하면 적정가는 5.37억원으로, 84㎡ 최고가 5.58억원보다 낮다.",
+   "서해선 향남역 예정지 옆 신축이다. 향남 생활권 실거주자에게는 시세에 가까운 좋은 기회다."
+  ],
+  "pine-avenue": [
+   "평택 팽성읍 1,048세대 플래티넘이다. 주변이 2005년식 구축(2억원 안팎)뿐이라 고덕·브레인시티 등 평택 외곽 신축과 비교했다. 고덕자이센트로(5.20억원)·평택브레인시티중흥S-클래스(호가, 5.20억원)을 보정하면 적정가는 5.17억원으로, 84㎡ 최고가 5.39억원보다 낮다.",
+   "평택 외곽 신축 시세와 큰 차이가 없다. 험프리스 배후 임대 수요까지 보는 실거주라면 괜찮다."
+  ],
+  "omokcheon-thelive": [
+   "수인분당선 오목천역 앞 201세대, 2026년 2월 준공 단지다. 84㎡에 1억원 페이백과 이자 지원 1천만원이 붙어 실질 분양가는 6.59억원이다. 쌍용더플래티넘오목천역(7.70억원)·오목천역서희스타힐스(5.65억원)을 보정하면 적정가는 6.43억원으로, 84㎡ 실질 분양가 6.59억원보다 낮다.",
+   "역 바로 앞 즉시입주 단지에 1억원 페이백이 붙었다. 역세권 실거주라면 조건만큼은 좋은 편이다."
+  ],
+  "godeok-housed": [
+   "고덕 A-67블록 403세대 소단지다. 수자인풍경채와 같은 비교군을 쓰고, 단지 규모가 작아 점수가 조금 낮다. 고덕자이센트로(5.20억원)·고덕국제신도시파라곤에듀포레(5.70억원)을 보정하면 적정가는 5.42억원으로, 84㎡ 최고가 5.70억원보다 낮다.",
+   "고덕 2단계 신축을 시세 수준에 고른다. 작은 단지라 조용한 실거주를 원하면 맞는다."
+  ],
+  "imok-dietre2": [
+   "북수원 이목지구 1,744세대 디에트르다. 포레나 북수원(8.95억원)·서광교 파크 스위첸(10.00억원)을 보정하면 적정가는 9.75억원으로, 84㎡ 최고가 10.31억원보다 낮다.",
+   "이목지구 학교 신설과 대단지 커뮤니티를 보는 가족 실거주라면 괜찮은 선택이다."
+  ],
+  "sangok-xi": [
+   "7호선 산곡역 앞 2,706세대, 자이·힐스테이트·하늘채 세 브랜드 단지다. 무순위 계약 뒤 2026년 12월 5일부터 남은 세대를 선착순으로 판다. 부평캐슬앤더샵퍼스트(7.88억원)·e편한세상부평역센트럴파크(8.30억원)을 보정하면 적정가는 9.76억원으로, 84㎡ 최고가 10.32억원보다 낮다.",
+   "7호선 역 앞 메이저 대단지다. 84A(9.11~9.41억원)를 고르면 시세 수준이라 실거주자에게 기회다."
+  ],
+  "uijeongbu-feliztower": [
+   "의정부역 앞 최고 49층 1,252세대 주상복합으로, 2031년 1월 입주 예정이다. 의정부역푸르지오더센트럴(7.90억원)·의정부역센트럴자이앤위브캐슬(8.60억원)을 보정하면 적정가는 8.11억원으로, 84㎡ 최고가 8.63억원보다 낮다.",
+   "의정부역 앞 초고층 대단지다. 시세와 차이가 크지 않아 역세권 실거주라면 감수할 만하다."
+  ],
+  "sau-zienheim": [
+   "김포골드라인 사우역 460m, 385세대 지엔하임이다. 김포사우아이파크(6.10억원)·풍무센트럴푸르지오(7.35억원)을 보정하면 적정가는 6.55억원으로, 84㎡ 최고가 6.99억원보다 낮다.",
+   "김포시청·사우동 학원가 앞 신축이다. 저층을 고르면 격차가 거의 없어지는 실거주 기회다."
+  ],
+  "hoeryong-parkview": [
+   "1호선·경전철 회룡역 640m, 1,816세대 힐스테이트로 2026년 4월 입주를 시작했다. 의정부역푸르지오더센트럴(7.90억원)·의정부역센트럴자이앤위브캐슬(8.60억원)을 보정하면 적정가는 8.16억원으로, 84㎡ 최고가 8.43억원보다 낮다.",
+   "바로 들어갈 수 있는 의정부 힐스테이트다. 초·중학교 300m 안이라 가족 실거주자에게 기회다."
   ],
   "gorim-dongmoon": [
    "에버라인 고진역 850m, 350세대 동문 디 이스트다. 용인고림양우내안애더센트럴(6.65억원)·힐스테이트용인고진역1단지(6.83억원)을 보정하면 적정가는 6.65억원으로, 84㎡ 최고가 7.16억원보다 낮다.",
    "초·중·고가 400m 안에 모인 학세권 신축이다. 아이 키우는 실거주라면 저층부터 볼 만하다."
   ],
-  "icheon-ferraz3": [
-   "이천 안흥동 최고 49층 801세대 롯데캐슬, 롯데캐슬 세 번째 단지다. 롯데캐슬페라즈스카이(4.97억원)·이천자이더파크(4.80억원)을 보정하면 5.04억원이지만, 주변 힐스테이트 이천역 2단지 시세(5.10억원)을 상한으로 두면 적정가는 4.54억원이다.",
-   "이천 최고층 랜드마크다. 41~49층 대신 저층(6.38억원대)을 고르고 판촉 조건을 확인하면 격차를 줄일 수 있다."
+  "hs-parkforet": [
+   "2024년 12월 준공한 482세대 힐스테이트로 준공 후 잔여세대를 판다. 같은 단지 최근 거래가 8.61억원이 84㎡ 최고가 8.94억원보다 낮다.",
+   "바로 입주 가능한 힐스테이트다. 84㎡에도 페이백이 붙으면 격차가 사라지는 실거주 기회다."
   ],
-  "wanggil-royalpark": [
-   "2024년 9월 준공한 1,500세대 푸르지오로, 남은 383세대를 선착순으로 판다. 같은 단지 시세 7.44억원이 84㎡ 최고가 7.35억원보다 높다.",
-   "이미 지어진 푸르지오에 바로 들어간다. 왕길역 도보권 실거주자에게 기회다."
-  ],
-  "geomdan-foredu": [
-   "검단신도시 AA32블록, 15층 11개동 669세대 엘리프다. 분양가상한제가 적용돼 84㎡ 최고가가 6.09억원이다. 힐스테이트신검단센트럴(8.70억원)·검단신도시푸르지오더베뉴(7.40억원)을 보정하면 7.34억원이 나와, 계약금(분양가 10%) 한도인 +6,090만원으로 잘랐다.",
-   "상한제 분양가로 검단신도시 84㎡를 고른다. 마전역·검단호수공원역 생활권 실거주자에게 기회다."
-  ],
-  "pyeongtaek-forena-jije": [
-   "평택지제역 생활권 세교동 1,098세대 포레나로, 12월 5일부터 남은 세대를 선착순으로 계약한다. 힐스테이트지제역(6.65억원)·평택지제역자이(7.85억원)을 보정하면 적정가는 7.89억원으로, 84㎡ 최고가 7.25억원보다 높다.",
-   "지제역 KTX·SRT·1호선 생활권 신축이다. 삼성 평택캠퍼스로 출퇴근하는 실거주자에게 기회다."
-  ],
-  "siheung-elif": [
-   "시흥거모 공공주택지구 B-5블록 338세대, 전 세대 84㎡ 분양가상한제 단지다. 11월 말 정당계약 뒤 남은 세대를 선착순으로 판다. 군자서희스타힐스(4.15억원)·제일풍경채센텀(7.55억원)을 보정하면 적정가는 6.04억원으로, 84㎡ 최고가 5.99억원보다 높다.",
-   "같은 거모지구 엘리움보다 분양가가 낮다. 신길온천역 생활권 실거주자에게 시세 수준의 기회다."
-  ],
-  "hyangnam-lottecastle": [
-   "향남 첫 롯데캐슬, 1,542세대 대단지다. 84㎡ 7개 타입 중 최고가가 5.46억원이다. 향남역 한양수자인 디에스티지(5.00억원)·서봉마을 모아엘가(4.35억원)을 보정하면 적정가는 5.72억원으로, 84㎡ 최고가 5.46억원보다 높다.",
-   "향남에서 보기 드문 메이저 브랜드 대단지다. 향남 산단 직주근접 실거주자에게 기회다."
-  ],
-  "hangang-riverfront": [
-   "김포 고촌읍 향산리 한강변, 최고 38층 2,432세대 푸르지오다. 분양가상한제 단지로 2031년 1월 입주다. 힐스테이트리버시티1단지(6.00억원)·고촌센트럴자이(7.60억원)을 보정하면 적정가는 6.90억원으로, 84㎡ 최고가 7.73억원보다 낮다.",
-   "한강 조망 대단지를 상한제 가격에 고른다. 입주가 먼 만큼 저층·다른 타입부터 보면 격차가 줄어든다."
-  ],
-  "sangok-xi": [
-   "7호선 산곡역 앞 2,706세대, 자이·힐스테이트·하늘채 세 브랜드 단지다. 무순위 계약 뒤 12월 5일부터 남은 세대를 선착순으로 판다. 부평캐슬앤더샵퍼스트(7.88억원)·e편한세상부평역센트럴파크(8.30억원)을 보정하면 적정가는 9.76억원으로, 84㎡ 최고가 10.32억원보다 낮다.",
-   "7호선 역 앞 메이저 대단지다. 84A(9.11~9.41억원)를 고르면 시세 수준이라 실거주자에게 기회다."
-  ],
-  "yeongjong-biaf": [
-   "영종하늘도시 운남동 1·2단지 960세대, 분양가상한제 단지다. e편한세상 영종국제도시 센텀베뉴(5.28억원)·스카이시티자이(4.70억원)을 보정하면 적정가는 4.65억원으로, 84㎡ 최고가 5.73억원보다 낮다.",
-   "영종 신축을 4억원대 후반부터 고를 수 있다. 저층·저가 타입이면 격차가 크게 줄어드는 실거주 기회다."
-  ],
-  "icheon-humanvill": [
-   "이천 갈산동 536세대 휴먼빌이다. 이천자이더파크(4.80억원)·롯데캐슬페라즈스카이(4.97억원)을 보정하면 4.71억원이지만, 주변 힐스테이트 이천역 2단지 시세(5.10억원)을 상한으로 두면 적정가는 4.13억원이다.",
-   "이천역 생활권 신축이다. 84C 저층(5.21억원대)을 고르고 계약 조건을 확인하면 격차를 줄일 수 있다."
-  ],
-  "icheon-kantavil-edupark": [
-   "이천 증포5지구 355세대 칸타빌, 84A·B 두 타입이다. 이천자이더파크(4.80억원)·롯데캐슬페라즈스카이(4.97억원)을 보정하면 4.52억원이지만, 주변 힐스테이트 이천역 2단지 시세(5.10억원)을 상한으로 두면 적정가는 4.08억원이다.",
-   "증포동 생활권 소단지 신축이다. 이천 실거주라면 할인 조건이 붙을 때를 기다려 볼 만하다."
+  "hwaseo-honors": [
+   "화서역 도보권 476세대 아너스빌이다. 힐스테이트 수원파크포레(8.61억원)·화서역파크푸르지오(14.90억원)을 보정하면 11.04억원이지만, 주변 힐스테이트 수원파크포레 시세(8.61억원)를 상한으로 두면 적정가는 8.27억원이다.",
+   "서호공원 조망에 화서역 도보권이다. 호수 조망 실거주를 원하면 몇천만원 차이를 감수할 만하다."
   ],
   "gimpo-kantavil-edition": [
    "김포 북변동 612세대 칸타빌로, 걸포북변역 생활권이다. 한강메트로자이1단지(6.70억원)·김포사우아이파크(6.10억원)을 보정하면 적정가는 6.25억원으로, 84㎡ 최고가 6.85억원보다 낮다.",
    "김포 원도심 정비 지역의 신축이다. 84A 저층(6.05억원대)부터 보면 실거주 기회가 된다."
   ],
-  "yangju-okjeong-dietre": [
-   "옥정지구 2,807세대 디에트르로, 7호선 옥정중앙역(예정) 생활권이다. 양주옥정신도시디에트르프레스티지(5.00억원)·양주옥정신도시대방노블랜드더시그니처(5.45억원)을 보정하면 적정가는 5.75억원으로, 84㎡ 최고가 6.16억원보다 낮다.",
-   "옥정에서 가장 큰 신축 단지다. 84㎡ 하단 4.81억원부터 고를 수 있어 저층이면 시세 수준의 실거주 기회다."
+  "yp-harrington": [
+   "경의중앙선 오빈역 670m, 남한강 변 455세대 해링턴이다. 더샵양평리버포레(5.50억원)·양평역한라비발디(1·2단지, 5.12억원)을 보정하면 적정가는 5.09억원으로, 84㎡ 최고가 5.58억원보다 낮다.",
+   "남한강 조망에 계약금 5%다. 양평 실거주라면 저층·84B부터 보면 격차가 줄어든다."
   ],
-  "paju-unjeong-ipark": [
-   "파주메디컬클러스터 3,250세대 아이파크(옛 이름 운정 아이파크 시티)다. 운정신도시푸르지오파르세나(5.65억원)·운정신도시아이파크(7.65억원)을 보정하면 적정가는 6.55억원으로, 84㎡ 최고가 6.69억원보다 낮다.",
-   "운정 서쪽 대단지 아이파크를 시세 수준에 고른다. 84㎡가 남아 있다면 실거주자에게 기회다."
+  "bc-medis": [
+   "브레인시티 1,215세대 로제비앙·모아엘가다. 지제역더샵센트럴시티(9.15억원)·고덕국제신도시제일풍경채(5.95억원)을 보정하면 6.98억원이지만, 주변 브레인시티 중흥S-클래스 시세(5.20억원)를 상한으로 두면 적정가는 4.94억원이다.",
+   "브레인시티 대학병원(예정) 생활권 단지다. 병원·산단 종사자 실거주라면 할인 조건이 붙을 때가 기회다."
+  ],
+  "songdo-moaelga": [
+   "송도 11공구 RC2블록 592세대로, 전 세대가 84㎡다. 송도자이더스타(9.95억원)·더샵송도마리나베이(6.88억원)을 보정하면 적정가는 8.08억원으로, 84㎡ 최고가 8.88억원보다 낮다.",
+   "송도 11공구 신축을 시세와 5% 안쪽 차이에 고른다. 조건 변화를 보며 고르면 실거주 기회가 된다."
+  ],
+  "jeil-poedu": [
+   "경기 광주 탄벌동 572세대 제일풍경채로, 84㎡ 단일 구성이다. 두산위브광주센트럴파크(5.92억원)·광주행정타운아이파크(7.00억원)을 보정하면 적정가는 6.27억원으로, 84㎡ 최고가 6.91억원보다 낮다.",
+   "시세보다 조금 비싸지만 차이는 5% 안쪽이다. 광주 탄벌 생활권 실거주라면 계약 조건을 보고 고를 만하다."
+  ],
+  "sws-centralmark": [
+   "수원당수 공공주택지구 M1·M2블록 470세대 에피트, 분양가상한제 단지다. 같은 당수지구 엘리프와 같은 비교군을 썼다. 쌍용더플래티넘오목천역(7.70억원)·호매실역서희스타힐스(6.47억원)을 보정하면 적정가는 7.42억원으로, 84㎡ 최고가 8.21억원보다 낮다.",
+   "신분당선 호매실역(2029 예정)을 보는 실거주라면 저층·74㎡부터 볼 만하다."
+  ],
+  "bukosan-deforet": [
+   "오산 내삼미동 1,517세대 자이다. 같은 내삼미동 오산대역세교자이와 세교 신규 분양권을 비교 기준으로 삼았다. 오산대역세교자이(6.11억원)·오산세교우미린레이크시티(분양권, 5.32억원)을 보정하면 적정가는 6.03억원으로, 84㎡ 최고가 6.72억원보다 낮다.",
+   "같은 동네 신축보다 조금 비싸다. 오산 실거주라면 계약 조건이 더 좋아질 때를 노려보자."
+  ],
+  "inha-roicent": [
+   "수인분당선 인하대역 인근 1,199세대 수자인이다. 인천SK스카이뷰(5.50억원)·시티오씨엘4단지(6.22억원)을 보정하면 적정가는 6.26억원으로, 84㎡ 최고가 6.99억원보다 낮다.",
+   "수인분당선 역세권 신축이다. 용현·학익 생활권 실거주라면 몇천만원 차이는 감수할 만하다."
+  ],
+  "songdo-hannae": [
+   "송도 11공구 RC3블록 501세대 한내들로, 2029년 3월 입주 예정이다. 송도자이더스타(9.95억원)·더샵송도마리나베이(6.88억원)을 보정하면 적정가는 8.03억원으로, 84㎡ 최고가 8.99억원보다 낮다.",
+   "송도 11공구 신축이다. 저층·할인 조건으로 격차를 줄이면 송도 실거주자에게 기회가 된다."
+  ],
+  "hangang-riverfront": [
+   "김포 고촌읍 향산리 한강변, 최고 38층 2,432세대 푸르지오다. 분양가상한제 단지로 2031년 1월 입주다. 힐스테이트리버시티1단지(6.00억원)·고촌센트럴자이(7.60억원)을 보정하면 적정가는 6.90억원으로, 84㎡ 최고가 7.73억원보다 낮다.",
+   "한강 조망 대단지를 상한제 가격에 고른다. 입주가 먼 만큼 저층·다른 타입부터 보면 격차가 줄어든다."
+  ],
+  "geomo-elium": [
+   "시흥거모 공공주택지구 682세대 엘리움, 분양가상한제 단지다. 군자서희스타힐스(시흥 거모동, 4.15억원)·제일풍경채센텀(시흥 능곡동, 7.55억원)을 보정하면 적정가는 5.75억원으로, 84㎡ 최고가 6.50억원보다 낮다.",
+   "도일초 400m 신축이다. 저층을 고르면 격차가 크게 줄어드는 실거주 기회다."
+  ],
+  "yeoju-rosebien": [
+   "경강선 여주역 도보 5분, 744세대 로제비앙이다. 여주역푸르지오클라테르(4.80억원)·여주역금호어울림베르티스(4.35억원)을 보정하면 적정가는 4.70억원으로, 84㎡ 최고가 5.36억원보다 낮다.",
+   "여주역 걸어서 5분, 여주 대장 신축이다. 여주에 살 사람이라면 조건 변화를 보며 고르면 된다."
+  ],
+  "anseong-honors": [
+   "안성 당왕지구 976세대, 전 세대 84㎡ 경남아너스빌이다. 안성당왕지구삼정그린코아더베스트(3.40억원)·e편한세상안성그랑루체(4.30억원)을 보정하면 적정가는 3.94억원으로, 84㎡ 최고가 4.55억원보다 낮다.",
+   "이마트·병원이 1km 안인 안성 도심 신축이다. 저층 4.19억원대부터 보면 실거주 기회가 된다."
+  ],
+  "doosan-bucheon": [
+   "1호선·서해선 소사역 도보권 1,728세대, 2032년 입주다. 힐스테이트소사역(10.10억원)·래미안부천어반비스타(8.62억원)을 보정하면 적정가는 10.43억원으로, 84㎡ 최고가 11.82억원보다 낮다.",
+   "1호선·서해선 소사역 도보권 대단지다. 2032년 입주까지 길게 보는 실거주라면 입지 가치는 충분하다."
+  ],
+  "acmer-dongtan": [
+   "동탄1신도시 반송동 2개 블록 1,808세대 주상복합으로, 최고 49층이다. 동탄시범다은마을메타역롯데캐슬(9.75억원)·동탄역롯데캐슬(20.40억원)을 보정하면 적정가는 15.57억원으로, 84㎡ 최고가 17.17억원보다 낮다.",
+   "동탄1 중심 상업지의 초고층 주상복합이다. 84㎡가 17억원대라 저층·다른 타입부터 보는 것이 낫다."
+  ],
+  "guwol-artpark": [
+   "인천1호선 예술회관역 직결 496세대 주상복합이다. 한내들퍼스티지(5.72억원)·인천시청역한신더휴(6.21억원)을 보정하면 적정가는 7.40억원으로, 84㎡ 최고가 8.88억원보다 낮다.",
+   "역 직결 힐스테이트는 구월에서 드물다. 저층·할인 조건으로 격차를 줄이면 실거주 기회가 된다."
+  ],
+  "yeongjong-biaf": [
+   "영종하늘도시 운남동 1·2단지 960세대, 분양가상한제 단지다. e편한세상 영종국제도시 센텀베뉴(5.28억원)·스카이시티자이(4.70억원)을 보정하면 적정가는 4.65억원으로, 84㎡ 최고가 5.73억원보다 낮다.",
+   "영종 신축을 4억원대 후반부터 고를 수 있다. 저층·저가 타입이면 격차가 크게 줄어드는 실거주 기회다."
+  ],
+  "gyeyang-kaive": [
+   "계양테크노밸리 AC3·AC4블록 1,110세대 유보라로, 분양가상한제 공공택지 단지다. 계양효성해링턴플레이스(6.05억원)·힐스테이트자이계양(8.38억원)을 보정하면 적정가는 6.80억원으로, 84㎡ 최고가 8.26억원보다 낮다.",
+   "계양 신도시 첫 입주 단지들과 비교하면 격차가 크다. 저층·다른 타입을 고르는 것이 열쇠다."
+  ],
+  "ssy-hangang": [
+   "경의중앙선 양수역 도보 3분, 333세대 플래티넘이다. 84A 18층 이상 최고가 기준이다. 양수역이지움리버뷰(5.60억원)·양평역한라비발디(1·2단지, 5.12억원)을 보정하면 적정가는 6.01억원으로, 84㎡ 최고가 7.48억원보다 낮다.",
+   "양수역 3분, 두물머리 앞 세컨드하우스급 입지다. 84C 저층부터 보면 실거주 기회가 보인다."
+  ],
+  "hs-icheon": [
+   "경강선 이천역 앞, 2026년 7월 준공한 힐스테이트다. 같은 단지 최근 거래가 5.10억원이 84㎡ 최고가 6.10억원보다 낮다.",
+   "이천역 바로 앞 준공 힐스테이트다. 마피 매물과 비교해 분양 조건이 좋아지면 실거주 기회다."
+  ],
+  "paju-heyri": [
+   "파주 탄현면 1,057세대 e편한세상으로, 2025년 입주한 전 세대 84㎡ 단지다. 같은 단지 최근 거래가 3.52억원이 84㎡ 최고가 4.40억원보다 낮다.",
+   "공고가 기준으로는 같은 단지 거래가보다 비싸다. 회사보유분 특별분양 조건을 확인하면 실거주 기회가 될 수 있다."
+  ],
+  "icheon-yemiji": [
+   "이천 중리지구 1,009세대, 2026년 11월 입주한 예미지다. 이천역까지 걸어서 20분이다. 이천자이더파크(4.65억원)·롯데캐슬페라즈스카이(4.97억원)을 보정하면 4.68억원이지만, 주변 힐스테이트 이천역 2단지 시세(5.10억원)를 상한으로 두면 적정가는 4.28억원이다.",
+   "새 아파트에 바로 들어간다. 분양가가 4억원대로 내려오면 이천 실거주자에게 기회다."
+  ],
+  "yeongjong-dietre": [
+   "영종 중산동 1,009세대 디에트르, 잔여세대 선착순·임의공급 중이다. e편한세상 영종국제도시 센텀베뉴(5.28억원)·스카이시티자이(4.70억원)을 보정하면 적정가는 5.03억원으로, 84㎡ 최고가 6.61억원보다 낮다.",
+   "제3연륙교로 청라와 하나가 되는 영종 신축이다. 84B 저층이면 격차가 크게 줄어 실거주 기회가 된다."
+  ],
+  "bubal-epit": [
+   "경강선 부발역 생활권 671세대 에피트로, 84㎡ 단일 구성이다. 이천자이더파크(4.65억원)·롯데캐슬페라즈스카이(4.97억원)을 보정하면 5.09억원이지만, 주변 힐스테이트 이천역 2단지 시세(5.10억원)를 상한으로 두면 적정가는 4.64억원이다.",
+   "부발역 신축이지만 이천역 앞 준공 단지가 5억원대라 격차가 크다. 할인 조건이 붙을 때가 실거주 기회다."
+  ],
+  "icheon-humanvill": [
+   "이천 갈산동 536세대 휴먼빌이다. 이천자이더파크(4.65억원)·롯데캐슬페라즈스카이(4.97억원)을 보정하면 4.64억원이지만, 주변 힐스테이트 이천역 2단지 시세(5.10억원)를 상한으로 두면 적정가는 4.13억원이다.",
+   "이천역 생활권 신축이다. 84C 저층(5.21억원대)을 고르고 계약 조건을 확인하면 격차를 줄일 수 있다."
+  ],
+  "icheon-kantavil-edupark": [
+   "이천 증포5지구 355세대 칸타빌, 84A·B 두 타입이다. 이천자이더파크(4.65억원)·롯데캐슬페라즈스카이(4.97억원)을 보정하면 4.45억원이지만, 주변 힐스테이트 이천역 2단지 시세(5.10억원)를 상한으로 두면 적정가는 4.08억원이다.",
+   "증포동 생활권 소단지 신축이다. 이천 실거주라면 할인 조건이 붙을 때를 기다려 볼 만하다."
+  ],
+  "icheon-ferraz3": [
+   "이천 안흥동 최고 49층 801세대 롯데캐슬, 롯데캐슬 세 번째 단지다. 롯데캐슬페라즈스카이(4.97억원)·이천자이더파크(4.65억원)을 보정하면 4.96억원이지만, 주변 힐스테이트 이천역 2단지 시세(5.10억원)를 상한으로 두면 적정가는 4.54억원이다.",
+   "이천 최고층 랜드마크다. 41~49층 대신 저층(6.38억원대)을 고르고 판촉 조건을 확인하면 격차를 줄일 수 있다."
   ]
  },
  "meta": {
@@ -2786,33 +3440,36 @@
     "시세 수준 + 입지 요건 좋음",
     [
      "엘리프 검단 포레듀",
+     "청라 아크원 푸르지오",
      "한화포레나 지제역",
      "화성 향남 롯데캐슬 시그니처",
      "왕길역 로열파크씨티 푸르지오",
      "고촌센트럴자이",
-     "회천중앙역 파라곤",
-     "엘리프 시흥 더프라임"
+     "엘리프 시흥 더프라임",
+     "포레나 인천학익"
     ]
    ],
    [
     "조건 확인하면 기회",
-    "페이백·할인·저층 조건",
+    "즉시입주·페이백·회사보유분 조건",
     [
-     "힐스테이트 수원파크포레",
+     "용현 우방 아이유쉘 센트럴마린",
+     "안성 공도 센트럴카운티 에듀파크",
      "오목천역 더리브",
      "힐스테이트 회룡역파크뷰",
-     "사우역 지엔하임",
+     "힐스테이트 수원파크포레",
      "산곡역자이힐스테이트앤하늘채",
-     "운정 아이파크 포레스트"
+     "e편한세상 헤이리"
     ]
    ],
    [
     "저층·타입이 열쇠",
     "층·타입별 가격 차 큼",
     [
+     "아크메르 동탄",
+     "계양신도시 카이브 유보라",
      "영종 디에트르 라 메르Ⅰ",
      "신일 비아프 크레스트",
-     "옥정중앙역 대방 디에트르",
      "쌍용 더 플래티넘 한강",
      "이천 롯데캐슬 센트럴 페라즈 스카이"
     ]
@@ -2828,31 +3485,31 @@
     "최고가 기준이라 저층·다른 타입을 고르면 결과가 크게 달라집니다"
    ],
    [
-    "분양 마감",
-    "오산헤리티지자이 등 4곳은 분양이 끝나거나 84㎡가 마감돼 이번 회차에서 뺐습니다"
+    "새로 들어온 단지",
+    "광고·상담 글로 선착순을 확인한 14곳이 새로 들어오고 4곳이 빠졌습니다"
    ],
    [
     "비교 기준",
-    "검단 포레듀·한화포레나 지제역은 비교단지에 따라 결과 차이가 큽니다"
+    "청라 아크원·송도 11공구·동탄 주상복합은 비교단지에 따라 결과 차이가 큽니다"
    ]
   ],
   "risks": [
    "선착순 단지는 조건이 수시로 바뀐다. 계약금 정액제, 중도금 무이자, 발코니 무상 확장, 현금 페이백이 붙으면 실제 부담은 표보다 낮아진다. 이번 순위에는 84㎡에 적용이 확인된 페이백만 넣었다.",
-   "분양가는 대표 타입 최고가로 맞췄다. 층·타입별 차이가 1억원 넘는 단지는 저층이나 다른 타입을 고르면 결과가 크게 달라진다.",
-   "비교단지 가격은 KB 일반거래가(2026년 12월 11일 기준)로 다시 맞췄다. KB 시세가 없는 단지는 최근 실거래나 리치고 시세를 그대로 썼다. 이천 단지들은 이천역 앞 준공 단지 힐스테이트 이천역이 5억원대에 거래되고 있어, 이 값을 적정가의 천장으로 뒀다.",
-   "1위 엘리프 검단 포레듀는 2km 옆 힐스테이트신검단센트럴과 비교한 결과라, 검단신도시 안 중견 브랜드 신축(6억원 안팎)과 비교하면 웃돈이 거의 없다. 2위 한화포레나 지제역도 두 비교단지 시세가 1.2억원 벌어져 있어 적정가 오차가 넓다.",
-   "이번 회차에는 분양 광고·상담 글로 선착순 계약을 확인한 11곳이 새로 들어왔고, 분양이 끝났거나 84㎡가 마감된 4곳(오산헤리티지자이·상동역 롯데캐슬 시그니처·평택 고덕 우미린 프레스티지·포레나더샵 인천시청역)은 뺐다."
+   "분양가는 대표 타입 최고가로 맞췄다. 층·타입별 차이가 1억원 넘는 단지는 저층이나 다른 타입을 고르면 결과가 크게 달라진다. 이미 준공된 e편한세상 헤이리는 2022년 공고가를 기준으로 했는데, 지금 회사보유분은 '3억대 특별분양' 광고가 붙어 있어 실제 계약가는 더 낮을 수 있다.",
+   "비교단지 가격은 KB 일반거래가(2027년 1월 1일 기준)로 다시 맞췄다. KB 시세가 없는 단지는 최근 실거래나 리치고 시세를 그대로 썼다. 이천 단지들은 이천역 앞 준공 단지 힐스테이트 이천역이 5억원대에 거래되고 있어, 이 값을 적정가의 천장으로 뒀다.",
+   "1위 엘리프 검단 포레듀는 계산값이 계약금(분양가 10%)을 넘어 그 한도에서 잘랐다. 2위 청라 아크원 푸르지오는 분양가상한제 단지지만, 비교단지 두 곳이 2018~2019년식이라 연식 보정이 크게 붙은 결과다. 송도 11공구 두 단지와 아크메르 동탄은 같은 성격의 신축 시세가 없어 적정가 오차가 넓다.",
+   "이번 회차에는 분양 광고·상담 글로 선착순 계약을 확인한 14곳이 새로 들어왔고, 최근 한 달 안에 선착순 진행을 확인하지 못한 4곳(엘리프 한신더휴 수원 D3·오남역 서희스타힐스 여의재 1·3단지·옥정중앙역 대방 디에트르)은 뺐다."
   ],
   "conclusion": [
-   "계산상 웃돈이 크게 남는 단지는 많지 않다. 48곳 중 9곳이 플러스이고, 시세와 5% 안쪽 차이로 낮은 단지가 19곳이다. 청약통장 없이, 원하는 동·호수를, 시세 수준에 고를 수 있다는 뜻이다. 살 동네가 정해진 실거주자에게는 분명한 기회다."
+   "계산상 웃돈이 크게 남는 단지는 많지 않다. 58곳 중 11곳이 플러스이고, 시세와 5% 안쪽 차이로 낮은 단지가 26곳이다. 청약통장 없이, 원하는 동·호수를, 시세 수준에 고를 수 있다는 뜻이다. 살 동네가 정해진 실거주자에게는 분명한 기회다."
   ],
   "sources": [
    [
-    "KB부동산 — 비교단지 84㎡ 일반거래가(2026.12.11 기준)",
+    "KB부동산 — 비교단지 84㎡·59㎡ 일반거래가(2027.01.01 기준)·준공 단지 실거래 집계",
     "https://kbland.kr/"
    ],
    [
-    "아파트투유 — 수도권 선착순·잔여세대 분양 현장(공급금액·선착순 안내, 2026.12 확인)",
+    "아파트투유 — 수도권 선착순·잔여세대 분양 현장(공급금액·선착순 안내, 2027.01 확인)",
     "https://apttoyou.kr/apt"
    ],
    [
@@ -2868,16 +3525,48 @@
     "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000458&pblancNo=2026000458&atchmnflSeqNo=1995089&atchmnflSn=2"
    ],
    [
+    "청약홈 입주자모집공고 — 제일풍경채 광주 포에듀 84㎡ 공급금액",
+    "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000557&pblancNo=2026000557&atchmnflSeqNo=2013018&atchmnflSn=3"
+   ],
+   [
+    "청약홈 입주자모집공고 — 평택 고덕 우미린 더 프리미어 84㎡ 공급금액",
+    "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000515&pblancNo=2026000515&atchmnflSeqNo=2008103&atchmnflSn=8"
+   ],
+   [
+    "청약홈 입주자모집공고 — 더샵 여주역 더퍼스트 84㎡ 공급금액",
+    "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000394&pblancNo=2026000394&atchmnflSeqNo=1968026&atchmnflSn=3"
+   ],
+   [
+    "청약홈 입주자모집공고 — 의정부역 펠리스타워 양우내안애 84㎡ 공급금액",
+    "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000553&pblancNo=2026000553&atchmnflSeqNo=2016014&atchmnflSn=9"
+   ],
+   [
+    "청약홈 입주자모집공고 — 아크메르 동탄 84㎡ 공급금액",
+    "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000509&pblancNo=2026000509&atchmnflSeqNo=2000102&atchmnflSn=5"
+   ],
+   [
+    "청약홈 입주자모집공고 — 송도 한내들 센트럴리버 84㎡ 공급금액",
+    "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2025000582&pblancNo=2025000582&atchmnflSeqNo=1625406&atchmnflSn=6"
+   ],
+   [
+    "청약홈 입주자모집공고 — 송도 대광로제비앙 모아엘가 84㎡ 공급금액",
+    "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000574&pblancNo=2026000574&atchmnflSeqNo=2014088&atchmnflSn=8"
+   ],
+   [
+    "청약홈 입주자모집공고 — 청라 아크원 푸르지오 84㎡ 공급금액",
+    "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000496&pblancNo=2026000496&atchmnflSeqNo=1999033&atchmnflSn=21"
+   ],
+   [
+    "청약홈 입주자모집공고 — 계양신도시 카이브 유보라 84㎡ 공급금액",
+    "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000530&pblancNo=2026000530&atchmnflSeqNo=2002308&atchmnflSn=5"
+   ],
+   [
     "디아파트 — 왕길역로열파크씨티푸르지오 국토부 실거래 집계",
     "https://dapt.kr/apt/CgA595.html"
    ],
    [
     "분양홈 — 인하대역 수자인 로이센트 잔여세대 선착순(2026.10 기준)",
     "https://brandhome.kr/?p=5271"
-   ],
-   [
-    "뉴스핌 2026.11.13 — 향남역 그로브 스위첸 선착순",
-    "https://www.newspim.com/news/view/20261113001016"
    ],
    [
     "뉴데일리 2025.11.03 — 브레인시티 단지 84㎡ 분양가·선착순 현황",
@@ -2892,11 +3581,11 @@
    "수도권미분양",
    "예상프리미엄",
    "엘리프검단포레듀",
+   "청라아크원푸르지오",
    "한화포레나지제역",
-   "향남롯데캐슬시그니처",
    "브동산"
   ],
-  "dropped_note": "분양 마감·84㎡ 마감",
-  "card_note": "비교단지 가격은 KB 일반거래가(2026.12.11 기준)로 갱신했습니다."
+  "dropped_note": "선착순 진행 미확인",
+  "card_note": "비교단지 가격은 KB 일반거래가(2027.01.01 기준)로 갱신했습니다."
  }
 }

@@ -22,6 +22,7 @@
 */
 
 const POSTS = [
+  { id: "sudogwon-firstcome-20270101", category: "realestate", region: "수도권", tag: "미분양 랭킹 No.001", title: "수도권 - 미분양 선착순 단지 TOP58 | 지금 해볼 만한 단지가 있을까?, 1위 엘리프 검단 포레듀 예상 프리미엄은 +6,090만", date: "2027-01-01", dateLabel: "2027. 1. 1", url: "posts/sudogwon-firstcome-20270101.html", thumb: "posts/images/sudogwon-firstcome-20270101/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 서울·경기·인천 미분양 선착순 단지 58곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 엘리프 검단 포레듀(+10.0%, +6,090만)다.</p>` },
   { id: "unsold-stats-2026-11", category: "realestate", region: "전국", tag: "미분양 통계 No.002", title: "전국 - 11월 미분양 통계 | 6만 8,901호, 천안 6,896호로 1위·해운대구 +1,612호 최다 증가·오산 −386호 최다 감소", date: "2026-12-31", dateLabel: "2026. 12. 31", url: "posts/unsold-stats-2026-11.html", thumb: "posts/images/unsold-stats-2026-11/thumb.jpg", preview: `<p>2026년 11월말 전국 미분양 68,901호(+1,489호). 천안시 6,896호로 1위.</p><p>한 달 새 가장 많이 늘어난 곳은 해운대구(+1,612호), 가장 많이 줄어든 곳은 오산시(−386호).</p>` },
   {
     id: "goyang-changneung-s2",
