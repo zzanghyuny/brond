@@ -236,6 +236,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/daewangpangyo-ic-hub.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/dalseo-xi-zenic.html",
       "destination": "/",
       "permanent": false
