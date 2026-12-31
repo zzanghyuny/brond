@@ -30,13 +30,13 @@ VC = [(0, 0, 1010, 720, 760)]
 LKL = dict(t='석촌호수', xy=(1480, 1235), xy_v=(1480, 1225), color='brass')
 STOPS = [('stone', '송파나루 터'), ('dam', '물길을 막은 곳'), ('asia', '부렴마을 터')]
 MM = (127.03, 37.482, 127.15, 37.553)
-Q0 = '첫 질문'; Q1 = '1  물은 왜 샐까'; Q2 = '2  강은 어디로 갔을까'; Q3 = '3  왜 이 토막만 남았을까'; Q4 = '반전  막은 강을 다시 퍼 오다'; Q5 = '다시 처음 자리'
+Q0 = '첫 질문'; Q1 = '1  물은 왜 샐까'; Q2 = '2  강은 어디로 갔을까'; Q3 = '3  왜 이 토막만 남았을까'; Q4 = '반전  막은 강을 다시 퍼 오다'; Q5 = '사라진 섬마을'; Q6 = '다시 석촌호수에서'
 CUT = dict(kind='lake', photo=CM + 'js15.jpg', cy=.6, cy2=.78)
 CUTASH = dict(kind='ash', photo=CM + 'a_aerial.jpg', cy=.7, cy2=.62)
 YEARS = [(CM + 'a_lot79.jpg', '1979년', '롯데월드 빈터', 0, .4), (CM + 'a_lw88.jpg', '1988년', '물가에 서는 놀이공원', (1, -.4), .45), (CM + 'js13.jpg', '지금', '123층 타워', (2, -.4), .55)]
 
 EP = dict(
-    voice='ko-KR-SunHiNeural', big_chap=True, question_key='한강물', ask='석촌호수엔 왜 한강물을 부을까?', answers=['원래 강바닥이라 물이 새서', '강을 막아 강물이 끊겨서', '끝내 못 메우고 남긴 물이라서'],
+    voice='ko-KR-SunHiNeural', big_chap=True, question_key='한강물', ask='석촌호수엔 왜 한강물을 부을까?',
     pace=.8, tts={'LONG': ('+21%', '+0Hz'), 'S1': ('+27%', '+0Hz'), 'S2': ('+27%', '+0Hz'), 'S3': ('+27%', '+0Hz')},   # 2026.12.31 Paul: 10% 빠르게
     series='우리 도시 이야기', series_label='우리 도시 이야기 1편',
     story=['석촌호수엔 왜 한강물을 부을까?',
@@ -46,7 +46,7 @@ EP = dict(
            '→ 반전: 땅 위의 강은 지웠지만 땅속 물길은 이어져 있었다 — 큰 공사 뒤 호수가 줄자 한강물을 퍼다 부었다',
            '답: 석촌호수는 서울이 지우지 못한 한강이라서'],
     no=34, city='잠실', country='서울', slug='jamsil', key='js', series_id='CITY-034-JAMSIL',
-    title='석촌호수엔 왜 한강물을 부을까', subtitle='잠실을 걸으며 찾은 세 겹의 답',
+    title='석촌호수엔 왜 한강물을 부을까', subtitle='잠실 땅 밑에 숨은 한강 이야기',
     yt_title='석촌호수엔 왜 한강물을 부을까 | 잠실(서울) · 우리 도시 이야기',
     title_options=['석촌호수엔 왜 한강물을 부을까 (추천)', '잠실은 섬이었다', '1971년, 한강을 막은 날', '잠실 땅 밑에 묻힌 연탄재', '서울이 지우지 못한 한강'],
     shorts={'S1': ('밑 빠진', '석촌호수'), 'S2': ('잠실은', '섬이었다'), 'S3': ('잠실 땅속', '연탄재')},
@@ -90,12 +90,11 @@ LONG = [
   dict(chap=Q1, loc='lake', attrib=SELF + ' · 사진 Simon Williams-Im · CC BY 2.0', note='서울시(2015) · 매일신문(2015.8.6) · 실제 축척과 다름', shots=[('anim', 'cut', dict(CUT, steps=dict(drip=0, level=1), open=(0, .2)))], lines=[
     ('땅을 갈라 보면 이래요. 호수 바닥이, 물이 잘 빠지는 모래예요.', None),
     ('게다가 호수 물은 한강보다 최대 5.1미터 높아요. 물은 자꾸 낮은 쪽으로 빠져나가죠.', '게다가 호수 물은 한강보다 최대 오 점 일 미터 높아요. 물은 자꾸 낮은 쪽으로 빠져나가죠.'),
-    ('강바닥 위에 물을 담아 둔 셈이에요.', None),
-    ('석촌호수엔 왜 한강물을 부을까요?', None), ('첫 번째 답. 원래 강바닥이라, 물이 새기 때문이에요.', None)], answer=dict(n=1, line=3)),
+    ('강바닥 위에 물을 담아 둔 셈이죠. 그러니, 샐 수밖에요.', None), ('그런데 여기 흐르던 강은, 어디로 갔을까요?', None)]),
   # 답 2
-  dict(chap=Q2, loc='jamsil', attrib=OLD, note='물길은 옛 지도를 따라 그린 개략도', shots=[('anim', 'flowmap', dict(map=MAP, cam=[(0, 0, 1330, 780, 1750), ((1, -.4), 1.8, 1240, 700, 2280), ((2, .2), 1.8, 1430, 1040, 1180)], steps=dict(old=(0, 1.6), water=1, lake=(2, .9), ghost=(2, .3)), labels=[
+  dict(chap=Q2, loc='jamsil', attrib=OLD, note='물길은 옛 지도를 따라 그린 개략도', shots=[('anim', 'flowmap', dict(map=MAP, cam=[(0, 0, 1330, 780, 1750), ((1, -.4), 1.8, 1240, 700, 2280), ((2, .2), 1.8, 1430, 1040, 1180)], steps=dict(old=(0, .5), water=1, lake=(2, .9), ghost=(2, .3)), labels=[
         dict(t='잠실섬', xy=(1320, 660), at=(1, .3), size=54, until=2), dict(t='신천강', xy=(860, 610), at=(1, 1.4), size=36, until=2), dict(t='송파강', xy=(1760, 800), at=(1, 2.1), size=36, until=2), dict(t='지금의 석촌호수', size=40, xy=(1250, 1130), at=(2, 1.0), color='brass')]))], lines=[
-    ('그럼 그 강은 어디로 갔을까요? 지금 지도 위에, 옛 지도를 겹쳐 볼게요.', None),
+    ('지금 지도 위에, 옛 지도를 겹쳐 볼게요.', None),
     ('잠실은 섬이었어요. 북쪽엔 신천강, 남쪽엔 송파강이 흘렀죠.', None),
     ('석촌호수는, 바로 그 남쪽 물길 위에 있어요.', None)]),
   dict(chap=Q2, loc='jamsil', attrib='1955년 한강 백사장' + SA, shots=ph('a_sand', 1.18), caption=dict(line=0, t1='1955년', t2='한강 백사장'), lines=[
@@ -111,10 +110,10 @@ LONG = [
   dict(chap=Q2, loc='dam', attrib=OLD, note='막은 위치와 물길은 개략 표시', shots=[('anim', 'flowmap', dict(map=MAP, cam=[(0, 0, 1560, 520, 1250), ((0, 1.5), 2.0, 1240, 740, 2280)], steps=dict(old=(0, -9), water=(0, -9), dam=(0, .3), drain=(0, 1.5), north=1, lake=(0, 3.4)), labels=[
         dict(t='물막이', xy=(1820, 470), at=(0, .9), until=1, color='brass'), dict(t='육지가 된 잠실', xy=(1200, 700), at=(1, .3), size=54)]))], lines=[
     ('물길이 끊기고, 강바닥이 드러났어요.', None), ('섬은 육지가 됐죠. 강이 떠난 게 아니라, 사람이 강을 막은 거예요.', None),
-    ('석촌호수엔 왜 한강물을 부을까요?', None), ('두 번째 답. 강을 막아서, 흘러들던 강물이 끊겼기 때문이에요.', None)], answer=dict(n=2, line=2)),
+    ('그럼 다 막아 놓고, 왜 이 물만 남겼을까요?', None)]),
   # 답 3
   dict(chap=Q3, loc='mongchon', attrib=MBA, note='매일경제(2024.1.28)', shots=fx(('img', MB + 'm5_mongchon.jpg'), [dict(k='ring', xy=(.50, .50), r=(330, 210), at=(0, 1.6), spot=.5)], zoom=(1.0, 1.10)), lines=[
-    ('이제 그 강을 메워야 하는데, 흙이 모자랐어요.', None)]),
+    ('막은 강을 다 메우려니, 흙이 모자랐어요.', None)]),
   dict(chap=Q3, loc='mongchon', attrib='몽촌토성 · 사진 Hahyejin · CC BY-SA 4.0' + WC, note='매일경제(2024.1.28) · 오마이뉴스(2017.7.30)', shots=ph('js9', 1.14), lines=[
     ('업체는 이 언덕을 헐어 쓰자고 했어요.', None), ('하필 백제의 성, 몽촌토성이었죠. 서울시는 허락하지 않았어요.', None)]),
   dict(chap=Q3, loc='apts', attrib='연탄재 자료 사진 쉰지식인 · CC BY-SA 3.0' + WC, shots=ph('js10', 1.15), lines=[('대신 들어간 게, 연탄재예요.', None)]),
@@ -125,7 +124,7 @@ LONG = [
     ('그런데 끝내 메우지 않은 곳이 있었어요.', None), ('아파트 뒤로 보이는 저 물, 지금의 석촌호수예요.', None)]),
   dict(chap=Q3, loc='lake', attrib='1980년 석촌호수 서호' + SA, note='동아일보(1973.7.23) · 오피니언뉴스 재인용', shots=ph('a_lake80', 1.15), caption=dict(line=0, t1='1980년', t2='공사 중인 석촌호수'), lines=[
     ('1973년 신문은, 깊이 10미터의 이 물을 공원으로 만든다고 전했어요.', '천구백칠십삼년 신문은, 깊이 십 미터의 이 물을 공원으로 만든다고 전했어요.'),
-    ('메우는 돈이 땅 판 돈보다 더 들어서였다는 해석도 있어요.', None), ('석촌호수엔 왜 한강물을 부을까요?', None), ('세 번째 답. 끝내 메우지 못하고 남긴 물이기 때문이에요.', None)], answer=dict(n=3, line=2)),
+    ('메우는 돈이 땅 판 돈보다 더 들어서였다는 해석도 있어요.', None), ('그렇게 한강 한 토막이, 호수로 남았어요.', None)]),
   # 반전
   dict(chap=Q4, loc='tower', attrib='1979·1988년' + SA + ' · 지금 사진 kallerna · CC BY-SA 4.0', shots=[('anim', 'years', dict(shots=YEARS))], lines=[
     ('이 물가가 잠실을 바꿔 놓아요. 1979년엔 빈터,', '이 물가가 잠실을 바꿔 놓아요. 천구백칠십구년엔 빈터,'), ('1988년엔 놀이공원이 올라가고,', '천구백팔십팔년엔 놀이공원이 올라가고,'), ('지금은 123층 타워가 섰죠.', '지금은 백이십삼 층 타워가 섰죠.')]),
@@ -135,12 +134,25 @@ LONG = [
     ('땅 위의 강은 지웠는데, 땅속 물길은 아직 이어져 있던 거예요.', None)]),
   dict(chap=Q4, loc='river', attrib=MBA, note='물을 끌어온 길은 개념 표시', shots=[('anim', 'flowmap', dict(map=MAP, cam=[(0, 0, 1330, 800, 1500), ((0, .8), 2.4, 1400, 890, 1400)], steps=dict(lake=(0, 1.2), pump=(0, 2.0)), labels=[dict(t='한강', xy=(1180, 640), at=(0, .4), size=40), LKL | dict(xy=(1700, 1130), size=40, at=(0, 1.4))]))], lines=[
     ('그래서 한강을 막아 만든 땅에, 한강물을 다시 길어다 부은 거예요.', None)]),
-  # 처음 자리로
-  dict(chap=Q5, loc='stone', attrib='석촌호수 · 사진 Striker9498 · CC0' + WC, shots=ph('js6'), lines=[
-    ('다시 봄날의 석촌호수예요.', None), ('석촌호수엔 왜 한강물을 부을까요?', None), ('여긴 그냥 호수가 아니라, 서울이 지우지 못한 한강이니까요.', None)], answer=dict(n=3, line=1, last='서울이 지우지 못한 한강이라서')),
+  # 사라진 섬마을 → 처음 자리: 질문과 지나온 답을 장면으로 되짚으며 한 문장으로 잇는다(2026.12.31 Paul: 답을 콕 집지 말고 마지막에 자연스럽게 결론)
   dict(chap=Q5, loc='asia', here=2, mm=True, attrib='아시아공원 일대 · ' + MBA, note='서울시 내 손안에 서울 · 환경일보(2005)', shots=[('ge', MB + 'm6_asia.jpg', 1.0, 1.2, 0, 0)], lines=[
     ('섬이 사라지고, 마을 사람들은 흩어졌어요.', None), ('그래도 해마다 이 근처 공원에 모여, 뽕나무 신에게 제사를 지내 왔어요.', None)]),
-  dict(chap=Q5, loc='river', end=True, attrib=PEX, shots=[('clip', '41165436', 0)], lines=[
+  dict(chap=Q6, loc='stone', attrib='석촌호수 · 사진 Striker9498 · CC0' + WC, shots=ph('js6'), lines=[
+    ('다시, 석촌호수예요. 이 호수엔 왜, 한강물을 부을까요?', None)]),
+  dict(chap=Q6, loc='jamsil', hold=0, attrib=OLD, note='물길은 옛 지도를 따라 그린 개략도', shots=[('anim', 'flowmap', dict(map=MAP, cam=[(0, 0, 1240, 720, 2280), ((0, .2), 2.6, 1400, 860, 1750)], steps=dict(old=(0, -9), water=(0, -9)), labels=[dict(t='잠실섬', xy=(1320, 660), at=(0, -9), size=54)]))], lines=[
+    ('여긴 원래, 한강이 흐르던 길이었어요.', None)]),
+  dict(chap=Q6, loc='dam', hold=0, attrib='1971년 4월 16일 잠실섬 물막이 현장' + SA, shots=fx(('img', CM + 'a_dam.jpg'), [
+        dict(k='trace', pts=[(.96, .432), (.80, .430), (.75, .425), (.705, .440), (.67, .465), (.635, .497), (.58, .500), (.52, .502), (.47, .500), (.44, .516), (.408, .552)], at=(0, 0), dur=1.2)], zoom=(1.08, 1.16), cy=.40), lines=[
+    ('사람이 그 강을 막았고,', None)]),
+  dict(chap=Q6, loc='lake', attrib='1980년 석촌호수 서호' + SA, shots=ph('a_lake80', 1.15), lines=[
+    ('다 메우지 못한 한 토막이, 호수로 남았죠.', None)]),
+  dict(chap=Q6, loc='lake', hold=0, attrib=SELF + ' · 사진 Simon Williams-Im · CC BY 2.0', note='실제 축척과 다름', shots=[('anim', 'cut', dict(CUT, steps=dict(drip=(0, -9), level=(0, -9)), open=(0, -9)))], lines=[
+    ('바닥은 여전히 강바닥이라 물이 새고, 막힌 강에선 더 흘러들 물이 없어요.', None)]),
+  dict(chap=Q6, loc='river', hold=0, attrib=MBA, note='물을 끌어온 길은 개념 표시', shots=[('anim', 'flowmap', dict(map=MAP, cam=[(0, 0, 1400, 890, 1400), ((0, 0), 2.4, 1500, 960, 1150)], steps=dict(lake=(0, -9), pump=(0, .1)), labels=[dict(t='한강', xy=(1180, 640), at=(0, -9), size=40), LKL | dict(xy=(1700, 1130), size=40, at=(0, -9))]))], lines=[
+    ('그래서, 한강물을 부은 거예요.', None)]),
+  dict(chap=Q6, loc='lake', attrib=PEX, shots=[('clip', '6966992', 4)], lines=[
+    ('석촌호수는, 서울이 지우지 못한 한강이니까요.', None)]),
+  dict(chap=Q6, loc='river', end=True, attrib=PEX, shots=[('clip', '41165436', 0)], lines=[
     ('여러분 동네에도, 지워진 물길이 있나요? 댓글로 알려 주세요.', None)]),
 ]
 S1 = [
