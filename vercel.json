@@ -591,6 +591,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/unsold-stats-2026-11.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/weekly-cheongyak-20261123-27.html",
       "destination": "/",
       "permanent": false
