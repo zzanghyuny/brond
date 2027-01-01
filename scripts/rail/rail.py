@@ -190,7 +190,7 @@ def register(slug):
         s = s.replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n', f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://www.brandongsan.com/posts/{slug}.html</loc><lastmod>{EP["date"]}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n', 1)
         open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(s)
     s = open(os.path.join(ROOT, 'feed.xml'), encoding='utf-8').read()
-    if f'posts/{slug}.html' not in s:
+    if f'posts/{slug}.html' not in s and '    <item>' in s:  # 2027.1.1~ 피드·사이트맵은 curate.py가 관리(형식이 다르면 건너뜀)
         item = f'''    <item>
       <title>{T}</title>
       <link>https://www.brandongsan.com/posts/{slug}.html</link>

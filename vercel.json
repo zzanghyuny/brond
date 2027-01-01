@@ -411,6 +411,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/jukjeon-rest-area-hub.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/kathmandu-city-structure.html",
       "destination": "/",
       "permanent": false

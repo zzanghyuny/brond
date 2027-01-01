@@ -10,6 +10,33 @@
  },
  "posts": [
   {
+    "slug": "jukjeon-rest-area-hub",
+    "number": 165,
+    "title": "용인 - 죽전휴게소 복합환승센터, 우리 동네에 생길까? | 제5차 광역교통시행계획안 위성지도로 본 위치",
+    "category": "부동산",
+    "naver_category": "부동산정보",
+    "date": "2027-01-02",
+    "site_url": "https://www.brandongsan.com/posts/jukjeon-rest-area-hub.html",
+    "naver_html": "naver-html/jukjeon-rest-area-hub.html",
+    "naver_title": "죽전휴게소 복합환승센터, 우리 동네에 생길까요? | 5차 광역교통시행계획안 위성지도로 봤어요",
+    "naver_tags": [
+      "죽전휴게소복합환승센터",
+      "죽전휴게소",
+      "동천역",
+      "신분당선",
+      "용인수지",
+      "죽전동",
+      "5차광역교통시행계획",
+      "환승센터"
+    ],
+    "cover_candidates": [
+      "https://www.brandongsan.com/posts/images/jukjeon-rest-area-hub/map-hub.jpg"
+    ],
+    "naver_published": false,
+    "naver_post_id": null,
+    "published_at": null
+  },
+  {
    "slug": "goyang-changneung-s2",
    "number": 164,
    "title": "경기 고양 - 고양창릉 S-2블록 공공분양 | 773세대 공급, 84㎡ 평균 분양가 8.36억, 예상 프리미엄 +3,800만",
