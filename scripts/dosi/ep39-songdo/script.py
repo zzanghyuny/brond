@@ -55,15 +55,15 @@ LONG = [
   dict(chap=Q1, loc='songdo', attrib='송도 갯벌 · 사진 밍시기 · CC BY-SA 3.0' + WC, shots=ph('sd7', 1.14), lines=[('밀물과 썰물이 드나들고, 철새가 내려앉던 자리죠.', None)]),
   dict(chap=Q1, loc='songdo', attrib=MBA, note='인천시 「굿모닝인천」 · 인천경제자유구역청 · ' + NMAP, shots=pl([dict(SEA, at=PAST, until=(0, .5), udur=2.4), dict(SAND, at=(0, .4), dur=2.4, dir=(1, 1), until=(1, .3), udur=2.2, line='brass'), dict(k='count', a=0, b=53, f='{:.0f}㎢', t='계획한 넓이', pos=(.05, .30), at=(1, .3), size=100)], CAMW), lines=[
     ('1994년 9월, 그 갯벌에 둑을 쌓고 흙을 채웠어요.', '천구백구십사년 구월, 그 갯벌에 둑을 쌓고 흙을 채웠어요.'), ('계획한 넓이가, 53제곱킬로미터나 됐죠.', '계획한 넓이가, 오십삼 제곱킬로미터나 됐죠.')]),
-  dict(chap=Q1, loc='park', attrib='2008년 센트럴파크 · 사진 G43 · CC BY-SA 3.0' + WC, shots=ph('sd1', 1.10), caption=dict(line=0, t1='2008년', t2='센트럴파크'), lines=[('2008년의 센트럴파크예요. 둘레가 아직, 빈 땅이죠.', '이천팔년의 센트럴파크예요. 둘레가 아직, 빈 땅이죠.')]),
+  dict(chap=Q1, loc='park', attrib='2008년 센트럴파크 · 사진 G43 · CC BY-SA 3.0' + WC, shots=[('ge', k.PH + 'fit/sd1.jpg', 1.0, 1.08, 0, 0)], caption=dict(line=0, t1='2008년', t2='센트럴파크'), lines=[('2008년의 센트럴파크예요. 바다였던 땅에, 공원이 생겼죠.', '이천팔년의 센트럴파크예요. 바다였던 땅에, 공원이 생겼죠.')]),
   dict(chap=Q1, loc='songdo', attrib=SELF, note='실제 축척과 다름', shots=A('reclaim', steps=dict(fill=PAST, pipe=(0, .9), city=(1, .1))), lines=[('빈 땅이니, 건물보다 땅속을 먼저 그릴 수 있었어요.', None), ('그럼 그 땅속에, 뭘 묻었을까요?', None)]),
   dict(chap=Q2, loc='apts', attrib='송도의 아파트 · 사진 Vincent van Zeijst · CC BY-SA 4.0' + WC, shots=ph('sd6', 1.14), lines=[('아파트가 이렇게 많은데, 쓰레기는 어디로 갈까요?', None)]),
-  dict(chap=Q2, loc='apts', attrib='같은 방식의 투입구, 스페인 비토리아 · 사진 Basotxerri · CC BY-SA 4.0' + WC, shots=fxp('sd10', [], zoom=(1.0, 1.14)), lines=[('비밀은 이런 통이에요. 같은 방식을 쓰는 스페인의 투입구죠.', None), ('봉투를 넣고, 문을 닫으면 끝이에요.', None)]),
+  dict(chap=Q2, loc='apts', attrib='같은 방식의 투입구, 스페인 비토리아 · 사진 Basotxerri · CC BY-SA 4.0' + WC, shots=fxp('sd10', [], zoom=(1.0, 1.10), cy=.12), lines=[('비밀은 이런 통이에요. 같은 방식을 쓰는 스페인의 투입구죠.', None), ('봉투를 넣고, 문을 닫으면 끝이에요.', None)]),
   dict(chap=Q2, loc='apts', attrib=SELF, note='실제 축척과 다름', shots=VAC(drop=(0, 0), suck=(0, .5)), lines=[('그러면 땅속 관이, 공기로 봉투를 빨아들여요.', None), ('봉투는 관을 타고, 집하장까지 날아가죠.', None)]),
   dict(chap=Q2, loc='songdo', attrib=MBA, note='아시아경제(2020.5.22) · ' + NPIPE, shots=pl(pipes((0, .3)) + [dict(k='count', a=0, b=53.6, f='{:.1f}km', t='송도 땅속 관(2020년)', pos=(.05, .30), at=(0, 1.0), size=100)], CAMP, dim=.35), lines=[
     ('송도에 깔린 이런 관이, 2020년 기준 53.6킬로미터.', '송도에 깔린 이런 관이, 이천이십년 기준 오십삼 점 육 킬로미터.'), ('하루 35톤쯤이, 땅속으로 움직였어요.', '하루 삼십오 톤쯤이, 땅속으로 움직였어요.')]),
   dict(chap=Q2, loc='songdo', attrib='송도 · ' + PEX, shots=[clip('6966980', 1)], lines=[('쓰레기차가 다닐 길을, 땅속에 만든 셈이에요.', None), ('그런데 왜 굳이, 비싼 관까지 깔았을까요?', None)]),
-  dict(chap=Q3, loc='songdo', attrib='바다에서 본 송도 · 사진 socialwalker · CC BY 2.0' + WC, note='경인일보', shots=ph('sd17', 1.14), caption=dict(line=0, t1='2003년', t2='첫 경제자유구역'), lines=[
+  dict(chap=Q3, loc='songdo', attrib='바다에서 본 송도 · 사진 socialwalker · CC BY 2.0' + WC, note='경인일보', shots=fxp('sd17', [], zoom=(1.0, 1.10), cy=.97), caption=dict(line=0, t1='2003년', t2='첫 경제자유구역'), lines=[
     ('2003년, 송도는 우리나라 첫 경제자유구역이 돼요.', '이천삼년, 송도는 우리나라 첫 경제자유구역이 돼요.'), ('세계의 기업과 사람을, 불러와야 했죠.', None)]),
   dict(chap=Q3, loc='songdo', attrib=PEX, note='데일리안(2025.11.27)', shots=[clip('12965441', 1)], lines=[("그래서 내건 말이, '쓰레기차 없는 도시'예요.", '그래서 내건 말이, 쓰레기차 없는 도시예요.')]),
   dict(chap=Q3, loc='park', attrib='센트럴파크 · 사진 José Carioca · CC BY-SA 4.0' + WC, shots=ph('sd2', 1.14), lines=[('매연도, 길가에 쌓인 봉투도 없는, 미래 도시요.', None)]),

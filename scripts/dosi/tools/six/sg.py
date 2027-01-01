@@ -38,7 +38,7 @@ BODY = [
 _C = '/home/claude/media/photos_sd6/cm/'; _P = '/home/claude/brond/posts/images/' + SLUG + '/'; _M = '/home/claude/media/mapbox_sd6/'
 CARD = dict(
     label='우리 도시 이야기 6편 · 송도', px='/home/claude/media/pexels_sd6/', ge=_M, site=_P, skip=['three', 'scenes'],
-    cover=dict(photo=('img', _C + 'sd3.jpg'), cx=0.5, kicker='우리 도시 이야기 6편 · 송도(인천)', title='송도엔 왜\n쓰레기차가 안 보일까', sub='걸으며 찾은 세 겹의 답, 8장으로 봐요', credit='사진: Jaehyuk Lee · CC BY-SA 2.0 · Wikimedia Commons'),
+    cover=dict(photo=('img', _C + 'sd3.jpg'), cx=0.5, kicker='우리 도시 이야기 6편 · 송도(인천)', title='송도엔 왜\n쓰레기차가 안 보일까', sub='땅속에 숨은 답, 8장으로 봐요', credit='사진: Jaehyuk Lee · CC BY-SA 2.0 · Wikimedia Commons'),
     numbers=dict(title='숫자로 보는 송도의 땅속', photo=('img', _M + 'm1_center.jpg'), rows=[('53.6km', '땅속 쓰레기 관(2020년)', True), ('1994년', '갯벌을 메우기 시작한 해', False), ('20년째', '2005년부터 쓴 시설', False)],
         src='출처: 아시아경제(2020.5) · 인천시 · SBS', credit='위성: © Mapbox © Maxar'),
     reasons=[
@@ -46,13 +46,13 @@ CARD = dict(
              body='아무것도 없는 땅이라 건물보다 땅속을 먼저 그릴 수 있었어요.', credit='사진: 밍시기 · CC BY-SA 3.0 · Wikimedia Commons · 도식: 브동산'),
         dict(no=2, title='답 2 · 쓰레기는 땅속 관으로', hh=330, pair=[(('img', _C + 'sd10.jpg'), '투입구', '같은 방식의 스페인 통', 0.4), (('img', _P + 'chart-pipe-w.jpg'), '53.6km', '공기로 빨아들이는 관', 0.5)],
              body='투입구에 봉투를 넣으면 집하장에서 공기로 빨아들여요.', credit='사진: Basotxerri · CC BY-SA 4.0 · Wikimedia Commons · 도식: 브동산'),
-        dict(no=3, title='답 3 · 미래 도시의 얼굴', hh=330, pair=[(('img', _C + 'sd17.jpg'), '2003년', '첫 경제자유구역', 0.5), (('img', _C + 'sd2.jpg'), '약속', "'쓰레기차 없는 도시'", 0.5)],
+        dict(no=3, title='답 3 · 미래 도시의 얼굴', hh=330, pair=[(('img', _C + 'sd17.jpg'), '2003년', '첫 경제자유구역', 0.92), (('img', _C + 'sd2.jpg'), '약속', "'쓰레기차 없는 도시'", 0.5)],
              body='매연도, 길가에 쌓인 봉투도 없는 도시를 보여 주고 싶었어요.', credit='사진: socialwalker · CC BY 2.0 · José Carioca · CC BY-SA 4.0 · Wikimedia Commons')],
     features=[
         dict(kicker='반전', title='쓰레기차가 돌아올까', photo=('img', _M + 'm5_24.jpg'), cy=0.5, h=560, tag='2·4공구 일대', body='관이 녹슬고 고장이 잦아, 2026년 11월 일부 시설을 닫을지 따지는 용역이 다시 공고됐어요. 결정은 아직이에요.', src='출처: 인천시 공고 2026-3416 · 인천투데이', credit='위성: © Mapbox © Maxar'),
         dict(kicker='바다 건너', title='50년 된 관, 루스벨트섬', photo=('img', _C + 'sd14.jpg'), cy=0.5, h=560, tag='미국 뉴욕', body='1975년에 깐 관을 고쳐 가며 지금도 써요.', src='출처: NPR · 루스벨트섬 운영공사(2026)', credit='사진: Phillip Capper · CC BY 2.0 · Wikimedia Commons')],
     end=dict(photo=('img', _C + 'sd21.jpg'), ph=330, head=('사라진 게 아니라,', '덜 보였던 쓰레기차'), q='새로 메우는 땅 밑엔, 이번엔 무엇을 묻어야 할까요?',
-             yt='「송도엔 왜 쓰레기차가 안 보일까」', where='유튜브·네이버 클립 브동산 채널, 약 3분 30초 본편', cta='본편 영상으로 보기', src='출처: 인천시 · 인천경제청 · 아시아경제 외 (본편 설명란에 전체 목록)', credit='사진: Ken Eckert · CC BY-SA 4.0 · Wikimedia Commons'),
+             yt='「송도엔 왜 쓰레기차가 안 보일까」', where='유튜브·네이버 클립 브동산 채널, 약 3분 본편', cta='본편 영상으로 보기', src='출처: 인천시 · 인천경제청 · 아시아경제 외 (본편 설명란에 전체 목록)', credit='사진: Ken Eckert · CC BY-SA 4.0 · Wikimedia Commons'),
     caption=['인천 송도를 걷다 보면 쓰레기차가 잘 안 보여요. 왜 그럴까요?', '센트럴파크에서 바다 쪽 마지막 매립지까지 걸으며 찾은 세 겹의 답 — 빈 땅이라 먼저 그린 땅속, 쓰레기를 빨아들이는 관, 그리고 미래 도시의 얼굴. 8장으로 정리했어요.', '그런데 그 쓰레기차가 돌아올지도 모른대요. 자세한 이야기는 본편 영상에서 이어져요.'],
     tags=['송도', '인천', '송도국제도시', '쓰레기차', '자동집하시설', '우리도시이야기', '도시의비밀', '브동산'],
     photo_credits=['01: Jaehyuk Lee, 「Songdo Central Park and Posco Tower Songdo」 · CC BY-SA 2.0 · Wikimedia Commons', '02: 위성 사진 © Mapbox © Maxar', '03: 밍시기, 「송도갯벌」 · CC BY-SA 3.0 · Wikimedia Commons', '04: Basotxerri, 「Recogida basura neumatica Zabalgana」 · CC BY-SA 4.0 · Wikimedia Commons',
