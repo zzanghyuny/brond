@@ -1,0 +1,73 @@
+# 수도권 단지별 84 타입 KB 월별 시세(2004~) 수집 — 이 브랜치(kb-series)에 push하면 실행, 결과는 kb-series-data 브랜치
+name: kb-series-collect
+on:
+  push:
+    branches: [kb-series]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      seoul: ${{ steps.p.outputs.seoul }}
+      metro: ${{ steps.p.outputs.metro }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json
+          a=[z['id'] for z in json.load(open('areas.json'))]
+          s=[i for i in a if i[:2]=='11' or i=='31180']
+          print('seoul='+json.dumps(s)); print('metro='+json.dumps([i for i in a if i not in s]))
+          P
+  seoul:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {id: "${{ fromJson(needs.plan.outputs.seoul) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u collect.py ${{ matrix.id }} out
+      - uses: actions/upload-artifact@v4
+        with: {name: "seoul-${{ matrix.id }}", path: out}
+  metro:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, max-parallel: 4, matrix: {id: "${{ fromJson(needs.plan.outputs.metro) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u collect.py ${{ matrix.id }} out
+      - uses: actions/upload-artifact@v4
+        with: {name: "metro-${{ matrix.id }}", path: out}
+  save-seoul:
+    needs: seoul
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency: kb-series-save
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "seoul-*", path: got, merge-multiple: true}
+      - run: |
+          git config user.name brond-kb-bot; git config user.email actions@users.noreply.github.com
+          if git fetch --depth 1 origin kb-series-data; then git worktree add -B kb-series-data ../d origin/kb-series-data; else git worktree add --orphan -b kb-series-data ../d; fi
+          mkdir -p ../d/regions; cp got/*.json ../d/regions/; cp vercel.json ../d/
+          cd ../d; git add -A; git commit -q -m "kb-series: $(date -u +%FT%H:%MZ) ${{ github.job }}" || exit 0
+          for k in 1 2 3; do git push origin HEAD:kb-series-data && break; git pull --rebase origin kb-series-data; done
+  save-metro:
+    needs: metro
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency: kb-series-save
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "metro-*", path: got, merge-multiple: true}
+      - run: |
+          git config user.name brond-kb-bot; git config user.email actions@users.noreply.github.com
+          if git fetch --depth 1 origin kb-series-data; then git worktree add -B kb-series-data ../d origin/kb-series-data; else git worktree add --orphan -b kb-series-data ../d; fi
+          mkdir -p ../d/regions; cp got/*.json ../d/regions/; cp vercel.json ../d/
+          cd ../d; git add -A; git commit -q -m "kb-series: $(date -u +%FT%H:%MZ) metro" || exit 0
+          for k in 1 2 3; do git push origin HEAD:kb-series-data && break; git pull --rebase origin kb-series-data; done
