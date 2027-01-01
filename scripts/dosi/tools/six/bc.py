@@ -3,7 +3,7 @@ K = 'bc'; EPD = 'ep36-bukchon'; SLUG = 'bukchon-city-structure'; S = load(EPD); 
 _BIG = dict(steps=dict(big=PA), labels=[dict(t='큰 집 한 채', at=PA, uv=(.5, .085))]); _SIX = dict(steps=dict(big=PA, cut=PA, small=PA), labels=[dict(t='작은 한옥 여섯 채', at=PA, uv=(.5, .085), color='brass')])
 _J = dict(base=_MB + 'jn.jpg', light=.78, cam=[(0, 0, 1280, 720, 1900)], items=[dict(i, at=PA) for i in [S.CH, S.CHL, S.C_S, S.C_N] + S.ARW])
 _Y = dict(base=_MB + 'b3_top18.jpg', cam=[(0, 0, 620, 660, 1400)], items=S.yards(PA, 0))
-META = dict(slug=SLUG, no=36, sid='CITY-036-BUKCHON', date='2027. 6. 29', series='우리 도시 이야기', series_label='우리 도시 이야기 3편',
+META = dict(slug=SLUG, no=36, sid='KCITY-003-BUKCHON', date='2027. 1. 4', series='우리 도시 이야기', series_label='우리 도시 이야기 3편',
     title='북촌 한옥마을 | 북촌 한옥은 왜 다 비슷하게 생겼을까요? 백 년 전 새 동네 이야기', tags='북촌,북촌한옥마을,정세권,가회동,한옥,서울가볼만한곳,서울역사,도시이야기,우리도시이야기,브동산',
     cover='cover-n.jpg', cover_desc='북촌로 11길 한옥 골목', lead='서울 북촌 한옥마을은 조선 시대 마을처럼 보여요. 그런데 하늘에서 보면 집 크기도, 마당 자리도 도장을 찍은 것처럼 비슷해요. 왜 그럴까요? 북촌로 11길에서 백 년 전으로 올라가 봤어요.',
     video='큰 집터 하나가 작은 한옥 여섯 채로 바뀌는 과정을 그림으로 보는 약 3분 반 영상이에요.', yt='북촌 한옥은 왜 다 비슷하게 생겼을까',
@@ -52,4 +52,4 @@ CARD = card('우리 도시 이야기 3편 · 북촌', 'bc', SLUG, '/home/claude/
     ['북촌', '북촌한옥마을', '정세권', '한옥', '서울역사', '도시이야기', '우리도시이야기', '브동산'],
     ['01·06: Basile Morin, 「Bukchon-ro 11-gil street with hanok houses and blue sky」「Gyedong-gil street with climbing plants at golden hour」 · CC BY-SA 4.0 · Wikimedia Commons', '02·05: 위성 사진 © Mapbox © Maxar', '03: Jjw, 「백인제 가옥의 솟을대문」 · CC BY-SA 4.0 / 서울역사박물관, 「계동 한옥」 · 공공누리 제1유형 · Wikimedia Commons', '05·07: Bgag, 「Bukchon Hanok Village 05·01」 · CC0 · Wikimedia Commons', '08: Stevenliuyi, 「Bukchon Hanok Village in Seoul」 · CC BY-SA 4.0 · Wikimedia Commons'])
 SCORE = [('호기심(질문의 힘)', 24, 25, '누구나 아는 한옥마을의 뜻밖의 나이'), ('세 겹 답의 깊이', 24, 25, '1930년대 → 큰 집터 분할 → 자리 지키기'), ('반전', 14, 15, '전통이 아니라 최신식 새 동네'), ('걸을 동네·화면', 14, 15, '현재 사진 풍부, 1930년대 사진은 없음'), ('한국 연결', 10, 10, '서울'), ('자료 확실성', 9, 10, '서울시·한옥포털')]
-INFO = dict(dir='36b', date='2027/6/29(화)', thumbA="북촌로 11길 + '북촌 한옥은 왜 다 비슷하게 생겼을까'", thumbBC="B안: 하늘에서 본 가회동 + '도장 찍은 것처럼' / C안: 지붕 + '백 년 전 서울의 새 동네'", answers=['북촌은 새 동네였다', '큰 집 하나를 여섯으로', '한옥으로 막아선 사람'], naver_cover='맨 위 북촌로 11길(Basile Morin · CC BY-SA 4.0)', ai='여성 선희', cardkey='bukchon8')
+INFO = dict(dir='36b', date='2027/1/4(월)', thumbA="북촌로 11길 + '북촌 한옥은 왜 다 비슷하게 생겼을까'", thumbBC="B안: 하늘에서 본 가회동 + '도장 찍은 것처럼' / C안: 지붕 + '백 년 전 서울의 새 동네'", answers=['북촌은 새 동네였다', '큰 집 하나를 여섯으로', '한옥으로 막아선 사람'], naver_cover='맨 위 북촌로 11길(Basile Morin · CC BY-SA 4.0)', ai='여성 선희', cardkey='bukchon8')

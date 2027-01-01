@@ -5,7 +5,7 @@ spec = importlib.util.spec_from_file_location('s', f'/home/claude/brond/scripts/
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 E = m.EP; W = E['work']; N = E['names']
 import importlib as _il; sys.path.insert(0, '/home/claude/work/six')
-_K = {'ep15b-jakarta': 'jk', 'ep16b-detroit': 'dt', 'ep17b-cooberpedy': 'cp', 'ep18b-venice': 'vn', 'ep19b-shenzhen': 'sz', 'ep20b-vienna': 'vi', 'ep21b-amsterdam': 'am', 'ep22b-paris': 'pa', 'ep23b-kangbashi': 'kb', 'ep24b-helsinki': 'hs', 'ep25b-mumbai': 'mu', 'ep26b-rotterdam': 'rd', 'ep27b-lapaz': 'lp', 'ep28b-copenhagen': 'kh', 'ep29b-istanbul': 'ist', 'ep30b-cairo': 'ca', 'ep31b-losangeles': 'la', 'ep32b-medellin': 'me', 'ep33b-songdo': 'sd', 'ep34-jamsil': 'js', 'ep35-taepyeong': 'tp', 'ep36-bukchon': 'bc', 'ep37-marinecity': 'mc', 'ep38-yeouido': 'yd'}[EPD]
+_K = {'ep15b-jakarta': 'jk', 'ep16b-detroit': 'dt', 'ep17b-cooberpedy': 'cp', 'ep18b-venice': 'vn', 'ep19b-shenzhen': 'sz', 'ep20b-vienna': 'vi', 'ep21b-amsterdam': 'am', 'ep22b-paris': 'pa', 'ep23b-kangbashi': 'kb', 'ep24b-helsinki': 'hs', 'ep25b-mumbai': 'mu', 'ep26b-rotterdam': 'rd', 'ep27b-lapaz': 'lp', 'ep28b-copenhagen': 'kh', 'ep29b-istanbul': 'ist', 'ep30b-cairo': 'ca', 'ep31b-losangeles': 'la', 'ep32b-medellin': 'me', 'ep33b-songdo': 'sd', 'ep34-jamsil': 'js', 'ep35-taepyeong': 'tp', 'ep36-bukchon': 'bc', 'ep37-marinecity': 'mc', 'ep38-yeouido': 'yd', 'ep39-songdo': 'sg'}[EPD]
 _M = _il.import_module(_K); INFO = _M.INFO
 OUT = f"/mnt/user-data/outputs/{INFO['dir']}/"
 shutil.rmtree(OUT, ignore_errors=True)
@@ -30,8 +30,8 @@ open(OUT + '12_Performance/업로드주소.txt', 'w').write(f"{E['series_id']} �
 naver = os.path.basename(glob.glob(W + 'naver/*.html')[0])
 ntitle = [l for l in open(W + 'naver/' + naver) if l.startswith('title: ')][0][7:].strip()
 st = E['story']
-R = f"""브동산 {E.get('series_label') or '세계 도시 이야기 No.%03d' % E['no']} (폴더 번호 {E['no']}) · {E['city']}({E['country']}) — 새 형식 (2026.12.18) · Aside 배포용
-★ {INFO['date']} 04:00에 이 폴더로 올려 주세요(도시이야기는 매주 화요일 04:00, 앞 번호부터 — 33 송도 다음 순서예요).
+R = f"""브동산 {E.get('series_label') or '세계 도시 이야기 No.%03d' % E['no']} · {E['city']}({E['country']}) — 새 형식 (2026.12.18) · Aside 배포용
+★ {INFO['date']} 04:00에 이 폴더로 올려 주세요(우리 도시 이야기는 이틀에 한 편, 04:00 — 세계 도시 이야기와 번호·일정이 따로예요).
 
 [새 형식 — 질문 하나를 들고 한 동네를 걷는다]
  질문: {E['title']}?
@@ -56,8 +56,8 @@ R = f"""브동산 {E.get('series_label') or '세계 도시 이야기 No.%03d' % 
  네이버 클립 게시물 + 유튜브 이미지 게시물 둘 다. 캡션 끝 [사진 출처]를 본문 끝에 그대로 붙여 주세요(CC 라이선스 표기).
 
 [올리는 순서]
- {INFO['date']} 04:00 본편(유튜브 + 네이버 클립 롱폼) + 네이버 글 → 다음 날부터 쇼츠 1 → 2 → 3 → 카드뉴스
- (하루 게시 개수 제한 없음 · 앞 번호 도시가 먼저 올라간 뒤에 올려 주세요)
+ {INFO['date']} 04:00 본편(유튜브 + 네이버 클립 롱폼) + 네이버 글 + 쇼츠 1 → 다음 날 쇼츠 2 · 쇼츠 3 · 카드뉴스
+ (하루 게시 개수 제한 없음 · 국내편 앞 번호가 먼저 올라간 뒤에 올려 주세요)
 
 [교차링크]
  1. 네이버 글 '영상으로 보기' 회색 줄 자리에 유튜브 본편을 '링크' 버튼으로 붙여 주세요.
