@@ -14,6 +14,9 @@ import charts as C
 import make_naver_charts as N
 
 
+# 소제목은 단지마다 다르게 spec의 headings(5개)에 쓴다(2027.1.1). 없으면 아래 기본값.
+HEADS = ['분양가와 적정가, 얼마나 벌어졌나', '어디에 들어서나', '단지와 공급금액', '이번에 몇 세대가 나오나', '그래서 어떻게 볼까']
+
 def load(path):
     sp = importlib.util.spec_from_file_location('spec', path)
     m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
@@ -200,7 +203,7 @@ def run_post(S):
 <div class="wrap content">
 <div class="cover"><img src="images/{SLUG}/chart-map-naver.png" alt="{NM} 브동산 제작 입지 개략도" style="width:100%;display:block;"></div>
 <div class="cover-cap">{NM} · 브동산 제작 입지 개략도. {T['map_cap']}</div>
-<section id="s1"><h2>1. 핵심 요약 — 이 단지, 적정가는 얼마일까?</h2>
+<section id="s1"><h2>{(S.get('headings') or HEADS)[0]}</h2>
 {css}
 <dl class="summary-brief" aria-label="단지 핵심 정보">{brief_dl}</dl>
 <div class="stat-pair"><div class="stat-box"><div class="sk">브동산 적정가 ({u})</div><div class="sv">{p['적정가']:.2f}<span style="font-size:15px;font-weight:400;"> 억원</span></div><div class="premium">예상 프리미엄 {prem}</div><div class="sbar"><div style="width:{min(100,int(p['적정가']/max(p['적정가'],avg)*100))}%"></div></div></div><div class="stat-box"><div class="sk">실제 분양가 ({u}, {tn}세대 가중평균)</div><div class="sv">{avg:.2f}<span style="font-size:15px;font-weight:400;"> 억원</span></div><div class="sbar"><div style="width:{min(100,int(avg/max(p['적정가'],avg)*100))}%"></div></div><span class="delta">{delta}</span></div></div>
@@ -214,11 +217,11 @@ def run_post(S):
 <p class="note">{T['comp_note']}</p>
 <p>{T['comp_read']}</p>
 </section>
-<section id="s2"><h2>2. 입지 분석</h2><p class="lede">{T['loc_lede']}</p>
+<section id="s2"><h2>{(S.get('headings') or HEADS)[1]}</h2><p class="lede">{T['loc_lede']}</p>
 {ph(S, imgs['official_map'], '공식 분양 홈페이지 약도', '이미지: 공식 분양 홈페이지 — 입지 약도(교통망 표기)')}
 {''.join(f'<p>{x}</p>' for x in T['loc_paras'])}
 </section>
-<section id="s3"><h2>3. 상품 분석</h2>{ph(S, imgs['jogamdo'], NM + ' 조감도', '이미지: 공식 분양 홈페이지 — 단지 조감 이미지컷. 실제 시공 결과와 다를 수 있다.')}
+<section id="s3"><h2>{(S.get('headings') or HEADS)[2]}</h2>{ph(S, imgs['jogamdo'], NM + ' 조감도', '이미지: 공식 분양 홈페이지 — 단지 조감 이미지컷. 실제 시공 결과와 다를 수 있다.')}
 <dl class="spec">{''.join(f'<div class="row"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in T['specs'])}</dl>
 <h3>공급금액</h3>{price_tbl}
 <p class="note">입주자모집공고 공급금액표의 층별 금액(대지비+건축비)이며 가중평균은 층별 세대수로 계산한 값이다(브동산 계산). 발코니 확장·유상 옵션·취득세는 포함되지 않는다.</p>
@@ -232,10 +235,10 @@ def run_post(S):
 <h3>청약 일정</h3>{ph(S, 'chart-c-schedule.png', NM + ' 청약 일정', '이미지: 브동산 제작 — 입주자모집공고(' + S['notice_date'] + ') 기준 청약 일정')}
 <p class="note">{T['sched_note']}</p>
 </section>
-<section id="s4"><h2>4. 공급이 많을까, 적을까</h2><p class="lede">{T['supply_lede']}</p>
+<section id="s4"><h2>{(S.get('headings') or HEADS)[3]}</h2><p class="lede">{T['supply_lede']}</p>
 <div class="stat-pair"><div class="stat-box"><div class="sk">특별공급</div><div class="sv num">{S['special_n']}<span style="font-size:15px;font-weight:400;"> 세대</span></div><div class="sbar"><div style="width:{int(S['special_n']/S.get('supply_n', S['gen_n'])*100)}%"></div></div></div><div class="stat-box"><div class="sk">일반공급</div><div class="sv num">{S.get('supply_n', S['gen_n']) - S['special_n']}<span style="font-size:15px;font-weight:400;"> 세대</span></div><div class="sbar"><div style="width:{int((S.get('supply_n', S['gen_n'])-S['special_n'])/S.get('supply_n', S['gen_n'])*100)}%"></div></div></div></div>
 {''.join(f'<p>{x}</p>' for x in T['supply_paras'])}</section>
-<section id="s5"><h2>5. 결론</h2><div class="split"><div class="box"><h3>강점</h3><ul class="plain">{pros}</ul></div><div class="box"><h3>리스크</h3><ul class="plain">{cons}</ul></div></div><p>{T['conclusion'].format(prem=prem, j=j)}</p></section></div>
+<section id="s5"><h2>{(S.get('headings') or HEADS)[4]}</h2><div class="split"><div class="box"><h3>강점</h3><ul class="plain">{pros}</ul></div><div class="box"><h3>리스크</h3><ul class="plain">{cons}</ul></div></div><p>{T['conclusion'].format(prem=prem, j=j)}</p></section></div>
 <footer><div class="wrap"><div class="hairline" style="margin-bottom:20px;"></div><p>본 콘텐츠는 <b>브동산</b>이 청약홈 입주자모집공고({S['notice_date']} 공고, 주택관리번호 {S['pblanc']}), {NM} 공식 분양 홈페이지, KB시세를 종합해 작성한 정보성 콘텐츠이며, 투자 권유나 청약·매수 대행이 아니다. {u} 분양가는 공급금액표의 층별 금액을 세대수로 가중평균한 값이고, 예상 프리미엄은 브동산 적정가격에서 분양가를 뺀 모형 추정치다. 공식 이미지는 실제와 다를 수 있다.</p></div></footer>
 </body>
 </html>

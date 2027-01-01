@@ -5,193 +5,27 @@
     <link>https://www.brandongsan.com/</link>
     <description>브랜드와 부동산에 관한 인사이트를 공유하는 공간, 브동산. 청약·분양 정보를 담백하고 과장 없이 전달합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 13:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://www.brandongsan.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <item>
-      <title>경기 고양 - 고양창릉 S-2블록 공공분양 | 773세대 공급, 84㎡ 평균 분양가 8.36억, 예상 프리미엄 +3,800만</title>
-      <link>https://www.brandongsan.com/posts/goyang-changneung-s2.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/goyang-changneung-s2.html</guid>
-      <pubDate>Thu, 31 Dec 2026 09:30:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>경기</category>
-      <description>고양창릉 S-2블록 공공분양 일반분양 773세대. 84㎡ 가중평균 8.36억, 브동산 적정가 8.74억, 예상 프리미엄 +3,800만 (저평가).</description>
-    </item>
-    <item>
-      <title>경기 구리 - 구리갈매역세권 우미 린 더 시그니처 | 734세대 공급, 84㎡ 평균 분양가 7.91억, 예상 프리미엄 +3,790만</title>
-      <link>https://www.brandongsan.com/posts/guri-galmae-woomi-lean.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/guri-galmae-woomi-lean.html</guid>
-      <pubDate>Wed, 30 Dec 2026 23:30:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>경기</category>
-      <description>구리갈매역세권 우미 린 더 시그니처 일반분양 734세대. 84㎡ 가중평균 7.91억, 브동산 적정가 8.29억, 예상 프리미엄 +3,790만 (저평가).</description>
-    </item>
-    <item>
-      <title>서울 반포동 - 디에이치 반포124 | 1801세대 공급, 84㎡ 평균 분양가 33.86억, 예상 프리미엄 +22.78억</title>
-      <link>https://www.brandongsan.com/posts/the-h-banpo124.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/the-h-banpo124.html</guid>
-      <pubDate>Fri, 25 Dec 2026 01:30:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>서울</category>
-      <description>디에이치 반포124 일반분양 1801세대. 84㎡ 가중평균 33.86억, 브동산 적정가 56.64억, 예상 프리미엄 +22.78억 (저평가).</description>
-    </item>
-    <item>
-      <title>서울 홍은동 - 서대문포레스트힐 중앙하이츠 | 77세대 공급, 84㎡ 평균 분양가 12.43억, 예상 프리미엄 +9,240만</title>
-      <link>https://www.brandongsan.com/posts/seodaemun-forest-hill.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/seodaemun-forest-hill.html</guid>
-      <pubDate>Thu, 24 Dec 2026 21:30:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>서울</category>
-      <description>서대문포레스트힐 중앙하이츠 일반분양 77세대. 84㎡ 가중평균 12.43억, 브동산 적정가 13.35억, 예상 프리미엄 +9,240만 (저평가).</description>
-    </item>
-    <item>
-      <title>천안 - 천안역 파크드림 리센트 | 267세대 공급, 84㎡ 평균 분양가 5.73억, 예상 프리미엄 -3,420만</title>
-      <link>https://www.brandongsan.com/posts/cheonan-parkdream-recent.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/cheonan-parkdream-recent.html</guid>
-      <pubDate>Thu, 24 Dec 2026 18:00:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>충남</category>
-      <description>천안역 파크드림 리센트 일반분양 267세대. 84㎡ 가중평균 5.73억, 브동산 적정가 5.38억, 예상 프리미엄 -3,420만 (고평가).</description>
-    </item>
-    <item>
-      <title>서울 양평동 - 영등포자이 디그니티 조합원 취소분 | 4세대 공급, 84㎡ 평균 분양가 23.70억, 예상 프리미엄 +1,490만</title>
-      <link>https://www.brandongsan.com/posts/yeongdeungpo-xi-dignity.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/yeongdeungpo-xi-dignity.html</guid>
-      <pubDate>Wed, 23 Dec 2026 10:30:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>서울</category>
-      <description>영등포자이 디그니티 일반분양 4세대. 84㎡ 가중평균 23.70억, 브동산 적정가 23.85억, 예상 프리미엄 +1,490만 (적정).</description>
-    </item>
-    <item>
-      <title>서울 장안동 - 장안 솔렌시아 아파트 | 39세대 공급, 59㎡ 평균 분양가 8.50억, 예상 프리미엄 +3.69억</title>
-      <link>https://www.brandongsan.com/posts/jangan-solensia.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/jangan-solensia.html</guid>
-      <pubDate>Tue, 22 Dec 2026 17:30:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>서울</category>
-      <description>장안 솔렌시아 아파트 일반분양 39세대. 59㎡ 가중평균 8.50억, 브동산 적정가 12.19억, 예상 프리미엄 +3.69억 (저평가).</description>
-    </item>
-    <item>
-      <title>수원 당수 - 수원당수 B-3블록 공공분양 | 394세대 공급, 84㎡ 평균 분양가 6.99억, 예상 프리미엄 +1.67억</title>
-      <link>https://www.brandongsan.com/posts/suwon-dangsu-b3.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/suwon-dangsu-b3.html</guid>
-      <pubDate>Tue, 22 Dec 2026 15:30:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>경기</category>
-      <description>수원당수 B-3블록 공공분양 일반분양 394세대. 84㎡ 가중평균 6.99억, 브동산 적정가 8.67억, 예상 프리미엄 +1.67억 (저평가).</description>
-    </item>
-    <item>
-      <title>충북 청주 - 에르노 클래식 청주 | 612세대 공급, 84㎡ 평균 분양가 5.46억, 예상 프리미엄 -1.16억</title>
-      <link>https://www.brandongsan.com/posts/cheongju-erno-classic.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/cheongju-erno-classic.html</guid>
-      <pubDate>Tue, 22 Dec 2026 11:30:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>충북</category>
-      <description>에르노 클래식 청주 일반분양 612세대. 84㎡ 가중평균 5.46억, 브동산 적정가 4.30억, 예상 프리미엄 -1.16억 (고평가).</description>
-    </item>
-    <item>
-      <title>경남 진주 - 엘리프 진주 | 588세대 공급, 84㎡ 평균 분양가 5.29억, 예상 프리미엄 +6,370만</title>
-      <link>https://www.brandongsan.com/posts/jinju-elif-jinju.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/jinju-elif-jinju.html</guid>
-      <pubDate>Tue, 22 Dec 2026 11:00:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>경남</category>
-      <description>엘리프 진주 일반분양 588세대. 84㎡ 가중평균 5.29억, 브동산 적정가 5.92억, 예상 프리미엄 +6,370만 (저평가).</description>
-    </item>
-    <item>
-      <title>인천 검단 - 검단 서해그랑블 라비에 | 620세대 공급, 84㎡ 평균 분양가 5.95억, 예상 프리미엄 -7,110만</title>
-      <link>https://www.brandongsan.com/posts/incheon-geomdan-seohae-larvie.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/incheon-geomdan-seohae-larvie.html</guid>
-      <pubDate>Tue, 22 Dec 2026 10:00:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>인천</category>
-      <description>검단 서해그랑블 라비에 일반분양 620세대. 84㎡ 가중평균 5.95억, 브동산 적정가 5.24억, 예상 프리미엄 -7,110만 (고평가).</description>
-    </item>
-    <item>
-      <title>부산 사하 - 괴정역 푸르지오 더 센트럴 | 228세대 공급, 59㎡ 평균 분양가 5.33억, 예상 프리미엄 -5,070만</title>
-      <link>https://www.brandongsan.com/posts/busan-goejeong-prugio-central.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/busan-goejeong-prugio-central.html</guid>
-      <pubDate>Sun, 20 Dec 2026 10:00:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>부산</category>
-      <description>부산 사하구 괴정동 괴정역 푸르지오 더 센트럴 일반분양 228세대. 59㎡ 가중평균 5.33억, 브동산 적정가 4.83억, 예상 프리미엄 -5,070만 (고평가). 12월 29일 1순위.</description>
-    </item>
-    <item>
-      <title>인천 영종 - 영종 에테르자이 르네 | 438세대 공급, 84㎡ 평균 분양가 5.78억, 예상 프리미엄 -8,030만</title>
-      <link>https://www.brandongsan.com/posts/incheon-yeongjong-aether-xirene.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/incheon-yeongjong-aether-xirene.html</guid>
-      <pubDate>Fri, 18 Dec 2026 06:00:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>인천</category>
-      <description>인천 영종구 운남동 영종 에테르자이 르네 438세대. 84㎡ 가중평균 5.78억, 브동산 적정가 4.98억, 예상 프리미엄 -8,030만 (고평가). 12월 29일 1순위.</description>
-    </item>
-    <item>
-      <title>익산 - 영등 해모로 에클라임 | 일반분양 393세대, 84㎡ 평균 분양가 5.01억, 예상 프리미엄 -2,460만</title>
-      <link>https://www.brandongsan.com/posts/iksan-yeongdeung-haemoro-eclime.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/iksan-yeongdeung-haemoro-eclime.html</guid>
-      <pubDate>Fri, 18 Dec 2026 06:00:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>전북</category>
-      <description>익산 영등동 영등 해모로 에클라임 일반분양 393세대. 84㎡ 가중평균 5.01억, 브동산 적정가 4.77억, 예상 프리미엄 -2,460만 (고평가). 12월 22일 1순위.</description>
-    </item>
-    <item>
-      <title>평택 - 힐스테이트 고덕엘리스트 A31·A34·A35BL | 2,122세대 3개 블록, 84㎡ 평균 분양가 5.61억, 예상 프리미엄 +1.42억</title>
-      <link>https://www.brandongsan.com/posts/pyeongtaek-godeok-hillstate-elist-a31-a34-a35.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/pyeongtaek-godeok-hillstate-elist-a31-a34-a35.html</guid>
-      <pubDate>Fri, 18 Dec 2026 06:00:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>경기</category>
-      <description>평택 고덕신도시 A31·A34·A35BL 2,122세대. 84㎡ 가중평균 5.61억, 브동산 적정가 7.03억, 예상 프리미엄 +1.42억 (저평가). 12월 23일 1순위.</description>
-    </item>
-    <item>
-      <title>대전 - 대전도안 라온프라이빗 | 도솔초 옆 264세대 전부 84㎡, 84㎡ 평균 분양가 6.95억, 예상 프리미엄 -1,960만</title>
-      <link>https://www.brandongsan.com/posts/daejeon-doan-raon-private.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/daejeon-doan-raon-private.html</guid>
-      <pubDate>Fri, 18 Dec 2026 06:00:00 +0700</pubDate>
-      <category>부동산이야기</category>
-      <category>대전</category>
-      <description>대전 서구 도안동, 총 264세대 전부 전용 84㎡. 가중평균 6.95억, 브동산 적정가 6.75억, 예상 프리미엄 -1,960만 (적정). 12월 29일 1순위.</description>
-    </item>
-    <item>
-      <title>경기 - 남한산성입구역 한신더휴 아르크엘 | 84㎡ 평균 분양가 13.78억, 예상 프리미엄 -3,730만</title>
-      <link>https://www.brandongsan.com/posts/namhansanseong-hanshin-thehue-arkel.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/namhansanseong-hanshin-thehue-arkel.html</guid>
-      <pubDate>Sat, 12 Dec 2026 15:54:40 +0900</pubDate>
-      <category>부동산이야기</category>
-      <category>경기</category>
-      <description>성남 중원구 금광동, 총 236세대 중 140세대 일반분양. 전용 84㎡ 45세대 가중평균 13.78억, 브동산 적정가 13.40억, 예상 프리미엄 -3,730만 (적정).</description>
-    </item>
-    <item>
-      <title>서울 - 디에이치 반포124 | 분양가 3.3㎡당 9,768만원 확정, 84㎡ 약 33.2억, 예상 프리미엄 +24.07억</title>
-      <link>https://www.brandongsan.com/posts/banpo-dh-classtre.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/banpo-dh-classtre.html</guid>
-      <pubDate>Sat, 05 Dec 2026 17:00:00 +0900</pubDate>
-      <category>부동산이야기</category>
-      <category>서울</category>
-      <description>서초구 분양가심사위원회가 12월 4일 디에이치 반포124(5,007세대, 일반분양 1,801세대) 분양가를 3.3㎡당 9,768만원으로 확정했다. 분상제 역대 최고가이며 전용 84㎡는 약 33.2억원이다. 브동산 적정가 57.28억원 기준 예상 프리미엄은 +24.07억, 브동산 판정은 저평가다.</description>
-    </item>
-    <item>
-      <title>경기 - 의정부법조타운 S3블록 공공분양 | LH 544세대, 59㎡ 평균 분양가 4.44억, 예상 프리미엄 +1,820만</title>
-      <link>https://www.brandongsan.com/posts/uijeongbu-beopjo-s3-lh.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/uijeongbu-beopjo-s3-lh.html</guid>
-      <pubDate>Fri, 04 Dec 2026 20:30:00 +0900</pubDate>
-      <category>부동산이야기</category>
-      <description>의정부 고산동 의정부법조타운 S3블록 LH 공공분양 544세대. 59㎡ 평균 분양가 4.44억원, 브동산 적정가 4.62억원, 예상 프리미엄 +1,820만(저평가). 일반공급 12월 17~18일.</description>
-    </item>
-    <item>
-      <title>경기 - 의정부법조타운 S1블록 공공분양 | LH 354세대, 84㎡ 평균 분양가 6.09억, 예상 프리미엄 -490만</title>
-      <link>https://www.brandongsan.com/posts/uijeongbu-beopjo-s1-lh.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/uijeongbu-beopjo-s1-lh.html</guid>
-      <pubDate>Fri, 04 Dec 2026 17:30:00 +0900</pubDate>
-      <category>부동산이야기</category>
-      <description>의정부 고산동 의정부법조타운 S1블록 LH 공공분양 354세대. 84㎡A 평균 분양가 6.09억원, 브동산 적정가 6.04억원, 예상 프리미엄 -490만(적정). 일반공급 12월 17~18일.</description>
-    </item>
-    <item>
-      <title>경기 - 용인반도체클러스터 라온프라이빗 파크원 | SK하이닉스 산단 D2블록 564세대, 84㎡ 평균 분양가 5.55억, 예상 프리미엄 -1,340만</title>
-      <link>https://www.brandongsan.com/posts/yongin-raon-private-parkone.html</link>
-      <guid isPermaLink="true">https://www.brandongsan.com/posts/yongin-raon-private-parkone.html</guid>
-      <pubDate>Fri, 04 Dec 2026 11:30:00 +0900</pubDate>
-      <category>부동산이야기</category>
-      <description>용인 처인구 원삼면 용인반도체클러스터 D2블록 라온프라이빗 파크원 564세대. 84㎡ 평균 분양가 5.55억원, 브동산 적정가 5.42억원, 예상 프리미엄 -1,340만(적정). 1순위 12월 16일.</description>
-    </item>
-    </channel>
+<item><title>전국 - 브동산 적정가는 얼마나 맞았나 | 접수 전에 판정한 46개 단지를 실제 청약 경쟁률과 맞춰 봤다</title><link>https://www.brandongsan.com/posts/fair-price-check-2026.html</link><guid>https://www.brandongsan.com/posts/fair-price-check-2026.html</guid><pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate><description>접수 전에 저평가로 본 12곳 중 7곳, 고평가로 본 22곳 중 4곳이 1순위에서 1대 1을 넘겼다. 맞은 단지와 틀린 단지를 모두 공개하고, 모형이 무엇을 놓쳤는지 정리했다.</description></item>
+<item><title>경기 고양 - 고양창릉 S-2블록 공공분양 | 773세대 공급, 84㎡ 평균 분양가 8.36억, 예상 프리미엄 +3,800만</title><link>https://www.brandongsan.com/posts/goyang-changneung-s2.html</link><guid>https://www.brandongsan.com/posts/goyang-changneung-s2.html</guid><pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate><description>경기 고양시 덕양구 도내동 고양창릉지구 S-2블록 LH 공공분양 773세대(지분적립형 284세대와 혼합 단지), 전용 84㎡ 가중평균 분양가 8.36억, 브동산 적정가 8.74억, 예상 프리미엄은 +3,800만이다. 브동산 판정은 저평가다. 접수 1월 25~27일.</description></item>
+<item><title>경기 구리 - 구리갈매역세권 우미 린 더 시그니처 | 734세대 공급, 84㎡ 평균 분양가 7.91억, 예상 프리미엄 +3,790만</title><link>https://www.brandongsan.com/posts/guri-galmae-woomi-lean.html</link><guid>https://www.brandongsan.com/posts/guri-galmae-woomi-lean.html</guid><pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate><description>경기 구리시 구리갈매역세권 공공주택지구 S-1블록 734세대(일반 703·이주대책 31), 전용 84㎡ 가중평균 분양가 7.91억, 브동산 적정가 8.29억, 예상 프리미엄은 +3,790만이다. 브동산 판정은 저평가다. 1순위 1월 12일.</description></item>
+<item><title>서울 반포동 - 디에이치 반포124 | 1801세대 공급, 84㎡ 평균 분양가 33.86억, 예상 프리미엄 +22.78억</title><link>https://www.brandongsan.com/posts/the-h-banpo124.html</link><guid>https://www.brandongsan.com/posts/the-h-banpo124.html</guid><pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate><description>서울 서초구 반포동 일반분양 1,801세대(특별 930·일반 871), 반포주공1단지 재건축·분양가상한제. 전용 84㎡ 가중평균 분양가 33.86억, 브동산 적정가 56.64억, 예상 프리미엄은 +22.78억이다. 브동산 판정은 저평가다. 1순위 1월 5일(서울 2년 이상 거주).</description></item>
+<item><title>서울 홍은동 - 서대문포레스트힐 중앙하이츠 | 77세대 공급, 84㎡ 평균 분양가 12.43억, 예상 프리미엄 +9,240만</title><link>https://www.brandongsan.com/posts/seodaemun-forest-hill.html</link><guid>https://www.brandongsan.com/posts/seodaemun-forest-hill.html</guid><pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate><description>서울 서대문구 홍은동 일반분양 77세대(특별 42·일반 35), 가로주택정비사업. 전용 84㎡E 16세대 가중평균 분양가 12.43억, 브동산 적정가 13.35억, 예상 프리미엄은 +9,240만이다. 브동산 판정은 저평가다. 1순위 1월 5일(서울 2년 이상 거주).</description></item>
+<item><title>천안 - 천안역 파크드림 리센트 | 267세대 공급, 84㎡ 평균 분양가 5.73억, 예상 프리미엄 -3,420만</title><link>https://www.brandongsan.com/posts/cheonan-parkdream-recent.html</link><guid>https://www.brandongsan.com/posts/cheonan-parkdream-recent.html</guid><pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate><description>천안 서북구 성정동 일반분양 267세대(특별 145·일반 122), 전용 84㎡ A·B·C 세 타입. 84㎡ 가중평균 분양가 5.73억, 브동산 적정가 5.38억, 예상 프리미엄은 -3,420만이다. 브동산 판정은 고평가다. 1순위 1월 19일.</description></item>
+<item><title>경남 진주 - 엘리프 진주 | 588세대 공급, 84㎡ 평균 분양가 5.29억, 예상 프리미엄 +6,370만</title><link>https://www.brandongsan.com/posts/jinju-elif-jinju.html</link><guid>https://www.brandongsan.com/posts/jinju-elif-jinju.html</guid><pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate><description>경남 진주시 판문동 일반분양 588세대(특별 315·일반 273), 전용 84㎡ A·B·C와 소수 93·98㎡ 타입. 84㎡ 가중평균 분양가 5.29억, 브동산 적정가 5.92억, 예상 프리미엄은 +6,370만이다. 브동산 판정은 저평가다. 1순위 12월 29일.</description></item>
+<item><title>인천 영종 - 영종 에테르자이 르네 | 438세대 공급, 84㎡ 평균 분양가 5.78억, 예상 프리미엄 -8,030만</title><link>https://www.brandongsan.com/posts/incheon-yeongjong-aether-xirene.html</link><guid>https://www.brandongsan.com/posts/incheon-yeongjong-aether-xirene.html</guid><pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate><description>인천 영종구 운남동 영종하늘도시 A18블록, 총 438세대(특별 280·일반 158). 84㎡ 4개 타입 358세대 가중평균 분양가 5.78억, 브동산 적정가 4.98억, 예상 프리미엄은 -8,030만이다. 브동산 판정은 고평가다. 1순위 12월 29일.</description></item>
+<item><title>평택 - 힐스테이트 고덕엘리스트 A31·A34·A35BL | 2,122세대 3개 블록, 84㎡ 평균 분양가 5.61억, 예상 프리미엄 +1.42억</title><link>https://www.brandongsan.com/posts/pyeongtaek-godeok-hillstate-elist-a31-a34-a35.html</link><guid>https://www.brandongsan.com/posts/pyeongtaek-godeok-hillstate-elist-a31-a34-a35.html</guid><pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate><description>평택 고덕국제신도시, A31·A34·A35BL 총 2,122세대(84㎡는 A31·A35 1,443세대, 일반분양 368세대). 가중평균 분양가 5.61억, 브동산 적정가 7.03억, 예상 프리미엄 +1.42억 (저평가).특별공급 12월 22일 · 1순위 12월 23일 · 당첨 발표 2027년 1월 6일.</description></item>
+<item><title>경기 - 남한산성입구역 한신더휴 아르크엘 | 84㎡ 평균 분양가 13.78억, 예상 프리미엄 -3,730만</title><link>https://www.brandongsan.com/posts/namhansanseong-hanshin-thehue-arkel.html</link><guid>https://www.brandongsan.com/posts/namhansanseong-hanshin-thehue-arkel.html</guid><pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate><description>성남 중원구 금광동, 총 236세대 중 140세대 일반분양. 전용 84㎡ 45세대 가중평균 13.78억, 브동산 적정가 13.40억, 예상 프리미엄 -3,730만 (적정).특별공급 12월 21일 · 1순위 해당 22일, 기타 23일 · 당첨 발표 12월 31일.</description></item>
+<item><title>서울 - 서초 롯데캐슬 아트팰리스 | 청년안심주택 일반분양 146세대, 37㎡ 평균 분양가 9.97억, 예상 프리미엄 -1,380만</title><link>https://www.brandongsan.com/posts/seocho-lottecastle-artpalace.html</link><guid>https://www.brandongsan.com/posts/seocho-lottecastle-artpalace.html</guid><pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate><description>2026년 12월 3일 입주자모집공고가 나왔다. 서울 서초구 서초동 서초 롯데캐슬 아트팰리스(청년안심주택) 일반분양 146세대 가운데 주력인 37㎡ 타입군 77세대의 가중평균 분양가는 9.97억원으로, 브동산 적정가 9.83억원보다 조금 높아 예상 프리미엄은 -1,380만이다. 브동산 판정은 적정이다.준공 후 분양이라 계약금 10%·잔금 90%(입주 2027년 2월), 투기과열지구(재당첨제한 10년·전매제한 3년), 특별공급 12월 14일, 1순위 12월 15일, 당첨자 발표 12월 23일이다.</description></item>
+<item><title>경북 - 트리븐 가흥 | 영주 가흥동 29층 765세대, 84㎡ 평균 분양가 5.11억, 예상 프리미엄 -800만</title><link>https://www.brandongsan.com/posts/trivn-gaheung.html</link><guid>https://www.brandongsan.com/posts/trivn-gaheung.html</guid><pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate><description>2026년 11월 27일 입주자모집공고가 나왔다. 경북 영주시 가흥동 트리븐 가흥 765세대 가운데 84㎡ 708세대의 가중평균 분양가는 5.11억원으로, 브동산 적정가 5.03억원보다 조금 높아 예상 프리미엄은 -800만이다. 브동산 판정은 적정이다.비규제지역·전매제한·재당첨제한 없음, 계약금 5%·중도금 무이자(알선 대출 시), 특별공급 12월 2일, 1순위 12월 3일, 당첨자 발표 12월 10일, 입주 2030년 2월 예정이다.</description></item>
+<item><title>세종 - 세종스마트시티 엘 수자인 | 5-1생활권 국가시범도시 2,191세대, 84㎡ 평균 분양가 6.54억, 예상 프리미엄 +820만</title><link>https://www.brandongsan.com/posts/sejong-smartcity-el-sujain.html</link><guid>https://www.brandongsan.com/posts/sejong-smartcity-el-sujain.html</guid><pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate><description>세종 합강동 5-1생활권 스마트시티 선도지구 4개 블록(L6·L7·L8·L11), BS한양 세종스마트시티 엘 수자인은 아파트 2,191세대 전 세대가 전용 84㎡다. 84㎡ 분양가 가중평균 6.54억원 대비 브동산 적정가는 6.62억원으로 예상 프리미엄은 +820만이다. 브동산 판정은 적정이다.2026년 11월 27일 입주자모집공고, 특별공급 12월 7일·1순위 12월 8일, 입주는 블록별 2029년 5월~2030년 1월 예정이며 분양가상한제·전매제한 1년·재당첨제한 10년이다.</description></item>
+<item><title>부산 - 일광 THE S | 일광해수욕장 앞 48층 1,968세대, 84㎡ 평균 분양가 9.30억, 예상 프리미엄 -3.66억</title><link>https://www.brandongsan.com/posts/ilgwang-the-s.html</link><guid>https://www.brandongsan.com/posts/ilgwang-the-s.html</guid><pubDate>Fri, 27 Nov 2026 09:00:00 +0900</pubDate><description>2026년 11월 27일 입주자모집공고가 나왔다. 부산 기장군 일광읍 옛 한국유리 부지의 일광 THE S 1,968세대 가운데 84㎡ 656세대의 가중평균 분양가는 9.30억원으로, 브동산 적정가 5.64억원보다 높아 예상 프리미엄은 -3.66억이다. 브동산 판정은 고평가다.비규제지역·전매제한 6개월·거주의무 없음, 특별공급 12월 7일, 1순위 12월 8일, 당첨자 발표 12월 15일, 입주 2029년 7월 예정이다.</description></item>
+<item><title>인천 - 계양신도시 첫 입주 루시안트·리프포레 | 3기 신도시 첫 1,285가구, 84㎡ 분양가 5.84억, 예상 프리미엄 +2,720만</title><link>https://www.brandongsan.com/posts/gyeyang-a2-a3-first-move-in.html</link><guid>https://www.brandongsan.com/posts/gyeyang-a2-a3-first-move-in.html</guid><pubDate>Wed, 25 Nov 2026 09:00:00 +0900</pubDate><description>3기 신도시 가운데 처음으로 2026년 12월 인천계양 A2블록 계양루시안트(공공분양 747가구)와 A3블록 계양리프포레(신혼희망타운 359가구·행복주택 179가구)가 입주한다.2024년 본청약 84㎡ 분양가 5.84억원(5층 이상)을 계양하늘채파크포레·힐스테이트자이계양 KB 시세로 보정한 브동산 적정가 6.11억원과 비교하면 예상 프리미엄은 +2,720만(저평가)이다.</description></item>
+<item><title>충남 - 더샵 천안라크원 | 84㎡ 평균 분양가 6.17억, 예상 프리미엄 -5,420만</title><link>https://www.brandongsan.com/posts/thesharp-cheonan-lac-one.html</link><guid>https://www.brandongsan.com/posts/thesharp-cheonan-lac-one.html</guid><pubDate>Thu, 19 Nov 2026 09:00:00 +0900</pubDate><description></description></item>
+<item><title>경기 - 고양 한신더휴 퍼스트원 | 덕양구 행신동 일반분양 102세대, 84㎡ 평균 분양가 8.08억, 예상 프리미엄 +5,960만</title><link>https://www.brandongsan.com/posts/goyang-hanshin-thehue-firstone.html</link><guid>https://www.brandongsan.com/posts/goyang-hanshin-thehue-firstone.html</guid><pubDate>Wed, 18 Nov 2026 09:00:00 +0900</pubDate><description>2026년 11월 19일 입주자모집공고가 나왔다. 고양 덕양구 행신2의1구역 재건축 272세대 중 일반분양 102세대, 84㎡ 31세대의 가중평균 분양가는 8.08억원으로 브동산 적정가 8.68억원보다 낮아 예상 프리미엄은 +5,960만이다. 브동산 판정은 저평가다. 청약은 11월 30일~12월 2일, 당첨자 발표 12월 9일, 입주 2029년 5월 예정.</description></item>
+<item><title>경북 - 구미 파크원 데시앙 | 도량동 1단지 1,355세대, 84㎡ 평균 분양가 5.18억, 예상 프리미엄 +2,730만</title><link>https://www.brandongsan.com/posts/gumi-parkone-desian.html</link><guid>https://www.brandongsan.com/posts/gumi-parkone-desian.html</guid><pubDate>Wed, 18 Nov 2026 09:00:00 +0900</pubDate><description>2026년 11월 18일 입주자모집공고가 나왔다. 84㎡ 654세대의 가중평균 분양가는 5.18억원으로 브동산 적정가 5.45억원보다 낮아 예상 프리미엄은 +2,730만이다. 브동산 판정은 저평가다. 청약은 11월 23~25일, 당첨자 발표 12월 2일, 입주 2030년 2월 예정.</description></item>
+<item><title>서울 - 해링턴 플레이스 문래 | 문래동 218세대 전 가구 84㎡, 평균 분양가 17.92억, 예상 프리미엄 +9,060만</title><link>https://www.brandongsan.com/posts/mullae-harrington-place.html</link><guid>https://www.brandongsan.com/posts/mullae-harrington-place.html</guid><pubDate>Mon, 16 Nov 2026 09:00:00 +0900</pubDate><description>서울 영등포구 문래동3가 해링턴 플레이스 문래, 효성중공업 시공 218세대 전 가구 전용 84㎡. 84㎡ 평균 분양가는 약 17.92억원이며 브동산 적정가는 18.83억원으로 예상 프리미엄은 +9,060만이다. 브동산 판정은 저평가다.청약은 2026년 11월 23일 특별공급, 11월 24~25일 1순위로 진행되고 당첨자는 12월 2일 발표된다. 투기과열지구로 전매제한 3년이 적용되며 경쟁률은 접수 전이다.</description></item>
+<item><title>서울 - 경희궁 에피트 | 종로 교남동 사대문 안 일반분양 134세대, 84㎡ 평균 분양가 24.78억, 예상 프리미엄 -3.06억</title><link>https://www.brandongsan.com/posts/gyeonghuigung-efit.html</link><guid>https://www.brandongsan.com/posts/gyeonghuigung-efit.html</guid><pubDate>Mon, 16 Nov 2026 09:00:00 +0900</pubDate><description>서울 종로구 교남동 경희궁 에피트, 도시정비형 재개발 228세대 중 일반분양 134세대. 84㎡ 분양가 가중평균 24.78억원 대비 브동산 적정가는 21.71억원으로 예상 프리미엄은 -3.06억이다. 브동산 판정은 고평가다.2026년 11월 13일 입주자모집공고, 특별공급 11월 25일·1순위 11월 26일, 입주는 2030년 8월 예정이며 투기과열지구·재당첨제한 10년·전매제한 최대 3년이다.</description></item>
+</channel>
 </rss>

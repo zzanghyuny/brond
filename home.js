@@ -85,7 +85,7 @@
     var nUnbox = posts.filter(function (p) { return /청약 언박싱/.test(p.tag || ""); }).length;
     var nRank = posts.filter(function (p) { return /미분양 랭킹/.test(p.tag || ""); }).length;
     var latest = posts[0] ? posts[0].dateLabel : "";
-    heroMeta.textContent = "청약 언박싱 " + nUnbox + "편 · 미분양 랭킹 " + nRank + "편 · " + latest + " 업데이트";
+    heroMeta.textContent = "청약 언박싱 " + nUnbox + "편 · " + (nRank ? "미분양 랭킹 " + nRank + "편 · " : "") + latest + " 업데이트";
   }
 
   // ---- ① 이번 주 가장 큰 저평가
