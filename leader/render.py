@@ -35,7 +35,8 @@ def plan(d):
     for l in S.get('lines',[])+S.get('sta',[]):
         if l.get('open'): l['at']=when(ix(l['open'])) if l['open']>=M[0] else None
     el=[dict(k=D['R'][g['m0']][0],y=M[g['m0']][:4],v=D['C'][D['R'][g['m0']][0]]['s'][g['m0']]) for g in seg]; nk=D['R'][-1][0]
-    if el[-1]['k']==nk and seg[-1]['m0']<len(M)-1: el.append(dict(k=nk,y='지금',v=D['C'][nk]['s'][-1]))
+    if el[-1]['k']==nk and seg[-1]['m0']<len(M)-1:
+        if el[-1]['v']!=D['C'][nk]['s'][-1]: el.append(dict(k=nk,y='지금',v=D['C'][nk]['s'][-1]))
     elif el[-1]['k']==nk: el[-1]['y']='지금'
     P=dict(title=S['title'],hook=dict(d=round(hd,3),l=S['hook']['lines'],hi=S['hook'].get('hi',1),s=S['hook']['sub']),seg=seg,kf=[[round(a,3),b] for a,b in kf],close=close,ev=ev,lines=S.get('lines',[]),sta=S.get('sta',[]),end=dict(t=round(et,3),h=S['end']['head'],q=S['end']['q'],l=el),nar=nar,dur=round(t,3),vmax=max(max(c['s']) for c in D['C']))
     json.dump(P,open(d+'/plan.json','w'),ensure_ascii=False); print('길이',P['dur'],'초',[(s['from'],round(g['t0'],1)) for s,g in zip(S['seg'],seg)],'사건',[(e['a'],e['t']) for e in ev]); return P
