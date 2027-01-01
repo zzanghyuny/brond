@@ -45,15 +45,7 @@ fx = open('feed.xml', encoding='utf8').read()
 def keep_item(m):
     return '' if any(('/' + c) in m.group(0) for c in cl) else m.group(0)
 open('feed.xml', 'w', encoding='utf8').write(re.sub(r'<item>.*?</item>\s*', keep_item, fx, flags=re.S))
-try:
-    mf = json.load(open('posts-manifest.json', encoding='utf8'))
-    def slug_ok(e):
-        u = e.get('url') or e.get('slug') or ''
-        return not any(c.split('/')[-1].replace('.html', '') == u.split('/')[-1].replace('.html', '') for c in cl)
-    if isinstance(mf, list): mf = [e for e in mf if slug_ok(e)]
-    elif isinstance(mf, dict) and isinstance(mf.get('posts'), list): mf['posts'] = [e for e in mf['posts'] if slug_ok(e)]
-    json.dump(mf, open('posts-manifest.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-except Exception as e: print('manifest skip', e)
+# posts-manifest.json은 모든 시리즈의 전달 기록이라 건드리지 않는다(2027.1.1)
 
 # 4) 남은 글 정리
 def clean(h):
@@ -69,7 +61,12 @@ def clean(h):
         h = head + sep + tail
     return h
 n = 0
-for u in sorted(open_urls & all_files):
+EXTRA = {'posts/%s.html' % x for x in json.load(open('scripts/curation/site.json', encoding='utf8'))['extra']}
+for u in sorted((open_urls & all_files) - EXTRA):
     h = open(u, encoding='utf8').read(); h2 = clean(h)
     if h2 != h: open(u, 'w', encoding='utf8').write(h2); n += 1
 print('cleaned posts', n)
+
+# 5) 공개 글 선별·관련 글·사이트맵·피드·목록 (2027.1.1)
+import subprocess, sys
+subprocess.run([sys.executable, 'scripts/curation/curate.py'], check=True)

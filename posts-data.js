@@ -22,6 +22,7 @@
 */
 
 const POSTS = [
+  { id: "fair-price-check-2026", category: "realestate", region: "전국", tag: "청약 언박싱 검증 노트", title: "전국 - 브동산 적정가는 얼마나 맞았나 | 접수 전에 판정한 46개 단지를 실제 청약 경쟁률과 맞춰 봤다", date: "2027-01-01", dateLabel: "2027. 1. 1", url: "posts/fair-price-check-2026.html", thumb: "posts/images/fair-price-check-2026/thumb.jpg", preview: `<p>접수 전에 저평가로 본 12곳 중 7곳, 고평가로 본 22곳 중 4곳이 1순위에서 1대 1을 넘겼다. 맞은 단지와 틀린 단지를 모두 공개하고, 모형이 무엇을 놓쳤는지 정리했다.</p>` },
   { id: "sudogwon-firstcome-20270101", category: "realestate", region: "수도권", tag: "미분양 랭킹 No.001", title: "수도권 - 미분양 선착순 단지 TOP58 | 지금 해볼 만한 단지가 있을까?, 1위 엘리프 검단 포레듀 예상 프리미엄은 +6,090만", date: "2027-01-01", dateLabel: "2027. 1. 1", url: "posts/sudogwon-firstcome-20270101.html", thumb: "posts/images/sudogwon-firstcome-20270101/thumb.jpg", preview: `<p>청약통장 없이 동·호수를 골라 계약할 수 있는 서울·경기·인천 미분양 선착순 단지 58곳을 브동산 모형으로 계산해 분양가 대비 증감률 순으로 정리했다. 1위는 엘리프 검단 포레듀(+10.0%, +6,090만)다.</p>` },
   { id: "unsold-stats-2026-11", category: "realestate", region: "전국", tag: "미분양 통계 No.002", title: "전국 - 11월 미분양 통계 | 6만 8,901호, 천안 6,896호로 1위·해운대구 +1,612호 최다 증가·오산 −386호 최다 감소", date: "2026-12-31", dateLabel: "2026. 12. 31", url: "posts/unsold-stats-2026-11.html", thumb: "posts/images/unsold-stats-2026-11/thumb.jpg", preview: `<p>2026년 11월말 전국 미분양 68,901호(+1,489호). 천안시 6,896호로 1위.</p><p>한 달 새 가장 많이 늘어난 곳은 해운대구(+1,612호), 가장 많이 줄어든 곳은 오산시(−386호).</p>` },
   {
@@ -1746,3 +1747,6 @@ const POSTS = [
 
 /* lockdown-cheongyak-only */
 POSTS.splice(0, POSTS.length, ...POSTS.filter(p => /청약 언박싱/.test(p.tag || "")));
+/* site-curation */
+var SITE_KEEP = ["posts/fair-price-check-2026.html", "posts/goyang-changneung-s2.html", "posts/guri-galmae-woomi-lean.html", "posts/the-h-banpo124.html", "posts/seodaemun-forest-hill.html", "posts/cheonan-parkdream-recent.html", "posts/jinju-elif-jinju.html", "posts/incheon-yeongjong-aether-xirene.html", "posts/pyeongtaek-godeok-hillstate-elist-a31-a34-a35.html", "posts/namhansanseong-hanshin-thehue-arkel.html", "posts/seocho-lottecastle-artpalace.html", "posts/trivn-gaheung.html", "posts/sejong-smartcity-el-sujain.html", "posts/ilgwang-the-s.html", "posts/gyeyang-a2-a3-first-move-in.html", "posts/thesharp-cheonan-lac-one.html", "posts/goyang-hanshin-thehue-firstone.html", "posts/gumi-parkone-desian.html", "posts/mullae-harrington-place.html", "posts/gyeonghuigung-efit.html", "posts/bucheon-daejang-haustory-decent.html", "posts/mullae-lottecastle-newstay.html", "posts/gwanggyo-centreville-general-vs-equity.html", "posts/yongin-jungang-hights-guseong.html", "posts/armusee-xi-ansan.html", "posts/cheongna-arcone-prugio.html", "posts/hyangnam-lottecastle-signature.html", "posts/paju-unjeong-jungang-city-pradium.html"];
+POSTS.splice(0, POSTS.length, ...POSTS.filter(p => SITE_KEEP.indexOf(p.url) > -1));
