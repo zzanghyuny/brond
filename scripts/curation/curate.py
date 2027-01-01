@@ -92,6 +92,8 @@ for p in P:
     else:
         h = noindex(h, False).replace('<body>\n<body>', '<body>').replace('<body><body>', '<body>')
         h = re.sub(r'scripts/beodongsan/comp_scan\.py, ', '', h); h = re.sub(r' ?\(scripts/beodongsan/comp_scan\.py\)', '', h)
+        if 'ca-pub-1191746063892692' not in h:
+            h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="google-adsense-account" content="ca-pub-1191746063892692">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1191746063892692" crossorigin="anonymous"></script>', 1)
         c = cfg['posts'].get(p['slug'], {})
         if c.get('headings'):
             for i, t in enumerate(c['headings'], 1):
