@@ -27,7 +27,9 @@ def ease(x): x = c01(x); return x * x * (3 - 2 * x)
 def eout(x): x = c01(x); return 1 - (1 - x) ** 3
 def rgb(c, a=1.0): return (c[0] / 255, c[1] / 255, c[2] / 255, a)
 def fade(t, t0, d=0.45): return ease((t - t0) / d)
-def cue(cues, i): return cues[i] if i < len(cues) else (cues[-1] + 1.5 * (i - len(cues) + 1) if cues else 0.0)
+def cue(cues, i):
+    if isinstance(i, tuple): return cues[min(i[0], len(cues) - 1)] + i[1]   # (문장, 초) — photo_fx와 같은 표기
+    return cues[i] if i < len(cues) else (cues[-1] + 1.5 * (i - len(cues) + 1) if cues else 0.0)
 def col(c): return COL[c] if isinstance(c, str) else c
 
 # ---------- 글자

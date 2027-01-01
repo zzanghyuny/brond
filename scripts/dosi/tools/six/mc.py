@@ -3,7 +3,7 @@ K = 'mc'; EPD = 'ep37-marinecity'; SLUG = 'marinecity-city-structure'; S = load(
 _SEA = dict(base=_W, light=1.05, cam=[(0, 0, 1300, 1060, 1150)], items=[dict(S.SEA, at=PA), dict(k='label', t='수영만', xy=S.CO, at=PA, size=52)])
 _LOT = dict(base=_W, light=1.05, cam=[(0, 0, 1240, 1060, 680)], items=[dict(k='poly', pts=S.RC, tex='sand', alpha=.95, at=PA, line='brass'), dict(k='label', t='바다를 메운 빈 땅', xy=S.CO, at=PA, color='brass', size=44)])
 _WL = dict(S.SW, steps=dict(storm=PA, wall=PA, need=PA)); _BW = dict(S.SW, steps=dict(storm=PA, wall=PA, bw=PA, calm=PA))
-META = dict(slug=SLUG, no=37, sid='CITY-037-MARINECITY', date='2027. 7. 6', series='우리 도시 이야기', series_label='우리 도시 이야기 4편',
+META = dict(slug=SLUG, no=37, sid='KCITY-004-MARINECITY', date='2027. 1. 6', series='우리 도시 이야기', series_label='우리 도시 이야기 4편',
     title='해운대 마린시티 | 해운대 초고층은 왜 바다 바로 앞에 섰을까요? 바다를 메운 땅 이야기', tags='마린시티,해운대,부산,해운대마린시티,수영만,부산여행,부산역사,도시이야기,우리도시이야기,브동산',
     cover='cover-n.jpg', cover_desc='바다 건너에서 본 마린시티', lead='부산 해운대 마린시티엔 최고 80층 건물이 바다 바로 앞에 서 있어요. 태풍이 오면 파도가 도로까지 넘어오는데, 왜 하필 여기였을까요? 이곳이 바다이던 때로 되감아 봤어요.',
     video='지도에서 마린시티를 바다로 되돌리고, 파도가 벽을 넘는 단면까지 보는 약 3분 반 영상이에요.', yt='해운대 초고층은 왜 바다 바로 앞에 섰을까',
@@ -53,4 +53,4 @@ CARD = card('우리 도시 이야기 4편 · 마린시티', 'mc', SLUG, '/home/c
     ['마린시티', '해운대', '부산', '수영만', '부산역사', '도시이야기', '우리도시이야기', '브동산'],
     ['01: Brit in Seoul, 「Marine City, Busan」 · CC BY-SA 4.0 · Wikimedia Commons', '02~04: 위성 사진 © Mapbox © Maxar', '03: 한국정책방송원(KTV), 「Haeundae Beach in 1973」 · 공공누리 제1유형 · Wikimedia Commons', '04: Jeena Paradies, 「Marine City Night 2022 02」 · CC BY 2.0 · Wikimedia Commons', '05: NASA, 「Chaba 2016-10-05 0255Z」 · 퍼블릭 도메인 · Wikimedia Commons', '07: thomas park, 「Haeundae Skyline」 · CC BY 2.0 · Wikimedia Commons', '08: Rowan Peter, 「Marine City and Gwangan Bridge at Early Morning」 · CC BY-SA 2.0 · Wikimedia Commons'])
 SCORE = [('호기심(질문의 힘)', 23, 25, '파도가 넘어오는 80층 동네'), ('세 겹 답의 깊이', 23, 25, '매립 → 빈터 → 전망과 파도'), ('반전', 14, 15, '전망을 지키려고 바다에 쌓는 벽'), ('걸을 동네·화면', 15, 15, '드론 영상 풍부'), ('한국 연결', 10, 10, '부산'), ('자료 확실성', 8, 10, '방파제 높이는 자료마다 3m·4m')]
-INFO = dict(dir='37m', date='2027/7/6(화)', thumbA="바다 건너 마린시티 + '해운대 초고층은 왜 바다 바로 앞에 섰을까'", thumbBC="B안: 하늘에서 본 마린시티 + '원래 바다였다' / C안: 새벽 방파제 + '벽을 못 높인 이유'", answers=['마린시티는 바다였다', '호텔이 될 뻔한 땅', '벽을 못 높인 이유'], naver_cover='맨 위 마린시티(Brit in Seoul · CC BY-SA 4.0)', ai='여성 선희', cardkey='marinecity8')
+INFO = dict(dir='37m', date='2027/1/6(수)', thumbA="바다 건너 마린시티 + '해운대 초고층은 왜 바다 바로 앞에 섰을까'", thumbBC="B안: 하늘에서 본 마린시티 + '원래 바다였다' / C안: 새벽 방파제 + '벽을 못 높인 이유'", answers=['마린시티는 바다였다', '호텔이 될 뻔한 땅', '벽을 못 높인 이유'], naver_cover='맨 위 마린시티(Brit in Seoul · CC BY-SA 4.0)', ai='여성 선희', cardkey='marinecity8')

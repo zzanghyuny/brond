@@ -3,7 +3,7 @@ K = 'yd'; EPD = 'ep38-yeouido'; SLUG = 'yeouido-city-structure'; S = load(EPD); 
 _STRIP = dict(base=_W, cam=[(0, 0, 1100, 960, 1500)], items=[dict(k='poly', pts=S.PK, color='brass', alpha=.42, at=PA, line='brass', dir=(1, -.8)), dict(k='dim', a=(775, 1078), b=(1225, 715), t='약 1.1km', at=PA, off=(-70, -36))])
 _ASP = dict(base=_W, cam=[(0, 0, 1096, 965, 1000)], items=[dict(S.ASP, at=PA, dir=(1, -.8), line='brass')] + [dict(d, at=PA) for d in S.DSH])
 _BK = dict(photo='/home/claude/media/photos_yd6/cm/z_516.jpg', open=PA, room=PA, cy2=.42)
-META = dict(slug=SLUG, no=38, sid='CITY-038-YEOUIDO', date='2027. 7. 13', series='우리 도시 이야기', series_label='우리 도시 이야기 5편',
+META = dict(slug=SLUG, no=38, sid='KCITY-005-YEOUIDO', date='2027. 1. 8', series='우리 도시 이야기', series_label='우리 도시 이야기 5편',
     title='여의도공원 | 여의도 한복판은 왜 활주로처럼 넓을까요? 비행장에서 공원까지', tags='여의도,여의도공원,여의도광장,여의도비행장,여의도벙커,윤중로,서울역사,도시이야기,우리도시이야기,브동산',
     cover='cover-n.jpg', cover_desc='1971년 5·16광장', lead='서울 여의도 한복판엔 빌딩 하나 없는 1km짜리 긴 띠가 있어요. 지금의 여의도공원이죠. 왜 섬 한가운데를 활주로처럼 비워 뒀을까요? 1969년 항공사진 속 진짜 활주로부터 따라가 봤어요.',
     video='1969년 항공사진과 광장 사진, 땅속 벙커 단면까지 보는 약 3분 반 영상이에요.', yt='여의도 한복판은 왜 활주로처럼 넓을까',
@@ -54,4 +54,4 @@ CARD = card('우리 도시 이야기 5편 · 여의도', 'yd', SLUG, '/home/clau
     ['여의도', '여의도공원', '여의도광장', '여의도벙커', '서울역사', '도시이야기', '우리도시이야기', '브동산'],
     ['01·03~05·07: 서울역사박물관 서울역사아카이브(공공누리 제1유형)', '02·04: 위성 사진 © Mapbox © Maxar', '03: 경기도청, 「서울, 한강, 여의도-1969년」 · 퍼블릭 도메인 · Wikimedia Commons', '05: 서울특별시, 「Yeouido Park」 · CC BY 4.0 · Wikimedia Commons', '06: Wikiwater2020, 「Yeouido SeMA Bunker」 · CC BY-SA 3.0 · Wikimedia Commons', '08: kallerna, 「Yeouido 14」 · CC BY-SA 4.0 · Wikimedia Commons'])
 SCORE = [('호기심(질문의 힘)', 24, 25, '활주로를 닮은 광장 사진'), ('세 겹 답의 깊이', 24, 25, '비행장 → 비상 활주로 → 사람과 나무'), ('반전', 15, 15, '기록에 없는 지하 벙커'), ('걸을 동네·화면', 15, 15, '1965~78년 기록사진 풍부'), ('한국 연결', 10, 10, '서울'), ('자료 확실성', 8, 10, '실제 비상 착륙 여부는 확인 못 함')]
-INFO = dict(dir='38y', date='2027/7/13(화)', thumbA="1971년 광장 + '여의도 한복판은 왜 활주로 같을까'", thumbBC="B안: 1969년 항공사진 + '여의도는 비행장이었다' / C안: 벙커 + '기록에 없는 비밀 벙커'", answers=['여의도는 비행장이었다', '비상 활주로로 비워 둔 광장', '여의도 땅속 비밀 벙커'], naver_cover='맨 위 1971년 5·16광장(서울역사박물관)', ai='여성 선희', cardkey='yeouido8')
+INFO = dict(dir='38y', date='2027/1/8(금)', thumbA="1971년 광장 + '여의도 한복판은 왜 활주로 같을까'", thumbBC="B안: 1969년 항공사진 + '여의도는 비행장이었다' / C안: 벙커 + '기록에 없는 비밀 벙커'", answers=['여의도는 비행장이었다', '비상 활주로로 비워 둔 광장', '여의도 땅속 비밀 벙커'], naver_cover='맨 위 1971년 5·16광장(서울역사박물관)', ai='여성 선희', cardkey='yeouido8')
