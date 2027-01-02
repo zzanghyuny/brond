@@ -2,8 +2,8 @@
 import json,os,datetime as dt
 D=os.path.dirname(os.path.abspath(__file__))
 I=json.load(open(os.path.join(D,'content.json'),encoding='utf-8'))
-TYPES=['청약 언박싱','정보·교통 글','미분양 랭킹','미분양 통계','랭킹 쇼츠','도시이야기','공매 브리핑','BRAND INSIGHT','살까말까','3D 집들이 홍보']
-CYCLE={'청약 언박싱':'새 공고마다','정보·교통 글':'교통 하루 1편','미분양 랭킹':'월 5회','미분양 통계':'월 1회','랭킹 쇼츠':'이틀 1편','도시이야기':'세계 주 1회(화)·국내 이틀 1편','공매 브리핑':'주 1회(금)','BRAND INSIGHT':'주 1편(수)','살까말까':'매일 1편 · 살림템 주 3편','3D 집들이 홍보':'수시'}
+TYPES=['청약 언박싱','정보·교통 글','미분양 랭킹','미분양 통계','랭킹 쇼츠','대장 아파트 변천사','도시이야기','공매 브리핑','BRAND INSIGHT','살까말까','3D 집들이 홍보']
+CYCLE={'청약 언박싱':'새 공고마다','정보·교통 글':'교통 하루 1편','미분양 랭킹':'월 5회','미분양 통계':'월 1회','랭킹 쇼츠':'이틀 1편','대장 아파트 변천사':'1편 반응 본 뒤 결정','도시이야기':'세계 주 1회(화)·국내 이틀 1편','공매 브리핑':'주 1회(금)','BRAND INSIGHT':'주 1편(수)','살까말까':'매일 1편 · 살림템 주 3편','3D 집들이 홍보':'수시'}
 import datetime as dt
 TODAY=dt.date.fromisoformat(json.load(open(os.path.join(D,'state.json'),encoding='utf-8'))['date'])
 def md(x): return f'{x.month}/{x.day}'
