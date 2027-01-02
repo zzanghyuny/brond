@@ -10,6 +10,33 @@
  },
  "posts": [
   {
+    "slug": "seongnam-sbrt",
+    "number": 166,
+    "title": "성남 - S-BRT 산성대로·성남대로, 우리 동네 지나갈까? | 수도권 광역BRT 10.2km 위성지도로 본 노선",
+    "category": "부동산",
+    "naver_category": "부동산정보",
+    "date": "2027-01-03",
+    "site_url": "https://www.brandongsan.com/posts/seongnam-sbrt.html",
+    "naver_html": "naver-html/seongnam-sbrt.html",
+    "naver_title": "성남 S-BRT 노선도, 우리 동네 지나갈까요? | 산성대로·성남대로 10.2km 위성지도로 봤어요",
+    "naver_tags": [
+      "성남SBRT",
+      "산성대로",
+      "성남대로",
+      "모란역",
+      "남한산성입구",
+      "복정역",
+      "성남원도심",
+      "중앙버스전용차로"
+    ],
+    "cover_candidates": [
+      "https://www.brandongsan.com/posts/images/seongnam-sbrt/map-route.jpg"
+    ],
+    "naver_published": false,
+    "naver_post_id": null,
+    "published_at": null
+  },
+  {
     "slug": "jukjeon-rest-area-hub",
     "number": 165,
     "title": "용인 - 죽전휴게소 복합환승센터, 우리 동네에 생길까? | 제5차 광역교통시행계획안 위성지도로 본 위치",

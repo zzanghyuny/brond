@@ -521,6 +521,11 @@
       "permanent": false
     },
     {
+      "source": "/posts/seongnam-sbrt.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/posts/seongnam-station-hub.html",
       "destination": "/",
       "permanent": false
